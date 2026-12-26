@@ -94,7 +94,7 @@ Ignore a reply if its attemptId or answersVersion is no longer current.
 | /payment | Payment is open |
 | /confirmation | A purchase exists |
 
-If a page is closed, go to the next unfinished step. With a quote and changes that are not saved, that step is /quote. Move from / to that step only when the site first opens, so Back to / still works.
+If a page is closed, go to the next unfinished step. With a quote and changes that are not saved, that step is /quote. A draft that says the same as the saved answers does not count. Move from / to that step only when the site first opens, so Back to / still works.
 
 ## Dummy data
 

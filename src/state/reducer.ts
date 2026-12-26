@@ -1,4 +1,4 @@
-import { areQuestionsComplete, isAccepted, isPaymentOpen, isPaymentWorking, isPriceCurrent } from "./rules.ts";
+import { areQuestionsComplete, isAccepted, isPaymentOpen, isPaymentWorking, isPriceCurrent, sameAsSaved } from "./rules.ts";
 import type { AtapAction, AtapState, PageId, RequestKind, StoredState } from "./types.ts";
 import { draftOf, validatePage } from "./validation.ts";
 
@@ -25,8 +25,7 @@ function savePage(state: AtapState, page: PageId): AtapState {
   const checked = validatePage(page, draftOf(state, page));
   if (!checked.ok) return state;
   const saved = dropDraft(state, page);
-  // Answers always come from validatePage, so their fields are in the same order.
-  if (JSON.stringify(checked.answers) === JSON.stringify(state.answers[page])) return saved;
+  if (sameAsSaved(state, page, checked.answers)) return saved;
   return {
     ...saved,
     answers: { ...state.answers, [page]: checked.answers },

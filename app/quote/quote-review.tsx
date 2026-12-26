@@ -11,7 +11,7 @@ import { AnswerTables } from "@/patterns/answer-tables.tsx";
 import { CoverTable } from "@/patterns/cover-table.tsx";
 import { PageMain } from "@/patterns/page-main.tsx";
 import { useAtap } from "@/state/provider.tsx";
-import { pagesWithDraft } from "@/state/rules.ts";
+import { pagesWithChanges } from "@/state/rules.ts";
 import type { PageId } from "@/state/types.ts";
 import { EditDrawer } from "./edit-drawer.tsx";
 import { PriceCard } from "./price-card.tsx";
@@ -39,7 +39,7 @@ export function QuoteReview({ title }: { title: string }) {
   const priceTakesFocus = useRef(false);
   const isEditing = edit?.open ?? false;
 
-  const unsavedPages = pagesWithDraft(state);
+  const unsavedPages = pagesWithChanges(state);
   const firstUnsaved = unsavedPages[0];
 
   const openEdit = (page: PageId, { startAtEmployees = false, fromNotice = false } = {}) =>

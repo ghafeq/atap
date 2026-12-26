@@ -2,10 +2,11 @@ import { expect, test } from "vitest";
 import { sampleAnswers } from "../data/sample.ts";
 import { initialState } from "./reducer.ts";
 import {
-  canOpen, isPriceCurrent, needsNewQuote, nextStep, pageAfter, pageBefore, pagesWithDraft, priceChange, ratedAnswers,
+  canOpen, isPriceCurrent, needsNewQuote, nextStep, pageAfter, pageBefore, pagesWithChanges, priceChange, ratedAnswers,
   totalPrice,
 } from "./rules.ts";
 import type { AtapState, PageId, Path, Quote } from "./types.ts";
+import { draftFromAnswers } from "./validation.ts";
 
 const paths: Path[] = ["/", "/business", "/cover", "/details", "/check", "/quote", "/accept", "/payment", "/confirmation"];
 const quoteOf = (id: string, monthlyPrice: number, employees: number): Quote => ({
@@ -64,10 +65,30 @@ test("changes that are not saved lead to /quote, and payment stays open", () => 
   expect(nextStep({ ...typed, quote: null, acceptance: null })).toBe("/check");
 });
 
-test("the pages with a draft come in page order", () => {
+test("the pages with unsaved changes come in page order", () => {
   const draft = { ...empty.draft, business: sampleAnswers.business, activity: { activity: "Bak" } };
-  expect(pagesWithDraft({ ...empty, draft })).toEqual(["activity", "business"]);
-  expect(pagesWithDraft(empty)).toEqual([]);
+  expect(pagesWithChanges({ ...empty, draft })).toEqual(["activity", "business"]);
+  expect(pagesWithChanges(empty)).toEqual([]);
+});
+
+test("a draft that says the same as the saved answers is not a change", () => {
+  const details = draftFromAnswers("details", sampleAnswers.details);
+  const same: AtapState = {
+    ...accepted,
+    draft: {
+      activity: sampleAnswers.activity,
+      business: { ...sampleAnswers.business, town: " Bristol " },
+      cover: { covers: ["business-equipment", "public-liability"], equipmentCover: "15000" },
+      details,
+    },
+  };
+  expect(pagesWithChanges(same)).toEqual([]);
+  expect(nextStep(same)).toBe("/payment");
+  for (const employees of [4, 2.5, null]) {
+    const typed: AtapState = { ...same, draft: { ...same.draft, details: { ...details, employees } } };
+    expect(pagesWithChanges(typed)).toEqual(["details"]);
+    expect(nextStep(typed)).toBe("/quote");
+  }
 });
 
 test.each<[string, AtapState, PageId, Path]>([

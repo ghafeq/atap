@@ -1,5 +1,6 @@
 import { payments, sameRatedAnswers } from "../data/policy.ts";
-import type { PageId, Path, PriceChange, Quote, RatedAnswers, SavedAnswers, StoredState } from "./types.ts";
+import type { PageAnswers, PageId, Path, PriceChange, Quote, RatedAnswers, SavedAnswers, StoredState } from "./types.ts";
+import { validatePage } from "./validation.ts";
 
 /** The question pages in order, with their addresses. */
 export const questionPages: readonly { page: PageId; path: Path }[] = [
@@ -65,9 +66,22 @@ export function canOpen(state: StoredState, path: Path): boolean {
   }
 }
 
-/** The pages with typing that is not saved, in order. */
-export function pagesWithDraft({ draft }: StoredState): PageId[] {
-  return questionPages.map(({ page }) => page).filter((page) => draft[page] !== null);
+/** Answers always come from validatePage, so their fields are in the same order. */
+export function sameAsSaved<P extends PageId>(state: StoredState, page: P, answers: PageAnswers[P]): boolean {
+  return JSON.stringify(answers) === JSON.stringify(state.answers[page]);
+}
+
+/** False for a draft that says the same as the saved answers. Typing with an error is a change. */
+function hasUnsavedChanges(state: StoredState, page: PageId): boolean {
+  const draft = state.draft[page];
+  if (!draft) return false;
+  const checked = validatePage(page, draft);
+  return !checked.ok || !sameAsSaved(state, page, checked.answers);
+}
+
+/** The pages with changes that are not saved, in order. */
+export function pagesWithChanges(state: StoredState): PageId[] {
+  return questionPages.map(({ page }) => page).filter((page) => hasUnsavedChanges(state, page));
 }
 
 /**
@@ -79,7 +93,7 @@ export function nextStep(state: StoredState): Path {
   const open = questionPages.find(({ page }) => !state.completedPages.includes(page));
   if (open) return open.path;
   if (!state.quote) return "/check";
-  return isPaymentOpen(state) && pagesWithDraft(state).length === 0 ? "/payment" : "/quote";
+  return isPaymentOpen(state) && pagesWithChanges(state).length === 0 ? "/payment" : "/quote";
 }
 
 /**
