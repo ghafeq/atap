@@ -11,7 +11,7 @@ const steps: readonly { name: string; description: string; paths: readonly [Path
   { name: "Business", description: "Add business details", paths: ["/business"] },
   { name: "Cover", description: "Choose your cover", paths: ["/cover"] },
   { name: "Details", description: "Add trading details", paths: ["/details"] },
-  { name: "Quote", description: "Check and accept", paths: ["/quote", "/check", "/accept"] },
+  { name: "Quote", description: "Check and accept", paths: ["/quote", "/check"] },
   { name: "Payment", description: "Pay the first month", paths: ["/payment"] },
 ];
 

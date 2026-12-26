@@ -157,8 +157,8 @@ export function PaymentForm({ title }: { title: string }) {
   return (
     <JourneyPage
       title={title}
-      description="Pay the first month to start your policy."
-      onBack={() => router.push("/accept")}
+      description={`You accepted ${price} a month for ${employeeCount(quote.ratedAnswers.employees)}. Pay the first month to start your policy.`}
+      onBack={() => router.push("/quote")}
       action={{
         label: hasFailed ? "Try again" : method === "card" ? `Pay ${price}` : `Pay ${price} with ${methodNames[method]}`,
         form,

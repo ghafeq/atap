@@ -90,7 +90,7 @@ The owner chose this layout on 2026-12-26. It has three layers. Only the panel a
 - **A new price is never a Toast.** A Toast goes away, and people need the reason while they decide.
 - **Every page of the journey has the same column (the owner, 2026-12-26).** Title, content and footer buttons stand on the same lines on every page, so nothing jumps between two steps. There is no wide page.
 - **The description stands right below the title,** without a gap, in `color-text-secondary`. So do other paragraphs that explain.
-- The steps cover the whole journey: Activity, Business, Cover, Details, Quote, Payment. Check answers and Accept belong to Quote. When all is done, the steps stay only beside the page.
+- The steps cover the whole journey: Activity, Business, Cover, Details, Quote, Payment. Check answers belongs to Quote. When all is done, the steps stay only beside the page.
 - Printing gives one column, without the steps, the footer and the paper.
 
 ## Question
@@ -119,10 +119,11 @@ The owner chose this layout on 2026-12-26. It has three layers. Only the panel a
 | Back | Secondary, with the arrow | On every page but the first |
 | Continue | Primary | Goes on, or submits the form of the page |
 | Submit, such as "Pay £65" | Primary | Says what happens, never only "Submit" |
+| Accept, "Accept £65 a month" | Primary, with an arrow after the words | Accepts the quote and opens Payment |
 
 - It is a bar of [glass](../elevation/rules.md#glass) at the bottom of the panel. Its buttons line up with the fields.
 - On a phone, the main button takes the room beside Back.
-- It holds only these two buttons. An error or a notice stands in the page, and scrolls into view.
+- It holds only these two buttons, and one short note about the main one, such as "You pay on the next page." On a phone the note stands above the buttons. An error or a notice stands in the page, and scrolls into view.
 - On a low screen, under 30rem, it does not stick. It then stands at the end of the panel.
 - It leaves room with `scroll-padding`, so it never covers the focus.
 - It is not printed.

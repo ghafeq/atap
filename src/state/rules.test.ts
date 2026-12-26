@@ -8,7 +8,7 @@ import {
 import type { AtapState, PageId, Path, Quote } from "./types.ts";
 import { draftFromAnswers } from "./validation.ts";
 
-const paths: Path[] = ["/", "/business", "/cover", "/details", "/check", "/quote", "/accept", "/payment", "/confirmation"];
+const paths: Path[] = ["/", "/business", "/cover", "/details", "/check", "/quote", "/payment", "/confirmation"];
 const quoteOf = (id: string, monthlyPrice: number, employees: number): Quote => ({
   id,
   monthlyPrice,
@@ -46,9 +46,9 @@ test.each<[string, AtapState, Path[], Path]>([
   ["after business", upTo("activity", "business"), ["/", "/business", "/cover"], "/cover"],
   ["after cover", upTo("activity", "business", "cover"), questions, "/details"],
   ["with all answers", complete, [...questions, "/check"], "/check"],
-  ["with a current quote", quoted, [...questions, "/check", "/quote", "/accept"], "/quote"],
+  ["with a current quote", quoted, [...questions, "/check", "/quote"], "/quote"],
   ["with an out of date quote", outOfDate, [...questions, "/check", "/quote"], "/quote"],
-  ["after acceptance", accepted, [...questions, "/check", "/quote", "/accept", "/payment"], "/payment"],
+  ["after acceptance", accepted, [...questions, "/check", "/quote", "/payment"], "/payment"],
   ["after the purchase", bought, ["/confirmation"], "/confirmation"],
 ])("%s: the open addresses and the next step", (_, state, open, next) => {
   expect(paths.filter((path) => canOpen(state, path))).toEqual(open);

@@ -8,6 +8,7 @@ import { Button } from "@kit/button/button.tsx";
 import { Icon } from "@kit/icon/icon.tsx";
 import "@kit/shared/visually-hidden.css";
 import { Stack } from "@layout/stack.tsx";
+import { pounds } from "@/lib/format.ts";
 import { AnswerSummary } from "@/patterns/answer-summary.tsx";
 import { CoverTable } from "@/patterns/cover-table.tsx";
 import { JourneyPage } from "@/patterns/journey-page.tsx";
@@ -63,7 +64,16 @@ export function QuoteReview({ title }: { title: string }) {
       <JourneyPage
         title={title}
         description={`For ${answers.business.businessName}. Check the price, the cover and your answers.`}
-        action={isPriceCurrent ? { label: "Continue", onPress: () => router.push("/accept") } : undefined}
+        // Without a current price there is nothing to accept.
+        action={isPriceCurrent ? {
+          label: `Accept ${pounds(quote.monthlyPrice)} a month`,
+          trailingIcon: "next",
+          //note: "You pay on the next page.",
+          onPress: () => {
+            actions.accept();
+            router.push("/payment");
+          },
+        } : undefined}
         paper={
           <QuotePaper
             businessName={answers.business.businessName}
@@ -145,11 +155,7 @@ export function QuoteReview({ title }: { title: string }) {
             />
           </Stack>
 
-          <p className="text-secondary">
-            {isPriceCurrent
-              ? "You pay nothing yet. Next, you accept this quote."
-              : "You can continue when you have a new price."}
-          </p>
+          {!isPriceCurrent && <p className="text-secondary">You can continue when you have a new price.</p>}
         </Stack>
       </JourneyPage>
       {edit && (

@@ -106,9 +106,8 @@ export function PriceCard({ ref, onEditEmployees, onTryAgain }: PriceCardProps) 
                 </Fact>
               </dl>
             </div>
-            {/* The document beside the panel says the same, so this line is only there without it. */}
-            <p className="journey-narrow font-body-small text-secondary">
-              {payments.count} monthly payments.{payments.extraFees === 0 && " No extra fees."}
+            <p className="font-body-small text-secondary">
+              {payments.count} monthly payments, the first when you buy.{payments.extraFees === 0 && " No extra fees."}
             </p>
           </Stack>
         )}

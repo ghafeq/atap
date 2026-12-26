@@ -6,7 +6,7 @@ import { pounds } from "@/lib/format.ts";
 import type { Quote } from "@/state/types.ts";
 import { coverDetails } from "./cover-table.tsx";
 import { Paper } from "./paper.tsx";
-import { paymentDetails } from "./payment-table.tsx";
+import { paymentDetails } from "./payment-details.ts";
 
 export interface QuotePaperProps {
   businessName: string;
@@ -19,7 +19,7 @@ export interface QuotePaperProps {
   dueToday?: boolean;
 }
 
-/** The quote as a document. It says the same as CoverTable and PaymentTable together. */
+/** The quote as a document. PriceCard and CoverTable say the same on the page. */
 export function QuotePaper({ businessName, quote, total, isCurrent, dueToday = false }: QuotePaperProps) {
   const price = pounds(quote.monthlyPrice);
   return (

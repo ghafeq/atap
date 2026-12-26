@@ -4,7 +4,7 @@ export type PageId = "activity" | "business" | "cover" | "details";
 
 export type Path =
   | "/" | "/business" | "/cover" | "/details" | "/check"
-  | "/quote" | "/accept" | "/payment" | "/confirmation";
+  | "/quote" | "/payment" | "/confirmation";
 
 export type CoverId = "public-liability" | "business-equipment";
 export type PreviousClaims = "none" | "some";

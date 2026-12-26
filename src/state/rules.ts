@@ -57,8 +57,6 @@ export function canOpen(state: StoredState, path: Path): boolean {
       return areQuestionsComplete(state);
     case "/quote":
       return state.quote !== null;
-    case "/accept":
-      return isPriceCurrent(state);
     case "/payment":
       return isPaymentOpen(state);
     case "/confirmation":

@@ -34,8 +34,8 @@ Alex Morgan owns Willow Bakery and buys insurance for the business as a visitor.
 
 | Alex | System | If something goes wrong |
 | --- | --- | --- |
-| Reviews cover, dates, 12 payments of £82 and the £984 total | Accepts this quote? No: back to the edit drawer in Part 2. | |
-| Accepts | Stores the acceptance for this quote only. A later edit clears it. | |
+| On /quote, reviews cover, dates, 12 payments of £82 and the £984 total | Accepts this quote? No: back to the edit drawer in Part 2. | |
+| Presses "Accept £82 a month" on /quote | Price current? Yes: stores the acceptance for this quote only, then opens /payment. A later edit clears it. | No: there is no button. "You can continue when you have a new price." |
 | Chooses Card, PayPal or Apple Pay. With Card, enters the test card. Sees "Demo payment", £82 due today and 11 payments left. | Card details valid? | No: Validation. Show the error by the field and keep all entries. |
 | Presses Pay | Processes one payment, shows progress, ignores repeat clicks | Payment failure. Keep the acceptance and the card, offer retry. |
 | Sees the policy, receipt, dates, 4 employees and £82 a month. Saves or prints a copy. | Closes the journey | |
@@ -49,8 +49,7 @@ Alex Morgan owns Willow Bakery and buys insurance for the business as a visitor.
 | Cover | /cover | 1 |
 | Details | /details | 1 |
 | Check answers | /check | 1 |
-| Quote | /quote | 2 |
-| Accept | /accept | 3 |
+| Quote | /quote | 2 and 3 |
 | Payment | /payment | 3 |
 | Confirmation | /confirmation | 3 |
 
@@ -66,10 +65,10 @@ Alex Morgan owns Willow Bakery and buys insurance for the business as a visitor.
 8. Do not warn about 2 employees. It is a valid count.
 9. The staff claims note only informs. It never changes the price, blocks payment or sells cover.
 10. No demo price is our addition. All other recovery states come from the assignment.
-11. On /quote, Alex sees when he has changes that are not saved. He can continue editing or discard them. A draft that says the same as the saved answers is not a change. This never blocks Continue.
-12. Back and the main button of a page stand in the navigation footer of its panel. /quote has no Back, and /confirmation has no footer.
-13. Six steps show the whole journey: Activity, Business, Cover, Details, Quote and Payment. /check and /accept belong to Quote. Alex can press a step he has passed. Once he has a quote, the question steps on /check, /quote, /accept and /payment only show that they are done, because answers then change in the drawer.
-14. On a large screen, the quote stands as a document beside /quote, /accept and /payment, and the receipt beside /confirmation. On smaller screens the page itself says the same.
+11. On /quote, Alex sees when he has changes that are not saved. He can continue editing or discard them. A draft that says the same as the saved answers is not a change. This never blocks Accept.
+12. Back and the main button of a page stand in the navigation footer of its panel. /quote has no Back. Its main button accepts the quote, and there is no separate Accept page. Back on /payment goes to /quote, and /confirmation has no footer.
+13. Six steps show the whole journey: Activity, Business, Cover, Details, Quote and Payment. /check belongs to Quote. Alex can press a step he has passed. Once he has a quote, the question steps on /check, /quote and /payment only show that they are done, because answers then change in the drawer.
+14. On a large screen, the quote stands as a document beside /quote and /payment, and the receipt beside /confirmation. On smaller screens the page itself says the same.
 
 ## Copy that must stay exact
 

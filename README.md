@@ -15,7 +15,7 @@ Atap is a fictional brand and Willow Bakery is fictional data. The prototype has
 1. Press **Fill in sample answers**, then **Continue** on each of the four pages.
 2. Press **Get my quote**. The price is £65 a month for 2 employees.
 3. Press **Edit employees**, type 4 and save. The price changes to £82, with the reason.
-4. Press **Continue**, tick the box and go to payment.
+4. Press **Accept £82 a month**.
 5. Press **Fill in the test card**, then **Pay £82**.
 
 **Test card:** 4242 4242 4242 4242, expiry 12/30, security code 123. Any name works. No other card number is accepted, but the page recognises Visa, Mastercard and American Express as you type. PayPal and Apple Pay are simulated too: they pay without a sign-in.
@@ -169,9 +169,8 @@ Two more packages hold components:
 | Cover | ProgressSteps, CheckboxGroup, TextInput, Alert, AlertSlot, Button |
 | Details | ProgressSteps, TextInput, NumberInput, RadioGroup, DatePicker, Alert, AlertSlot, Button |
 | Check answers | ProgressSteps, Icon, Alert, AlertSlot, Button |
-| Quote | Card, StatusTag, VerticalTable, Alert, AlertSlot, Button, Drawer |
+| Quote | ProgressSteps, Card, StatusTag, VerticalTable, Icon, Alert, AlertSlot, Button, Drawer |
 | Quote, in the edit drawer | Select, TextInput, NumberInput, RadioGroup, CheckboxGroup, DatePicker, Alert, AlertSlot, Button |
-| Accept | VerticalTable, Checkbox, Button |
 | Payment | Tabs, Card, MaskedInput, TextInput, Alert, AlertSlot, Button |
 | Confirmation | Card, StatusTag, VerticalTable, Alert, Button |
 

@@ -9,8 +9,17 @@
 /* The main button is always at the end, also without Back. */
 .navigation-footer-buttons {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-gap-medium);
+  gap: var(--space-gap-small) var(--space-gap-medium);
+}
+
+/* On a phone it has its own line above the buttons. */
+.navigation-footer-note {
+  flex: 1 0 100%;
+  order: -1;
+  margin: 0;
+  text-align: center;
 }
 
 .navigation-footer-back {
@@ -27,6 +36,13 @@
     flex: none;
     margin-inline-start: auto;
   }
+
+  /* Right before the button that it is about. */
+  .navigation-footer-note {
+    flex: 1;
+    order: 0;
+    text-align: end;
+  }
 }
 
 /* On a low screen, such as a phone on its side or at 400% zoom, it would take too much room. There it only ends the page. */
@@ -42,6 +58,16 @@
     scroll-padding-block-end: calc(
       var(--size-control-large) + 2 * var(--space-inset-medium) + var(--space-gap-large) + env(safe-area-inset-bottom, 0px)
     );
+  }
+
+  /* On a phone the note adds a line. Its height is that of font-body-small. */
+  @media (max-width: 47.99rem) {
+    html:has(.navigation-footer-note) {
+      scroll-padding-block-end: calc(
+        var(--size-control-large) + 2 * var(--space-inset-medium) + var(--lh-16) + var(--space-gap-small) + var(--space-gap-large)
+        + env(safe-area-inset-bottom, 0px)
+      );
+    }
   }
 }
 

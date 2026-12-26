@@ -56,7 +56,7 @@ Rated answers: covers, equipmentCover, tradingSince, annualTurnover, employees, 
 | Ask for a quote | Starts one attempt. Ignored while another is working. |
 | Quote arrives | Moves quote to previousQuote and stores the new one |
 | Quote fails | Keeps the answers and marks the request failed |
-| Accept | Stores the acceptance, only when the price is current |
+| Accept | Sent by the main button on /quote. Stores the acceptance, only when the price is current |
 | Pay | Starts one attempt, only when payment is open |
 | Payment succeeds | Stores the purchase once |
 | Payment fails | Keeps the acceptance |
@@ -92,7 +92,6 @@ Ignore a reply if its attemptId or answersVersion is no longer current.
 | /business, /cover, /details | The pages before it are complete |
 | /check | All four question pages are complete |
 | /quote | A quote exists |
-| /accept | The price is current |
 | /payment | Payment is open |
 | /confirmation | A purchase exists |
 
@@ -135,8 +134,7 @@ The two prices apply only when the other rated answers equal this table. Never i
 | Cover | CheckboxGroup, TextInput with a £ prefix |
 | Details | TextInput, NumberInput, RadioGroup, DatePicker |
 | Check answers | AnswerSummary, Button, Alert |
-| Quote | Card, VerticalTable, StatusTag, Drawer, NumberInput, Alert |
-| Accept | VerticalTable, Checkbox, Button |
+| Quote | Card, VerticalTable, StatusTag, Drawer, NumberInput, Alert, Button |
 | Payment | Tabs, MaskedInput, TextInput, Alert, Card, Button |
 | Confirmation | Card, VerticalTable, StatusTag, Button |
 

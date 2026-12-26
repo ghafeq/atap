@@ -8,6 +8,10 @@ import "./navigation-footer.css";
 export type FooterAction = {
   /** What happens next, such as "Continue" or "Pay £65". */
   label: string;
+  /** An arrow after the words, for a button that says more than "Continue" and still leads to the next page. */
+  trailingIcon?: "next";
+  /** One short sentence beside the button about what comes after it, such as "You pay on the next page." */
+  note?: string;
   /** Shows progress and ignores presses. */
   loading?: boolean;
   /** Such as "Processing your payment". */
@@ -41,6 +45,7 @@ export function NavigationFooter({ onBack, action }: NavigationFooterProps) {
           {onBack && (
             <Button size="large" className="navigation-footer-back" leadingIcon="back" onClick={onBack}>Back</Button>
           )}
+          {action?.note && <p className="navigation-footer-note font-body-small text-secondary">{action.note}</p>}
           {/* One button for every state, so it keeps the focus. */}
           {action && (
             <Button
@@ -49,6 +54,7 @@ export function NavigationFooter({ onBack, action }: NavigationFooterProps) {
               variant="primary"
               type={action.form === undefined ? "button" : "submit"}
               form={action.form}
+              trailingIcon={action.trailingIcon}
               loading={action.loading}
               loadingLabel={action.loadingLabel}
               onClick={action.onPress}
