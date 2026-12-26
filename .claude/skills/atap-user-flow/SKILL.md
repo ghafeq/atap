@@ -1,0 +1,81 @@
+---
+name: atap-user-flow
+description: The journey of Alex through Atap, from the first question to purchase confirmation. Use when building or changing any Atap page, route, button, message, error or recovery state, or when deciding what happens next. Not for how state is stored, which belongs to atap-system-design, and not for looks, which belong to the kit skills.
+---
+
+# Atap user flow
+
+Reference: the swim-lane at https://claude.ai/artifact/6Y6yGAqyuJxe3WY3Hmm1JW
+This file holds the full flow in words, so you do not need to open the link. If the two differ, stop and ask.
+
+Alex Morgan owns Willow Bakery and buys insurance for the business as a visitor. There is no sign-in, email link, approval page, file upload or list of other quotes.
+
+## Part 1. Get the quote
+
+| Alex | System | If something goes wrong |
+| --- | --- | --- |
+| Opens / | Saved draft in this browser? No: start here. | Yes: Leave and resume. Restore the answers and open the next unfinished step. |
+| Answers one page at a time: activity, business, cover, details with 2 employees | Complete and valid? Yes: save, then open the next page. | No: Validation. Show the error by the field and keep all entries. |
+| Checks answers. Edits a section, or presses Get my quote. | Prepares the quote, shows progress, ignores repeat clicks. | Generation failure. Show no price, keep the answers, offer retry. |
+| Sees £65 a month | Saves the answers and the quote | |
+
+## Part 2. Correct the quote
+
+| Alex | System | If something goes wrong |
+| --- | --- | --- |
+| Reviews price, cover, excess, exclusion and answers | Answers correct? Yes: go to Part 3, also at £65. No: open the edit drawer. | |
+| Changes employees from 2 to 4 | Save or cancel? | Cancel: Cancelled edit. Change nothing. Keep 2 employees and £65. |
+| Saves | Whole number above 0? | No: Invalid count. Show an error for blank, -1 or 2.5 and keep the input. |
+| | Price supplied for this count? | No: No demo price. Keep the count and offer edit. |
+| | Marks £65 out of date and recalculates | Recalculation failure. Keep 4, block checkout, offer retry. |
+| Sees £82 beside £65, £17 more, with the same cover | | |
+
+## Part 3. Accept and pay
+
+| Alex | System | If something goes wrong |
+| --- | --- | --- |
+| Reviews cover, dates, 12 payments of £82 and the £984 total | Accepts this quote? No: back to the edit drawer in Part 2. | |
+| Accepts | Stores the acceptance for this quote only. A later edit clears it. | |
+| Enters the test card. Sees "Demo payment", £82 due today and 11 payments left. | Card details valid? | No: Validation. Show the error by the field and keep all entries. |
+| Presses Pay | Processes one payment, shows progress, ignores repeat clicks | Payment failure. Keep the acceptance and the card, offer retry. |
+| Sees the policy, receipt, dates, 4 employees and £82 a month. Saves or prints a copy. | Closes the journey | |
+
+## Pages
+
+| Page | Address | Part |
+| --- | --- | --- |
+| Activity | / | 1 |
+| Business | /business | 1 |
+| Cover | /cover | 1 |
+| Details | /details | 1 |
+| Check answers | /check | 1 |
+| Quote | /quote | 2 |
+| Accept | /accept | 3 |
+| Payment | /payment | 3 |
+| Confirmation | /confirmation | 3 |
+
+## Rules
+
+1. Alex types each answer once.
+2. Back keeps every answer.
+3. Before the first quote, Edit opens the question page and returns to /check. After it, Edit opens the drawer on /quote.
+4. Any saved edit ends the acceptance.
+5. Price, cover, excess, exclusion and dates read the same on every page.
+6. Loading and errors stay on the page where they start.
+7. After purchase, every address opens /confirmation until Alex starts again.
+8. Do not warn about 2 employees. It is a valid count.
+9. The staff claims note only informs. It never changes the price, blocks payment or sells cover.
+10. No demo price is our addition. All other recovery states come from the assignment.
+
+## Copy that must stay exact
+
+- "Your price went up by £17 a month because you have 4 employees, not 2. Your cover is the same."
+- "No real money is taken. Use only the test card below."
+- "This quote does not cover claims from your staff. That needs employers' liability insurance, which most UK employers must have by law."
+- "Keep your policy reference DEMO-WB-001. You need it to make a claim."
+
+## Before you finish a page
+
+- Every decision and recovery state for this page works.
+- The next action is easy to find.
+- Each state is clear in words, not by colour alone.
