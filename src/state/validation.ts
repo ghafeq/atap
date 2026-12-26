@@ -1,3 +1,4 @@
+import { isActivity } from "../data/activities.ts";
 import { today } from "../data/policy.ts";
 import { formatDate, parsePounds, poundsForField } from "../lib/format.ts";
 import type { CoverId, FieldError, PageAnswers, PageDrafts, PageId, StoredState, Validation } from "./types.ts";
@@ -60,10 +61,10 @@ function employeesProblem(employees: number | null): string | null {
 
 const validators: { [P in PageId]: (draft: PageDrafts[P]) => Validation<P> } = {
   activity(draft) {
-    const activity = draft.activity.trim();
-    return activity
+    const { activity } = draft;
+    return isActivity(activity)
       ? { ok: true, answers: { activity } }
-      : { ok: false, errors: [{ field: "activity", message: "Enter what your business does" }] };
+      : { ok: false, errors: [{ field: "activity", message: "Choose what your business does" }] };
   },
 
   business(draft) {

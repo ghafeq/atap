@@ -126,7 +126,7 @@ The two prices apply only when the other rated answers equal this table. Never i
 
 | Page | Components |
 | --- | --- |
-| Activity | TextInput, Button, ProgressSteps |
+| Activity | Select with search, Button, ProgressSteps |
 | Business | TextInput, RadioGroup |
 | Cover | CheckboxGroup, TextInput with a £ prefix |
 | Details | TextInput, NumberInput, RadioGroup, DatePicker |
@@ -136,6 +136,7 @@ The two prices apply only when the other rated answers equal this table. Never i
 | Payment | MaskedInput, TextInput, Alert, Button |
 | Confirmation | Card, VerticalTable, StatusTag, Button |
 
+- The activity must be one from src/data/activities.ts. Free text is not valid. The list is dummy data, not the official SIC codes.
 - NumberInput rounds 2.5 to 3 by default. Set decimals={2} for employees, and locale="en-GB".
 - DatePicker needs today="2026-12-07".
 - Keep AlertSlot on the page before an Alert appears, so screen readers hear it.

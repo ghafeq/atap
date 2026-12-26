@@ -18,8 +18,8 @@ test("the sample answers pass on every page, with 2 employees", () => {
   expect(validatePage("details", details)).toEqual({ ok: true, answers: sampleAnswers.details });
 });
 
-test.each(["", "   "])("activity %j", (activity) => {
-  expect(validatePage("activity", { activity })).toEqual(wrong("activity", "Enter what your business does"));
+test.each(["", "   ", "Bread shop"])("activity %j", (activity) => {
+  expect(validatePage("activity", { activity })).toEqual(wrong("activity", "Choose what your business does"));
 });
 
 test.each<[keyof BusinessDraft, string, string]>([

@@ -133,7 +133,7 @@ Two more packages hold components:
 
 | Page | Components |
 | --- | --- |
-| Activity | TextInput, Button, ProgressSteps |
+| Activity | Select, Button, ProgressSteps |
 | Business | TextInput, RadioGroup |
 | Cover | CheckboxGroup, TextInput |
 | Details | TextInput, NumberInput, RadioGroup, DatePicker |
