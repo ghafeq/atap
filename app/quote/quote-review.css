@@ -1,0 +1,7 @@
+/* In the colour of the alert. It stands alone, so it needs the full target. */
+.quote-staff-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-target-minimum);
+  color: inherit;
+}

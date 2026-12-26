@@ -72,17 +72,22 @@ export interface AnswerTablesProps {
   answers: SavedAnswers;
   /** Leave it out to show the answers without Edit buttons. */
   onEdit?: (page: PageId) => void;
+  /** The level of the table headings. Use 3 below an `h2`. Default: 2. */
+  headingLevel?: 2 | 3;
 }
 
 /** The saved answers, with one table for each question page. */
-export function AnswerTables({ answers, onEdit }: AnswerTablesProps) {
+export function AnswerTables({ answers, onEdit, headingLevel = 2 }: AnswerTablesProps) {
   const id = useId();
+  const Heading = `h${headingLevel}` as const;
   return (
     <Stack gap="xlarge">
       {sectionsOf(answers).map(({ page, title, editLabel, details }) => (
         <Stack key={page} as="section" aria-labelledby={`${id}-${page}`} gap="small">
           <Row justify="between">
-            <h2 id={`${id}-${page}`} className="font-heading-medium">{title}</h2>
+            <Heading id={`${id}-${page}`} className={headingLevel === 2 ? "font-heading-medium" : "font-heading-small"}>
+              {title}
+            </Heading>
             {onEdit && <Button variant="ghost" leadingIcon="edit" onClick={() => onEdit(page)}>{editLabel}</Button>}
           </Row>
           <VerticalTable caption={title} captionHidden details={details} />

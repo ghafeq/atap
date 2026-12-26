@@ -1,12 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Button } from "@kit/button/button.tsx";
 import { ProgressSteps } from "@kit/progress-steps/progress-steps.tsx";
 import { Container } from "@layout/container.tsx";
 import { Stack } from "@layout/stack.tsx";
 import type { PageId } from "@/state/types.ts";
-import "./question-frame.css";
+import { PageMain } from "./page-main.tsx";
 
 const steps: readonly { page: PageId; name: string }[] = [
   { page: "activity", name: "Activity" },
@@ -29,10 +28,10 @@ export interface QuestionFrameProps {
   children: ReactNode;
 }
 
-/** The steps, Back, the title and the description. The question pages and Check answers share it. */
+/** The steps above PageMain. The question pages and Check answers share it. */
 export function QuestionFrame({ step, title, description, onBack, onSelectStep, children }: QuestionFrameProps) {
   return (
-    <Container width="reading" align="center" className="question-frame">
+    <Container width="reading" align="center">
       <Stack gap="xlarge">
         <ProgressSteps
           aria-label="Get a quote"
@@ -44,14 +43,7 @@ export function QuestionFrame({ step, title, description, onBack, onSelectStep, 
             if (selected) onSelectStep(selected.page);
           }}
         />
-        <Stack as="main" id="content" tabIndex={-1} gap="large">
-          {onBack && <Button className="question-frame-back" variant="ghost" leadingIcon="back" onClick={onBack}>Back</Button>}
-          <Stack gap="small">
-            <h1 className="font-heading-large" tabIndex={-1}>{title}</h1>
-            <p>{description}</p>
-          </Stack>
-          {children}
-        </Stack>
+        <PageMain title={title} description={description} onBack={onBack}>{children}</PageMain>
       </Stack>
     </Container>
   );

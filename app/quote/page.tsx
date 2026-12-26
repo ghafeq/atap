@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "../placeholder-page.tsx";
+import { QuoteReview } from "./quote-review.tsx";
 
 const title = "Your quote";
 
 export const metadata: Metadata = { title };
 
 export default function Page() {
-  return <PlaceholderPage title={title} />;
+  return <QuoteReview title={title} />;
 }
