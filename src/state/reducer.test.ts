@@ -182,8 +182,34 @@ test("a late reply is ignored", () => {
 
 test("a late payment reply is ignored", () => {
   const { answersVersion } = accepted;
-  const edited = run(accepted, { type: "pay", attemptId: "p" }, ...changeEmail);
-  expect(run(edited, { type: "payment-succeeded", attemptId: "p", answersVersion, purchase })).toBe(edited);
+  const reply: AtapAction = { type: "payment-succeeded", attemptId: "p", answersVersion, purchase };
+  const paying = run(accepted, { type: "pay", attemptId: "p" });
+  expect(run(paying, { ...reply, attemptId: "old" })).toBe(paying);
+  const startedAgain = run(paying, { type: "start-again" });
+  expect(run(startedAgain, reply)).toBe(startedAgain);
+});
+
+test("an edit cannot be saved while a payment works", () => {
+  const { answersVersion } = accepted;
+  const paying = run(accepted, { type: "pay", attemptId: "p" });
+  for (const edit of [changeEmail, [typeEmployees(4), saveDetails]]) {
+    const edited = run(paying, ...edit);
+    expect(edited).toEqual({ ...paying, draft: edited.draft });
+    expect(run(edited, { type: "payment-succeeded", attemptId: "p", answersVersion, purchase }).purchase).toEqual(purchase);
+  }
+});
+
+test("an edit can be saved again after the payment failed", () => {
+  const { answersVersion } = accepted;
+  const saved = run(
+    accepted,
+    { type: "pay", attemptId: "p" },
+    typeEmployees(4),
+    { type: "payment-failed", attemptId: "p", answersVersion },
+    saveDetails,
+  );
+  expect(saved.answers.details?.employees).toBe(4);
+  expect(saved.acceptance).toBeNull();
 });
 
 test("a retry after a failed quote works", () => {

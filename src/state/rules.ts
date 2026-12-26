@@ -28,6 +28,11 @@ export function isPaymentOpen(state: StoredState): boolean {
   return isPriceCurrent(state) && isAccepted(state) && state.purchase === null;
 }
 
+/** True while a payment works. Saving waits, so a payment can never belong to older answers. */
+export function isPaymentWorking({ request }: StoredState): boolean {
+  return request?.kind === "payment" && request.status === "working";
+}
+
 /** True when a saved edit made the price out of date. The first quote waits for "Get my quote". */
 export function needsNewQuote(state: StoredState): boolean {
   return state.quote !== null && !isPriceCurrent(state);

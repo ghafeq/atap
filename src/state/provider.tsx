@@ -4,7 +4,9 @@ import { createContext, type ReactNode, useContext, useEffect, useMemo, useRef, 
 import { sampleAnswers } from "../data/sample.ts";
 import { createService } from "../service/service.ts";
 import { initialState, reducer } from "./reducer.ts";
-import { canOpen, isPaymentOpen, isPriceCurrent, needsNewQuote, nextStep, priceChange, ratedAnswers, totalPrice } from "./rules.ts";
+import {
+  canOpen, isPaymentOpen, isPaymentWorking, isPriceCurrent, needsNewQuote, nextStep, priceChange, ratedAnswers, totalPrice,
+} from "./rules.ts";
 import { clear, load, safeStore, save } from "./storage.ts";
 import type {
   AtapAction, AtapState, FieldError, PageDrafts, PageId, Path, PriceChange, RequestKind,
@@ -14,8 +16,11 @@ import { draftFromAnswers, draftOf, validatePage } from "./validation.ts";
 interface AtapActions {
   /** Give the whole draft of the page: `editDraft({ activity: { activity: text } })`. */
   editDraft(drafts: Partial<PageDrafts>): void;
-  /** Gives the errors, or an empty list when the page is saved. After an edit it also asks for a new quote if needed. */
-  savePage<P extends PageId>(page: P): readonly FieldError<P>[];
+  /**
+   * Gives the errors, or an empty list when the page is saved. After an edit it also asks for a new quote if needed.
+   * "blocked": a payment works, so nothing is saved. The typing stays.
+   */
+  savePage<P extends PageId>(page: P): readonly FieldError<P>[] | "blocked";
   cancelEdit(page: PageId): void;
   /** For "Get my quote" and for a retry. */
   askForQuote(): void;
@@ -33,6 +38,8 @@ interface Atap {
   state: AtapState;
   isPriceCurrent: boolean;
   isPaymentOpen: boolean;
+  /** Turn Save off while this is true. */
+  isPaymentWorking: boolean;
   /** The monthly price times 12, or `null` without a quote. */
   totalPrice: number | null;
   priceChange: PriceChange | null;
@@ -99,6 +106,7 @@ export function AtapProvider({ children }: { children: ReactNode }) {
     const actions: AtapActions = {
       editDraft: (drafts) => void send({ type: "edit-draft", drafts }),
       savePage(page) {
+        if (isPaymentWorking(latest.current)) return "blocked";
         const checked = validatePage(page, draftOf(latest.current, page));
         if (!checked.ok) return checked.errors;
         const before = latest.current.answersVersion;
@@ -143,6 +151,7 @@ export function AtapProvider({ children }: { children: ReactNode }) {
       state,
       isPriceCurrent: isPriceCurrent(state),
       isPaymentOpen: isPaymentOpen(state),
+      isPaymentWorking: isPaymentWorking(state),
       totalPrice: state.quote && totalPrice(state.quote.monthlyPrice),
       priceChange: priceChange(state.quote, state.previousQuote),
       nextStep: nextStep(state),

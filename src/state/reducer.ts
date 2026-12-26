@@ -1,4 +1,4 @@
-import { areQuestionsComplete, isAccepted, isPaymentOpen, isPriceCurrent } from "./rules.ts";
+import { areQuestionsComplete, isAccepted, isPaymentOpen, isPaymentWorking, isPriceCurrent } from "./rules.ts";
 import type { AtapAction, AtapState, PageId, RequestKind, StoredState } from "./types.ts";
 import { draftOf, validatePage } from "./validation.ts";
 
@@ -70,7 +70,7 @@ export function reducer(state: AtapState, action: AtapAction): AtapState {
       return { ...state, draft: { ...state.draft, ...action.drafts } };
 
     case "save-page":
-      return savePage(state, action.page);
+      return isPaymentWorking(state) ? state : savePage(state, action.page);
 
     case "cancel-edit":
       return dropDraft(state, action.page);
