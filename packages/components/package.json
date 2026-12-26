@@ -9,6 +9,7 @@
     "./link-button": "./button/link-button.tsx",
     "./link": "./link/link.tsx",
     "./icon": "./icon/icon.tsx",
+    "./icon-text": "./icon/icon-text.tsx",
     "./loader": "./loader/loader.tsx",
     "./skeleton-box": "./skeleton/skeleton-box.tsx",
     "./skeleton-text": "./skeleton/skeleton-text.tsx",
@@ -47,7 +48,7 @@
     "./card-group": "./card/card-group.tsx",
     "./file-upload": "./file-upload/file-upload.tsx",
     "./table": "./table/table.tsx",
-    "./vertical-table": "./table/vertical-table.tsx",
+    "./fact-list": "./fact-list/fact-list.tsx",
     "./pagination": "./pagination/pagination.tsx"
   },
   "scripts": {

@@ -3,25 +3,8 @@
  * Guide: selectable-tag.md
  * Needs the tokens of color, typography, spacing, sizing, icon, shape, border and motion on the page.
  *
- * The label is what people press. The face inside it is what they see, and it is smaller.
+ * The label is what people press: `tag-target` in ../shared/tag-shape.css. The face inside it is what they see.
  */
-.selectable-tag {
-  --press-size: var(--motion-scale-press);
-
-  position: relative;
-  box-sizing: border-box;
-  display: inline-grid;
-  place-content: center;
-  width: fit-content;
-  min-width: var(--size-control-medium);
-  max-width: 100%;
-  min-height: var(--size-control-medium);
-  vertical-align: middle;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
 .selectable-tag[hidden] {
   display: none;
 }
@@ -118,15 +101,4 @@
 
   background: var(--color-surface-disabled);
   color: var(--color-text-disabled);
-}
-
-/* Windows high contrast replaces our colours. These are the person's own colours. */
-@media (forced-colors: active) {
-  .selectable-tag > input:checked:enabled ~ .selectable-tag-face {
-    forced-color-adjust: none;
-    border-color: SelectedItem;
-    background: SelectedItem;
-    color: SelectedItemText;
-    outline-color: CanvasText;
-  }
 }

@@ -1,0 +1,14 @@
+/*
+ * On, in Windows high contrast. It replaces our colours, so "on" would look like "off". These are the person's own colours.
+ * Put the class `on-colors` on what gets the fill: a button with `aria-pressed`, or a face that stands after its checkbox.
+ */
+@media (forced-colors: active) {
+  .on-colors[aria-pressed="true"]:not([data-fills], :disabled),
+  input:checked:enabled ~ .on-colors[class] {
+    forced-color-adjust: none;
+    border-color: SelectedItem;
+    background: SelectedItem;
+    color: SelectedItemText;
+    outline-color: CanvasText;
+  }
+}

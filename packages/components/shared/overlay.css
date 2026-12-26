@@ -16,3 +16,21 @@
   text-align: start;
   overflow-wrap: break-word;
 }
+
+/*
+ * `overlay-layer`: as large as the screen, in the browser's top layer, for what stops the page: Dialog and Drawer.
+ * It takes away what the browser gives a popover. The page can be used until the component sets `pointer-events: auto`.
+ */
+:where(.overlay-layer) {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+}

@@ -62,11 +62,6 @@
 .steps-words {
   display: grid;
   max-width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
   font: inherit;
   letter-spacing: inherit;
   text-align: inherit;
@@ -75,7 +70,6 @@
 
 button.steps-words {
   outline: none;
-  cursor: pointer;
 }
 
 /* The whole step reacts, also its circle. */
@@ -120,25 +114,15 @@ button.steps-words::after {
   color: var(--color-text-danger);
 }
 
-/* The circle. It grows with its number. */
+/* The circle. Its shape and its two tones are in ../shared/marker.css. */
 
 .steps-marker {
-  --steps-fill: transparent;
   --steps-edge: var(--color-border-subtle);
   --steps-ring: transparent;
 
-  position: relative;
-  box-sizing: border-box;
-  display: grid;
-  place-items: center;
-  min-width: var(--size-step-marker);
-  min-height: var(--size-step-marker);
-  border-radius: var(--radius-round);
   outline: var(--border-width-emphasis) solid var(--steps-ring);
   outline-offset: var(--border-width-emphasis);
-  background: var(--steps-fill);
   box-shadow: inset 0 0 0 var(--border-width-default) var(--steps-edge);
-  color: var(--color-text-secondary);
   transition:
     background-color var(--motion-duration-feedback) var(--motion-ease-enter),
     box-shadow var(--motion-duration-feedback) var(--motion-ease-enter),
@@ -161,23 +145,18 @@ button.steps-words::after {
 }
 
 .steps-item[data-here] .steps-marker {
-  --steps-fill: var(--color-action-primary);
   --steps-edge: transparent;
   --steps-ring: var(--color-border-brand);
 
-  color: var(--color-text-on-brand);
   transition-delay: var(--steps-arrive);
 }
 
 .steps-item[data-state="done"] .steps-marker {
-  --steps-fill: var(--color-brand-soft);
   --steps-edge: transparent;
-
-  color: var(--color-text-brand);
 }
 
 .steps-item[data-state="danger"] .steps-marker {
-  --steps-fill: var(--color-status-danger-solid);
+  --marker-fill: var(--color-status-danger-solid);
   --steps-edge: transparent;
 
   color: var(--color-text-on-color);
@@ -188,7 +167,7 @@ button.steps-words::after {
 }
 
 .steps-item[data-state="skipped"] .steps-marker {
-  --steps-fill: var(--color-status-neutral-soft);
+  --marker-fill: var(--color-status-neutral-soft);
   --steps-edge: transparent;
 
   color: var(--color-text-secondary);
@@ -425,10 +404,7 @@ button.steps-words::after {
   }
 
   .steps-finished > .steps-marker {
-    --steps-fill: var(--color-action-primary);
     --steps-edge: transparent;
-
-    color: var(--color-text-on-brand);
   }
 
   .steps-finished > .steps-marker > .icon {

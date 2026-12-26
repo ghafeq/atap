@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Loader } from "@kit/loader/loader.tsx";
 import { useAtap } from "@/state/provider.tsx";
+import "@kit/shared/fade.css";
 import "./payment-veil.css";
 
 /**

@@ -17,18 +17,12 @@
 /* The page can be used while the glow leaves. */
 .payment-veil[data-phase="leaves"] {
   pointer-events: none;
-  animation: payment-veil-leaves var(--motion-duration-panel-exit) var(--motion-ease-exit) forwards;
+  animation: fade-out var(--motion-duration-panel-exit) var(--motion-ease-exit) forwards;
 }
 
 .payment-veil[data-phase="leaves"][data-paid] {
   /* With reduced motion `wait` is 0, and the fade stays. */
   animation-duration: max(var(--motion-duration-wait), var(--motion-duration-panel));
-}
-
-@keyframes payment-veil-leaves {
-  to {
-    opacity: 0;
-  }
 }
 
 /* The part of it that is on the screen, also when the page is longer. */
@@ -43,7 +37,7 @@
 }
 
 .payment-veil-words {
-  animation: payment-fades-in var(--motion-duration-panel) var(--motion-ease-enter) backwards;
+  animation: fade-in var(--motion-duration-panel) var(--motion-ease-enter) backwards;
 }
 
 [data-phase="leaves"] .payment-veil-words {
@@ -51,16 +45,10 @@
   transition: opacity var(--motion-duration-feedback-exit) var(--motion-ease-exit);
 }
 
-@keyframes payment-fades-in {
-  from {
-    opacity: 0;
-  }
-}
-
 /* The page behind it. */
 
 .payment-veil ~ .journey-page {
-  --payment-page: 0.3;
+  --payment-page: var(--opacity-behind);
 }
 
 /* Without the blur, its words would stand behind the message. */
@@ -99,7 +87,7 @@
   position: absolute;
   inset: 45% 0 0;
   animation:
-    payment-fades-in var(--motion-duration-panel) var(--motion-ease-enter) backwards,
+    fade-in var(--motion-duration-panel) var(--motion-ease-enter) backwards,
     payment-glow-rises var(--motion-duration-spin) var(--motion-ease-enter) backwards;
 }
 

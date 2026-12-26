@@ -25,7 +25,7 @@ All values are in `packages/elevation/tokens.md`. All colours are in `packages/c
 | **Overlay, no shadow** | Drawer | `color-overlay-surface` | 1px, `color-border-subtle` | None. The backdrop separates it. |
 | **Overlay, no shadow** | Tooltip | `color-inverse-surface` | 1px, see-through | None. Its inverse colour separates it. |
 
-The three **Overlay** rows with `color-overlay-surface` get their surface, edge and shadow from the class `overlay` in `packages/components/shared/overlay.css`. Never write them again in a component.
+The three **Overlay** rows with `color-overlay-surface` get their surface, edge and shadow from the class `overlay` in `packages/components/shared/overlay.css`. Never write them again in a component. Dialog and Drawer lie in an `overlay-layer` from the same file, which fills the screen.
 
 ## Shadows
 
@@ -45,6 +45,13 @@ Glass lets people see that the page goes on under a bar. The class `glass` in `p
 3. **On glass, use only `color-text-primary`, `color-text-secondary`, and primary or secondary buttons (ours).** `npm test` in Colour checks the text and the focus ring with pure black and pure white below, which is the worst case. Brand text and edges of fields are too weak there.
 4. **It becomes solid when people ask for it (ours):** with less transparency, more contrast, or Windows high contrast. It is also solid in a browser that cannot blur.
 5. **Never put glass on glass (ours).** At most one such bar stands at each edge of the screen.
+
+## Opacity
+
+Colours are see-through by themselves, as `color-surface-hover`. An opacity token is only for a whole part (the owner, 2026-12-27).
+
+1. **Three tokens, one for each job:** `opacity-behind`, `opacity-quiet` and `opacity-pulse`. A fade between 0 and 1 needs none.
+2. **Never use one on words that people must read, or to show that something is off (ours).** Use the colour tokens, because their contrast is checked.
 
 ## Layers
 

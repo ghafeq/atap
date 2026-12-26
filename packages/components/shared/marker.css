@@ -1,0 +1,31 @@
+/*
+ * Marker: the circle with a number or a sign, for a step or a moment in time. ProgressSteps and the timeline of Atap use it.
+ * Put the class `marker` on it. `data-tone` is `solid` for now and `soft` for what is done or comes later.
+ * For another colour, a component sets `--marker-fill` and `color`. Needs the tokens of color, sizing and shape on the page.
+ */
+.marker {
+  --marker-fill: transparent;
+
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  /* It grows with its number. */
+  min-width: var(--size-step-marker);
+  min-height: var(--size-step-marker);
+  border-radius: var(--radius-round);
+  background: var(--marker-fill);
+  color: var(--color-text-secondary);
+}
+
+.marker[data-tone="solid"] {
+  --marker-fill: var(--color-action-primary);
+
+  color: var(--color-text-on-brand);
+}
+
+.marker[data-tone="soft"] {
+  --marker-fill: var(--color-brand-soft);
+
+  color: var(--color-text-brand);
+}

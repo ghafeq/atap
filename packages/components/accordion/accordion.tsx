@@ -2,6 +2,7 @@
 
 import { type ReactNode, useId, useState } from "react";
 import { Icon, type IconName } from "../icon/icon.tsx";
+import "../shared/bare.css";
 import "../shared/fold.css";
 import "../shared/press.css";
 import "../shared/turn.css";
@@ -71,7 +72,7 @@ export function Accordion({
             <button
               type="button"
               id={`${key}-title`}
-              className={`accordion-title press-row ${inside ? "font-body fw-medium" : "font-heading-small"}`}
+              className={`bare accordion-title press-row ${inside ? "font-body fw-medium" : "font-heading-small"}`}
               aria-expanded={isOpen}
               aria-controls={`${key}-content`}
               onClick={() => toggle(item, list)}

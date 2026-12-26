@@ -6,10 +6,10 @@ import { test } from "vitest";
 const root = resolve(import.meta.dirname, "..");
 const read = (file: string) => readFileSync(resolve(root, file), "utf8").replace(/\/\*[^]*?\*\//g, "");
 const files = readdirSync(root, { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".css") && !/node_modules|^examples|^shared/.test(file));
-const TOKENS = ["color", "typography", "spacing", "sizing", "shape"].map((name) => readFileSync(resolve(root, `../${name}/tokens.css`), "utf8")).join("");
+const TOKENS = ["color", "typography", "spacing", "sizing", "shape", "icon", "motion"].map((name) => readFileSync(resolve(root, `../${name}/tokens.css`), "utf8")).join("");
 
 test("the shared styles only use tokens that exist", () => {
-  for (const file of ["field-words.css", "status.css", "tag-shape.css"]) {
+  for (const file of ["field-words.css", "marker.css", "status.css", "tag-shape.css"]) {
     const css = read(`shared/${file}`);
     for (const [, name] of css.matchAll(/var\((--[a-z0-9-]+)/g)) assert.ok(name && (TOKENS + css).includes(`${name}:`), `${file}: ${name}`);
   }
@@ -38,7 +38,23 @@ test("no component builds again what is shared", () => {
     assert.doesNotMatch(css, /background: var\(--color-overlay-surface\)/, `${file}: use shared/overlay.css`);
     // ProgressSteps hides its words only when there is little room, so there it cannot use the class.
     if (!file.startsWith("progress-steps")) assert.doesNotMatch(css, /width: 1px;/, `${file}: use shared/visually-hidden.css`);
+    assert.doesNotMatch(css, /appearance: none/, `${file}: use shared/bare.css`);
+    assert.doesNotMatch(css, /SelectedItem/, `${file}: use shared/on.css`);
+    assert.doesNotMatch(css, /height: 100dvh/, `${file}: use the class overlay-layer in shared/overlay.css`);
+    assert.doesNotMatch(css, /space-page-margin\) \+ env\(/, `${file}: use the layout-edge tokens`);
+    assert.doesNotMatch(css, /opacity: 0?\.\d/, `${file}: use an opacity token`);
     if (!file.startsWith("button")) assert.doesNotMatch(css, /--button-/, `${file}: these are private. Use a variant of Button`);
+  }
+});
+
+test("what uses a shared class also imports its CSS", () => {
+  const CLASSES = { bare: "bare", "on-colors": "on", marker: "marker", "tag-target": "tag-shape", "overlay-layer": "overlay", overlay: "overlay" };
+  for (const file of readdirSync(root, { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".tsx") && !/node_modules|^examples|\.test\./.test(file))) {
+    const code = read(file);
+    assert.doesNotMatch(code, /[^e] ?(?<!bare )(select-trigger|select-part) /, `${file}: also needs the class bare`);
+    for (const [name, sheet] of Object.entries(CLASSES)) {
+      if (new RegExp(`["\`]([a-z- ]* )?${name}[ "\`]`).test(code.replace(/import .*/g, ""))) assert.ok(code.includes(`shared/${sheet}.css"`), `${file}: import shared/${sheet}.css for "${name}"`);
+    }
   }
 });
 
@@ -49,6 +65,7 @@ test("no component builds a shared motion again under its own name", () => {
   const keyframes: string[] = [];
   for (const file of files) {
     const css = read(file);
+    assert.doesNotMatch(css, /@keyframes [a-z-]+ \{\s*(from|to) \{\s*opacity: 0;\s*\}\s*\}/, `${file}: use shared/fade.css`);
     assert.doesNotMatch(css, /grid-template(-rows)?: [01]fr;|grid-template: 0fr/, `${file}: use shared/fold.css`);
     assert.doesNotMatch(css, /rotate: 180deg/, `${file}: use shared/turn.css`);
     assert.doesNotMatch(css, /stroke-dashoffset/, `${file}: use shared/draw.css`);

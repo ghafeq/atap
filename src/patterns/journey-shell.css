@@ -15,8 +15,8 @@
   align-items: center;
   gap: var(--space-gap-medium);
   padding-block: var(--space-inset-large);
-  padding-left: calc(var(--space-page-margin) + env(safe-area-inset-left, 0px));
-  padding-right: calc(var(--space-page-margin) + env(safe-area-inset-right, 0px));
+  padding-left: var(--layout-edge-left);
+  padding-right: var(--layout-edge-right);
 }
 
 /* As tall as the button beside it, with square corners. */

@@ -54,20 +54,9 @@
   z-index: var(--layer-focus);
   inset-block: 0;
   inset-inline-start: var(--timeline-inset);
-  display: grid;
-  place-items: center;
-  width: var(--timeline-mark);
   height: var(--timeline-mark);
   margin-block: auto;
-  border-radius: var(--radius-round);
-  background: var(--color-brand-soft);
-  color: var(--color-text-brand);
   print-color-adjust: exact;
-}
-
-[aria-current] > .policy-timeline-mark {
-  background: var(--color-action-primary);
-  color: var(--color-text-on-brand);
 }
 
 /* Right after the payment, the rail runs down the year once and the later moments follow. After that it stands still. */
@@ -87,7 +76,7 @@
 }
 
 .payment-veil[data-phase="leaves"] ~ .journey-page .policy-timeline > :not(:first-child) {
-  animation: policy-moment-arrives var(--motion-duration-panel) var(--motion-ease-enter) var(--timeline-start) backwards;
+  animation: fade-in var(--motion-duration-panel) var(--motion-ease-enter) var(--timeline-start) backwards;
 }
 
 .payment-veil[data-phase="leaves"] ~ .journey-page .policy-timeline > :nth-child(2) {
@@ -101,11 +90,5 @@
 @keyframes policy-rail-runs {
   from {
     clip-path: inset(0 0 100%);
-  }
-}
-
-@keyframes policy-moment-arrives {
-  from {
-    opacity: 0;
   }
 }

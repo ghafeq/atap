@@ -24,8 +24,8 @@ A page has a widest size, and long text has a narrower one. All values are in `p
   box-sizing: border-box;
   max-width: var(--layout-page-max);
   margin-inline: auto;
-  padding-left: calc(var(--space-page-margin) + env(safe-area-inset-left, 0px));
-  padding-right: calc(var(--space-page-margin) + env(safe-area-inset-right, 0px));
+  padding-left: var(--layout-edge-left);
+  padding-right: var(--layout-edge-right);
 }
 .grid {
   display: grid;

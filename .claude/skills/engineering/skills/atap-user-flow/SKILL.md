@@ -14,7 +14,7 @@ Alex Morgan owns Willow Bakery and buys insurance for the business as a visitor.
 
 | Alex | System | If something goes wrong |
 | --- | --- | --- |
-| Opens /. Sees the splash screen for about 3 seconds. | Saved draft in this browser? No: start here. | Yes: Leave and resume. Restore the answers and open the next unfinished step. |
+| Opens /. Sees the logo form for about 2 seconds. Any press ends it. | Saved draft in this browser? No: start here. | Yes: Leave and resume. Restore the answers and open the next unfinished step. |
 | Answers one page at a time: activity, business, cover, details with 2 employees | Complete and valid? Yes: save, then open the next page. | No: Validation. Show the error by the field and keep all entries. |
 | Checks answers. Edits a section, or presses Get my quote. | Prepares the quote, shows progress, ignores repeat clicks. | Generation failure. Show no price, keep the answers, offer retry. |
 | Sees £65 a month | Saves the answers and the quote | |
@@ -28,7 +28,7 @@ Alex Morgan owns Willow Bakery and buys insurance for the business as a visitor.
 | Saves | Whole number above 0? | No: Invalid count. Show an error for blank, -1 or 2.5 and keep the input. |
 | | Price supplied for this count? | No: No demo price. Keep the count and offer edit. |
 | | Marks £65 out of date and recalculates | Recalculation failure. Keep 4, block checkout, offer retry. |
-| Sees £82 beside £65, £17 more, with the same cover | | |
+| Sees £82 with "Before: £65" beside it, £17 more, with the same cover | | |
 
 ## Part 3. Accept and pay
 
@@ -58,7 +58,7 @@ Alex Morgan owns Willow Bakery and buys insurance for the business as a visitor.
 2. Back keeps every answer.
 3. Before the first quote, Edit opens the question page and returns to /check. After it, Edit opens the drawer on /quote.
 4. Any saved edit ends the acceptance.
-5. Price, cover, excess, exclusion and dates read the same on every page.
+5. Price, cover, excess, exclusion and dates read the same on every page. /cover already names the exclusion, so nobody first meets it on the quote (2026-12-27).
 6. Loading and errors stay on the page where they start.
 7. After purchase, every address opens /confirmation until Alex starts again.
 8. Do not warn about 2 employees. It is a valid count.
@@ -73,6 +73,9 @@ Alex Morgan owns Willow Bakery and buys insurance for the business as a visitor.
 
 - "£17 more than before, for 4 employees instead of 2. Same cover."
 - "This quote does not cover claims from your staff. That needs employers' liability insurance, which most UK employers must have by law."
+- "Not covered: Stock spoilage"
+- "Demo: use only the test card 4242 4242 4242 4242."
+- "Policy for a business with 4 employees." Never "covered for 4 employees": claims from staff are not covered.
 - "Keep your policy reference DEMO-WB-001. You need it to make a claim."
 
 ## Before you finish a page

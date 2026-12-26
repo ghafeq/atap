@@ -1,14 +1,3 @@
-.confirmation-paid {
-  display: flex;
-  align-items: center;
-  gap: var(--space-gap-xsmall);
-  color: var(--color-text-success);
-}
-
-.confirmation-paid > .icon {
-  flex: none;
-}
-
 /* The printed copy. The colours come from `useLightPrint`. */
 @media print {
   .confirmation .confirmation-print {

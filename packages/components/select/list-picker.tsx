@@ -8,6 +8,7 @@ import { filter, flatten, search, step } from "./options.ts";
 import { placeList } from "./place-list.ts";
 import { Rows } from "./rows.tsx";
 import type { SearchWords, SelectOption, SelectOptions } from "./select.types.ts";
+import "../shared/bare.css";
 import "../shared/overlay.css";
 import "../shared/popup.css";
 import "../shared/turn.css";
@@ -236,7 +237,7 @@ export function ListPicker<V extends string>({
         id={id}
         type="button"
         role="combobox"
-        className={face ? face.className : `${at ? "select-part" : "select-trigger"} font-body`}
+        className={face ? face.className : `bare ${at ? "select-part" : "select-trigger"} font-body`}
         data-at={at}
         data-empty={empty || undefined}
         disabled={disabled}
@@ -274,7 +275,7 @@ export function ListPicker<V extends string>({
               ref={input}
               type="text"
               role="combobox"
-              className="font-body"
+              className="bare font-body"
               aria-label={searchLabel}
               placeholder={searchLabel}
               aria-expanded={open}

@@ -27,3 +27,23 @@
 .tag-shape[data-size="large"] {
   --tag-height: var(--size-tag-large);
 }
+
+/*
+ * `tag-target`: what people press around a tag that reacts. The tag is what they see, and it is smaller. Put `press-row` on it too.
+ */
+.tag-target {
+  --press-size: var(--motion-scale-press);
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-content: center;
+  width: fit-content;
+  min-width: var(--size-control-medium);
+  max-width: 100%;
+  min-height: var(--size-control-medium);
+  vertical-align: middle;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}

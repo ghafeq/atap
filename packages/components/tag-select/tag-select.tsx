@@ -6,7 +6,9 @@ import { ListPicker } from "../select/list-picker.tsx";
 import { useFormReset } from "../shared/use-form-reset.ts";
 import { StatusTag } from "../status-tag/status-tag.tsx";
 import { TagFace, type TagSize, type TagStatus } from "../status-tag/tag-face.tsx";
+import "../shared/bare.css";
 import "../shared/press.css";
+import "../shared/tag-shape.css";
 import "../shared/turn.css";
 import "../shared/visually-hidden.css";
 import "./tag-select.css";
@@ -75,7 +77,7 @@ export function TagSelect<V extends string>({
         chosen={now === null ? [] : [now]}
         onChoose={(next) => { setOwn(next.value); onValueChange?.(next.value); }}
         face={{
-          className: `tag-select press-row${className ? ` ${className}` : ""}`,
+          className: `bare tag-target tag-select press-row${className ? ` ${className}` : ""}`,
           content: (
             <TagFace
               className="press-part"

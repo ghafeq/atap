@@ -7,18 +7,10 @@
 /* A field of its own. The whole box is the button. */
 
 .select-trigger {
-  box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  margin: 0;
   padding: var(--space-inset-control) 0;
-  border: 0;
   outline: 0;
-  background: transparent;
-  color: inherit;
-  text-align: start;
-  appearance: none;
-  cursor: pointer;
 }
 
 /* A long answer stays on one line, so the field keeps its height. The open list shows it in full. */
@@ -111,7 +103,6 @@
 }
 
 .select-part {
-  box-sizing: border-box;
   display: flex;
   flex: none;
   align-items: center;
@@ -119,16 +110,10 @@
   gap: var(--space-gap-xsmall);
   max-width: calc(100% + var(--select-inset));
   min-height: var(--select-height);
-  margin: 0;
   padding-block: var(--space-inset-control);
   padding-inline: var(--space-inset-medium) var(--space-inset-small);
   border: 0 solid var(--color-border-subtle);
-  background: transparent;
   color: var(--color-text-primary);
-  text-align: start;
-  appearance: none;
-  cursor: pointer;
-  touch-action: manipulation;
   transition: background-color var(--motion-duration-feedback) var(--motion-ease-enter);
 }
 
@@ -235,13 +220,8 @@
 .select-search > input {
   flex: 1;
   min-width: 0;
-  margin: 0;
   padding: var(--space-inset-control) 0;
-  border: 0;
   outline: 0;
-  background: transparent;
-  color: inherit;
-  appearance: none;
 }
 
 .select-search > input::placeholder {

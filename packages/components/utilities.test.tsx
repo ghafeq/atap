@@ -156,7 +156,7 @@ test("only a control that works reacts to a press, and it keeps its place while 
 for (const file of ["shared/flow.css", "shared/press.css", "shared/fold.css", "shared/turn.css", "shared/draw.css", "shared/swap.css", "shared/arrive.css", "loader/loader.css", "skeleton/skeleton.css", "progress-bar/progress-bar.css"]) {
   test(`${file} only uses tokens that exist, and no raw colours or sizes`, () => {
     const css = read(file).replace(/\/\*[^]*?\*\//g, "");
-    const tokens = ["color", "typography", "spacing", "sizing", "shape", "border", "motion"].map((name) => read(`../${name}/tokens.css`)).join("") + ["status", "swap", "draw"].map((name) => read(`shared/${name}.css`)).join("");
+    const tokens = ["color", "typography", "spacing", "sizing", "shape", "border", "motion", "elevation"].map((name) => read(`../${name}/tokens.css`)).join("") + ["status", "swap", "draw"].map((name) => read(`shared/${name}.css`)).join("");
     for (const [, name] of css.matchAll(/var\((--[a-z0-9-]+)/g)) {
       if (name === "--progress-left" || name === "--skeleton-surface") continue; // Set by the component, or by the product.
       assert.ok(name && (/^--(progress-|press-|veil|sweep-|fold-|turn-|arrive-)/.test(name) ? css : tokens).includes(`${name}:`), name);

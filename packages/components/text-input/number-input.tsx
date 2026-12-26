@@ -6,6 +6,7 @@ import { Announce } from "./announce.tsx";
 import { Field } from "./field.tsx";
 import { NamedButton } from "./named-button.tsx";
 import { RollingNumber } from "./rolling-number.tsx";
+import "../shared/bare.css";
 import "../shared/press.css";
 import type { FieldBase, FieldStates } from "./text-input.types.ts";
 
@@ -91,7 +92,7 @@ export function NumberInput({
     const off = rest.disabled || (now !== null && (steps < 0 ? now <= min : now >= max));
     return (
       <NamedButton
-        className="text-input-step press-row"
+        className="bare text-input-step press-row"
         label={label}
         tip={tip}
         off={rest.disabled}

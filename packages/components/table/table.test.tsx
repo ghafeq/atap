@@ -6,7 +6,6 @@ import { act, type ReactElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, test } from "vitest";
 import { Table, type TableColumn, type TableProps } from "./table.tsx";
-import { VerticalTable } from "./vertical-table.tsx";
 const read = (file: string) => readFileSync(resolve(import.meta.dirname, file), "utf8");
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -80,14 +79,6 @@ test("it is a stop for the Tab key only while columns are out of sight", () => {
   assert.deepEqual(at(-100, 500), ["0", true, true], "from right to left the browser counts down");
   assert.deepEqual(at(300, 500), ["0", true, false]);
   assert.deepEqual(at(0, 200), [null, false, false]);
-});
-
-test("in a vertical table each name is the heading of its row", () => {
-  show(<VerticalTable caption="Invoice A-2" details={[{ id: "number", label: "Number", kind: "code", value: "A-2" }, { id: "due", label: "Due", value: "May 1" }]} />);
-  assert.deepEqual(texts("tbody th[scope=row]"), ["Number", "Due"]);
-  assert.deepEqual(texts("td"), ["A-2", "May 1"]);
-  assert.equal(find("td").className, "font-code");
-  assert.equal(page.querySelector("thead"), null);
 });
 
 test("the CSS only uses tokens that exist, and no raw colours or sizes", () => {

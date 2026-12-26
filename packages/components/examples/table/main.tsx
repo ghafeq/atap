@@ -7,7 +7,7 @@ import { Card } from "../../card/card.tsx";
 import { StatusTag, type TagStatus } from "../../status-tag/status-tag.tsx";
 import { Table, type TableColumn, type TableVariant } from "../../table/table.tsx";
 import { Choice, PageSettings, Section, Switch, Words } from "../shared/controls.tsx";
-import { VerticalTable } from "../../table/vertical-table.tsx";
+import { FactList } from "../../fact-list/fact-list.tsx";
 import "./table-example.css";
 
 interface Invoice { number: string; date: string; status: keyof typeof STATUS; method: string; amount: number }
@@ -84,18 +84,17 @@ function Sample() {
           <h1 className="font-heading-xlarge">Table</h1>
           <PageSettings />
         </Stack>
-        <Section title="Vertical table" note="Everything about one invoice. Names on the left, values on the right.">
-          <div className="table-half" id="vertical">
-            <VerticalTable
-              caption="Invoice A-2475"
-              details={[
-                { id: "number", label: "Invoice number", kind: "code", value: "A-2475" },
-                { id: "status", label: "Status", kind: "status", value: <StatusTag status="warning">Unpaid</StatusTag> },
-                { id: "date", label: "Invoice date", kind: "date", value: day("2026-12-09") },
-                { id: "due", label: "Due date", kind: "date", value: day("2027-01-08") },
+        <Section title="FactList" note="Everything about one invoice. Names on the left, facts on the right.">
+          <div className="table-half" id="facts">
+            <FactList
+              facts={[
+                { id: "number", label: "Invoice number", value: "A-2475" },
+                { id: "status", label: "Status", value: <StatusTag status="warning">Unpaid</StatusTag> },
+                { id: "date", label: "Invoice date", value: day("2026-12-09") },
+                { id: "due", label: "Due date", value: day("2027-01-08") },
                 { id: "for", label: "Billed to", value: "Lakeview Studio, 12 Harbour Street" },
                 { id: "method", label: "Method", value: "Bank transfer" },
-                { id: "amount", label: "Amount", kind: "number", value: euro(1350) },
+                { id: "amount", label: "Amount", value: euro(1350), strong: true },
               ]}
             />
           </div>

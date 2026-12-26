@@ -1,5 +1,6 @@
 import { type ReactNode, useId } from "react";
 import type { CardProps } from "./card.types.ts";
+import "../shared/bare.css";
 import "./card.css";
 
 export type { CardProps, CardVariant } from "./card.types.ts";
@@ -53,7 +54,7 @@ interface Split {
  * Its area covers the card: see card.css.
  */
 function split(rest: Record<string, unknown>, title: ReactNode): Split {
-  if (rest.href !== undefined) return { press: "link", heading: <a {...rest} className="card-press">{title}</a> };
-  if (rest.onClick) return { press: "button", heading: <button {...rest} type="button" className="card-press">{title}</button> };
+  if (rest.href !== undefined) return { press: "link", heading: <a {...rest} className="bare card-press">{title}</a> };
+  if (rest.onClick) return { press: "button", heading: <button {...rest} type="button" className="bare card-press">{title}</button> };
   return { ...rest, heading: title };
 }

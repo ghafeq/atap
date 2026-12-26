@@ -102,22 +102,13 @@
 
 .calendar-day {
   position: relative;
-  box-sizing: border-box;
   display: grid;
   width: 100%;
   min-height: var(--size-control-medium);
-  margin: 0;
-  padding: 0;
-  border: 0;
   border-radius: var(--radius-round);
-  background: transparent;
-  color: inherit;
   font: inherit;
-  appearance: none;
   cursor: pointer;
-  touch-action: manipulation;
   user-select: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .calendar-number {

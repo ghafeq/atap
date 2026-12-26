@@ -64,6 +64,7 @@ Look here first. A component sets only what differs, such as when it starts, or 
 | The arrow of something that opens turns | `turn` | Accordion, Select, MultiSelect, DatePicker, TagSelect |
 | A tick draws itself | `draw` | Checkbox, SelectableTag, Loader, ProgressSteps |
 | One small sign gives way to another | `swap` | Loader, Radio, the rules of a password, FileUpload |
+| Something only fades in or out | The movements `fade-in` and `fade-out` in `fade.css` | `fold-item`, the payment, the timeline of the policy |
 | Something new comes a small way into its place | `arrive` | Calendar, OtpInput, the paper of a journey |
 | A menu, list or calendar opens beside its button | `popup` | Select, MultiSelect, TagSelect, DatePicker |
 | The words in a control change, and its width | `Flow`, `FlowWords`: [Width of a control](#width-of-a-control) | Button and others |
@@ -217,16 +218,18 @@ The quote and the receipt beside the panel. The owner chose it on 2026-12-26, af
 
 ## Splash screen
 
-`app/splash.tsx` shows a walking dog when the site opens. The owner chose it on 2026-12-26. The rest is ours.
+`app/splash.tsx` shows a shop that melts into a shield, and the shield into the Atap logo. The owner asked for it on 2026-12-27, after [Recollect](https://60fps.design/shots/recollect-icon-morph-animation). It replaced a walking dog on 2026-12-27, because the dog looked like the mascot of another brand and held up the first question.
 
 | Part | Motion | Tokens | With reduced motion |
 | --- | --- | --- | --- |
-| The dog walks | 40 drawings for each walk, 60 a second. The original has 16, which looked choppy | None: the times are in the image | Stands still |
+| A drawing | Gets soft and small, while the next one grows out of it. A filter keeps one hard edge around both, like a liquid | `bounce`, `steady`, `scale-pop` | Only the logo, and it stands still |
+| The rest before each morph | Nothing moves | 0.6 x `bounce` | None |
 | The screen leaves | Fades | `panel-exit`, `exit` | Keeps the fade |
 
-1. **It stays for five walks, about 3.3 seconds, and only the first time in a tab.** After a reload it leaves as soon as the page is ready.
-2. **A press or a key ends it at once.** Nobody has to wait for a drawing.
-3. **It never waits longer than the page needs, once the five walks are over.**
+1. **It stays for 1.9 seconds, and only the first time in a tab:** two morphs, then 0.4 seconds for the logo. With reduced motion only the 0.4 seconds are left. After a reload it leaves as soon as the page is ready.
+2. **A press or a key ends it at once.** Nobody has to wait for a logo.
+3. **It never waits longer than the page needs, once that time is over.**
+4. **It blurs more than 4px.** Two small drawings for a moment are cheap, and without it nothing flows.
 
 ## Width of a control
 

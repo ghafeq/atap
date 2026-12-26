@@ -241,10 +241,6 @@ li > .card {
 }
 
 .card-press {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
   color: var(--color-link);
   font: inherit;
   letter-spacing: inherit;

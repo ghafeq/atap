@@ -8,9 +8,99 @@
   background: var(--color-surface-shell);
 }
 
-.splash-dog {
-  width: min(100%, var(--layout-card-min));
-  height: auto;
+.splash-logo {
+  --splash-size: calc(4 * var(--size-control-large));
+  /* A shape rests, then melts into the next one. With reduced motion all of this is 0, so only the logo shows. */
+  --splash-morph: var(--motion-duration-bounce);
+  --splash-rest: calc(var(--splash-morph) * 0.6);
+  --splash-second: calc(var(--splash-morph) + 2 * var(--splash-rest));
+
+  display: grid;
+  width: var(--splash-size);
+  height: var(--splash-size);
+  /* Only on the way. At rest, the edges are as sharp as in the drawing. */
+  animation: splash-liquid calc(var(--splash-second) + var(--splash-morph));
+}
+
+.splash-shape {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+}
+
+.splash-shape[data-shape="shop"] {
+  animation: splash-melt var(--splash-morph) var(--motion-ease-steady) var(--splash-rest) forwards;
+}
+
+.splash-shape[data-shape="shield"] {
+  animation:
+    splash-form var(--splash-morph) var(--motion-ease-steady) var(--splash-rest) backwards,
+    splash-melt var(--splash-morph) var(--motion-ease-steady) var(--splash-second) forwards;
+}
+
+.splash-shape[data-shape="logo"] {
+  animation: splash-form var(--splash-morph) var(--motion-ease-steady) var(--splash-second) backwards;
+}
+
+.splash-ink {
+  fill: var(--color-action-primary);
+}
+
+.splash-light {
+  fill: var(--color-text-on-brand);
+}
+
+/* A gap between the awning and the wall. */
+.splash-awning {
+  stroke: var(--color-surface-shell);
+  stroke-width: 20;
+  paint-order: stroke;
+}
+
+.splash-tick {
+  fill: none;
+  stroke: var(--color-text-on-brand);
+  stroke-width: 50;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.splash-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+@keyframes splash-liquid {
+  from,
+  to {
+    filter: url("#splash-liquid");
+  }
+}
+
+/* The drawing gets so soft that only a drop is left of it. */
+@keyframes splash-melt {
+  60% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: var(--motion-scale-pop);
+    filter: blur(calc(var(--splash-size) / 8));
+  }
+}
+
+@keyframes splash-form {
+  from {
+    opacity: 0;
+    scale: var(--motion-scale-pop);
+    filter: blur(calc(var(--splash-size) / 8));
+  }
+
+  40% {
+    opacity: 1;
+  }
 }
 
 /* The page can be used while it leaves. */

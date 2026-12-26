@@ -8,6 +8,9 @@
   --sh-1: 0 2px 4px;
   --sh-2: 0 8px 12px;
   --gl-16: 16px;
+  --op-30: 0.3;
+  --op-40: 0.4;
+  --op-50: 0.5;
   --z-1: 1;
   --z-100: 100;
   --z-200: 200;
@@ -15,6 +18,11 @@
 
   /* What components use: the blur of glass, for `backdrop-filter`. */
   --blur-glass: blur(var(--gl-16));
+
+  /* What components use: how much of a whole part shows. Never for text that people must read. */
+  --opacity-behind: var(--op-30);
+  --opacity-quiet: var(--op-40);
+  --opacity-pulse: var(--op-50);
 
   /* What components use: layers inside the page. */
   --layer-focus: var(--z-1);

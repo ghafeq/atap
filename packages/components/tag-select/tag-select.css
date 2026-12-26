@@ -3,30 +3,10 @@
  * Guide: tag-select.md
  * Needs the tokens of color, typography, spacing, sizing, icon, shape, border, elevation and motion on the page.
  *
- * The button is what people press. The tag inside it is what they see, and it is smaller.
+ * The button is what people press: `tag-target` in ../shared/tag-shape.css. The tag inside it is what they see.
  */
 .tag-select {
-  --press-size: var(--motion-scale-press);
-
-  box-sizing: border-box;
-  display: inline-grid;
-  place-content: center;
-  width: fit-content;
-  min-width: var(--size-control-medium);
-  max-width: 100%;
-  min-height: var(--size-control-medium);
-  margin: 0;
-  padding: 0;
-  border: 0;
   outline: 0;
-  background: transparent;
-  color: inherit;
-  text-align: start;
-  vertical-align: middle;
-  appearance: none;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .tag-select > .status-tag {

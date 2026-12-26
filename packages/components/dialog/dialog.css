@@ -7,24 +7,10 @@
  * Both fade as one, and the dialog grows a little from its middle.
  */
 .dialog-layer {
-  position: fixed;
-  inset: 0;
-  box-sizing: border-box;
-  width: 100%;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding:
-    calc(var(--space-page-margin) + env(safe-area-inset-top, 0px))
-    calc(var(--space-page-margin) + env(safe-area-inset-right, 0px))
-    calc(var(--space-page-margin) + env(safe-area-inset-bottom, 0px))
-    calc(var(--space-page-margin) + env(safe-area-inset-left, 0px));
+  padding: var(--layout-edge-top) var(--layout-edge-right) var(--layout-edge-bottom) var(--layout-edge-left);
   overflow: hidden;
-  border: 0;
   background: var(--color-overlay-backdrop);
   opacity: 0;
-  pointer-events: none;
   transition:
     opacity var(--motion-duration-panel-exit) var(--motion-ease-exit),
     display var(--motion-duration-panel-exit) allow-discrete,

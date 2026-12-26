@@ -1,0 +1,19 @@
+/*
+ * IconText: a sign and its words on one line.
+ * Needs the tokens of color and spacing on the page.
+ */
+.icon-text {
+  display: flex;
+  align-items: start;
+  gap: var(--space-gap-xsmall);
+}
+
+.icon-text > .icon {
+  flex: none;
+  color: var(--status-icon);
+}
+
+.icon-text[data-strong],
+.icon-text[data-strong] > .icon {
+  color: var(--status-text);
+}

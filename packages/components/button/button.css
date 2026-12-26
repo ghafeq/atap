@@ -347,18 +347,10 @@
   overflow-wrap: break-word;
 }
 
-/* Windows high contrast replaces our colours, so "on" would look like "off". These are the person's own colours. */
+/* Windows high contrast. What is on gets its colours from ../shared/on.css. */
 @media (forced-colors: active) {
   .button[data-variant="shimmer"]:not(:disabled, [aria-disabled="true"], [data-status])::before {
     background-image: none;
-  }
-
-  .button[aria-pressed="true"]:not([data-fills], :disabled) {
-    forced-color-adjust: none;
-    border-color: SelectedItem;
-    background: SelectedItem;
-    color: SelectedItemText;
-    outline-color: CanvasText;
   }
 }
 

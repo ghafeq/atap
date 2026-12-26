@@ -1,12 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motionTime } from "../packages/motion/components/page-settings.ts";
 import { useAtap } from "@/state/provider.tsx";
 import { safeStore } from "@/state/storage.ts";
+import { SplashLogo } from "./splash-logo.tsx";
 import "./splash.css";
 
-/** How long it stays, in milliseconds: five walks of the dog. One takes 2/3 second, as in public/splash-dog.svg. */
-const FIVE_WALKS = (5 * 2000) / 3;
+/** How long the finished logo stays, in milliseconds. */
+const SHORT_LOOK = 400;
+/** Two morphs, and a short rest before each: see splash.css. With reduced motion it is 0. */
+const morphTime = () => 3.2 * motionTime(document.body, "bounce");
 const SEEN = "atap:splash";
 
 // Per tab, and it never throws. Nothing touches `window` until an effect.
@@ -27,7 +31,7 @@ export function Splash() {
       setPhase("leaves");
     };
     const firstPaint = performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? performance.now();
-    const left = store.getItem(SEEN) === null ? Math.max(0, firstPaint + FIVE_WALKS - performance.now()) : 0;
+    const left = store.getItem(SEEN) === null ? Math.max(0, firstPaint + morphTime() + SHORT_LOOK - performance.now()) : 0;
     const timer = setTimeout(leave, left);
     window.addEventListener("pointerdown", leave);
     window.addEventListener("keydown", leave);
@@ -46,7 +50,7 @@ export function Splash() {
       data-leaves={phase === "leaves" || undefined}
       onTransitionEnd={() => setPhase("gone")}
     >
-      <img className="splash-dog" src="/splash-dog.svg" alt="" width={939} height={830} fetchPriority="high" />
+      <SplashLogo />
     </div>
   );
 }

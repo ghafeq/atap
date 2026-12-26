@@ -1,7 +1,7 @@
 "use client";
 
 import { type ReactNode, useId } from "react";
-import { type Fact, FactList } from "./fact-list.tsx";
+import { type Fact, FactList } from "@kit/fact-list/fact-list.tsx";
 import "./paper.css";
 
 export interface PaperProps {

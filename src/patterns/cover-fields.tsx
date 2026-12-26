@@ -2,6 +2,7 @@
 
 import { CheckboxGroup } from "@kit/choice/checkbox-group.tsx";
 import type { ChoiceOption } from "@kit/choice/choice.types.ts";
+import { Stack } from "@layout/stack.tsx";
 import { DatePicker } from "@kit/date-picker/date-picker.tsx";
 import { coverLabels } from "@/data/labels.ts";
 import { coverFacts, today } from "@/data/policy.ts";
@@ -30,18 +31,22 @@ const coverOptions: ChoiceOption<CoverId>[] = [
 export function CoverFields({ draft, edit, resultOf }: AnswerFields<"cover">) {
   return (
     <>
-      <CheckboxGroup
-        id="covers"
-        name="covers"
-        label="Types of cover"
-        hint="Choose at least one."
-        variant="card"
-        options={coverOptions}
-        value={draft.covers}
-        // The amount goes along unchanged, so its old error is cleared too and does not come back later.
-        onChange={(covers) => edit({ covers, equipmentCover: draft.equipmentCover })}
-        {...resultOf("covers")}
-      />
+      <Stack gap="small">
+        <CheckboxGroup
+          id="covers"
+          name="covers"
+          label="Types of cover"
+          // hint="Choose at least one."
+          variant="card"
+          options={coverOptions}
+          value={draft.covers}
+          // The amount goes along unchanged, so its old error is cleared too and does not come back later.
+          onChange={(covers) => edit({ covers, equipmentCover: draft.equipmentCover })}
+          {...resultOf("covers")}
+        />
+        {/* Before people choose, not only on the quote. */}
+        <p className="text-secondary">Not covered: <span className="fw-medium">{coverFacts.exclusion}</span></p>
+      </Stack>
       {draft.covers.includes("business-equipment") && (
         <AmountInput
           size="large"

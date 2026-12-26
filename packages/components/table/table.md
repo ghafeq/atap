@@ -63,25 +63,9 @@ The page needs `styles.css` from `packages/typography`, and `tokens.css` from `c
 3. **Name the row in each button,** such as "More for invoice A-2473". Otherwise a screen reader reads "More" seven times.
 4. **In a [Card](../card/card.md) it takes the colour of the card.** On another surface, set `--table-fill` to the colour of that surface.
 
-## Vertical
+## One thing only
 
-`VerticalTable` shows everything about one thing, such as one invoice: grey names on the left, values on the right. "Vertical table" in [shadcn/studio](https://shadcnstudio.com/docs/components/table?base=base).
-
-```tsx
-<VerticalTable
-  caption="Invoice A-2475"
-  details={[
-    { id: "number", label: "Invoice number", kind: "code", value: "A-2475" },
-    { id: "due", label: "Due date", kind: "date", value: "Jan 8, 2027" },
-  ]}
-/>
-```
-
-It has `caption` and `captionHidden`, as the Table. Each detail has a `label`, a `value` and a `kind`, as a column has. `action` is not there.
-
-1. **For one thing only (ours).** To compare things, use the Table.
-2. **It is as wide as its place.** Keep it narrow, about 40rem, so that the eye finds the value.
-3. **Words wrap.** In very little room, or with very large text, the name stands above its value.
+To show everything about one thing, such as one invoice, use [FactList](../fact-list/fact-list.md).
 
 ## Little room
 
@@ -95,10 +79,9 @@ Sorting, choosing rows, rows that open, and a heading that stays while people sc
 
 ## Checked
 
-- 7 tests. Typecheck.
+- 6 tests. Typecheck.
 - One desktop browser: light, dark, right to left, 320px, text at 200%, the arrow keys, the focus ring, in a card. Contrast with our brand, Berry and Lime: cell text 10.5 or more, tags and buttons 7 or more.
 
-- VerticalTable: light, dark, right to left, 320px and text at 200%, with our brand.
 
 **Not checked:** a screen reader, a real phone, Safari, Firefox, Windows high contrast.
 

@@ -5,6 +5,8 @@
  *
  * `fold`, down: it has one child, which holds the content. `data-open` opens it.
  */
+@import "./fade.css";
+
 .fold {
   --fold-fade: var(--motion-duration-feedback);
 
@@ -56,13 +58,13 @@
 .fold-item[data-state="arrives"] {
   animation:
     fold-open var(--motion-duration-move) var(--motion-ease-enter),
-    fold-appear var(--motion-duration-popup) var(--motion-ease-enter);
+    fade-in var(--motion-duration-popup) var(--motion-ease-enter);
 }
 
 .fold-item[data-state="leaves"] {
   animation:
     fold-close var(--motion-duration-move) var(--motion-ease-enter) forwards,
-    fold-vanish var(--motion-duration-feedback-exit) var(--motion-ease-exit) forwards;
+    fade-out var(--motion-duration-feedback-exit) var(--motion-ease-exit) forwards;
 }
 
 @keyframes fold-open {
@@ -71,14 +73,6 @@
 
 @keyframes fold-close {
   to { grid-template-rows: 0fr; }
-}
-
-@keyframes fold-appear {
-  from { opacity: 0; }
-}
-
-@keyframes fold-vanish {
-  to { opacity: 0; }
 }
 
 /*

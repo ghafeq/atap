@@ -94,6 +94,7 @@ export function PaymentForm({ title }: { title: string }) {
         <MaskedInput
           {...fieldProps("cardNumber")}
           label="Card number"
+          hint={`Demo: use only the test card ${testCard.number}.`}
           mask={mask}
           picture={brandPicture(brand)}
           placeholder={`e.g. ${testCard.number}`}

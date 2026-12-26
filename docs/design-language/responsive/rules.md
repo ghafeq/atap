@@ -34,7 +34,7 @@ Status: approved.
 
 1. **Anything fixed to a screen edge adds the phone's safe area to its padding (ours).** Otherwise the home bar or the notch covers it.
 2. **The page margins add it too (ours),** for a phone on its side.
-3. **The size comes from the phone, so there is no token (ours).** Use `env(safe-area-inset-bottom, 0px)` and the same for the other sides. It works only when the page has `viewport-fit=cover` in its viewport setting.
+3. **Against an edge of the screen, use `layout-edge-top`, `-right`, `-bottom` or `-left` (the owner, 2026-12-27).** Each is the page margin and the size that the phone reports. Where the margin is not wanted, use `env(safe-area-inset-bottom, 0px)` alone. It works only when the page has `viewport-fit=cover` in its viewport setting.
 
 ## Before you finish
 

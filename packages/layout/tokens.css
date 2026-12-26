@@ -10,6 +10,10 @@
   --layout-card-min: 17.5rem;
   --layout-field-min: 9rem;
   --layout-side: 16rem;
+  --layout-edge-top: calc(var(--space-page-margin) + env(safe-area-inset-top, 0px));
+  --layout-edge-right: calc(var(--space-page-margin) + env(safe-area-inset-right, 0px));
+  --layout-edge-bottom: calc(var(--space-page-margin) + env(safe-area-inset-bottom, 0px));
+  --layout-edge-left: calc(var(--space-page-margin) + env(safe-area-inset-left, 0px));
 }
 
 @media (min-width: 48rem) {

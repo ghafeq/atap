@@ -1,5 +1,6 @@
 "use client";
 
+import "../shared/bare.css";
 import "../shared/field-words.css";
 import { type ComponentPropsWithRef, type Ref, useCallback, useId, useRef, useState } from "react";
 import type { ChoiceResult } from "../choice/choice.types.ts";
@@ -79,6 +80,7 @@ export function ToggleSwitch({
           <span className="toggle-switch-track press-part">
             <input
               {...rest}
+              className="bare"
               ref={place}
               id={id}
               type="checkbox"

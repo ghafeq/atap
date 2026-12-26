@@ -4,12 +4,12 @@ import { test } from "node:test";
 import { checkElevation } from "./brand.mjs";
 import { output, source } from "./build.mjs";
 
-const { shadows, blurs, layers, tokens } = source;
+const { shadows, blurs, opacities, layers, tokens } = source;
 const css = output["tokens.css"];
 
 test("every step is used, or kept for brands", () => {
   const all = Object.values(tokens).flatMap((t) => [t.value, ...(t.brand ?? [])]);
-  for (const step of [...Object.keys(shadows).map(Number), ...blurs, ...layers]) assert.ok(all.includes(step), String(step));
+  for (const step of [...Object.keys(shadows).map(Number), ...blurs, ...opacities, ...layers]) assert.ok(all.includes(step), String(step));
 });
 
 test("a higher shadow step is larger in both ways", () => {

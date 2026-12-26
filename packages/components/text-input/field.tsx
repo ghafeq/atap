@@ -5,6 +5,7 @@ import { Picker } from "../select/picker.tsx";
 import { ClearButton } from "./clear-button.tsx";
 import { FieldFrame, type FrameProps } from "./field-frame.tsx";
 import type { FieldBase, TextProps } from "./text-input.types.ts";
+import "../shared/bare.css";
 
 /* All our one-line fields that people type in. For use inside this folder only. */
 
@@ -42,7 +43,7 @@ export function Field({
           <input
             {...rest}
             {...{ id, required, disabled, readOnly }}
-            className={font}
+            className={`bare ${font}`}
             // The clear button shows only when the placeholder does not, so there always is one.
             placeholder={placeholder ?? " "}
             aria-invalid={invalid || undefined}

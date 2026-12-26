@@ -147,7 +147,7 @@ The two prices apply only when the other rated answers equal this table. Never i
 ## Do not
 
 - Copy a price or answer into page state.
-- Use a timer in a page to fake loading. Delays belong to the service. The splash screen is the one exception: it stays for five walks of the dog, and any press ends it.
+- Use a timer in a page to fake loading. Delays belong to the service. The splash screen is the one exception: it stays for 1.9 seconds while the logo forms, and any press ends it.
 - Add a state library, a UI library or a backend.
 
 ## Before you finish

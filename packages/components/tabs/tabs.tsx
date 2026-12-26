@@ -7,6 +7,7 @@ import { StatusTag } from "../status-tag/status-tag.tsx";
 import { Tooltip } from "../tooltip/tooltip.tsx";
 import { ScrollBar, showPlace } from "./scroll-bar.tsx";
 import { motionTime } from "../../motion/components/page-settings.ts";
+import "../shared/bare.css";
 import "../shared/press.css";
 import "../shared/visually-hidden.css";
 import "./tabs.css";
@@ -154,7 +155,7 @@ export function Tabs<V extends string>({
                   type="button"
                   role="tab"
                   id={`${id}-${index}`}
-                  className="tabs-tab press-row font-body fw-medium"
+                  className="bare tabs-tab press-row font-body fw-medium"
                   aria-label={iconOnly ? tab.label : undefined}
                   aria-selected={on}
                   aria-controls={`${id}-${index}-panel`}

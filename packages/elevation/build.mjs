@@ -7,12 +7,13 @@ import { fileURLToPath } from "node:url";
 
 const at = (name) => new URL(name, import.meta.url);
 export const source = JSON.parse(readFileSync(at("tokens.json"), "utf8"));
-const { shadows, blurs, layers, tokens } = source;
+const { shadows, blurs, opacities, layers, tokens } = source;
 
 const isShadow = (name) => name.startsWith("shadow-");
 const isBlur = (name) => name.startsWith("blur-");
+const isOpacity = (name) => name.startsWith("opacity-");
 
-/** `shadow-…` points to a shadow and adds the colour. `blur-…` points to a blur. `layer-…` points to a layer. */
+/** `shadow-…` points to a shadow and adds the colour. `blur-…` points to a blur, `opacity-…` to an opacity. `layer-…` points to a layer. */
 export function declare(name, step) {
   if (isShadow(name)) {
     if (!Object.hasOwn(shadows, step)) throw new Error(`${name}: ${step} is not in the scale`);
@@ -21,6 +22,10 @@ export function declare(name, step) {
   if (isBlur(name)) {
     if (!blurs.includes(step)) throw new Error(`${name}: ${step} is not in the scale`);
     return `--${name}: blur(var(--gl-${step}));`;
+  }
+  if (isOpacity(name)) {
+    if (!opacities.includes(step)) throw new Error(`${name}: ${step} is not in the scale`);
+    return `--${name}: var(--op-${step});`;
   }
   if (!layers.includes(step)) throw new Error(`${name}: ${step} is not in the scale`);
   return `--${name}: var(--z-${step});`;
@@ -50,19 +55,23 @@ const css = `/*
   /* Raw values. Components do not use these. */
 ${Object.entries(shadows).map(([step, { down, blur }]) => `  --sh-${step}: 0 ${down}px ${blur}px;`).join("\n")}
 ${blurs.map((step) => `  --gl-${step}: ${step}px;`).join("\n")}
+${opacities.map((step) => `  --op-${step}: ${step / 100};`).join("\n")}
 ${layers.map((step) => `  --z-${step}: ${step};`).join("\n")}
 
   /* What components use: the blur of glass, for \`backdrop-filter\`. */
 ${lines(isBlur).map((line) => `  ${line}`).join("\n")}
 
+  /* What components use: how much of a whole part shows. Never for text that people must read. */
+${lines(isOpacity).map((line) => `  ${line}`).join("\n")}
+
   /* What components use: layers inside the page. */
-${lines((name) => !isShadow(name) && !isBlur(name)).map((line) => `  ${line}`).join("\n")}
+${lines((name) => !isShadow(name) && !isBlur(name) && !isOpacity(name)).map((line) => `  ${line}`).join("\n")}
 }
 
 /* What components use: the shadow. */
 ${shadowCss(lines(isShadow))}`;
 
-const show = (name, step) => `\`${isShadow(name) ? "sh" : isBlur(name) ? "gl" : "z"}-${step}\``;
+const show = (name, step) => `\`${isShadow(name) ? "sh" : isBlur(name) ? "gl" : isOpacity(name) ? "op" : "z"}-${step}\``;
 const md = [
   "# Elevation tokens", "",
   "Written by `build.mjs` from [tokens.json](tokens.json). Do not edit.", "",
@@ -76,6 +85,7 @@ const md = [
   "| --- | --- | --- |",
   ...Object.entries(shadows).map(([step, { down, blur }]) => `| \`sh-${step}\` | ${down}px | ${blur}px |`), "",
   `Blurs: ${blurs.map((step) => `\`gl-${step}\``).join(", ")}. The number is in pixels.`, "",
+  `Opacities: ${opacities.map((step) => `\`op-${step}\``).join(", ")}. The number is a percentage.`, "",
   `Layers: ${layers.map((step) => `\`z-${step}\``).join(", ")}. The number is the \`z-index\`.`, "",
 ].join("\n");
 

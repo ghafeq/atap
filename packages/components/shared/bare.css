@@ -1,0 +1,22 @@
+/*
+ * Bare: takes away what the browser draws on a button or a field, so the component starts from nothing.
+ * Put the class `bare` on it. `:where` lets every rule of the component win, wherever its CSS is loaded.
+ * It leaves the outline alone, because that is the focus ring: a component that draws its ring elsewhere sets `outline: 0`.
+ */
+:where(.bare) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  appearance: none;
+}
+
+:where(button.bare) {
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}

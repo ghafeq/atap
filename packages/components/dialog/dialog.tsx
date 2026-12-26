@@ -57,7 +57,7 @@ export function Dialog({
 
   if (!present) return null;
   return (
-    <div {...layer} className="dialog-layer" data-size={size}>
+    <div {...layer} className="overlay-layer dialog-layer" data-size={size}>
       <div
         ref={panel}
         role={mustAnswer ? "alertdialog" : "dialog"}

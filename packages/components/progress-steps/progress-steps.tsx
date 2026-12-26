@@ -2,7 +2,9 @@
 
 import { type ComponentPropsWithRef, type CSSProperties, type ReactNode, useState } from "react";
 import "../../icon/styles.css";
+import "../shared/bare.css";
 import "../shared/draw.css";
+import "../shared/marker.css";
 import "../shared/press.css";
 import "../shared/visually-hidden.css";
 import "./progress-steps.css";
@@ -90,10 +92,10 @@ export function ProgressSteps({
             >
               {/* The circle stays the same element when a step becomes a button, or its tick could not draw itself. */}
               <span className={`steps-step${opens ? " press-row" : ""}`}>
-                <span className="press-part"><Marker number={index + 1} done={state === "done"} /></span>
+                <span className="press-part"><Marker number={index + 1} tone={state === "done" ? "soft" : index === current ? "solid" : undefined} /></span>
                 {opens
-                  ? <button type="button" className="steps-words" onClick={() => onSelect(index)}>{inside}</button>
-                  : <span className="steps-words">{inside}</span>}
+                  ? <button type="button" className="bare steps-words" onClick={() => onSelect(index)}>{inside}</button>
+                  : <span className="bare steps-words">{inside}</span>}
               </span>
               {index < steps.length - 1 && <span className="steps-line" />}
             </li>
@@ -103,10 +105,10 @@ export function ProgressSteps({
       {/* The list is still there for screen readers. */}
       {folds && (
         <p className="steps-finished" aria-hidden="true">
-          <span className="steps-marker">
+          <span className="marker steps-marker" data-tone="solid">
             <svg className="icon icon-small" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
           </span>
-          <span className="steps-words">
+          <span className="bare steps-words">
             <span className="fw-medium">{finishedLabel}</span>
             {finishedDescription && <span className="steps-about font-body-small">{finishedDescription}</span>}
           </span>
@@ -132,9 +134,9 @@ function Swap({ on, children }: { on: number; children: ReactNode }) {
 }
 
 /** All signs are always there, so each one can fade or draw, and can turn back halfway. */
-function Marker({ number, done }: { number: number; done: boolean }) {
+function Marker({ number, tone }: { number: number; tone: "solid" | "soft" | undefined }) {
   return (
-    <span className="steps-marker fw-medium font-numeric" aria-hidden="true">
+    <span className="marker steps-marker fw-medium font-numeric" data-tone={tone} aria-hidden="true">
       <span className="steps-number">{number}</span>
       <svg className="icon icon-small steps-tick" viewBox="0 0 24 24"><path className="draw" d="M4 12l5 5L20 6" pathLength="1" /></svg>
       <svg className="icon icon-small steps-danger" viewBox="0 0 24 24"><path d="M12 5v8M12 18h.01" /></svg>

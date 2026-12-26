@@ -2,7 +2,9 @@
 
 Atap is a Next.js prototype for buying small business insurance online. It follows Alex, the owner of Willow Bakery, from the first question to an active demo policy.
 
-**Status:** in development. The quote rules and simulated service are built. The pages and patterns are planned.
+**Live demo:** https://atap-psi.vercel.app
+
+**Status:** complete as a prototype. Every page, recovery state and simulated service below works. [REFLECTION.md](REFLECTION.md) explains the decisions behind it.
 
 Atap is a fictional brand and Willow Bakery is fictional data. The prototype has no backend, takes no real payments and sells no real insurance.
 
@@ -10,7 +12,7 @@ Atap is a fictional brand and Willow Bakery is fictional data. The prototype has
 
 ## Try it
 
-[Run the app](#run-it) and press **Demo controls** at the top of any page.
+Open https://atap-psi.vercel.app, or [run the app yourself](#run-it). Then press **Demo controls**, which is on every page and also lists the test card and things to try.
 
 1. Beside "Sample answers", press **Fill in**. Then press **Continue** on each of the three pages.
 2. Press **Get my quote**. The price is £65 a month for 2 employees.
@@ -141,7 +143,7 @@ Design language → Design tokens → Components → Patterns → Product
 
 ### Components
 
-The package exports 44 components. Most have a guide beside their code in `packages/components/`.
+The package exports 46 components. Most have a guide beside their code in `packages/components/`.
 
 | Group | Components |
 | --- | --- |
@@ -150,8 +152,8 @@ The package exports 44 components. Most have a guide beside their code in `packa
 | Choices | Checkbox, CheckboxGroup, RadioGroup, ToggleSwitch, SelectableTag, TagSelect |
 | Feedback | Alert, AlertSlot, Toast, StatusTag, Loader, ProgressBar, ProgressSteps, SkeletonBox, SkeletonText, SkeletonAvatar, SkeletonGroup |
 | Overlays | Dialog, Drawer, Tooltip |
-| Content | Card, CardGroup, Table, VerticalTable, Accordion, Tabs, Pagination |
-| Icon | Icon |
+| Content | Card, CardGroup, Table, FactList, Link, Accordion, Tabs, Pagination |
+| Icon | Icon, IconText |
 
 Two more packages hold components:
 
@@ -219,5 +221,3 @@ The full design rules are in `docs/design-language/`.
 ## Licences
 
 Inter, JetBrains Mono and Lucide icons keep their own licences, stored beside their files in `packages/`.
-
-The dog on the splash screen is [Cute Doggie](https://lottiefiles.com/free-animation/cute-doggie-SqP9Oa2ylD) by XAV, made teal. It is free to use under the Lottie Simple License.

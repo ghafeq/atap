@@ -2,6 +2,7 @@ import "../shared/status.css";
 import type { MouseEvent, MouseEventHandler, ReactNode } from "react";
 import { Icon, type IconName } from "../icon/icon.tsx";
 import type { ButtonShape, ButtonSize, ButtonVariant } from "./button.types.ts";
+import "../shared/on.css";
 import "../shared/press.css";
 import "./button.css";
 
@@ -16,7 +17,7 @@ interface Look {
 
 /** The class and the options that button.css reads. */
 export const look = ({ variant = "secondary", size = "medium", shape = "default", className }: Look) => ({
-  className: `button status-colors press font-body fw-medium${className ? ` ${className}` : ""}`,
+  className: `button status-colors on-colors press font-body fw-medium${className ? ` ${className}` : ""}`,
   "data-variant": variant,
   "data-size": size,
   "data-shape": shape,

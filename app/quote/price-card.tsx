@@ -11,7 +11,7 @@ import { Stack } from "@layout/stack.tsx";
 import { payments } from "@/data/policy.ts";
 import { correctedEmployees, sampleAnswers } from "@/data/sample.ts";
 import { employeeCount, pounds } from "@/lib/format.ts";
-import { FactList } from "@/patterns/fact-list.tsx";
+import { FactList } from "@kit/fact-list/fact-list.tsx";
 import { useAtap } from "@/state/provider.tsx";
 import { totalPrice as yearlyPrice } from "@/state/rules.ts";
 import type { PriceChange, Quote } from "@/state/types.ts";
@@ -35,7 +35,7 @@ export interface PriceCardProps {
 /** The price of the quote, and whether it still belongs to the answers. */
 export function PriceCard({ ref, onEditEmployees, onTryAgain }: PriceCardProps) {
   const { state, isPriceCurrent, totalPrice, priceChange } = useAtap();
-  const { answers, quote, request } = state;
+  const { answers, quote, previousQuote, request } = state;
   // Only a price that arrives while people look at this page moves. After a reload, everything stands still.
   const [seen, setSeen] = useState<{ quote: Quote | null; from: Quote | null }>({ quote, from: null });
   if (quote?.id !== seen.quote?.id) setSeen({ quote, from: seen.quote });
@@ -67,13 +67,14 @@ export function PriceCard({ ref, onEditEmployees, onTryAgain }: PriceCardProps) 
       >
         <Stack gap="medium">
           <Stack gap="xsmall">
-            <Row gap="small" align="center">
+            <Row gap="small" align={change ? "baseline" : "center"}>
               <p>
                 {price === "current"
                   ? <span className="font-value-large"><RollingValue key={quote.id} value={quote.monthlyPrice} from={from?.monthlyPrice ?? null} format={pounds} /></span>
                   : <s className="font-value-large font-previous">{pounds(quote.monthlyPrice)}</s>}
                 {" "}<span className="text-secondary">a month</span>
               </p>
+              {change && previousQuote && <p className="text-secondary">Before: {pounds(previousQuote.monthlyPrice)}</p>}
               {tag}
             </Row>
             {/* Always on the page, so a screen reader hears the reason when it arrives. It stays, because people need it to decide. */}

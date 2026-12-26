@@ -40,7 +40,7 @@
   width: var(--size-control-small);
   height: var(--size-control-small);
   filter: grayscale(1);
-  opacity: 0.4;
+  opacity: var(--opacity-quiet);
 }
 
 .paper-foot > p {

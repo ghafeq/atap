@@ -1,5 +1,7 @@
 import { type ReactNode, useId } from "react";
 import "../../packages/icon/styles.css";
+import "@kit/shared/fade.css";
+import "@kit/shared/marker.css";
 import "./policy-timeline.css";
 
 /** Lucide drawings, filled, with their inner line cut out as in LoaderMark. */
@@ -18,11 +20,11 @@ const drawings = {
   },
 } satisfies Record<string, { shape: ReactNode; hole: ReactNode }>;
 
-function Mark({ name }: { name: keyof typeof drawings }) {
+function Mark({ name, now }: { name: keyof typeof drawings; now?: boolean }) {
   const id = useId();
   const { shape, hole } = drawings[name];
   return (
-    <span className="policy-timeline-mark" aria-hidden="true">
+    <span className="marker policy-timeline-mark" data-tone={now ? "solid" : "soft"} aria-hidden="true">
       <svg className="icon icon-small icon-filled" viewBox="0 0 24 24">
         <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="white" stroke="none" />
@@ -49,7 +51,7 @@ export function PolicyTimeline({ moments }: { moments: readonly Moment[] }) {
     <ol className="policy-timeline">
       {moments.map(({ id, title, detail, now }) => (
         <li key={id} aria-current={now ? "date" : undefined}>
-          <Mark name={id} />
+          <Mark name={id} now={now} />
           <p className="font-body fw-medium">{title}</p>
           <p className="font-body text-secondary">{detail}</p>
         </li>

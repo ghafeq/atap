@@ -1,3 +1,8 @@
+/*
+ * FactList.
+ * Guide: fact-list.md
+ * Needs the tokens of color, typography and spacing on the page.
+ */
 .fact-list-room {
   container: fact-list / inline-size;
 }
@@ -12,6 +17,10 @@
 .fact-list > div {
   min-width: 0;
   overflow-wrap: break-word;
+}
+
+.fact-list dt {
+  color: var(--color-text-secondary);
 }
 
 .fact-list dd {

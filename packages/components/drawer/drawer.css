@@ -12,19 +12,8 @@
   --drawer-y: 0;
   --drawer-strip: var(--space-inset-xlarge);
 
-  position: fixed;
-  inset: 0;
-  box-sizing: border-box;
-  width: 100%;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 0;
   overflow: clip;
-  border: 0;
   background: none;
-  pointer-events: none;
   transition:
     display var(--motion-duration-panel-exit) allow-discrete,
     overlay var(--motion-duration-panel-exit) allow-discrete;

@@ -1,7 +1,7 @@
 /*
  * Toaster and its toasts.
  * Guide: toast.md
- * Needs the tokens of color, typography, spacing, sizing, shape, border, elevation and motion on the page.
+ * Needs the tokens of color, typography, spacing, sizing, shape, border, elevation, layout and motion on the page.
  *
  * The look follows https://bencho.dev/blocks/toast-stack, with our own corners, colours and steps of space.
  *
@@ -12,7 +12,7 @@
   --toast-motion: var(--motion-duration-panel);
 
   position: fixed;
-  inset: auto 0 calc(var(--space-page-margin) + env(safe-area-inset-bottom, 0px) + var(--toaster-offset, 0px));
+  inset: auto 0 calc(var(--layout-edge-bottom) + var(--toaster-offset, 0px));
   box-sizing: border-box;
   /* Read by toast.tsx: the space between toasts, and the edge that peeks out behind the front one. */
   gap: var(--space-inset-small) var(--space-inset-medium);

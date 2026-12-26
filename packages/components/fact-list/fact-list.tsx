@@ -19,14 +19,14 @@ export interface FactListProps {
   layout?: "rows" | "split" | "columns";
 }
 
-/** Facts to read, not to compare: grey names, dark facts, and no lines. This is the only place that gives a fact its look. */
+/** Facts to read, not to compare: grey names, dark facts, and no lines. This is the only place that gives a fact its look. Guide: fact-list.md */
 export function FactList({ facts, layout = "rows" }: FactListProps) {
   return (
     <div className="fact-list-room">
       <dl className="fact-list" data-layout={layout}>
         {facts.map(({ id, label, value, strong }) => (
           <div key={id}>
-            <dt className="font-body text-secondary">{label}</dt>
+            <dt className="font-body">{label}</dt>
             <dd className={strong ? "font-value" : "font-body fw-medium"}>{value}</dd>
           </div>
         ))}

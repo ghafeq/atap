@@ -135,23 +135,14 @@
 
 .tabs-tab {
   position: relative;
-  box-sizing: border-box;
   flex: 1;
   min-width: var(--size-control-medium);
   min-height: var(--size-control-medium);
-  margin: 0;
   padding: var(--space-inset-control) var(--space-inset-medium);
-  border: 0;
   border-radius: var(--radius-button);
   outline: 0;
-  background: transparent;
   color: var(--color-text-secondary);
-  text-align: start;
   white-space: nowrap;
-  appearance: none;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
   transition: color var(--motion-duration-move) var(--motion-ease-enter);
 }
 

@@ -5,6 +5,7 @@ import { FieldFrame } from "../text-input/field-frame.tsx";
 import { Count, countWords, lengthOf } from "./count.tsx";
 import type { TextAreaProps } from "./text-area.types.ts";
 import { useGrowth } from "./use-growth.ts";
+import "../shared/bare.css";
 import "./text-area.css";
 
 export type { TextAreaProps } from "./text-area.types.ts";
@@ -52,7 +53,7 @@ export function TextArea(props: TextAreaProps) {
             {...rest}
             {...{ id, required, rows }}
             ref={field}
-            className="font-body"
+            className="bare font-body"
             {...(value === undefined ? { defaultValue } : { value })}
             onChange={(event) => { setTyped(event.target.value); onChange?.(event); }}
             data-resize={resize}

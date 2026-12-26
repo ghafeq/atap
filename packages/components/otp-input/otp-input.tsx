@@ -1,6 +1,7 @@
 "use client";
 
 import "../shared/arrive.css";
+import "../shared/bare.css";
 import "../shared/field-words.css";
 import { type ClipboardEvent, Fragment, type InputEvent, type KeyboardEvent, type MouseEvent, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "../icon/icon.tsx";
@@ -146,7 +147,7 @@ export function OtpInput({
         <input
           {...rest}
           {...{ id, required, disabled }}
-          className="otp-field font-body-large"
+          className="bare otp-field font-body-large"
           type="text"
           dir="ltr"
           // The phone offers the code from the message.

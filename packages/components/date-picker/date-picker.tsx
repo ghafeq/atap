@@ -9,6 +9,7 @@ import { FieldFrame } from "../text-input/field-frame.tsx";
 import type { FieldBase, FieldStates } from "../text-input/text-input.types.ts";
 import type { CalendarOptions, DateRange, DateValue, FullRange } from "./date-picker.types.ts";
 import { CalendarPopup, usePopup } from "./popup.tsx";
+import "../shared/bare.css";
 import "../select/select.css";
 import "../shared/turn.css";
 
@@ -102,7 +103,7 @@ export function DatePicker(props: DatePickerProps) {
             id={id}
             type="button"
             role="combobox"
-            className="select-trigger date-trigger font-body"
+            className="bare select-trigger date-trigger font-body"
             data-empty={shown ? undefined : true}
             disabled={disabled}
             aria-haspopup="dialog"

@@ -3,14 +3,3 @@
   padding: 0;
   list-style: none;
 }
-
-.answer-list > li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-gap-xsmall);
-}
-
-.answer-list .icon {
-  flex: none;
-  color: var(--color-icon-success);
-}

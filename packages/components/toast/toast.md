@@ -12,7 +12,7 @@ const id = toast({ title: "Sending your claim", loading: true });
 toast({ id, title: "Claim sent", status: "success" });   // the same toast changes
 ```
 
-Needs `packages/elevation/tokens.css` too.
+Needs `tokens.css` from `packages/elevation` and `packages/layout` too.
 
 ## When to use it
 

@@ -46,7 +46,8 @@ All values and names are in `packages/icon/tokens.md`.
 2. **Only these may stand alone (ours):** `close`, `search`, `back`, `more`, `plus` and `minus` in a stepper, `favourite`, `rating` and `bookmark`, `previous-month` and `next-month` in a calendar, and `calendar`, `show`, `hide`, `copy` and `clear` in a field. To add one, ask the user.
 3. **An icon button always has a name (source: [Interaction](../interaction/rules.md#keyboard)).** Put `aria-label` on the button, not on the icon.
 4. **The drawing itself is always `aria-hidden="true"` (ours).** The words or the name of the button already say it.
-5. **A status always has words too (ours).** `info`, `success`, `warning` and `error` have different drawings, but at a small size they are close.
+5. **A small icon with its words on one line is `IconText` (the owner, 2026-12-27),** in a list or a fact. Do not set the gap and the colour by hand.
+6. **A status always has words too (ours).** `info`, `success`, `warning` and `error` have different drawings, but at a small size they are close.
 
 ## On and off
 

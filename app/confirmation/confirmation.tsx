@@ -4,12 +4,12 @@ import { useEffect } from "react";
 import { Alert } from "@kit/alert/alert.tsx";
 import { Button } from "@kit/button/button.tsx";
 import { Card } from "@kit/card/card.tsx";
-import { Icon } from "@kit/icon/icon.tsx";
+import { IconText } from "@kit/icon/icon-text.tsx";
 import { StatusTag } from "@kit/status-tag/status-tag.tsx";
 import { Stack } from "@layout/stack.tsx";
 import { employeeCount, formatDate, pounds } from "@/lib/format.ts";
 import { CoverCard } from "@/patterns/cover-card.tsx";
-import { FactList } from "@/patterns/fact-list.tsx";
+import { FactList } from "@kit/fact-list/fact-list.tsx";
 import { JourneyPage } from "@/patterns/journey-page.tsx";
 import { Paper } from "@/patterns/paper.tsx";
 import { useAtap } from "@/state/provider.tsx";
@@ -76,7 +76,7 @@ export function Confirmation({ title }: { title: string }) {
           subtitle={reference}
           blocks={[
             { id: "business", label: "Paid by", value: businessName },
-            { id: "status", label: "Status", value: <span className="confirmation-paid"><Icon name="success" size="small" />First payment received</span> },
+            { id: "status", label: "Status", value: <IconText icon="success" status="success" strong>First payment received</IconText> },
           ]}
           groups={[payment]}
           total={amountPaid}
@@ -102,7 +102,7 @@ export function Confirmation({ title }: { title: string }) {
         <Card as="section" compact title="Your policy" headingLevel={2} className="confirmation-half">
           <PolicyTimeline
             moments={[
-              { id: "covered", title: `Starts on ${startsOn}`, detail: `You are covered for ${employeeCount(employees)}.`, now: true },
+              { id: "covered", title: `Starts on ${startsOn}`, detail: `Policy for a business with ${employeeCount(employees)}.`, now: true },
               { id: "payments", title: "Every month", detail: `${receipt.paymentsLeft.toLocaleString("en-GB")} more payments of ${price}.` },
               { id: "end", title: `Ends on ${formatDate(purchase.endsOn)}`, detail: "The last day of your cover." },
             ]}

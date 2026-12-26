@@ -50,9 +50,8 @@ test("a disabled one does not react", () => {
 });
 
 test("what people press is as high as a medium control in every size", () => {
-  const css = read("selectable-tag.css");
-  assert.equal(css.match(/min-height: var\(--size-control-medium\)/g)?.length, 1);
-  assert.doesNotMatch(css.slice(css.indexOf('[data-size="small"]'), css.indexOf("/* It is there")), /min-height/);
+  assert.match(read("../shared/tag-shape.css").split(".tag-target")[1] ?? "", /min-height: var\(--size-control-medium\)/);
+  assert.doesNotMatch(read("selectable-tag.css"), /min-height/);
 });
 
 test("the CSS only uses tokens that exist, and no raw colours or sizes", () => {

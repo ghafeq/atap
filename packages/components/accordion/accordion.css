@@ -53,20 +53,13 @@
 
 .accordion-title {
   position: relative;
-  box-sizing: border-box;
   display: flex;
   align-items: flex-start;
   gap: var(--space-gap-small);
   width: 100%;
   min-height: var(--size-control-medium);
-  margin: 0;
   padding: var(--accordion-high) var(--accordion-side);
-  border: 0;
   outline: 0;
-  background: transparent;
-  color: inherit;
-  text-align: start;
-  cursor: pointer;
   transition: background-color var(--motion-duration-feedback) var(--motion-ease-enter);
 }
 

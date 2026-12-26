@@ -80,7 +80,7 @@ export function Drawer({
 
   if (!present) return null;
   return (
-    <div {...layer} className="drawer-layer" data-side={side} data-size={size} data-open={open || undefined}>
+    <div {...layer} className="overlay-layer drawer-layer" data-side={side} data-size={size} data-open={open || undefined}>
       <div ref={backdrop} className="drawer-backdrop" />
       <div
         ref={panel}

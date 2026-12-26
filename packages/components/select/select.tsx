@@ -7,6 +7,7 @@ import type { FieldBase, FieldStates } from "../text-input/text-input.types.ts";
 import { flatten } from "./options.ts";
 import { Picker } from "./picker.tsx";
 import type { Choosing, SearchWords } from "./select.types.ts";
+import "../shared/bare.css";
 
 export type { SelectGroup, SelectOption, SelectOptions } from "./select.types.ts";
 
@@ -40,7 +41,7 @@ export function Select<V extends string>({
           <input
             {...{ id, disabled, placeholder }}
             readOnly
-            className="font-body"
+            className="bare font-body"
             role="combobox"
             aria-expanded={false}
             aria-haspopup="listbox"

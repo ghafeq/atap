@@ -5,7 +5,7 @@ import { coverLabels } from "@/data/labels.ts";
 import { coverFacts, policy } from "@/data/policy.ts";
 import { formatDate, pounds } from "@/lib/format.ts";
 import type { RatedAnswers } from "@/state/types.ts";
-import { type Fact, FactList } from "./fact-list.tsx";
+import { type Fact, FactList } from "@kit/fact-list/fact-list.tsx";
 
 /** The facts of the cover, for the card and for QuotePaper, so they never differ. */
 export function coverDetails({ covers, equipmentCover }: RatedAnswers): readonly Fact[] {

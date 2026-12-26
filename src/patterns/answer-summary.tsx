@@ -2,13 +2,13 @@
 
 import { Button } from "@kit/button/button.tsx";
 import { Card } from "@kit/card/card.tsx";
-import { Icon } from "@kit/icon/icon.tsx";
+import { IconText } from "@kit/icon/icon-text.tsx";
 import { Stack } from "@layout/stack.tsx";
 import { claimsLabels, coverLabels } from "@/data/labels.ts";
 import { country } from "@/data/policy.ts";
 import { formatDate, pounds } from "@/lib/format.ts";
 import type { PageId, SavedAnswers } from "@/state/types.ts";
-import { type Fact, FactList } from "./fact-list.tsx";
+import { type Fact, FactList } from "@kit/fact-list/fact-list.tsx";
 import "./answer-summary.css";
 
 interface Group {
@@ -64,7 +64,7 @@ function groupsOf({ activity, details, business, cover }: SavedAnswers): readonl
           label: "Types of cover",
           value: (
             <ul className="answer-list" role="list">
-              {cover.covers.map((id) => <li key={id}><Icon name="check" size="small" />{coverLabels[id]}</li>)}
+              {cover.covers.map((id) => <li key={id}><IconText icon="check" status="success">{coverLabels[id]}</IconText></li>)}
             </ul>
           ),
         },

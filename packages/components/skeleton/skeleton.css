@@ -1,7 +1,7 @@
 /*
  * SkeletonBox, SkeletonText, SkeletonAvatar and SkeletonGroup.
  * Guide: skeleton.md
- * Needs the tokens of color, typography, shape, border and motion on the page.
+ * Needs the tokens of color, typography, shape, border, elevation and motion on the page.
  * A placeholder never moves by itself. Its group may, as one: see `data-type`.
  */
 .skeleton {
@@ -122,7 +122,7 @@
 
 @keyframes skeleton-breathe {
   50% {
-    opacity: 0.5;
+    opacity: var(--opacity-pulse);
   }
 }
 

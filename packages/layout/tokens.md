@@ -10,6 +10,10 @@ Written by `build.mjs` from [tokens.json](tokens.json). Do not edit.
 | `layout-card-min` | Narrowest a card gets in a row of cards. 280px at the normal text size. | 17.5rem | 17.5rem | 17.5rem |  |
 | `layout-field-min` | Narrowest a short field gets next to another one. 144px at the normal text size. | 9rem | 9rem | 9rem |  |
 | `layout-side` | The column of steps beside the container of a journey, on large screens. 256px at the normal text size. | 16rem | 16rem | 16rem |  |
+| `layout-edge-top` | The page margin, and past the notch or the corners of a phone, on the top side of the screen | calc(var(--space-page-margin) + env(safe-area-inset-top, 0px)) | calc(var(--space-page-margin) + env(safe-area-inset-top, 0px)) | calc(var(--space-page-margin) + env(safe-area-inset-top, 0px)) |  |
+| `layout-edge-right` | The page margin, and past the notch or the corners of a phone, on the right side of the screen | calc(var(--space-page-margin) + env(safe-area-inset-right, 0px)) | calc(var(--space-page-margin) + env(safe-area-inset-right, 0px)) | calc(var(--space-page-margin) + env(safe-area-inset-right, 0px)) |  |
+| `layout-edge-bottom` | The page margin, and past the home bar of a phone, on the bottom side of the screen | calc(var(--space-page-margin) + env(safe-area-inset-bottom, 0px)) | calc(var(--space-page-margin) + env(safe-area-inset-bottom, 0px)) | calc(var(--space-page-margin) + env(safe-area-inset-bottom, 0px)) |  |
+| `layout-edge-left` | The page margin, and past the notch or the corners of a phone, on the left side of the screen | calc(var(--space-page-margin) + env(safe-area-inset-left, 0px)) | calc(var(--space-page-margin) + env(safe-area-inset-left, 0px)) | calc(var(--space-page-margin) + env(safe-area-inset-left, 0px)) |  |
 
 Medium starts at 48rem and large at 64rem.
 

@@ -1,7 +1,7 @@
 import { payments } from "@/data/policy.ts";
 import { pounds } from "@/lib/format.ts";
 import type { Quote } from "@/state/types.ts";
-import type { Fact } from "./fact-list.tsx";
+import type { Fact } from "@kit/fact-list/fact-list.tsx";
 
 /** What Alex pays, and when, for QuotePaper. */
 export function paymentDetails({ monthlyPrice, ratedAnswers }: Quote, total: number): readonly Fact[] {

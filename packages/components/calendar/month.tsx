@@ -3,6 +3,7 @@ import { Tooltip } from "../tooltip/tooltip.tsx";
 import type { CalendarWords, DateRange, DateValue, DayKind, DayMark, FreeDays } from "./calendar.types.ts";
 import { addDays, asDate, daysBetween, firstOfMonth, weekday } from "./dates.ts";
 import { type Pace, Region, type Span } from "./region.ts";
+import "../shared/bare.css";
 
 /* One month: its days, and the shapes under and over them. Not for use outside this folder. */
 
@@ -124,7 +125,7 @@ export function Month(props: MonthProps) {
     const button = (
       <button
         type="button"
-        className="calendar-day press"
+        className="bare calendar-day press"
         data-date={date}
         data-in={isIn(date) || undefined}
         tabIndex={date === stop ? 0 : -1}
@@ -158,7 +159,7 @@ export function Month(props: MonthProps) {
         {ends.map((end, index) => (
           <Layer key={index} className="calendar-chosen" span={spanOf(end ? { from: end, to: end } : null)} pace={pace}>
             <div className="calendar-weeks">{weeks.map((week) => (
-            <div key={week[0]} className="calendar-week">{week.map((date) => <span key={date} className="calendar-day press" data-copy={date}>{number(date)}</span>)}</div>
+            <div key={week[0]} className="calendar-week">{week.map((date) => <span key={date} className="bare calendar-day press" data-copy={date}>{number(date)}</span>)}</div>
             ))}</div>
           </Layer>
         ))}

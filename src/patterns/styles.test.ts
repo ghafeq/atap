@@ -28,6 +28,9 @@ test("no raw colours, sizes, times or layers in the styles of Atap", () => {
     assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|oklch\(/i, `${file}: a raw colour`);
     assert.doesNotMatch(css, /[\s(:-]\d*\.?\d+(px|rem|em|ms|s)\b/, `${file}: a raw size or time`);
     assert.doesNotMatch(css, /z-index: [1-9]/, `${file}: use a layer token`);
+    assert.doesNotMatch(css, /opacity: 0?\.\d/, `${file}: use an opacity token`);
+    assert.doesNotMatch(css, /space-page-margin\) \+ env\(/, `${file}: use the layout-edge tokens`);
+    assert.doesNotMatch(css, /@keyframes [a-z-]+ \{\s*(from|to) \{\s*opacity: 0;\s*\}\s*\}/, `${file}: use shared/fade.css`);
   }
 });
 
@@ -37,7 +40,7 @@ test("no page builds again what is shared", () => {
     assert.doesNotMatch(code, /<(button|input|select|textarea)[\s>]/, `${file}: use the component of the kit`);
     // The skip link has a place and a look of its own.
     if (!file.endsWith("journey-shell.tsx")) assert.doesNotMatch(code, /<a[\s>]/, `${file}: use Link`);
-    if (!file.endsWith("fact-list.tsx")) assert.doesNotMatch(code, /<dl[\s>]/, `${file}: use FactList`);
+    assert.doesNotMatch(code, /<dl[\s>]/, `${file}: use FactList`);
   }
   for (const file of filesOf(".css")) assert.doesNotMatch(read(file), /width: 1px;/, `${file}: use shared/visually-hidden.css`);
 });
