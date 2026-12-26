@@ -1,0 +1,16 @@
+/* The printed copy. The colours come from `useLightPrint`. */
+@media print {
+  .confirmation .confirmation-print {
+    display: none;
+  }
+
+  /* The gap of the Stack. */
+  .confirmation {
+    --space-section: var(--space-gap-large);
+  }
+
+  .confirmation > *,
+  .confirmation tr {
+    break-inside: avoid;
+  }
+}

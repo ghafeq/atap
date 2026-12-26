@@ -31,3 +31,10 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* On paper there is nothing to skip. */
+@media print {
+  .skip-link {
+    display: none;
+  }
+}

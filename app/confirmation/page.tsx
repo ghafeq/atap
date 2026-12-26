@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "../placeholder-page.tsx";
+import { Confirmation } from "./confirmation.tsx";
 
-const title = "Your policy";
+const title = "Your demo policy is active";
 
 export const metadata: Metadata = { title };
 
 export default function Page() {
-  return <PlaceholderPage title={title} />;
+  return <Confirmation title={title} />;
 }
