@@ -4,14 +4,15 @@ import { RadioGroup } from "@kit/choice/radio-group.tsx";
 import { DatePicker } from "@kit/date-picker/date-picker.tsx";
 import { NumberInput } from "@kit/text-input/number-input.tsx";
 import { TextInput } from "@kit/text-input/text-input.tsx";
+import { claimsLabels } from "@/data/labels.ts";
 import { today } from "@/data/policy.ts";
 import { QuestionPage } from "@/patterns/question-page.tsx";
 import type { PreviousClaims } from "@/state/types.ts";
 import { useQuestion } from "../use-question.ts";
 
 const claimsOptions: { value: PreviousClaims; label: string }[] = [
-  { value: "none", label: "No" },
-  { value: "some", label: "Yes" },
+  { value: "none", label: claimsLabels.none },
+  { value: "some", label: claimsLabels.some },
 ];
 
 export function DetailsForm({ title }: { title: string }) {

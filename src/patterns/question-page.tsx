@@ -2,19 +2,10 @@
 
 import type { ReactNode } from "react";
 import { Button } from "@kit/button/button.tsx";
-import { ProgressSteps } from "@kit/progress-steps/progress-steps.tsx";
-import { Container } from "@layout/container.tsx";
 import { Stack } from "@layout/stack.tsx";
 import type { PageId } from "@/state/types.ts";
 import { ErrorSummary, type SummaryError } from "./error-summary.tsx";
-import "./question-page.css";
-
-const steps: readonly { page: PageId; name: string }[] = [
-  { page: "activity", name: "Activity" },
-  { page: "business", name: "Business" },
-  { page: "cover", name: "Cover" },
-  { page: "details", name: "Details" },
-];
+import { QuestionFrame } from "./question-frame.tsx";
 
 export interface QuestionPageProps {
   page: PageId;
@@ -34,43 +25,23 @@ export interface QuestionPageProps {
 }
 
 /** One question, or one small group of questions. Guide: docs/design-language/layout/page-layouts.md#question */
-export function QuestionPage({
-  page, title, description, errors, onBack, onSelectStep, onContinue, notice, children,
-}: QuestionPageProps) {
+export function QuestionPage({ page, errors, onContinue, notice, children, ...frame }: QuestionPageProps) {
   return (
-    <Container width="reading" align="center" className="question-page">
-      <Stack gap="xlarge">
-        <ProgressSteps
-          aria-label="Get a quote"
-          steps={steps}
-          current={steps.findIndex((step) => step.page === page)}
-          onSelect={(index) => {
-            const step = steps[index];
-            if (step) onSelectStep(step.page);
-          }}
-        />
-        <Stack as="main" id="content" tabIndex={-1} gap="large">
-          {onBack && <Button className="question-page-back" variant="ghost" leadingIcon="back" onClick={onBack}>Back</Button>}
-          <Stack gap="small">
-            <h1 className="font-heading-large" tabIndex={-1}>{title}</h1>
-            <p>{description}</p>
-          </Stack>
-          <ErrorSummary errors={errors} />
-          {notice}
-          <form
-            noValidate
-            onSubmit={(event) => {
-              event.preventDefault();
-              onContinue();
-            }}
-          >
-            <Stack gap="large">
-              {children}
-              <Button type="submit" variant="primary" size="large" fullWidthOnPhone>Continue</Button>
-            </Stack>
-          </form>
+    <QuestionFrame {...frame} step={page}>
+      <ErrorSummary errors={errors} />
+      {notice}
+      <form
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          onContinue();
+        }}
+      >
+        <Stack gap="large">
+          {children}
+          <Button type="submit" variant="primary" size="large" fullWidthOnPhone>Continue</Button>
         </Stack>
-      </Stack>
-    </Container>
+      </form>
+    </QuestionFrame>
   );
 }

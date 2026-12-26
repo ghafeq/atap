@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "../placeholder-page.tsx";
+import { CheckAnswers } from "./check-answers.tsx";
 
 const title = "Check your answers";
 
 export const metadata: Metadata = { title };
 
 export default function Page() {
-  return <PlaceholderPage title={title} />;
+  return <CheckAnswers title={title} />;
 }

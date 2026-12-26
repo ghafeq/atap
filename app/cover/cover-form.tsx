@@ -2,6 +2,7 @@
 
 import { CheckboxGroup } from "@kit/choice/checkbox-group.tsx";
 import { TextInput } from "@kit/text-input/text-input.tsx";
+import { coverLabels } from "@/data/labels.ts";
 import { coverFacts } from "@/data/policy.ts";
 import { pounds } from "@/lib/format.ts";
 import { QuestionPage } from "@/patterns/question-page.tsx";
@@ -11,12 +12,12 @@ import { useQuestion } from "../use-question.ts";
 const coverOptions: { value: CoverId; label: string; hint: string }[] = [
   {
     value: "public-liability",
-    label: "Public liability",
+    label: coverLabels["public-liability"],
     hint: `Pays if a customer or a member of the public is hurt, or their property is damaged, because of your business. Up to ${pounds(coverFacts.publicLiabilityLimit)}.`,
   },
   {
     value: "business-equipment",
-    label: "Business equipment",
+    label: coverLabels["business-equipment"],
     hint: `Pays to repair or replace the equipment you use for work. You pay the first ${pounds(coverFacts.equipmentExcess)} of each claim.`,
   },
 ];

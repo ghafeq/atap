@@ -1,8 +1,8 @@
-.question-page {
+.question-frame {
   padding-block-end: var(--space-section);
 }
 
 /* As wide as its words, not as wide as the column. */
-.question-page-back {
+.question-frame-back {
   justify-self: start;
 }

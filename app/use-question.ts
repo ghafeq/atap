@@ -6,8 +6,9 @@ import { flushSync } from "react-dom";
 import { focusField } from "@/patterns/focus-field.ts";
 import type { QuestionPageProps } from "@/patterns/question-page.tsx";
 import { useAtap } from "@/state/provider.tsx";
-import { pageAfter, pageBefore, questionPages } from "@/state/rules.ts";
+import { pageAfter, pageBefore } from "@/state/rules.ts";
 import type { FieldError, PageDrafts, PageId } from "@/state/types.ts";
+import { useOpenQuestion } from "./use-open-question.ts";
 
 type FieldResult =
   | { status: "danger"; statusLabel: string }
@@ -27,6 +28,7 @@ interface Question<P extends PageId> {
 export function useQuestion<P extends PageId>(page: P): Question<P> {
   const { state, draftOf, actions } = useAtap();
   const router = useRouter();
+  const openQuestion = useOpenQuestion();
   const [errors, setErrors] = useState<readonly FieldError<P>[]>([]);
   const draft = draftOf(page);
   const before = pageBefore(page);
@@ -49,10 +51,7 @@ export function useQuestion<P extends PageId>(page: P): Question<P> {
       page,
       errors: errors.map(({ field, message }) => ({ field: String(field), message })),
       onBack: before ? () => router.push(before) : undefined,
-      onSelectStep(step) {
-        const target = questionPages.find((question) => question.page === step);
-        if (target) router.push(target.path);
-      },
+      onSelectStep: openQuestion,
       onContinue() {
         const result = actions.savePage(page);
         if (result === "blocked") return;
