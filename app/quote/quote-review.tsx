@@ -68,7 +68,6 @@ export function QuoteReview({ title }: { title: string }) {
         action={isPriceCurrent ? {
           label: `Accept ${pounds(quote.monthlyPrice)} a month`,
           trailingIcon: "next",
-          //note: "You pay on the next page.",
           onPress: () => {
             actions.accept();
             router.push("/payment");

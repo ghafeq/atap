@@ -83,7 +83,7 @@ The owner chose this layout on 2026-12-26. It has three layers. Only the panel a
 - **Nothing on the paper can be pressed.**
 - **3D pictures are only for a few answers that decide a lot,** the types of premises and of cover. They all come from `art/render.py`, so they stay one family. They are not icons: see [Iconography](../iconography/rules.md).
 - **Saved answers are a summary, not tables:** `AnswerSummary`. Every group is a `compact` [Card](../../../packages/components/card/card.md) with its Edit button at the top. One answer on each line: the names stand in one column and the answers in the next, in every card, so people read straight down (the owner, 2026-12-26). On a phone the name stands above its answer. The names are quiet, the answers are not.
-- **On Your quote, the price is the only loud part (2026-12-26).** Coloured boxes are only for what needs an action, such as a price that failed. The reason for a new price is plain text under the price, and the note about staff is grey. Under it stand three numbers with their names: Employees, Due when you buy and Total for the year (the owner, 2026-12-26).
+- **On Your quote, the price is the only loud part (2026-12-26).** Coloured boxes are only for what needs an action, such as a price that failed. The reason for a new price is one short, small, grey line under the price, never in a popover, and the note about staff is grey. Under it stand three numbers with their names: Employees, Due when you buy and Total for the year (the owner, 2026-12-26). "12 monthly payments. No extra fees." stands there only on smaller screens, because the document says it on a large one.
 - **Our offer has a colour, the answers do not (the owner, 2026-12-26).** The price card is a `brand` Card, and the answers are white cards. When the price failed, the card is white too, because the offer no longer counts.
 - **Payment shows the brand of the card while people type (the owner, 2026-12-26).** Tabs choose between Card, PayPal and Apple Pay. The logo of the brand stands in the number field. There is no picture of the card: it only repeats the fields.
 - **The price card has moving colour washes and rolling numbers (the owner, 2026-12-26).** See [Price card](../motion/rules.md#price-card).
@@ -123,7 +123,7 @@ The owner chose this layout on 2026-12-26. It has three layers. Only the panel a
 
 - It is a bar of [glass](../elevation/rules.md#glass) at the bottom of the panel. Its buttons line up with the fields.
 - On a phone, the main button takes the room beside Back.
-- It holds only these two buttons, and one short note about the main one, such as "You pay on the next page." On a phone the note stands above the buttons. An error or a notice stands in the page, and scrolls into view.
+- It holds only these two buttons. An error or a notice stands in the page, and scrolls into view.
 - On a low screen, under 30rem, it does not stick. It then stands at the end of the panel.
 - It leaves room with `scroll-padding`, so it never covers the focus.
 - It is not printed.

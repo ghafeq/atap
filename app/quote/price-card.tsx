@@ -20,7 +20,7 @@ import "./price-card.css";
 
 /** Demo prices differ only by the number of employees, so that is always the reason. */
 function changeSentence({ amount, direction, employeesBefore, employeesNow }: PriceChange): string {
-  return `Your price went ${direction} by ${pounds(amount)} a month because you have ${employeeCount(employeesNow)}, not ${employeesBefore.toLocaleString("en-GB")}. Your cover is the same.`;
+  return `${pounds(amount)} ${direction === "up" ? "more" : "less"} than before, for ${employeeCount(employeesNow)} instead of ${employeesBefore.toLocaleString("en-GB")}. Same cover.`;
 }
 
 export interface PriceCardProps {
@@ -34,7 +34,7 @@ export interface PriceCardProps {
 /** The price of the quote, and whether it still belongs to the answers. */
 export function PriceCard({ ref, onEditEmployees, onTryAgain }: PriceCardProps) {
   const { state, isPriceCurrent, totalPrice, priceChange } = useAtap();
-  const { answers, quote, previousQuote, request } = state;
+  const { answers, quote, request } = state;
   // Only a price that arrives while people look at this page moves. After a reload, everything stands still.
   const [seen, setSeen] = useState<{ quote: Quote | null; from: Quote | null }>({ quote, from: null });
   if (quote?.id !== seen.quote?.id) setSeen({ quote, from: seen.quote });
@@ -69,7 +69,7 @@ export function PriceCard({ ref, onEditEmployees, onTryAgain }: PriceCardProps) 
       {(price === "current" || price === "working") && <PriceWash key={price === "current" ? quote.id : "working"} isNew={price === "current" && from !== null} />}
       <Stack gap="medium">
         <Stack gap="xsmall">
-          <Row gap="small" align={change ? "baseline" : "center"}>
+          <Row gap="small" align="center">
             <p>
               {price === "current"
                 ? <span className="font-value-large"><RollingValue key={quote.id} value={quote.monthlyPrice} from={from?.monthlyPrice ?? null} format={pounds} /></span>
@@ -77,12 +77,9 @@ export function PriceCard({ ref, onEditEmployees, onTryAgain }: PriceCardProps) 
               {" "}<span className="text-secondary">a month</span>
             </p>
             {tag}
-            {change && previousQuote && (
-              <p className="text-secondary">Before: <s className="font-numeric font-previous">{pounds(previousQuote.monthlyPrice)}</s></p>
-            )}
           </Row>
           {/* Always on the page, so a screen reader hears the reason when it arrives. It stays, because people need it to decide. */}
-          <Stack role="status">{change && <p>{changeSentence(change)}</p>}</Stack>
+          <Stack role="status">{change && <p className="font-body-small text-secondary">{changeSentence(change)}</p>}</Stack>
           {price !== "current" && (
             <p className="text-secondary">
               {employees === quotedFor
@@ -106,8 +103,9 @@ export function PriceCard({ ref, onEditEmployees, onTryAgain }: PriceCardProps) 
                 </Fact>
               </dl>
             </div>
-            <p className="font-body-small text-secondary">
-              {payments.count} monthly payments, the first when you buy.{payments.extraFees === 0 && " No extra fees."}
+            {/* The document beside the panel says the same, so this line is only there without it. */}
+            <p className="journey-narrow font-body-small text-secondary">
+              {payments.count} monthly payments.{payments.extraFees === 0 && " No extra fees."}
             </p>
           </Stack>
         )}

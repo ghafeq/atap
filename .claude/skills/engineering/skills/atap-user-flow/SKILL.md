@@ -72,7 +72,7 @@ Alex Morgan owns Willow Bakery and buys insurance for the business as a visitor.
 
 ## Copy that must stay exact
 
-- "Your price went up by £17 a month because you have 4 employees, not 2. Your cover is the same."
+- "£17 more than before, for 4 employees instead of 2. Same cover."
 - "No real money is taken. Use only the test card below."
 - "This quote does not cover claims from your staff. That needs employers' liability insurance, which most UK employers must have by law."
 - "Keep your policy reference DEMO-WB-001. You need it to make a claim."
