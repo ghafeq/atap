@@ -197,3 +197,62 @@ Each foundation goes through the same steps: **discuss → approve the rules →
 | 12 | Iconography (**done**) | Must match the text, sizes and line weights around it |
 
 After step 12, run the test in section 4 with two very different brands.
+
+## 7. Foundations and components
+
+Atap uses the system's own teal as its brand colour.
+
+### Foundations
+
+| Foundation | Covers | Rules | Tokens |
+| --- | --- | --- | --- |
+| Accessibility | Contrast, keyboard, focus and touch targets | [Rules](docs/design-language/accessibility/rules.md) | [Tokens](packages/accessibility/tokens.css) |
+| Borders | Thickness, dividers and focus rings | [Rules](docs/design-language/border/rules.md) | [Tokens](packages/border/tokens.md) |
+| Colour | Brand, status, surface, text and border colours | [Rules](docs/design-language/color/rules.md) | [Tokens](packages/color/tokens.md) |
+| Elevation | Shadows, overlays and layers | [Rules](docs/design-language/elevation/rules.md) | [Tokens](packages/elevation/tokens.md) |
+| Iconography | Icon style, size and line weight | [Rules](docs/design-language/iconography/rules.md) | [Tokens](packages/icon/tokens.md) |
+| Interaction | States, focus, errors and loading | [Rules](docs/design-language/interaction/rules.md) | None |
+| Layout | Columns, page width and reading width | [Rules](docs/design-language/layout/rules.md) | [Tokens](packages/layout/tokens.md) |
+| Motion | Duration, easing and transitions | [Rules](docs/design-language/motion/rules.md) | [Tokens](packages/motion/tokens.css) |
+| Responsive | Breakpoints and layout changes | [Rules](docs/design-language/responsive/rules.md) | [Screens](packages/responsive/screens.json) |
+| Shape | Corner radius | [Rules](docs/design-language/shape/rules.md) | [Tokens](packages/shape/tokens.md) |
+| Sizing | Control heights and widths | [Rules](docs/design-language/sizing/rules.md) | [Tokens](packages/sizing/tokens.md) |
+| Spacing | Gaps, padding and margins | [Rules](docs/design-language/spacing/rules.md) | [Tokens](packages/spacing/tokens.md) |
+| Theming | Light, dark and brands | [Rules](docs/design-language/theming/rules.md) | None |
+| Typography | Type scale, weight and line height | [Rules](docs/design-language/typography/rules.md) | [Tokens](packages/typography/tokens.md) |
+
+### Components
+
+The package exports 46 components. Most have a guide beside their code in `packages/components/`.
+
+| Group | Components |
+| --- | --- |
+| Actions | Button, IconButton, LinkButton |
+| Form fields | TextInput, TextArea, NumberInput, MaskedInput, PasswordInput, OtpInput, DateInput, DatePicker, Calendar, Select, MultiSelect, Listbox, FileUpload |
+| Choices | Checkbox, CheckboxGroup, RadioGroup, ToggleSwitch, SelectableTag, TagSelect |
+| Feedback | Alert, AlertSlot, Toast, StatusTag, Loader, ProgressBar, ProgressSteps, SkeletonBox, SkeletonText, SkeletonAvatar, SkeletonGroup |
+| Overlays | Dialog, Drawer, Tooltip |
+| Content | Card, CardGroup, Table, FactList, Link, Accordion, Tabs, Pagination |
+| Icon | Icon, IconText |
+
+Two more packages hold components:
+
+| Package | Components |
+| --- | --- |
+| `packages/layout` | Container, Grid, Stack, Row |
+| `packages/motion` | Pop, Roll, Move, Sequence, Track, Reveal, Loop |
+
+### Components on each page
+
+| Page | Components |
+| --- | --- |
+| Activity | Select, TextInput, NumberInput, RadioGroup |
+| Business | TextInput, Select, RadioGroup |
+| Cover | CheckboxGroup, TextInput, DatePicker |
+| Check answers | Card, FactList, IconText |
+| Quote | Card, FactList, IconText, StatusTag, Link, Drawer |
+| Quote, in the edit drawer | The fields of the page that is edited |
+| Payment | Tabs, Card, FactList, MaskedInput, TextInput, Loader |
+| Confirmation | Card, FactList, IconText, StatusTag |
+
+The table includes components that a page uses through a pattern. Every page also has ProgressSteps, Alert and Button, and **Demo controls**, made with Button, Card, FactList and Drawer. While the saved answers load, pages show SkeletonBox, SkeletonGroup and SkeletonText.
