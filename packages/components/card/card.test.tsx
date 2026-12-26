@@ -44,6 +44,13 @@ test("a section is named by its title, and the level of the title can change", (
   assert.equal(find("section").getAttribute("aria-labelledby"), find("h2").id);
 });
 
+test("a compact card says so to the CSS, and other cards do not", () => {
+  show(<Card compact id="card" title="Travel" />);
+  assert.equal(find("#card").dataset.compact, "true");
+  show(<Card id="card" title="Travel" />);
+  assert.equal(find("#card").dataset.compact, undefined);
+});
+
 test("with href, only the title is the link, and the rest of the props goes there", () => {
   show(<Card href="/travel" target="_blank" className="place" title="Travel" action={<button type="button">More</button>}>Two weeks</Card>);
   const link = find<HTMLAnchorElement>("a");

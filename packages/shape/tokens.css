@@ -21,5 +21,6 @@
   --radius-field: var(--rd-6);
   --radius-container: var(--rd-8);
   --radius-dialog: var(--rd-12);
+  --radius-workspace: var(--rd-24);
   --radius-round: var(--rd-full);
 }

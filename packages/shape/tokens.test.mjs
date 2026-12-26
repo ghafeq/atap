@@ -9,9 +9,9 @@ const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "
 
 test("every step is used, or kept for brands", () => {
   const used = new Set(Object.values(tokens).map((t) => t.value));
-  assert.deepEqual(scale.filter((step) => !used.has(step)), [2, 16, 24]);
+  assert.deepEqual(scale.filter((step) => !used.has(step)), [2, 16]);
   const offered = new Set(Object.values(tokens).flatMap((t) => t.brand ?? []));
-  for (const step of [2, 16, 24]) assert.ok(offered.has(step));
+  for (const step of [2, 16]) assert.ok(offered.has(step));
 });
 
 test("larger parts have larger corners", () => {
@@ -29,6 +29,11 @@ test("a brand can pick our own value, and only steps of the scale", () => {
 test("options fit the corners of the list around them", () => {
   const gap = read("../spacing/tokens.json").tokens["space-inset-xsmall"].base;
   assert.equal(tokens["radius-container"].value - gap, tokens["radius-detail"].value);
+});
+
+test("a panel fits the corners of the container around it", () => {
+  const gap = read("../spacing/tokens.json").tokens["space-inset-medium"].base;
+  assert.equal(tokens["radius-workspace"].value - gap, tokens["radius-dialog"].value);
 });
 
 test("a checkbox never looks like a radio, in any brand", () => {

@@ -15,6 +15,30 @@ export interface CardError {
 
 export const emptyCard: CardDraft = { cardNumber: "", expiry: "", securityCode: "", cardName: "" };
 
+export type CardBrand = "visa" | "mastercard" | "amex";
+
+interface CardForm {
+  /** Null while the first digits do not say it yet. */
+  brand: CardBrand | null;
+  name: string | null;
+  mask: string;
+  codeLength: 3 | 4;
+}
+
+const unknownCard: CardForm = { brand: null, name: null, mask: "0000 0000 0000 0000", codeLength: 3 };
+
+const cardForms: readonly { starts: RegExp; form: CardForm }[] = [
+  { starts: /^4/, form: { ...unknownCard, brand: "visa", name: "Visa" } },
+  // 51 to 55, and 2221 to 2720.
+  { starts: /^(5[1-5]|222[1-9]|22[3-9]|2[3-6]|27[01]|2720)/, form: { ...unknownCard, brand: "mastercard", name: "Mastercard" } },
+  { starts: /^3[47]/, form: { brand: "amex", name: "American Express", mask: "0000 000000 00000", codeLength: 4 } },
+];
+
+/** The first digits of a card number say its brand. The brand says how the number is written and how long the code is. */
+export function cardFormOf(cardNumber: string): CardForm {
+  return cardForms.find(({ starts }) => starts.test(cardNumber))?.form ?? unknownCard;
+}
+
 const digitsOf = (text: string) => text.replace(/\D/g, "");
 
 /** The only card that passes, as if someone typed it. */
@@ -43,8 +67,9 @@ export function validateCard({ cardNumber, expiry, securityCode, cardName }: Car
   }
   const expiryMessage = expiryProblem(expiry);
   if (expiryMessage) errors.push({ field: "expiry", message: expiryMessage });
-  if (!/^\d{3}$/.test(securityCode)) {
-    errors.push({ field: "securityCode", message: "Enter the 3 digits of the security code" });
+  const { codeLength } = cardFormOf(cardNumber);
+  if (!/^\d+$/.test(securityCode) || securityCode.length !== codeLength) {
+    errors.push({ field: "securityCode", message: `Enter the ${codeLength} digits of the security code` });
   }
   if (!cardName.trim()) errors.push({ field: "cardName", message: "Enter the name on the card" });
   return errors;

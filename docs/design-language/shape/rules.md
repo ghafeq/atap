@@ -18,13 +18,13 @@ All values are in `packages/shape/tokens.md`.
 
 1. **Buttons and fields are 6px (source: Primer, Atlassian).**
 2. **Tags are 4px, not pills (source: Atlassian).** Primer uses pills. Ours must not look like a pill button.
-3. **Cards are 8px and dialogs 12px (source: Atlassian).**
-4. **Larger parts have larger corners (ours):** detail, field, container, dialog, in that order. Two may be equal. Buttons are not in this order, because a brand may want pills.
+3. **Cards are 8px and dialogs 12px (source: Atlassian).** The container of a journey is 24px (ours).
+4. **Larger parts have larger corners (ours):** detail, field, container, dialog, workspace, in that order. Two may be equal. Buttons are not in this order, because a brand may want pills.
 5. **The radius is the same in every state, control size and screen (ours).** A corner that changes looks like a different part. Only an object that turns into another, as in Move, changes its corners on the way.
 
 ## Parts inside each other
 
-1. **Inner radius = outer radius minus the space between them (ours).** The two curves then run side by side. An open list has `radius-container` and `space-inset-xsmall`, so its options get `radius-detail`: 8 − 4 = 4.
+1. **Inner radius = outer radius minus the space between them (ours).** The two curves then run side by side. An open list has `radius-container` and `space-inset-xsmall`, so its options get `radius-detail`: 8 − 4 = 4. The container of a journey has `radius-workspace` and `space-inset-medium`, so its panel gets `radius-dialog`: 24 − 12 = 12.
 2. **If the space is as large as the outer radius or larger, the inner part keeps its own token (ours).** A button in a card is an example.
 3. **A picture without space around it is cropped to the corners of its container (ours).** The crop must never cut off a focus ring. Crop the picture, not the whole card.
 
@@ -43,7 +43,7 @@ All values are in `packages/shape/tokens.md`.
 
 ## Brands
 
-1. **A brand can change five tokens (ours).** `packages/shape/tokens.md` lists the steps for each one.
+1. **A brand can change six tokens (ours).** `packages/shape/tokens.md` lists the steps for each one.
 2. **Only buttons and calendar days can be pills (ours).** A pill-shaped Text Area looks broken. The days are always pills: a brand cannot change that.
 3. **The order of rule 4 above also counts for brands (ours).** Sometimes two tokens must change together. A field of 12 also needs a container of 12. The brand build checks this.
 4. **`radius-none` and `radius-round` are locked (ours).**

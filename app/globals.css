@@ -1,6 +1,10 @@
 body {
+  /* A short page still fills the screen: JourneyShell takes the height that is left. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   margin: 0;
-  background: var(--color-surface-page);
+  background: var(--color-surface-shell);
   color: var(--color-text-primary);
 }
 
@@ -10,7 +14,20 @@ body {
   outline-offset: var(--focus-ring-gap);
 }
 
+/* Paragraphs that explain. A value, such as a price, and the words of an Alert keep their own colour. */
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
 /* The h1 only takes the focus so that a screen reader starts there. Nobody can use it. */
 h1:focus {
   outline: none;
+}
+
+/* Browsers break a normal page better over sheets of paper. */
+@media print {
+  body {
+    display: block;
+    min-height: 0;
+  }
 }

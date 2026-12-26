@@ -42,15 +42,17 @@ Pattern: `color-{category}-{role}-{state}`, such as `color-action-primary-hover`
 1. **Never show a state by colour alone (source: Alone).** Add an icon, words or a shape.
 2. **Use text and fill in their pairs (source: Material).** Text on a solid fill uses its `on-` token.
 3. **Text is never see-through (ours).** Its contrast would depend on what is behind it.
-4. **`color-text-tertiary` is for short captions on the page and surfaces 1 and 2 (ours).** It is too weak on hovered rows and on dark surface 3.
+4. **`color-text-tertiary` is for short captions on the page and surfaces 1 and 2 (ours), and for placeholders in fields (the owner, 2026-12-26).** Under the pointer a field is grey, so there the placeholder is `color-text-secondary`. It is too weak on hovered rows and on dark surface 3.
 5. **Leave a gap around the focus ring (ours).** Blue 60 and Teal 60 are equally bright, so a ring that touches a primary button is hard to see. [Borders](../border/rules.md#focus-ring) sets the gap.
 
 ## Surfaces
 
-1. **Go up one level for each nested part (ours):** page, 1, 2, 3. If you need a fourth, make the layout simpler.
+1. **Go up one level for each nested part (ours):** page or shell, 1, 2, 3. `color-surface-shell` is a very light grey, only for the page behind the container of a [Journey](../layout/page-layouts.md#journey). If you need a fourth, make the layout simpler.
 2. **Hover and pressed fills are see-through (ours).** They then show on every level.
 3. **Tooltips are inverse. Toasts are not (ours).** Status icons are too weak on the inverse surface in light mode, so toasts use `color-overlay-surface`.
 4. **Never use `color-shadow` alone (ours).** It is inside `shadow-overlay`. [Elevation](../elevation/rules.md) says which parts have a shadow.
+
+5. **`color-glass-surface` is the only see-through surface (ours).** Use it only with `blur-glass`. [Elevation](../elevation/rules.md#glass) says where, and what may stand on it.
 
 ## Buttons
 
@@ -74,7 +76,7 @@ A loading button keeps its colours. Its spinner uses the text colour.
 | --- | --- |
 | Hover, pressed | The `-hover` and `-active` token of the same part. For rows, `color-surface-hover` and `-active`. |
 | Focus | `color-focus`, or `color-focus-inverse` on an inverse surface |
-| Chosen | `color-selection`, `color-text-selected`, `color-border-selected`. The current page in a Pagination is the exception: a grey edge, because it says where people are, not what they chose. |
+| Chosen | `color-selection`, `color-text-selected`, `color-border-selected`. The current page in a Pagination is an exception: a grey edge, because it says where people are, not what they chose. A chosen option in a list is the other one: `color-surface-3` and a tick. A chosen Choice Card has the same grey, but keeps the edge in `color-border-selected` (the owner, 2026-12-26). |
 | Checked | `color-control-checked` with `color-control-mark` |
 | Off | `color-surface-disabled`, `color-border-disabled`, `color-text-disabled`, `color-control-checked-disabled` |
 | Read-only | No fill, `color-border-subtle`, `color-text-primary`. It must stay easy to read, so it must not look off. |
@@ -124,6 +126,8 @@ Each gradient is a pair: `color-gradient-{brand or ai}-{soft or solid}-start` an
 5. **The component or pattern sets the direction (ours).** The tokens hold colours only.
 6. **Text needs its full contrast at every point (ours).** `npm test` checks 101 points along each gradient. The middle can be weaker than both ends.
 7. **Put no buttons or links on a solid gradient (ours).** The focus ring would be too hard to see there.
+
+8. **`color-wash-1` and `-2` may lie over `brand-soft` (the owner, 2026-12-26).** They are light teal and cyan, close to the gradient. Green and lilac looked like stains. They are the only colours that may mix with a gradient. Only the price card of Atap uses them. `npm test` checks the text on every mix.
 
 ## Themes and brands
 

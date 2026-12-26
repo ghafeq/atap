@@ -108,7 +108,7 @@
 }
 
 .text-input-value > :is(input, textarea)::placeholder {
-  color: var(--color-text-placeholder);
+  color: var(--text-input-hint, var(--color-text-tertiary));
   opacity: 1;
 }
 
@@ -121,6 +121,12 @@
 .text-input-affix {
   flex: none;
   color: var(--color-text-secondary);
+}
+
+.text-input-picture {
+  flex: none;
+  width: auto;
+  height: var(--size-icon-large);
 }
 
 .text-input-icon {
@@ -196,6 +202,8 @@
 @media (hover: hover) {
   .text-input-box:hover:not([data-status="danger"]):has(.text-input-value > :is(input:enabled:read-write, textarea:enabled:read-write, button:enabled)) {
     --text-input-edge: var(--color-border-strong-hover);
+    /* The grey of the hover makes the placeholder too weak. */
+    --text-input-hint: var(--color-text-secondary);
 
     background: var(--color-input-hover);
   }
@@ -302,7 +310,7 @@
   inset-inline: 0;
   align-content: center;
   overflow: clip;
-  color: var(--color-text-placeholder);
+  color: var(--text-input-hint, var(--color-text-tertiary));
   white-space: pre;
   pointer-events: none;
 }

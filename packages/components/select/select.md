@@ -39,6 +39,7 @@ The page needs what [TextInput](../text-input/text-input.md) needs, and `tokens.
 | `placeholder` | "Choose" | Shown while nothing is chosen |
 | `name` | | The name in the form |
 | `disabled` | false, true | |
+| `readOnly` | false, true | Only for a Select alone. Shows the answer with a quiet arrow, and the list does not open. For an answer that is fixed, such as the only country. Say why in the `hint`. |
 
 An option has `value` and `label`, and can have `short`, `hint`, `icon` and `disabled`. **`short` is what the field shows,** such as "USD" for "US dollar".
 
@@ -63,6 +64,7 @@ For more than about ten options.
 3. **A letter on the closed field opens the list and starts the search.**
 4. **The list keeps its width,** and stays above or under its field while people type.
 5. **Not inside a text field.** There, a list is short.
+6. **It is as high as its field:** small, medium or large. The options start on the same line as the words of the field.
 
 ## Inside a text field
 
@@ -116,7 +118,7 @@ These are the values that [Motion](../../../docs/design-language/motion/rules.md
 | --- | --- | --- |
 | Native and custom | Both | One, so that it looks and works the same everywhere |
 | Looks | Ghost, coloured, with a fill | One, because every control needs a strong edge |
-| A chosen option | Grey, and a tick | `color-selection` and `color-text-selected`, and a tick, as in Calendar and Tabs |
+| A chosen option | Grey, and a tick | The same: `color-surface-3`, and a tick |
 | Inside a field | InputGroup, made of loose parts | A prop of the field |
 | In the select | Icons, flags, avatars, coloured dots | Icons, only in the list |
 

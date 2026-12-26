@@ -4,20 +4,21 @@ import { test } from "node:test";
 import { checkElevation } from "./brand.mjs";
 import { output, source } from "./build.mjs";
 
-const { shadows, layers, tokens } = source;
+const { shadows, blurs, layers, tokens } = source;
 const css = output["tokens.css"];
 
 test("every step is used, or kept for brands", () => {
   const all = Object.values(tokens).flatMap((t) => [t.value, ...(t.brand ?? [])]);
-  for (const step of [...Object.keys(shadows).map(Number), ...layers]) assert.ok(all.includes(step), String(step));
+  for (const step of [...Object.keys(shadows).map(Number), ...blurs, ...layers]) assert.ok(all.includes(step), String(step));
 });
 
 test("a higher shadow step is larger in both ways", () => {
   assert.ok(shadows[2].down > shadows[1].down && shadows[2].blur > shadows[1].blur);
 });
 
-test("the skip link lies above sticky bars, and those above a focused part", () => {
+test("the splash screen lies above the skip link, that above sticky bars, and those above a focused part", () => {
   const value = (name) => tokens[name].value;
+  assert.ok(value("layer-splash") > value("layer-skip-link"));
   assert.ok(value("layer-skip-link") > value("layer-sticky"));
   assert.ok(value("layer-sticky") > value("layer-focus"));
 });
@@ -27,11 +28,13 @@ test("a part with its own theme gets the shadow colour of that theme", () => {
   assert.match(checkElevation({ "shadow-overlay": 1 }).css, /\[data-theme="dark"\] \{\n  --shadow-overlay: var\(--sh-1\) var\(--color-shadow\);/);
 });
 
-test("the shadow colour exists in Colour, and no brand can change it", () => {
+test("the colours of the shadow and of glass exist in Colour, and no brand can change them", () => {
   const groups = JSON.parse(readFileSync(new URL("../color/tokens.json", import.meta.url), "utf8"));
-  const colour = Object.assign({}, ...Object.values(groups))["color-shadow"];
-  assert.ok(colour);
-  assert.ok(!colour.brand);
+  const colours = Object.assign({}, ...Object.values(groups));
+  for (const name of ["color-shadow", "color-glass-surface"]) {
+    assert.ok(colours[name], name);
+    assert.ok(!colours[name].brand, name);
+  }
 });
 
 test("every variable that is used also exists", () => {
@@ -53,6 +56,8 @@ test("a brand can pick either shadow, and a brand that changes nothing gives no 
 for (const [changes, words] of [
   [{ "sh-2": "none" }, /locked/],
   [{ "z-100": 5 }, /locked/],
+  [{ "gl-16": 4 }, /locked/],
+  [{ "blur-glass": 0 }, /locked/],
   [{ "layer-sticky": 200 }, /locked/],
   [{ "shadow-button": 1 }, /does not exist/],
   [{ "shadow-overlay": 0 }, /use one of these steps: 1, 2/],

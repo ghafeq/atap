@@ -49,6 +49,7 @@ Everything else that an `input` accepts goes to the `input`, such as `value`, `o
 ## Choosing
 
 1. **Say the format in the hint, not in the placeholder (source: Primer).** A placeholder goes away when people type.
+   - Atap also shows an example in every empty field except amounts and NumberInput, always with "e.g." before it, so nobody takes it for an answer (the owner, 2026-12-26). What people must know stays in the hint.
 2. **Set `autoComplete` where you can (ours).** People then do not type what the browser knows.
 3. **Explain the asterisk once at the top of the form (source: Atlassian):** "Required fields are marked with an asterisk *".
 4. **Read-only is for a value that people may copy. Disabled is for one that does not count now.** Say near it why.
@@ -70,9 +71,11 @@ They take the same props, except where the table says so.
 
 ### MaskedInput
 
+`picture` is the address of a small logo before the text, such as the brand of a card. It is decorative, so also say it in words.
+
 `mask`: `0` is a digit, `A` a letter, `*` either. The rest is put in for people. `value` and `onValueChange` have only what they typed. A form gets the text as shown.
 
-1. **Give a `placeholder` as long as the mask,** such as "DD/MM/YYYY". What is still open stays visible. Never use an example there: it looks like a real value.
+1. **Give a `placeholder` as long as the mask,** such as "DD/MM/YYYY". What is still open stays visible. An example must start with "e.g.", or it looks like a real value. It goes away when people type.
 2. **No fixed letters or digits in the mask.** "+1" belongs in `prefix`.
 3. **Only when every answer has this form (ours).** Phone numbers differ between countries.
 4. **It always reads from left to right.**

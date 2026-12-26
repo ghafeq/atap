@@ -1,6 +1,6 @@
 /*
  * The words around a control: its label, the red star, and its hint. Every field and every choice uses these.
- * Needs the tokens of color and spacing on the page.
+ * Needs the tokens of color, typography and spacing on the page.
  */
 .field-label {
   max-width: 100%;
@@ -19,6 +19,7 @@
   max-width: 100%;
   margin: 0;
   color: var(--color-text-secondary);
+  font: var(--font-body-small);
 }
 
 /* Above or below a whole field, a paragraph. */

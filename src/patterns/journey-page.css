@@ -1,0 +1,93 @@
+.journey-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.journey-panel {
+  /* The panel is already a place of its own, so its parts stand closer. */
+  --space-section: var(--space-gap-xlarge);
+
+  /* Words that only screen readers get are placed inside it. Otherwise they would make the page longer. */
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding-block-start: var(--space-inset-xlarge);
+  border-block-start: var(--border-width-divider) solid var(--color-border-subtle);
+  background: var(--color-surface-2);
+}
+
+.journey-paper {
+  display: none;
+}
+
+@media screen and (min-width: 48rem) {
+  .journey-panel {
+    --space-page-margin: var(--space-inset-xlarge);
+
+    /* It fills the container, so it has the same corners, just inside the edge. */
+    --journey-corner: calc(var(--radius-workspace) - var(--border-width-default));
+
+    border: 0;
+    border-radius: var(--journey-corner);
+  }
+
+  .journey-panel > .navigation-footer {
+    border-end-start-radius: var(--journey-corner);
+    border-end-end-radius: var(--journey-corner);
+  }
+}
+
+/* The document beside the panel. */
+@media screen and (min-width: 64rem) {
+  /* The panel takes all the room that the document leaves. */
+  .journey-page:has(> .journey-paper) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(50%, var(--layout-reading-max)));
+    gap: var(--space-column-gap);
+  }
+
+  .journey-paper {
+    position: sticky;
+    inset-block-start: var(--space-inset-medium);
+    box-sizing: border-box;
+    display: block;
+    align-self: start;
+    min-width: 0;
+    padding: var(--space-inset-xlarge);
+  }
+
+  .journey-page:has(> .journey-paper) .journey-narrow {
+    display: none;
+  }
+}
+
+/* The workspace is as high as the screen, so the panel scrolls. */
+@media screen and (min-width: 64rem) and (min-height: 40rem) {
+  .journey-page {
+    min-height: 0;
+  }
+
+  .journey-page:has(> .journey-paper) {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .journey-panel {
+    min-height: 0;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scroll-padding-block-end: calc(var(--size-control-large) + 2 * var(--space-inset-medium) + var(--space-gap-large));
+  }
+
+  .journey-paper {
+    position: relative;
+    inset-block-start: 0;
+    align-self: safe center;
+    max-height: 100%;
+    overflow: hidden auto;
+  }
+}

@@ -6,7 +6,7 @@ import { test } from "vitest";
 const root = resolve(import.meta.dirname, "..");
 const read = (file: string) => readFileSync(resolve(root, file), "utf8").replace(/\/\*[^]*?\*\//g, "");
 const files = readdirSync(root, { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".css") && !/node_modules|^examples|^shared/.test(file));
-const TOKENS = ["color", "spacing", "sizing", "shape"].map((name) => readFileSync(resolve(root, `../${name}/tokens.css`), "utf8")).join("");
+const TOKENS = ["color", "typography", "spacing", "sizing", "shape"].map((name) => readFileSync(resolve(root, `../${name}/tokens.css`), "utf8")).join("");
 
 test("the shared styles only use tokens that exist", () => {
   for (const file of ["field-words.css", "status.css", "tag-shape.css"]) {

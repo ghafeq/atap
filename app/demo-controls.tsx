@@ -45,7 +45,7 @@ export function DemoControls() {
   return (
     <div className="demo-controls">
       <Button
-        size="small"
+        size="large"
         disabled={state.status === "loading"}
         onClick={() => {
           setPressed(nothingPressed);
@@ -57,18 +57,19 @@ export function DemoControls() {
       <Drawer
         open={open}
         onClose={() => setOpen(false)}
-        size="small"
+        size="medium"
         title="Demo controls"
         description="For reviewers. A real product does not have this."
       >
         <Stack gap="large">
           {!state.quote && (
             <Section title="Sample answers">
-              <p>
+              <p className="text-secondary">
                 Fills the four question pages with the answers of {businessName}, with {employeeCount(employees)}. You still press Continue on each page.
               </p>
               <div>
                 <Button
+                  size="large"
                   onClick={() => {
                     actions.fillSample();
                     setOpen(false);
@@ -83,15 +84,15 @@ export function DemoControls() {
           {!state.purchase && (
             <>
               <Section title="Failures">
-                <p>Each one works once. After that, "Try again" works.</p>
+                <p className="text-secondary">Each one works once. After that, "Try again" works.</p>
                 {/* `loading={false}` puts the place for the announcement on the page before the press. */}
                 <div>
-                  <Button loading={false} {...resultOf("quote")} onClick={() => failNext("quote")}>
+                  <Button size="large" loading={false} {...resultOf("quote")} onClick={() => failNext("quote")}>
                     Fail the next quote
                   </Button>
                 </div>
                 <div>
-                  <Button loading={false} {...resultOf("payment")} onClick={() => failNext("payment")}>
+                  <Button size="large" loading={false} {...resultOf("payment")} onClick={() => failNext("payment")}>
                     Fail the next payment
                   </Button>
                 </div>
@@ -110,9 +111,10 @@ export function DemoControls() {
           )}
 
           <Section title="Start again">
-            <p>Deletes the answers, the quote and the policy in this browser.</p>
+            <p className="text-secondary">Deletes the answers, the quote and the policy in this browser.</p>
             <div>
               <Button
+                size="large"
                 variant="danger"
                 onClick={() => {
                   actions.startAgain();

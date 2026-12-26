@@ -1,10 +1,10 @@
 # Colour palette
 
-The IBM Carbon colours from the Gōshi Figma file, plus our see-through Alpha colours: 252 colours. Written by `build.mjs` from [palette.json](palette.json). Do not edit.
+The IBM Carbon colours from the Gōshi Figma file, plus our see-through Alpha colours and Gray 5: 255 colours. Written by `build.mjs` from [palette.json](palette.json). Do not edit.
 
 These are raw colours. Components do not use them directly. They use [the semantic tokens](tokens.md).
 
-In `Default` and `Hover`, the last part of the name is the shade. In `Alpha`, it is the opacity. `Gray/Alpha` is always `Gray/Default/50`, made see-through.
+In `Default` and `Hover`, the last part of the name is the shade. In `Alpha`, it is the opacity. `Gray/Alpha` is always `Gray/Default/50`, made see-through, and `Gray 100/Alpha` is `Gray/Default/100`.
 
 ## Base
 
@@ -20,6 +20,7 @@ In `Default` and `Hover`, the last part of the name is the shade. In `Alpha`, it
 | Opacity | Hex | OKLCH | RGB | HSL |
 | --- | --- | --- | --- | --- |
 | 50 | `#ffffff80` | `oklch(100% 0 0 / 50%)` | `rgb(255 255 255 / 50%)` | `hsl(0 0% 100% / 50%)` |
+| 80 | `#ffffffcc` | `oklch(100% 0 0 / 80%)` | `rgb(255 255 255 / 80%)` | `hsl(0 0% 100% / 80%)` |
 
 ## Black
 
@@ -37,6 +38,7 @@ In `Default` and `Hover`, the last part of the name is the shade. In `Alpha`, it
 
 | Step | Hex | OKLCH | RGB | HSL |
 | --- | --- | --- | --- | --- |
+| 5 | `#fafafa` | `oklch(98.51% 0 0)` | `rgb(250 250 250)` | `hsl(0 0% 98%)` |
 | 10 | `#f4f4f4` | `oklch(96.72% 0 0)` | `rgb(244 244 244)` | `hsl(0 0% 95.7%)` |
 | 20 | `#e0e0e0` | `oklch(90.67% 0 0)` | `rgb(224 224 224)` | `hsl(0 0% 87.8%)` |
 | 30 | `#c6c6c6` | `oklch(82.66% 0 0)` | `rgb(198 198 198)` | `hsl(0 0% 77.6%)` |
@@ -73,6 +75,14 @@ In `Default` and `Hover`, the last part of the name is the shade. In `Alpha`, it
 | 20 | `#8d8d8d33` | `oklch(64.34% 0 0 / 20%)` | `rgb(141 141 141 / 20%)` | `hsl(0 0% 55.3% / 20%)` |
 | 28 | `#8d8d8d47` | `oklch(64.34% 0 0 / 28%)` | `rgb(141 141 141 / 28%)` | `hsl(0 0% 55.3% / 28%)` |
 | 40 | `#8d8d8d66` | `oklch(64.34% 0 0 / 40%)` | `rgb(141 141 141 / 40%)` | `hsl(0 0% 55.3% / 40%)` |
+
+## Gray 100
+
+### Gray 100: Alpha
+
+| Opacity | Hex | OKLCH | RGB | HSL |
+| --- | --- | --- | --- | --- |
+| 80 | `#161616cc` | `oklch(20.02% 0 0 / 80%)` | `rgb(22 22 22 / 80%)` | `hsl(0 0% 8.6% / 80%)` |
 
 ## Cool Gray
 

@@ -2,7 +2,7 @@
   padding-block-end: var(--space-section);
 }
 
-/* As wide as its words, not as wide as the column. */
-.page-main-back {
-  justify-self: start;
+/* The line height of the title is space enough. */
+.page-main-title > * {
+  margin-block: 0;
 }

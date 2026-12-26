@@ -1,0 +1,140 @@
+/*
+ * Choice Card: one answer in a card, for a CheckboxGroup and a RadioGroup.
+ * Guide: radio.md#choice-card
+ * Needs choice.css, and the same tokens.
+ *
+ * Every card has the same parts in the same places: picture, mark, label, hint, detail.
+ */
+
+.choice-group:has(> [data-variant="card"]) {
+  container: choice / inline-size;
+}
+
+.choice-options[data-variant="card"] {
+  display: grid;
+  /* All cards are as high as the highest one. */
+  grid-auto-rows: 1fr;
+  gap: var(--space-gap-small);
+}
+
+/* Cards have an edge, so the words above them need more room than above plain options. */
+.choice-group > .field-hint:has(+ [data-variant="card"]) {
+  margin-block-end: var(--space-gap-small);
+}
+
+/* In one column: the picture, the words and the mark next to each other. */
+.choice-option.choice-card {
+  --choice-card-edge: var(--color-border-strong);
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "picture words mark";
+  align-items: center;
+  padding: var(--space-inset-medium);
+  border: var(--border-width-default) solid var(--choice-card-edge);
+  border-radius: var(--radius-container);
+  background: var(--color-input);
+  transition:
+    background-color var(--motion-duration-feedback) var(--motion-ease-enter),
+    border-color var(--motion-duration-feedback) var(--motion-ease-enter),
+    box-shadow var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.choice-card > .choice-mark {
+  grid-area: mark;
+}
+
+.choice-card-picture {
+  grid-area: picture;
+  display: block;
+  width: calc(var(--size-control-large) * 1.5);
+  height: auto;
+  margin-inline-end: var(--space-gap-xsmall);
+}
+
+.choice-card-words {
+  grid-area: words;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  justify-content: center;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.choice-card-detail {
+  padding-block-start: var(--space-gap-small);
+}
+
+/* In two columns: the picture and the mark at the top, and the words below. The labels of a row line up, and so do the details. */
+@container choice (min-width: 26rem) {
+  .choice-options[data-variant="card"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .choice-option.choice-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "picture mark"
+      "words words";
+    align-items: start;
+  }
+
+  .choice-option.choice-card:not(:has(> .choice-card-picture)) {
+    grid-template-rows: none;
+    grid-template-areas: "words mark";
+  }
+
+  .choice-card-picture {
+    width: calc(var(--size-control-large) * 2);
+  }
+
+  .choice-card-words {
+    justify-content: flex-start;
+  }
+
+  .choice-card-detail {
+    margin-block-start: auto;
+  }
+}
+
+/* States */
+
+.choice[data-status="danger"] .choice-card {
+  --choice-card-edge: var(--color-border-danger);
+}
+
+/* 2px, and nothing moves: the second pixel lies inside. */
+.choice-options > .choice-card:has(input:checked) {
+  --choice-card-edge: var(--color-border-selected);
+
+  background: var(--color-surface-3);
+  box-shadow: inset 0 0 0 calc(var(--border-width-emphasis) - var(--border-width-default)) var(--choice-card-edge);
+}
+
+.choice-options > .choice-card:has(input:disabled) {
+  --choice-card-edge: var(--color-border-disabled);
+
+  background: var(--color-surface-disabled);
+}
+
+/* The ring goes around the card, not around its mark. */
+.choice-card:has(input:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+.choice-card > .choice-mark > input:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) {
+  .choice-options > .choice-card:hover:has(input:enabled:not(:checked)) {
+    background: var(--color-input-hover);
+  }
+
+  .choice-options > .choice-card:hover:has(input:enabled:checked) {
+    background: var(--color-surface-hover);
+  }
+}

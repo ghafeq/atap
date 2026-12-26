@@ -13,7 +13,7 @@ interface Inside {
 }
 
 /** The part that MaskedInput and DateInput share. */
-export function MaskedField({ mask, value, defaultValue, onValueChange, onChange, placeholder, ...rest }: MaskedInputProps & Inside) {
+export function MaskedField({ mask, value, defaultValue, onValueChange, onChange, placeholder, picture, ...rest }: MaskedInputProps & Inside) {
   const [own, setOwn] = useState(defaultValue ?? "");
   const text = applyMask(unmask(value ?? own, mask), mask);
   const change = (event: ChangeEvent<HTMLInputElement>) => {
@@ -35,10 +35,12 @@ export function MaskedField({ mask, value, defaultValue, onValueChange, onChange
       {...rest}
       type="text"
       look="mask"
+      start={picture && <img className="text-input-picture" src={picture} alt="" />}
       value={text}
       onChange={change}
       placeholder={placeholder}
-      ghost={placeholder && text && <><span className="text-input-typed">{text}</span>{placeholder.slice(text.length)}</>}
+      // Only a pattern as long as the mask can stay behind the text. An example goes away.
+      ghost={placeholder?.length === mask.length && text && <><span className="text-input-typed">{text}</span>{placeholder.slice(text.length)}</>}
     />
   );
 }

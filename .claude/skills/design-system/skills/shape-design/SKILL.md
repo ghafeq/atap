@@ -8,18 +8,19 @@ description: Shape and corner radius rules for this design system. Use when choo
 Shape has two layers:
 
 1. **Raw scale:** `rd-0` to `rd-24`, and `rd-full`. The numbers are pixels.
-2. **Radius tokens:** 7 names that start with `radius-`.
+2. **Radius tokens:** 8 names that start with `radius-`.
 
 Components use the radius tokens, never the raw scale and never a number.
 
 | Token | Value | Used for |
 | --- | --- | --- |
-| `radius-none` | 0 | Sides that touch another part or the edge of the screen |
+| `radius-none` | 0 | Sides that touch another part or the edge of the screen, and a document that looks like paper |
 | `radius-detail` | 4 | Checkbox, tag, tooltip, options inside a list |
 | `radius-button` | 6 | Buttons and icon buttons, unless they have `shape="pill"` |
 | `radius-field` | 6 | Fields, selects |
 | `radius-container` | 8 | Cards, alerts, toasts, open lists, tables |
 | `radius-dialog` | 12 | Dialogs, sheets, sign-in box |
+| `radius-workspace` | 24 | The container of a journey, and the panel that fills it |
 | `radius-round` | Full | Radio, avatar, counter, progress bar, calendar days |
 
 The full list is in `packages/shape/tokens.md`.
@@ -42,7 +43,7 @@ The full list is in `packages/shape/tokens.md`.
 
 - The scale, the tokens, the rules and the brand limits are approved.
 - `shape="pill"` for Button, IconButton and LinkButton is approved and built. No other part has it.
-- `rd-2`, `rd-16` and `rd-24` have no token of their own. They are there for brands.
+- `rd-2` and `rd-16` have no token of their own. They are there for brands.
 - The focus ring follows the corners of its control by itself, so it has no radius token.
 - Sequence still has its own 50% for the badge. It should use `radius-round`. The motion code was not changed.
 - Checked only on a sample page, in one desktop browser. No finished component uses these tokens yet.

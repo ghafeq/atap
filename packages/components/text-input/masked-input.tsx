@@ -11,12 +11,14 @@ export type MaskedInputProps = Omit<FieldBase, "value" | "defaultValue" | "maxLe
      * No fixed letters or digits in it: "+1" belongs in `prefix`.
      */
     mask: string;
+    /** The address of a small, decorative logo before the text, such as the brand of a card. Say in words what it shows. */
+    picture?: string;
     /** What people typed, without the fixed signs. */
     value?: string;
     defaultValue?: string;
     /** `complete` is true when every place is filled. */
     onValueChange?: (value: string, complete: boolean) => void;
-    /** As long as the mask, such as "DD/MM/YYYY". What is not typed yet stays visible. */
+    /** As long as the mask, such as "DD/MM/YYYY": what is not typed yet stays visible. Or an example, such as "e.g. 12/30", which goes away. */
     placeholder?: string;
   };
 

@@ -1,0 +1,52 @@
+/* At the end of the panel, also when the page is short: `.journey-panel` in journey-page.css is as high as its place. */
+.navigation-footer {
+  margin-block-start: auto;
+  padding-block: var(--space-inset-medium);
+  padding-block-end: calc(var(--space-inset-medium) + env(safe-area-inset-bottom, 0px));
+  border-block-start: var(--border-width-divider) solid var(--color-border-subtle);
+}
+
+/* The main button is always at the end, also without Back. */
+.navigation-footer-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-medium);
+}
+
+.navigation-footer-back {
+  flex: none;
+}
+
+/* On a phone it takes the room that is left. */
+.navigation-footer-action {
+  flex: 1;
+}
+
+@media (min-width: 48rem) {
+  .navigation-footer-action {
+    flex: none;
+    margin-inline-start: auto;
+  }
+}
+
+/* On a low screen, such as a phone on its side or at 400% zoom, it would take too much room. There it only ends the page. */
+@media (min-height: 30rem) {
+  .navigation-footer {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: var(--layer-sticky);
+  }
+
+  /* The part with the focus never hides under the footer. */
+  html:has(.navigation-footer) {
+    scroll-padding-block-end: calc(
+      var(--size-control-large) + 2 * var(--space-inset-medium) + var(--space-gap-large) + env(safe-area-inset-bottom, 0px)
+    );
+  }
+}
+
+@media print {
+  .navigation-footer {
+    display: none;
+  }
+}

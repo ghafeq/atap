@@ -42,7 +42,7 @@
   .skip:focus { position:fixed; top:8px; z-index:var(--layer-skip-link) }
   .top,.bot { position:sticky; z-index:var(--layer-sticky); background:var(--color-surface-page) }
   .top { top:0; border-bottom:var(--border-width-divider) solid var(--color-border-subtle) }
-  .bot { bottom:0; border-top:var(--border-width-divider) solid var(--color-border-subtle) }
+  .bot { background:var(--color-glass-surface); -webkit-backdrop-filter:var(--blur-glass); backdrop-filter:var(--blur-glass); bottom:0; border-top:var(--border-width-divider) solid var(--color-border-subtle) }
   .in { display:flex; justify-content:space-between; align-items:center; min-height:4rem }
   .ov { border:var(--border-width-default) solid var(--color-border-subtle); border-radius:var(--radius-container); background:var(--color-overlay-surface); color:inherit; box-shadow:var(--shadow-overlay) }
   .still { padding:var(--space-inset-large) }
@@ -72,7 +72,7 @@
 <div class="g"><h1 class="font-heading-xlarge">Elevation sample</h1><p class="q">A sample, not finished components.</p><div class="r"><button class="b te" data-brand="berry">Berry</button><button class="b te" data-brand="lime">Lime</button><button class="b te" data-brand="">Our brand</button></div></div>
 
 <section class="g"><h2 class="font-heading-large">Try it</h2>
-<p>The header and the bar at the bottom are sticky.</p>
+<p>The header and the bar at the bottom are sticky. The bar is glass.</p>
 <fieldset class="r"><legend class="fw-medium">Shadow</legend>
 <label class="ch"><input type="radio" name="sh" value="2" checked> Ours</label><label class="ch"><input type="radio" name="sh" value="1"> Smaller, for a brand</label></fieldset>
 <div class="r"><button class="b te" data-menu="m1" aria-haspopup="menu" aria-expanded="false">Open menu</button><button class="b te" id="toastb">Show toast</button><button class="b te" id="tipb" aria-describedby="tip">Tooltip</button><button class="b te" id="sheetb">Open sheet</button><button class="b p" id="dlgb">Open dialog</button></div>

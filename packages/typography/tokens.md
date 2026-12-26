@@ -13,8 +13,8 @@ Size / line height in pixels. In code they are `rem`, so they follow the person'
 | `font-heading-medium` | Title of a dialog, sheet, sidebar or error summary | 20 / 28 | 20 / 28 | 20 / 28 | `fw-bold` | `ls-heading` | `ff-heading` |  |
 | `font-heading-small` | Title of a card, alert, table or accordion part, calendar month | 18 / 26 | 18 / 26 | 16 / 24 | `fw-bold` | `ls-heading` | `ff-heading` |  |
 | `font-body-large` | Long explanations, consent text, choice titles | 18 / 26 | 18 / 26 | 16 / 24 | `fw-regular` | `ls-normal` | `ff-body` | 16 |
-| `font-body` | The default: fields, options, buttons, labels, hints, errors, tables | 16 / 24 | 16 / 24 | 14 / 20 | `fw-regular` | `ls-normal` | `ff-body` | 16, large 12 |
-| `font-body-small` | Tags, counters, weekdays, file sizes. Short text only. | 12 / 16 | 12 / 16 | 12 / 16 | `fw-regular` | `ls-normal` | `ff-body` | 8 |
+| `font-body` | The default: fields, options, buttons, labels, errors, tables | 16 / 24 | 16 / 24 | 14 / 20 | `fw-regular` | `ls-normal` | `ff-body` | 16, large 12 |
+| `font-body-small` | Hints, tags, counters, weekdays, file sizes. Short text only. | 12 / 16 | 12 / 16 | 12 / 16 | `fw-regular` | `ls-normal` | `ff-body` | 8 |
 | `font-value-large` | Main price, checkout total | 28 / 36 | 32 / 40 | 32 / 40 | `fw-bold` | `ls-normal` | `ff-body` |  |
 | `font-value` | Smaller price, phone summary total, reference number | 20 / 28 | 20 / 28 | 20 / 28 | `fw-bold` | `ls-normal` | `ff-body` |  |
 | `font-code` | Code editor, code blocks, IDs in tables | 14 / 20 | 14 / 20 | 14 / 20 | `fw-regular` | `ls-normal` | `ff-code` |  |

@@ -18,7 +18,7 @@ Atap is a fictional brand and Willow Bakery is fictional data. The prototype has
 4. Press **Continue**, tick the box and go to payment.
 5. Press **Fill in the test card**, then **Pay £82**.
 
-**Test card:** 4242 4242 4242 4242, expiry 12/30, security code 123. Any name works. No other card number is accepted.
+**Test card:** 4242 4242 4242 4242, expiry 12/30, security code 123. Any name works. No other card number is accepted, but the page recognises Visa, Mastercard and American Express as you type. PayPal and Apple Pay are simulated too: they pay without a sign-in.
 
 **Start again:** Demo controls, then **Start again**. It deletes everything that the demo saved in your browser.
 
@@ -168,11 +168,11 @@ Two more packages hold components:
 | Business | ProgressSteps, TextInput, RadioGroup, Alert, AlertSlot, Button |
 | Cover | ProgressSteps, CheckboxGroup, TextInput, Alert, AlertSlot, Button |
 | Details | ProgressSteps, TextInput, NumberInput, RadioGroup, DatePicker, Alert, AlertSlot, Button |
-| Check answers | ProgressSteps, VerticalTable, Alert, AlertSlot, Button |
+| Check answers | ProgressSteps, Icon, Alert, AlertSlot, Button |
 | Quote | Card, StatusTag, VerticalTable, Alert, AlertSlot, Button, Drawer |
 | Quote, in the edit drawer | Select, TextInput, NumberInput, RadioGroup, CheckboxGroup, DatePicker, Alert, AlertSlot, Button |
 | Accept | VerticalTable, Checkbox, Button |
-| Payment | Card, MaskedInput, TextInput, Alert, AlertSlot, Button |
+| Payment | Tabs, Card, MaskedInput, TextInput, Alert, AlertSlot, Button |
 | Confirmation | Card, StatusTag, VerticalTable, Alert, Button |
 
 The table includes components that a page uses through a pattern. Every page also has **Demo controls**, made with Button and Drawer. While the saved answers load, pages show SkeletonBox, SkeletonGroup and SkeletonText.
@@ -196,7 +196,7 @@ npm run build
 
 ## Checks
 
-`npm test` runs 182 automatic tests. They cover the state and quote rules, validation, storage, the simulated service, the test card, the number and date formats, and the lists of activities and premises. They do not cover the pages.
+`npm test` runs 207 automatic tests. They cover the state and quote rules, validation, storage, the simulated service, the test card, the number and date formats, and the lists of activities and premises. They do not cover the pages.
 
 These checks were done on a production build, in one Chromium browser on a Mac, mostly with a script that pressed the buttons:
 
@@ -221,3 +221,5 @@ The full design rules are in `docs/design-language/`.
 ## Licences
 
 Inter, JetBrains Mono and Lucide icons keep their own licences, stored beside their files in `packages/`.
+
+The dog on the splash screen is [Cute Doggie](https://lottiefiles.com/free-animation/cute-doggie-SqP9Oa2ylD) by XAV, made teal. It is free to use under the Lottie Simple License.

@@ -31,7 +31,7 @@ The page needs `styles.css` from `packages/typography`, `/icons.svg`, and `token
 | Prop | Values (default first) |
 | --- | --- |
 | `label` | Words, required. Only read aloud. |
-| `tabs` | `value`, `label`, `content`, and if needed `icon`, `count`, `countLabel`, `disabled` |
+| `tabs` | `value`, `label`, `content`, and if needed `icon`, `picture` (the address of a logo), `count`, `countLabel`, `disabled` |
 | `value` with `onValueChange`, or `defaultValue` | The first tab that is not off |
 | `orientation` | horizontal, vertical |
 | `iconOnly` | false, true. Every tab then needs an `icon` that people understand without words, and shows its name in a tooltip. |
@@ -90,7 +90,7 @@ From the W3C. The row is one stop for the Tab key.
 
 ## Checked
 
-- 9 tests. In one desktop browser: light and dark with our brand, Berry and Lime (words 6.7 or higher, line 4.9 or higher), the pointer, pressing and dragging the scroll bar, the keys, right to left, reduced motion, 320px, and text at 200%.
+- 10 tests. In one desktop browser: light and dark with our brand, Berry and Lime (words 6.7 or higher, line 4.9 or higher), the pointer, pressing and dragging the scroll bar, the keys, right to left, reduced motion, 320px, and text at 200%.
 - **Not checked:** a screen reader, a real phone, Safari, Firefox, Windows high contrast.
 
 ## To change it

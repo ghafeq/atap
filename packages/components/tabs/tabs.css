@@ -189,6 +189,23 @@
   gap: var(--space-gap-small);
 }
 
+.tabs-picture {
+  flex: none;
+  width: auto;
+  height: var(--size-icon-medium);
+}
+
+/* On a phone, three tabs with a logo still fit. */
+@media (max-width: 30rem) {
+  .tabs-picture {
+    height: var(--size-icon-small);
+  }
+
+  .tabs-face:has(> .tabs-picture) {
+    gap: var(--space-gap-xsmall);
+  }
+}
+
 [data-icon-only] .tabs-face {
   justify-content: center;
 }

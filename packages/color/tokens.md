@@ -1,19 +1,21 @@
 # Semantic colours
 
-169 tokens. Written by `build.mjs` from [tokens.json](tokens.json). Do not edit.
+172 tokens. Written by `build.mjs` from [tokens.json](tokens.json). Do not edit.
 
 In CSS, add two dashes: `var(--color-text-primary)`.
 
-## Backgrounds (15)
+## Backgrounds (17)
 
 | Token | Used for | Light | Dark | Brand can change |
 | --- | --- | --- | --- | --- |
 | `color-surface-page` | The page | `Base/White` | `Gray/Default/100` |  |
+| `color-surface-shell` | The page behind the container of a journey, where its steps stand | `Gray/Default/5` | `Gray/Default/100` |  |
 | `color-surface-1` | A panel or a quiet, filled card on the page | `Gray/Default/10` | `Gray/Default/90` |  |
 | `color-surface-2` | A Card, on the page or on surface 1 | `Base/White` | `Gray/Default/80` |  |
 | `color-surface-3` | A part inside surface 2. The deepest level. | `Gray/Default/10` | `Gray/Hover/80` |  |
 | `color-overlay-surface` | Menus, dialogs, sheets and toasts | `Base/White` | `Gray/Default/80` |  |
 | `color-overlay-backdrop` | Dims the page behind a dialog or sheet | `Black/Alpha/50` | `Black/Alpha/70` |  |
+| `color-glass-surface` | A bar of glass that stays on screen while the page scrolls under it. Only with `blur-glass`. | `White/Alpha/80` | `Gray 100/Alpha/80` |  |
 | `color-shadow` | The colour of every shadow. Use it through `shadow-overlay`, not alone. | `Black/Alpha/15` | `Black/Alpha/50` |  |
 | `color-inverse-surface` | Tooltips | `Gray/Default/80` | `Gray/Default/10` |  |
 | `color-input` | Form fields | `Base/White` | `Gray/Default/90` |  |
@@ -110,14 +112,13 @@ In CSS, add two dashes: `var(--color-text-primary)`.
 | `color-loading-2` | Second colour in Loop | `Teal/Default/30` | `Teal/Default/70` | Yes |
 | `color-loading-3` | Third colour in Loop | `Teal/Default/40` | `Teal/Default/60` | Yes |
 
-## Accessible text and icons (39)
+## Accessible text and icons (38)
 
 | Token | Used for | Light | Dark | Brand can change |
 | --- | --- | --- | --- | --- |
 | `color-text-primary` | Headings, body text and values | `Gray/Default/100` | `Gray/Default/10` |  |
 | `color-text-secondary` | Supporting text, labels and old values | `Gray/Default/70` | `Gray/Default/30` |  |
-| `color-text-tertiary` | Short captions, only on the page and surfaces 1 and 2 | `Gray/Default/60` | `Gray/Default/40` |  |
-| `color-text-placeholder` | Hints in empty fields | `Gray/Default/70` | `Gray/Default/40` |  |
+| `color-text-tertiary` | Short captions and the placeholder of a field. Only on the page, a field and surfaces 1 and 2 | `Gray/Default/60` | `Gray/Default/40` |  |
 | `color-text-disabled` | Text and icons that are off | `Gray/Default/40` | `Gray/Default/60` |  |
 | `color-text-brand` | Tertiary and ghost buttons | `Teal/Default/70` | `Teal/Default/30` | Yes |
 | `color-text-selected` | A chosen item, or the active tab | `Teal/Default/70` | `Teal/Default/30` | Yes |
@@ -212,3 +213,10 @@ In CSS, add two dashes: `var(--color-text-primary)`.
 | `color-gradient-ai-soft-end` | The other end of the same gradient | `Blue/Default/10` | `Blue/Default/90` |  |
 | `color-gradient-ai-solid-start` | A small AI accent, or an AI hero | `Purple/Default/60` | `Purple/Default/60` |  |
 | `color-gradient-ai-solid-end` | The other end of the same gradient | `Blue/Default/60` | `Blue/Default/60` |  |
+
+## Washes (2)
+
+| Token | Used for | Light | Dark | Brand can change |
+| --- | --- | --- | --- | --- |
+| `color-wash-1` | A soft wash of colour over the brand-soft gradient | `Teal/Default/10` | `Teal/Default/90` |  |
+| `color-wash-2` | The second colour of the same wash | `Cyan/Default/20` | `Cyan/Default/90` |  |

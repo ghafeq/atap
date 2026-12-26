@@ -7,8 +7,8 @@ description: Colour rules for this design system. Use when choosing, adding, cha
 
 Colour has two layers:
 
-1. **Palette:** 252 raw colours, named `{Family}/{State}/{Step}`. The IBM Carbon palette, plus our Alpha colours.
-2. **Semantic tokens:** 169 names that say what a colour is for. Each points to one palette colour for light and one for dark.
+1. **Palette:** 255 raw colours, named `{Family}/{State}/{Step}`. The IBM Carbon palette, plus our Alpha colours.
+2. **Semantic tokens:** 170 names that say what a colour is for. Each points to one palette colour for light and one for dark.
 
 Components use semantic tokens only.
 
@@ -28,8 +28,9 @@ To add a brand or work on themes, use the [theming-design](../theming-design/SKI
 
 ## Status
 
-- The palette, the 169 tokens, the primary colour, `Teal/Default/60`, and the rules are approved.
+- The palette, the 170 tokens, the primary colour, `Teal/Default/60`, and the rules are approved.
 - Contrast is calculated. Nobody has checked the colours on real screens.
+- `color-glass-surface` was added on 2026-12-26. [Elevation](../elevation-design/SKILL.md) says where glass may be used.
 - High contrast has no values yet. It will use the same names.
 - `color-shadow` is approved. [Elevation](../elevation-design/SKILL.md) sets the shadows that use it.
 - The seven motion components do not use these tokens yet.

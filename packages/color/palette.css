@@ -6,9 +6,11 @@
   --palette-base-white: oklch(100% 0 0);
   --palette-base-black: oklch(0% 0 0);
   --palette-white-alpha-50: oklch(100% 0 0 / 50%);
+  --palette-white-alpha-80: oklch(100% 0 0 / 80%);
   --palette-black-alpha-15: oklch(0% 0 0 / 15%);
   --palette-black-alpha-50: oklch(0% 0 0 / 50%);
   --palette-black-alpha-70: oklch(0% 0 0 / 70%);
+  --palette-gray-default-5: oklch(98.51% 0 0);
   --palette-gray-default-10: oklch(96.72% 0 0);
   --palette-gray-default-20: oklch(90.67% 0 0);
   --palette-gray-default-30: oklch(82.66% 0 0);
@@ -35,6 +37,7 @@
   --palette-gray-alpha-20: oklch(64.34% 0 0 / 20%);
   --palette-gray-alpha-28: oklch(64.34% 0 0 / 28%);
   --palette-gray-alpha-40: oklch(64.34% 0 0 / 40%);
+  --palette-gray-100-alpha-80: oklch(20.02% 0 0 / 80%);
   --palette-cool-gray-default-10: oklch(96.68% 0.0058 264.53);
   --palette-cool-gray-default-20: oklch(90.81% 0.0081 253.86);
   --palette-cool-gray-default-30: oklch(82.68% 0.0107 247.96);

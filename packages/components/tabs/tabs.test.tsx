@@ -90,6 +90,12 @@ test("the product can keep the value, and a tab that is gone gives way to the fi
   assert.equal(content(), "All details");
 });
 
+test("a logo is decorative, because the label says the same", () => {
+  show(<Tabs label="Pay with" tabs={[{ value: "a", label: "PayPal", picture: "/paypal.svg", content: "A" }]} />);
+  assert.equal(page.querySelector(".tabs-picture")?.getAttribute("alt"), "");
+  assert.equal(page.querySelector("[role=tab]")?.textContent, "PayPal");
+});
+
 test("a large number is short, and its label says the rest", () => {
   show(<Tabs label="Claim" tabs={TABS} />);
   assert.equal(all()[2]?.querySelector(".status-tag")?.textContent, "99+");
@@ -126,7 +132,8 @@ test("the scroll bar shows only if the tabs do not fit, and dragging it moves th
 });
 
 test("the CSS only uses tokens that exist, and no raw colours or sizes", () => {
-  const css = read("tabs.css").replace(/\/\*[^]*?\*\//g, "");
+  // The condition of a media query cannot use a token.
+  const css = read("tabs.css").replace(/\/\*[^]*?\*\/|@media [^{]*/g, "");
   const tokens = ["color", "typography", "spacing", "sizing", "icon", "shape", "border", "motion"].map((name) => read(`../../${name}/tokens.css`)).join("");
   for (const [, name] of css.matchAll(/var\((--(?!tabs-)[a-z0-9-]+)/g)) {
     assert.ok(name && tokens.includes(`${name}:`), name);

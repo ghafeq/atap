@@ -64,7 +64,7 @@ function along(start, end) {
   ]);
 }
 
-const SURFACES = ["surface-page", "surface-1", "surface-2", "surface-3", "overlay-surface"];
+const SURFACES = ["surface-page", "surface-shell", "surface-1", "surface-2", "surface-3", "overlay-surface"];
 const SHALLOW = SURFACES.filter((s) => s !== "surface-3");
 /** See-through fills. Any text can be on the first group, but only main text on the second. */
 const ROWS = ["surface-hover", "surface-active", "action-tertiary-hover", "action-tertiary-active", "action-ghost-hover", "action-ghost-active"];
@@ -80,9 +80,11 @@ const PAIRS = [
   [["text-primary"], SURFACES, 4.5, FILLS],
   [["text-primary", "text-secondary"], [...SURFACES, ...SELECTED, ...FIELD], 4.5, ROWS],
   [["text-primary"], ["highlight", ...ROLES.flatMap(soft)], 4.5],
-  [["text-tertiary"], SHALLOW, 4.5],
-  [["text-placeholder"], FIELD, 4.5],
+  // A placeholder becomes text-secondary under the pointer, so not on input-hover.
+  [["text-tertiary"], [...SHALLOW, "input"], 4.5],
   [["text-brand", "link", "link-hover", "link-visited"], SURFACES, 4.5, ROWS],
+  // A link in a neutral Alert.
+  [["link", "link-hover"], SURFACES, 4.5, ["status-neutral-soft"]],
   [["text-selected"], [...SURFACES, ...SELECTED], 4.5, ROWS],
   ...ROLES.map((role) => [[`text-${word(role)}`], [...SURFACES, ...soft(role)], 4.5, ROWS]),
   ...ROLES.filter((r) => r !== "ai").map((role) => [[`text-${word(role)}-strong`], [...SURFACES, ...soft(role)], 4.5, ROWS]),
@@ -117,14 +119,30 @@ const PAIRS = [
   [["chart-axis"], SURFACES, 3],
 ];
 
-/** What can lie on each gradient: [gradient, tokens in front, minimum]. */
+/** What can lie on each gradient: [gradient, tokens in front, minimum, see-through fills between them]. */
 const GRADIENTS = [
-  ["brand-soft", ["text-primary", "text-secondary", "text-brand"], 4.5],
+  ["brand-soft", ["text-primary", "text-secondary"], 4.5],
+  // A ghost button in a brand Card.
+  ["brand-soft", ["text-brand"], 4.5, ["action-ghost-hover", "action-ghost-active"]],
   ["brand-solid", ["text-on-brand"], 4.5],
   ["ai-soft", ["text-primary", "text-secondary", "text-ai"], 4.5],
   ["ai-solid", ["text-on-color"], 4.5],
   ["brand-soft", ["focus"], 3],
   ["ai-soft", ["focus", "icon-ai"], 3],
+];
+
+/** What can lie on the washes. They blend with each other and with both ends of `brand-soft`. */
+const WASH = [
+  [["text-primary", "text-secondary"], 4.5],
+  [["text-brand"], 4.5, ["action-ghost-hover", "action-ghost-active"]],
+  [["focus"], 3],
+];
+
+/** What can lie on glass: [tokens in front, minimum, see-through fills between them]. Any part of the page can pass under it. */
+const GLASS = [
+  [["text-primary"], 4.5, FILLS],
+  [["text-secondary"], 4.5],
+  [["focus"], 3],
 ];
 
 const CODE = ["comment", "keyword", "string", "number", "function", "type"].map((part) => `code-${part}`);
@@ -156,16 +174,36 @@ export function weakPairs(tokens, palette, theme) {
     }
   }
 
-  for (const [name, fronts, minimum] of GRADIENTS) {
+  for (const [name, fronts, minimum, fills = []] of GRADIENTS) {
     const ends = ["start", "end"].map((end) => token(`gradient-${name}-${end}`));
     if (ends.some((end) => end.opacity !== 1)) {
       weak.push(`gradient-${name}, ${theme}: must not be see-through`);
       continue;
     }
-    const points = along(...ends);
+    const plain = along(...ends);
+    const points = [...plain, ...fills.flatMap((fill) => plain.map((point) => over(token(fill), point)))];
     for (const front of fronts) {
       const value = Math.min(...points.map((point) => contrast(token(front), point)));
       if (value < minimum) weak.push(`${front} on gradient-${name}, ${theme}: ${value.toFixed(2)} at its weakest point, needs ${minimum}`);
+    }
+  }
+
+  const [first, second, ...ends] = ["wash-1", "wash-2", "gradient-brand-soft-start", "gradient-brand-soft-end"].map(token);
+  const washed = [along(first, second), ...ends.flatMap((end) => [along(first, end), along(second, end)])].flat();
+  for (const [fronts, minimum, fills = []] of WASH) {
+    const points = [...washed, ...fills.flatMap((fill) => washed.map((point) => over(token(fill), point)))];
+    for (const front of fronts) {
+      const value = Math.min(...points.map((point) => contrast(token(front), point)));
+      if (value < minimum) weak.push(`${front} on the washes, ${theme}: ${value.toFixed(2)} at its weakest point, needs ${minimum}`);
+    }
+  }
+
+  // The blur mixes what is below, so black and white are the worst that can be there.
+  for (const below of ["Base/Black", "Base/White"]) {
+    const glass = over(token("glass-surface"), channels(below, palette));
+    for (const [fronts, minimum, fills = []] of GLASS) {
+      const versions = [[`glass over ${below}`, glass], ...fills.map((fill) => [`${fill} on glass over ${below}`, over(token(fill), glass)])];
+      for (const [label, colour] of versions) for (const front of fronts) need(front, colour, label, minimum);
     }
   }
 

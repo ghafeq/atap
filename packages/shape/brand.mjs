@@ -7,7 +7,7 @@ import { declare, source } from "./build.mjs";
 
 const { tokens } = source;
 /** Larger parts have larger corners. Buttons are not here, because a brand may want pills. */
-export const ORDER = ["radius-detail", "radius-field", "radius-container", "radius-dialog"];
+export const ORDER = ["radius-detail", "radius-field", "radius-container", "radius-dialog", "radius-workspace"];
 
 /** { css, errors } */
 export function checkShape(changes = {}) {

@@ -1,0 +1,149 @@
+/*
+ * Three layers: the shell, the workspace on it, and the white panels in that. JourneyPage makes the panels.
+ * Small: one column, and the panel fills the width. Medium: the panel stands in the workspace. Large: the steps stand beside it.
+ */
+.journey-shell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.journey-side {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-gap-medium);
+  padding-block: var(--space-inset-large);
+  padding-left: calc(var(--space-page-margin) + env(safe-area-inset-left, 0px));
+  padding-right: calc(var(--space-page-margin) + env(safe-area-inset-right, 0px));
+}
+
+/* As tall as the button beside it, with square corners. */
+.journey-logo {
+  display: block;
+  width: var(--size-control-large);
+  height: var(--size-control-large);
+}
+
+.journey-action {
+  justify-self: end;
+}
+
+.journey-steps {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* Without steps there is no gap for them. */
+.journey-steps:empty {
+  display: none;
+}
+
+/* When all is done, the steps only stay beside the page. Above it, they would push the good news down. */
+@media (max-width: 63.99rem) {
+  .journey-steps:has(> .journey-steps-done) {
+    display: none;
+  }
+}
+
+.journey-workspace {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* High contrast removes fills, so the edge shows there. */
+@media screen and (min-width: 48rem) {
+  .journey-workspace {
+    box-sizing: border-box;
+    margin: 0 var(--space-inset-medium) var(--space-inset-medium);
+    border: var(--border-width-default) solid transparent;
+    border-radius: var(--radius-workspace);
+    /* Not under the edge, or it would be a grey line around the panel. */
+    background: var(--color-surface-1) padding-box;
+  }
+}
+
+@media screen and (min-width: 64rem) {
+  .journey-shell {
+    flex-direction: row;
+  }
+
+  .journey-side {
+    position: sticky;
+    inset-block-start: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: flex-start;
+    width: calc(var(--layout-side) + env(safe-area-inset-left, 0px));
+    height: 100dvh;
+    padding: var(--space-inset-xlarge) var(--space-inset-large);
+    padding-left: calc(var(--space-inset-xlarge) + env(safe-area-inset-left, 0px));
+    /* The action is the last thing people see, so it is also the last one that Tab reaches. */
+    reading-flow: flex-visual;
+  }
+
+  .journey-steps {
+    width: 100%;
+    margin-block: auto;
+  }
+
+  .journey-action {
+    order: 1;
+    align-self: flex-start;
+  }
+
+  .journey-workspace {
+    margin: var(--space-inset-medium) var(--space-inset-medium) var(--space-inset-medium) 0;
+  }
+}
+
+/* With enough height, the workspace is as high as the screen and always the same. Its panels scroll. */
+@media screen and (min-width: 64rem) and (min-height: 40rem) {
+  .journey-shell {
+    flex: none;
+    height: 100dvh;
+  }
+
+  .journey-workspace {
+    min-height: 0;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-inset-small);
+  inset-inline-start: var(--space-page-margin);
+  z-index: var(--layer-skip-link);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-control-large);
+  padding-inline: var(--space-inset-large);
+  border-radius: var(--radius-button);
+  background: var(--color-surface-page);
+  color: var(--color-text-brand);
+}
+
+/* Out of sight, but Tab still finds it. */
+.skip-link:not(:focus) {
+  overflow: hidden;
+  width: 1px;
+  min-height: 0;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* On paper there is nothing to skip, and no step to go to. */
+@media print {
+  .skip-link,
+  .journey-steps {
+    display: none;
+  }
+}

@@ -13,6 +13,12 @@ export function poundsForField(pence: number): string {
   return amount.format(pence / 100);
 }
 
+/** Puts the commas in typed pounds: 180000 becomes 180,000. Text that is not an amount stays as it is. */
+export function groupPounds(text: string): string {
+  const typed = /^(\d+)(\.\d*)?$/.exec(text.replaceAll(",", ""));
+  return typed ? `${typed[1]?.replace(/\B(?=(?:\d{3})+$)/g, ",")}${typed[2] ?? ""}` : text;
+}
+
 /** Reads typed pounds as pence. It accepts 15000, 15,000 and 15,000.50. Anything else gives `null`. */
 export function parsePounds(text: string): number | null {
   const typed = /^(\d+|\d{1,3}(?:,\d{3})+)(?:\.(\d{1,2}))?$/.exec(text.trim());

@@ -3,32 +3,33 @@ import { SkeletonGroup } from "@kit/skeleton/skeleton-group.tsx";
 import { SkeletonText } from "@kit/skeleton/skeleton-text.tsx";
 import { Container } from "@layout/container.tsx";
 import { Stack } from "@layout/stack.tsx";
+import "@/patterns/journey-page.css";
 
-/** The places of a question page: the steps, the question, one field and Continue. */
+/** The panel of a question page: the question, and one field. The steps and the footer come with the page, and move nothing in it. */
 export function LoadingPage() {
   return (
-    <Container as="main" id="content" tabIndex={-1} width="reading" align="center">
-      <SkeletonGroup
-        loading
-        label="Loading your answers"
-        skeleton={
-          <Stack gap="xlarge">
-            <SkeletonBox height="var(--size-control-large)" />
-            <Stack gap="large">
-              {/* The group already says these words to screen readers. */}
-              <p aria-hidden="true">Loading your answers</p>
-              <Stack gap="small">
-                <SkeletonText size="heading-large" />
-                <SkeletonText />
+    <div className="journey-page">
+      <div className="journey-panel">
+        <Container as="main" id="content" tabIndex={-1} width="reading" align="center">
+          <SkeletonGroup
+            loading
+            label="Loading your answers"
+            skeleton={
+              <Stack gap="large">
+                {/* The group already says these words to screen readers. */}
+                <p aria-hidden="true">Loading your answers</p>
+                <div>
+                  <SkeletonText size="heading-large" />
+                  <SkeletonText />
+                </div>
+                <SkeletonBox height="var(--size-control-large)" radius="field" />
               </Stack>
-              <SkeletonBox height="var(--size-control-large)" radius="field" />
-              <SkeletonBox width="var(--size-button-min)" height="var(--size-control-large)" radius="button" />
-            </Stack>
-          </Stack>
-        }
-      >
-        {null}
-      </SkeletonGroup>
-    </Container>
+            }
+          >
+            {null}
+          </SkeletonGroup>
+        </Container>
+      </div>
+    </div>
   );
 }

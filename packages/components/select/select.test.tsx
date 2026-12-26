@@ -126,6 +126,15 @@ test("inside a field it has a name of its own, and the field still gets the focu
   assert.equal(find(".text-input-affix").textContent, "Ch");
 });
 
+test("read-only shows the answer and sends it, but nothing opens", () => {
+  show(<form><Select label="Fruit" name="fruit" options={FRUIT} value="apple" readOnly /></form>);
+  const field = find<HTMLInputElement>("[role=combobox]");
+  assert.deepEqual([field.value, field.readOnly, field.getAttribute("aria-readonly")], ["Apple", true, "true"]);
+  assert.equal(page.querySelector("button"), null);
+  assert.equal(page.querySelector("[role=listbox]"), null);
+  assert.equal(new FormData(find<HTMLFormElement>("form")).get("fruit"), "apple");
+});
+
 test("resetting the form brings the first choice back", () => {
   show(<form><Select label="Fruit" options={FRUIT} defaultValue="apple" /></form>);
   press("End");

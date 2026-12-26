@@ -5,6 +5,7 @@ import { useFormReset } from "../shared/use-form-reset.ts";
 import { useIndeterminate } from "./checkbox.tsx";
 import type { ChoiceGroupBase } from "./choice.types.ts";
 import { Group } from "./group.tsx";
+import { Item } from "./item.tsx";
 import { Option } from "./option.tsx";
 
 export type CheckboxGroupProps<V extends string> = ChoiceGroupBase<V> & {
@@ -61,15 +62,13 @@ export function CheckboxGroup<V extends string>({ options, value, defaultValue =
     >
       <span ref={place} hidden />
       {options.map((option, index) => (
-        <Option
+        <Item
           key={option.value}
           id={`${id}-${index}`}
           type="checkbox"
           name={name}
-          value={option.value}
-          label={option.label}
-          hint={option.hint}
-          disabled={option.disabled}
+          option={option}
+          variant={rest.variant}
           checked={chosen.has(option.value)}
           onChange={(event) => {
             const on = event.target.checked;

@@ -18,7 +18,7 @@ All values are in `packages/typography/tokens.md`.
 1. **Use a whole style, never a separate size (ours).** Size and line height only work as a pair.
 2. **Choose the heading level by page structure, and the style by looks (ours).** An `h2` may use `font-heading-medium`. Do not skip levels.
 3. **More than about three lines uses `font-body-large` (ours).** Long text is hard to read at 14px.
-4. **`font-body-small` is for short text only (ours).** Never use it for errors, consent or legal text.
+4. **`font-body-small` is for short text only (ours).** Never use it for errors, consent or legal text. Hints use it too: the owner chose this on 2026-12-26. So keep a hint to one short sentence.
 5. **In a narrow panel, choose a smaller heading (ours).** Screen widths do not know how wide the panel is.
 6. **A title never looks like the text below it (the owner, 2026-12-25).** Medium weight alone is too weak. Use a heading style, so the size or the weight clearly differs.
 7. **A title inside something with its own title is one step quieter (ours).** The parts of an Accordion in a Card use `font-body` + medium, because the Card has `font-heading-small`.

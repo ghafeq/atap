@@ -235,13 +235,10 @@
   color: var(--color-control-mark);
 }
 
+/* Also today: a line on the edge of the solid colour looks broken. */
 .calendar-chosen .calendar-number {
   border-color: transparent;
   color: inherit;
-}
-
-.calendar-chosen .calendar-number[data-today] {
-  border-color: currentColor;
 }
 
 @media (forced-colors: active) {

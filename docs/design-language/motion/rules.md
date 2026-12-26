@@ -204,6 +204,19 @@ Values are stiffness / damping / mass. "At rest" means within 1%.
 5. **A Loader turns the same way in every language.** A progress bar fills from the right in right-to-left languages.
 6. **Grow the bar with `transform`, not with `width`.** It stays smooth on slow devices.
 
+## Splash screen
+
+`app/splash.tsx` shows a walking dog when the site opens. The owner chose it on 2026-12-26. The rest is ours.
+
+| Part | Motion | Tokens | With reduced motion |
+| --- | --- | --- | --- |
+| The dog walks | 40 drawings for each walk, 60 a second. The original has 16, which looked choppy | None: the times are in the image | Stands still |
+| The screen leaves | Fades | `panel-exit`, `exit` | Keeps the fade |
+
+1. **It stays for five walks, about 3.3 seconds, and only the first time in a tab.** After a reload it leaves as soon as the page is ready.
+2. **A press or a key ends it at once.** Nobody has to wait for a drawing.
+3. **It never waits longer than the page needs, once the five walks are over.**
+
 ## Width of a control
 
 From the pill in [Family Values](https://benji.org/family-values), which we measured. The numbers are ours.
@@ -229,6 +242,20 @@ The details are in `packages/components/alert/alert.md` and `packages/components
 3. **No other `height` moves.** Ask the user first.
 4. **Both can turn back halfway.** Use transitions, not keyframes.
 5. **With reduced motion** everything is in its place at once, and only the fades stay.
+
+## Price card
+
+The owner chose this on 2026-12-26, after the [avatar join card](https://x.com/benchodev/status/2120252656820085028). The code is in `app/quote/`.
+
+| Part | Motion | Tokens | With reduced motion |
+| --- | --- | --- | --- |
+| Soft colours behind the words | Go around the card once, then rest | 2 x `wait`, `move` | Stand still |
+| New price: a wash of colour | Comes down the card once | `wait`, `enter` | Not seen |
+| New price: the numbers | [Roll](specs/roll.md) from the old number, up or down | As Roll | Only fade |
+
+1. **The colours never go around for ever.** Motion of more than five seconds needs a Pause button.
+2. **Only a price that arrives while people look moves the numbers.** After a reload they stand still.
+3. **No icons for the employees (the owner, 2026-12-26).** They only repeated the number.
 
 ## Reduced motion
 

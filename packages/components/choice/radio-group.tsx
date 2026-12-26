@@ -3,7 +3,7 @@
 import { useId } from "react";
 import type { ChoiceGroupBase } from "./choice.types.ts";
 import { Group } from "./group.tsx";
-import { Option } from "./option.tsx";
+import { Item } from "./item.tsx";
 
 export type RadioGroupProps<V extends string> = ChoiceGroupBase<V> & {
   /** The chosen value, if you keep it yourself. `null`: nothing is chosen yet. */
@@ -20,16 +20,14 @@ export function RadioGroup<V extends string>({ options, value, defaultValue, onC
   return (
     <Group {...rest} id={id} role="radiogroup" required={required}>
       {options.map((option, index) => (
-        <Option
+        <Item
           key={option.value}
           id={`${id}-${index}`}
           type="radio"
           // The browser needs a name to know which circles belong together.
           name={name ?? id}
-          value={option.value}
-          label={option.label}
-          hint={option.hint}
-          disabled={option.disabled}
+          option={option}
+          variant={rest.variant}
           required={required}
           {...(value === undefined ? { defaultChecked: option.value === defaultValue } : { checked: option.value === value })}
           onChange={() => onChange?.(option.value)}

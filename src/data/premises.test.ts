@@ -3,7 +3,7 @@ import { isPremises, premisesTypes } from "./premises.ts";
 import { sampleAnswers } from "./sample.ts";
 
 test("every type of premises stands in the list once", () => {
-  const names = premisesTypes.map((name) => name.toLowerCase());
+  const names = premisesTypes.map((type) => type.value.toLowerCase());
   expect(names.filter((name, index) => names.indexOf(name) !== index)).toEqual([]);
 });
 

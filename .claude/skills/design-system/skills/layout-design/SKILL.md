@@ -14,9 +14,10 @@ A page has a widest size, and long text has a narrower one. All values are in `p
 ## Before you build a page
 
 1. Read [rules.md](../../../../../docs/design-language/layout/rules.md). It says how columns and widths work.
-2. Choose one of the five layouts in [page-layouts.md](../../../../../docs/design-language/layout/page-layouts.md).
+2. Choose one of the six layouts in [page-layouts.md](../../../../../docs/design-language/layout/page-layouts.md).
 3. In React, use Container, Grid, Stack and Row from [parts.md](../../../../../docs/design-language/layout/parts.md). Do not write your own.
-4. Without React, use the tokens. The page, its grid and a row of cards need only this:
+4. For a page of a task with steps, use `JourneyPage` from `src/patterns/`. It makes the white panel and its footer with Back and the main button. For a document beside it, give it a `Paper`. See [page-layouts.md](../../../../../docs/design-language/layout/page-layouts.md#journey).
+5. Without React, use the tokens. The page, its grid and a row of cards need only this:
 
 ```css
 .page {
@@ -38,7 +39,7 @@ A page has a widest size, and long text has a narrower one. All values are in `p
 }
 ```
 
-5. Look at it at the widths in [responsive-design](../../../../../docs/design-language/responsive/rules.md#before-you-finish).
+6. Look at it at the widths in [responsive-design](../../../../../docs/design-language/responsive/rules.md#before-you-finish).
 
 For every gap and padding, use [spacing-design](../spacing-design/SKILL.md).
 
@@ -50,8 +51,8 @@ For every gap and padding, use [spacing-design](../spacing-design/SKILL.md).
 
 ## Status
 
-- The rules and the four tokens are approved.
-- The five page layouts, their widths, the centred Question page and the navigation at the top of Main are approved. The other details are a first version, and none is built.
+- The rules and the five tokens are approved.
+- Journey is approved and built. The other five page layouts, their widths, the centred Question page and the navigation at the top of Main are approved. The other details are a first version.
 - The safe area for phones has not been checked on a real phone.
 - Container, Grid, Stack and Row are approved and built, for React only.
 - Checked only on two sample pages, in one desktop browser.

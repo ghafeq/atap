@@ -1,12 +1,13 @@
 "use client";
 
 import { RadioGroup } from "@kit/choice/radio-group.tsx";
+import { Select } from "@kit/select/select.tsx";
 import { TextInput } from "@kit/text-input/text-input.tsx";
 import { Stack } from "@layout/stack.tsx";
+import { country } from "@/data/policy.ts";
 import { isPremises, premisesTypes } from "@/data/premises.ts";
 import type { AnswerFields } from "./answer-fields.ts";
-
-const premisesOptions = premisesTypes.map((premises) => ({ value: premises, label: premises }));
+import "./business-fields.css";
 
 export interface BusinessFieldsProps extends AnswerFields<"business"> {
   /** The level of the headings. Use 3 below an `h2`, such as the title of a drawer. Default: 2. */
@@ -20,10 +21,11 @@ export function BusinessFields({ draft, edit, resultOf, headingLevel = 2 }: Busi
     <Stack gap="xlarge">
       <Stack gap="large">
         <TextInput
+          size="large"
           id="businessName"
           name="businessName"
-          size="large"
           label="Business name"
+          placeholder="e.g. Willow Bakery"
           autoComplete="organization"
           value={draft.businessName}
           onChange={(event) => edit({ businessName: event.target.value })}
@@ -33,7 +35,8 @@ export function BusinessFields({ draft, edit, resultOf, headingLevel = 2 }: Busi
           id="premises"
           name="premises"
           label="Type of premises"
-          options={premisesOptions}
+          variant="card"
+          options={premisesTypes}
           value={isPremises(draft.premises) ? draft.premises : null}
           onChange={(premises) => edit({ premises })}
           {...resultOf("premises")}
@@ -44,37 +47,50 @@ export function BusinessFields({ draft, edit, resultOf, headingLevel = 2 }: Busi
         <Heading id="business-address" className="font-heading-medium">Business address</Heading>
         <Stack gap="large">
           <TextInput
+            size="large"
             id="addressLine"
             name="addressLine"
-            size="large"
-            label="First line of address"
+            label="Street address"
+            placeholder="e.g. 24 Willow Lane"
             autoComplete="address-line1"
             value={draft.addressLine}
             onChange={(event) => edit({ addressLine: event.target.value })}
             {...resultOf("addressLine")}
           />
-          <TextInput
-            id="town"
-            name="town"
+          <div className="business-address-row">
+            <TextInput
+              size="large"
+              id="town"
+              name="town"
+              label="Town or city"
+              placeholder="e.g. Bristol"
+              autoComplete="address-level2"
+              value={draft.town}
+              onChange={(event) => edit({ town: event.target.value })}
+              {...resultOf("town")}
+            />
+            <TextInput
+              size="large"
+              id="postcode"
+              name="postcode"
+              label="Postcode"
+              placeholder="e.g. BS1 4QA"
+              autoComplete="postal-code"
+              autoCapitalize="characters"
+              value={draft.postcode}
+              onChange={(event) => edit({ postcode: event.target.value })}
+              {...resultOf("postcode")}
+            />
+          </div>
+          {/* Nothing to choose: Atap only insures businesses in one country. So it is not an answer, and we do not save it. */}
+          <Select
             size="large"
-            label="Town or city"
-            autoComplete="address-level2"
-            value={draft.town}
-            onChange={(event) => edit({ town: event.target.value })}
-            {...resultOf("town")}
-          />
-          <TextInput
-            id="postcode"
-            name="postcode"
-            size="large"
-            label="Postcode"
-            hint="For example, BS1 4QA"
-            characters={10}
-            autoComplete="postal-code"
-            autoCapitalize="characters"
-            value={draft.postcode}
-            onChange={(event) => edit({ postcode: event.target.value })}
-            {...resultOf("postcode")}
+            id="country"
+            label="Country"
+            hint="We only cover businesses in the UK."
+            readOnly
+            options={[{ value: country, label: country }]}
+            value={country}
           />
         </Stack>
       </Stack>
@@ -83,22 +99,24 @@ export function BusinessFields({ draft, edit, resultOf, headingLevel = 2 }: Busi
         <Heading id="contact" className="font-heading-medium">Contact</Heading>
         <Stack gap="large">
           <TextInput
+            size="large"
             id="contactName"
             name="contactName"
-            size="large"
             label="Contact name"
+            placeholder="e.g. Alex Morgan"
             autoComplete="name"
             value={draft.contactName}
             onChange={(event) => edit({ contactName: event.target.value })}
             {...resultOf("contactName")}
           />
           <TextInput
+            size="large"
             id="email"
             name="email"
             type="email"
-            size="large"
             label="Email"
-            hint="We use this as the contact on your policy. This demo sends no emails."
+            placeholder="e.g. alex@willowbakery.example"
+            //hint="We use this as the contact on your policy. This demo sends no emails."
             autoComplete="email"
             value={draft.email}
             onChange={(event) => edit({ email: event.target.value })}

@@ -23,8 +23,9 @@
   border: 0;
 }
 
-/* Between the label and the options. */
+/* Between the label and the options. The label already keeps its space. */
 .choice-group > .field-hint {
+  margin-block-start: 0;
   margin-block-end: var(--space-gap-xsmall);
 }
 

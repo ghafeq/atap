@@ -1,0 +1,44 @@
+/* Fills the card with its see-through edge. The card is the nearest positioned parent. Behind the words, on top of the gradient. */
+.price-wash {
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--border-width-default));
+  overflow: hidden;
+  border-radius: var(--radius-container);
+  pointer-events: none;
+}
+
+/* A square around the middle of the card, with one colour on each side. It is larger than the card, so its edge never shows. */
+.price-wash-orbit {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: -50%;
+  width: 200%;
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  background:
+    radial-gradient(closest-side circle at 36% 50%, var(--color-wash-1), transparent 70%),
+    radial-gradient(closest-side circle at 64% 50%, var(--color-wash-2), transparent 70%);
+  animation: price-wash-orbit calc(2 * var(--motion-duration-wait)) var(--motion-ease-move);
+}
+
+@keyframes price-wash-orbit {
+  from {
+    rotate: -1turn;
+  }
+}
+
+/* Waits above the card, comes down once, and stays below it. */
+.price-wash-sweep {
+  position: absolute;
+  inset: 0;
+  translate: 0 100%;
+  background: linear-gradient(to bottom, transparent, var(--color-wash-2) 35%, var(--color-wash-1) 70%, transparent);
+  animation: price-wash-sweep var(--motion-duration-wait) var(--motion-ease-enter);
+}
+
+@keyframes price-wash-sweep {
+  from {
+    translate: 0 -100%;
+  }
+}

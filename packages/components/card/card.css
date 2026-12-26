@@ -37,11 +37,34 @@
   box-shadow: none;
 }
 
+/* The one card of a page that matters most. */
+.card[data-variant="brand"] {
+  --card-edge: transparent;
+
+  /* The gradient also lies under the see-through edge. */
+  background: linear-gradient(var(--card-over), var(--card-over)), linear-gradient(to bottom right, var(--color-gradient-brand-soft-start), var(--color-gradient-brand-soft-end)) border-box;
+  box-shadow: none;
+}
+
 .card[data-variant="outline"] {
   --card-fill: transparent;
   --card-edge: var(--color-border-brand);
 
   box-shadow: none;
+}
+
+/* As close as a Choice Card. Its controls may reach into the space around them, so they do not make the card higher. */
+.card[data-compact] {
+  box-shadow: none;
+}
+
+.card[data-compact] > .card-frame > .card-content {
+  gap: var(--space-gap-medium);
+  padding: var(--space-inset-medium);
+}
+
+.card[data-compact] > .card-frame > .card-content > .card-header > .card-action {
+  margin-block: calc(-1 * var(--space-gap-xsmall));
 }
 
 /* A card in a card is a part of it. It is not raised a second time. */
@@ -116,9 +139,9 @@ li > .card {
   margin: 0;
 }
 
-/* Next to a small control, the first line of the title is in its middle. */
-.card-header[data-action]:not([data-lead]) > .card-words > .card-title {
-  padding-block-start: calc((var(--size-control-small) - 1lh) / 2);
+/* The title stands on the same line as the words of the control beside it, whatever its size. */
+.card-header[data-action]:not([data-lead]) {
+  align-items: baseline;
 }
 
 .card-description {

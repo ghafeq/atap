@@ -74,7 +74,8 @@ const validators: { [P in PageId]: (draft: PageDrafts[P]) => Validation<P> } = {
     const answers = {
       businessName: draft.businessName.trim(),
       premises: draft.premises.trim(),
-      addressLine: draft.addressLine.trim(),
+      // People often copy the comma too, and we add our own.
+      addressLine: draft.addressLine.trim().replace(/[\s,]+$/, ""),
       town: draft.town.trim(),
       postcode: postcode ?? "",
       contactName: draft.contactName.trim(),
@@ -82,7 +83,7 @@ const validators: { [P in PageId]: (draft: PageDrafts[P]) => Validation<P> } = {
     };
     if (!answers.businessName) errors.push({ field: "businessName", message: "Enter your business name" });
     if (!isPremises(answers.premises)) errors.push({ field: "premises", message: "Choose your type of premises" });
-    if (!answers.addressLine) errors.push({ field: "addressLine", message: "Enter the first line of your address" });
+    if (!answers.addressLine) errors.push({ field: "addressLine", message: "Enter your street address" });
     if (!answers.town) errors.push({ field: "town", message: "Enter your town or city" });
     if (!postcode) errors.push({ field: "postcode", message: "Enter a UK postcode, such as BS1 4QA" });
     if (!answers.contactName) errors.push({ field: "contactName", message: "Enter a contact name" });

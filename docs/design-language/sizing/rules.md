@@ -24,7 +24,7 @@ All values are in `packages/sizing/tokens.md`.
 ## Choosing a control size
 
 1. **Use medium unless there is a reason not to (ours).**
-2. **Large is for the main step of a page (ours):** Sign-in, Question and Checkout.
+2. **Large is for the main step of a page (ours):** Sign-in, Question and Checkout. In Atap every control is large, also the ones that are not the main step. Only buttons that edit an answer are medium, because they are quieter than the main action. The owner chose this on 2026-12-26.
 3. **Small is only for tight places (ours),** and never for the main action, above all on touch.
 4. **Controls in one row or group have one size (ours).** A button next to a field is as tall as the field.
 5. **An icon button is square (ours).** The icon may look small, but the whole square reacts.

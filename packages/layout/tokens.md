@@ -8,6 +8,7 @@ Written by `build.mjs` from [tokens.json](tokens.json). Do not edit.
 | `layout-page-max` | Widest a page gets, with its margins. 1280px at the normal text size. | 80rem | 80rem | 80rem | Yes |
 | `layout-reading-max` | Long text, forms and questions. About 75 characters at 16px in Inter. | 36rem | 36rem | 36rem | Yes |
 | `layout-card-min` | Narrowest a card gets in a row of cards. 280px at the normal text size. | 17.5rem | 17.5rem | 17.5rem |  |
+| `layout-side` | The column of steps beside the container of a journey, on large screens. 256px at the normal text size. | 16rem | 16rem | 16rem |  |
 
 Medium starts at 48rem and large at 64rem.
 

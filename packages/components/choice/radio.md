@@ -26,6 +26,7 @@ The page needs the same files as [Checkbox](checkbox.md).
 | `value`, `defaultValue` | One value, or `null` for nothing yet | What is chosen |
 | `onChange` | | Gives the new value |
 | `direction` | column, row | `row` is for two or three short answers. It wraps when there is no room. |
+| `variant` | plain, card | `card`: each answer stands in its own card. See [Choice Card](#choice-card). |
 | `status` with `statusLabel` | none, success, warning, danger | The result of the group |
 | `required`, `disabled` | false, true | `required` adds an asterisk |
 | `name` | Made for you | The name in the form |
@@ -42,6 +43,20 @@ The page needs the same files as [Checkbox](checkbox.md).
 
 As the [Checkbox](checkbox.md#how-it-looks-and-moves), with a circle. The dot grows and fades in within 180ms, and the old one goes in 100ms.
 
+## Choice Card
+
+`variant="card"` puts every answer in a card with its circle. The owner chose it on 2026-12-26. CheckboxGroup takes it too.
+
+- Use it for two to about six answers that decide a lot, not for every question.
+- The whole card reacts. The circle stays, so people see that they can choose one.
+- With 26rem of room the cards stand in two columns, otherwise in one. All are equally high. `direction` does nothing here.
+- **One part draws every card:** `choice-card.tsx`, for both groups. A page gives only words and the address of a picture, and never its own layout.
+- **Always the same order:** `picture`, `label`, `hint`, `detail`. In two columns the picture stands above the words, in one column before them.
+- **Split long answers.** The `label` is short, such as "One leased shop". What explains it is the `hint`, such as "With equipment kept on site". In one group, all options have a hint or none.
+- `picture` is decorative. The words must say the same.
+- `detail` on an option is the one fact that people compare, such as "Up to £1,000,000". It is as strong as the label and stands at the bottom, so the details of a row line up.
+- Chosen: grey, `color-surface-3`, and a 2px edge in `color-border-selected`. With an error, the other cards get a red edge.
+
 ## Where the examples differ, or we do
 
 | Topic | Primer | Atlassian | shadcn/studio | Ours |
@@ -49,7 +64,7 @@ As the [Checkbox](checkbox.md#how-it-looks-and-moves), with a circle. The dot gr
 | Radio alone | Not allowed | In a table | No | Not there |
 | Answers | One part for each | A list | One part for each | A list, so nothing can be forgotten |
 | Status | error, success | invalid | Many colours | success, warning, danger, always with words |
-| In a card, a list or a pill | No | No | Yes | Not here. That is the Choice Card. |
+| In a card, a list or a pill | No | No | Yes | `variant="card"` |
 
 Sources: Primer [Radio](https://primer.style/product/components/radio/), Atlassian [Radio](https://atlassian.design/components/radio/examples), shadcn/studio [Radio Group](https://shadcnstudio.com/docs/components/radio-group?base=base).
 

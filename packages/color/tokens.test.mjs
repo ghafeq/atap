@@ -6,10 +6,10 @@ import { weakPairs } from "./contrast.mjs";
 
 const THEMES = ["light", "dark"];
 
-test("the palette has 252 colours and there are 169 tokens", () => {
-  assert.equal(palettePaths.length, 252);
-  assert.equal(Object.values(groups).reduce((sum, list) => sum + Object.keys(list).length, 0), 169);
-  assert.equal(Object.keys(tokens).length, 169, "a token is in two groups");
+test("the palette has 255 colours and there are 172 tokens", () => {
+  assert.equal(palettePaths.length, 255);
+  assert.equal(Object.values(groups).reduce((sum, list) => sum + Object.keys(list).length, 0), 172);
+  assert.equal(Object.keys(tokens).length, 172, "a token is in two groups");
 });
 
 test("every token points to the palette in both themes, and holds no value of its own", () => {
@@ -33,7 +33,7 @@ test("text, icons and links are never see-through", () => {
 });
 
 test("Alpha colours match their base colour", () => {
-  const base = { Gray: "Gray/Default/50", White: "Base/White", Black: "Base/Black" };
+  const base = { Gray: "Gray/Default/50", "Gray 100": "Gray/Default/100", White: "Base/White", Black: "Base/Black" };
   for (const path of palettePaths.filter((p) => p.includes("/Alpha/"))) {
     const [family, , step] = path.split("/");
     const alpha = Math.round((Number(step) * 255) / 100).toString(16).padStart(2, "0");
@@ -55,6 +55,11 @@ test("every gradient has a start and an end", () => {
     const other = name.endsWith("start") ? name.replace(/start$/, "end") : name.replace(/end$/, "start");
     assert.ok(tokens[other], `${name} has no other end`);
   }
+});
+
+test("glass that lets too much through fails", () => {
+  const thin = { ...tokens, "color-glass-surface": { light: "White/Alpha/50" } };
+  assert.match(weakPairs(thin, palette, "light").join(), /text-secondary on glass over Base\/Black/);
 });
 
 test("a gradient that is only too weak in the middle fails", () => {

@@ -137,6 +137,30 @@ test("a radio group has one answer, one name, and says what is wrong as a group"
   assert.deepEqual(inputs().map((i) => i.checked), [false, true, false]);
 });
 
+test("in cards, a group is still the same radio group", () => {
+  show(<RadioGroup label="A" variant="card" options={OPTIONS} defaultValue="email" />);
+  assert.ok(page.querySelector('[role=radiogroup] > [data-variant="card"] > .choice-option'));
+  press(1);
+  assert.deepEqual(inputs().map((i) => i.checked), [false, true, false]);
+});
+
+test("a detail stands only in a card, and describes its box", () => {
+  const options = [{ value: "a", label: "Fire", hint: "Pays for damage.", detail: "Up to £100" }];
+  show(<CheckboxGroup label="A" variant="card" options={options} />);
+  const words = (page.querySelector("input")?.getAttribute("aria-describedby") ?? "").split(" ").map((id) => document.getElementById(id)?.textContent);
+  assert.deepEqual(words, ["Pays for damage.", "Up to £100"]);
+  show(<CheckboxGroup label="A" options={options} />);
+  assert.equal(page.querySelector(".choice-card-detail"), null);
+});
+
+test("a picture stands only in a card, and nobody hears it", () => {
+  const options = [{ value: "a", label: "Shop", picture: "/shop.webp" }];
+  show(<RadioGroup label="A" variant="card" options={options} />);
+  assert.equal(page.querySelector(".choice-card-picture")?.getAttribute("alt"), "");
+  show(<RadioGroup label="A" options={options} />);
+  assert.equal(page.querySelector(".choice-card-picture"), null);
+});
+
 test("two radio groups without a name do not disturb each other", () => {
   show(<><RadioGroup label="A" options={OPTIONS} defaultValue="email" /><RadioGroup label="B" options={OPTIONS} defaultValue="phone" /></>);
   assert.deepEqual(inputs().map((i) => i.checked), [true, false, false, false, true, false]);
@@ -148,11 +172,12 @@ test("a group that is off turns every option off", () => {
 });
 
 test("the CSS only uses tokens that exist, and no raw colours or sizes", () => {
-  const css = read("choice.css").replace(/\/\*[^]*?\*\//g, "");
+  const css = (read("choice.css") + read("choice-card.css")).replace(/\/\*[^]*?\*\//g, "");
   const tokens = ["color", "typography", "spacing", "sizing", "icon", "shape", "border", "motion"].map((name) => read(`../../${name}/tokens.css`)).join("") + read("../shared/status.css") + read("../shared/draw.css") + read("../shared/swap.css");
   for (const [, name] of css.matchAll(/var\((--[a-z0-9-]+)/g)) {
     assert.ok(name && (/^--(choice|text-input)-/.test(name) ? css : tokens).includes(`${name}:`), name);
     assert.doesNotMatch(name, /^--(palette|sz|sp|rd|bw|fs|lh|ls|fw|du|ea|sc)-/);
   }
-  assert.doesNotMatch(css, /#[0-9a-f]{3}|rgb\(|\d(px|rem|ms)\b/i);
+  // A container query cannot read a token.
+  assert.doesNotMatch(css.replace(/@container [^{]*/g, ""), /#[0-9a-f]{3}|rgb\(|\d(px|rem|ms)\b/i);
 });

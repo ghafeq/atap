@@ -12,10 +12,11 @@ Most of these components are not built yet. This list is what to use when you bu
 | --- | --- | --- |
 | Button | Text, also while loading | `font-body` + medium |
 | Text Input | Label | `font-body` + medium |
-| | Typed text, placeholder, prefix, hint, validation | `font-body` |
+| | Typed text, placeholder, prefix, validation | `font-body` |
+| | Hint, also of an option | `font-body-small` |
 | Number Stepper | As Text Input. The number | `font-body` + numeric |
-| Choice Card | Title | `font-body-large` + medium |
-| | Description | `font-body` |
+| Choice Card | Title | `font-body` + medium |
+| | Description | `font-body-small` |
 | Checkbox, Radio | Option, error | `font-body` |
 | | Label of the group | `font-body` + medium |
 | Select with Search | As Text Input. Options, empty, loading | `font-body` |
@@ -30,10 +31,11 @@ Most of these components are not built yet. This list is what to use when you bu
 | | Description, content | `font-body` |
 | Dialog, Drawer | Title | `font-heading-medium` |
 | | Text, error | `font-body` |
-| Progress Steps | Name | `font-heading-small` |
-| | Description, "Step 2 of 4" | `font-body` |
+| Progress Steps | Name | `font-body` + medium |
+| | "Step 2 of 4" | `font-body` |
+| | Description | `font-body-small` |
 | | Number | `font-body` + medium + numeric |
-| | "Skipped", error | `font-body` |
+| | "Skipped", error | `font-body-small` |
 | Skeleton | No text | The line height of the style it replaces, so nothing jumps |
 | Loader | Message | `font-body` |
 | | Percentage | `font-body` + numeric |

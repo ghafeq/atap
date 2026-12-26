@@ -12,15 +12,15 @@ const options: SelectOptions = activityGroups.map(({ sector, activities }) => ({
 export function ActivityFields({ draft, edit, resultOf }: AnswerFields<"activity">) {
   return (
     <Select
+      size="large"
       id="activity"
       name="activity"
-      size="large"
       label="Business activity"
-      hint="For example, retail bakery"
+      //hint="For example, retail bakery"
       options={options}
-      searchLabel="Search business activities"
+      searchLabel="Search, e.g. bakery"
       emptyLabel="Nothing found. Try another word, or search for “other”."
-      placeholder="Choose an activity"
+      placeholder="e.g. Retail bakery"
       value={isActivity(draft.activity) ? draft.activity : null}
       onValueChange={(activity) => edit({ activity })}
       {...resultOf("activity")}

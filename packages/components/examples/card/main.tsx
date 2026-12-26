@@ -16,7 +16,7 @@ import { Choice, PageSettings, Section, Switch, Words } from "../shared/controls
 import "../../../elevation/tokens.css";
 import "./card-example.css";
 
-const PLAIN = ["default", "filled", "outline"] as const;
+const PLAIN = ["default", "filled", "brand", "outline"] as const;
 const PICTURES = ["picture-top", "picture-bottom", "picture-side", "picture-cover"] as const;
 const VARIANTS = [...PLAIN, ...PICTURES] as const satisfies readonly CardVariant[];
 const PRESS = ["nothing", "link", "button"] as const;

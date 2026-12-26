@@ -11,11 +11,13 @@
 [data-theme="light"] {
   color-scheme: light;
   --color-surface-page: var(--palette-base-white);
+  --color-surface-shell: var(--palette-gray-default-5);
   --color-surface-1: var(--palette-gray-default-10);
   --color-surface-2: var(--palette-base-white);
   --color-surface-3: var(--palette-gray-default-10);
   --color-overlay-surface: var(--palette-base-white);
   --color-overlay-backdrop: var(--palette-black-alpha-50);
+  --color-glass-surface: var(--palette-white-alpha-80);
   --color-shadow: var(--palette-black-alpha-15);
   --color-inverse-surface: var(--palette-gray-default-80);
   --color-input: var(--palette-base-white);
@@ -99,7 +101,6 @@
   --color-text-primary: var(--palette-gray-default-100);
   --color-text-secondary: var(--palette-gray-default-70);
   --color-text-tertiary: var(--palette-gray-default-60);
-  --color-text-placeholder: var(--palette-gray-default-70);
   --color-text-disabled: var(--palette-gray-default-40);
   --color-text-brand: var(--palette-teal-default-70);
   --color-text-selected: var(--palette-teal-default-70);
@@ -179,6 +180,8 @@
   --color-gradient-ai-soft-end: var(--palette-blue-default-10);
   --color-gradient-ai-solid-start: var(--palette-purple-default-60);
   --color-gradient-ai-solid-end: var(--palette-blue-default-60);
+  --color-wash-1: var(--palette-teal-default-10);
+  --color-wash-2: var(--palette-cyan-default-20);
 }
 
 /* :where() keeps this as weak as :root, so a brand file loaded later still wins. */
@@ -186,11 +189,13 @@
   :root:where(:not([data-theme])) {
     color-scheme: dark;
     --color-surface-page: var(--palette-gray-default-100);
+    --color-surface-shell: var(--palette-gray-default-100);
     --color-surface-1: var(--palette-gray-default-90);
     --color-surface-2: var(--palette-gray-default-80);
     --color-surface-3: var(--palette-gray-hover-80);
     --color-overlay-surface: var(--palette-gray-default-80);
     --color-overlay-backdrop: var(--palette-black-alpha-70);
+    --color-glass-surface: var(--palette-gray-100-alpha-80);
     --color-shadow: var(--palette-black-alpha-50);
     --color-inverse-surface: var(--palette-gray-default-10);
     --color-input: var(--palette-gray-default-90);
@@ -274,7 +279,6 @@
     --color-text-primary: var(--palette-gray-default-10);
     --color-text-secondary: var(--palette-gray-default-30);
     --color-text-tertiary: var(--palette-gray-default-40);
-    --color-text-placeholder: var(--palette-gray-default-40);
     --color-text-disabled: var(--palette-gray-default-60);
     --color-text-brand: var(--palette-teal-default-30);
     --color-text-selected: var(--palette-teal-default-30);
@@ -354,17 +358,21 @@
     --color-gradient-ai-soft-end: var(--palette-blue-default-90);
     --color-gradient-ai-solid-start: var(--palette-purple-default-60);
     --color-gradient-ai-solid-end: var(--palette-blue-default-60);
+    --color-wash-1: var(--palette-teal-default-90);
+    --color-wash-2: var(--palette-cyan-default-90);
   }
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
   --color-surface-page: var(--palette-gray-default-100);
+  --color-surface-shell: var(--palette-gray-default-100);
   --color-surface-1: var(--palette-gray-default-90);
   --color-surface-2: var(--palette-gray-default-80);
   --color-surface-3: var(--palette-gray-hover-80);
   --color-overlay-surface: var(--palette-gray-default-80);
   --color-overlay-backdrop: var(--palette-black-alpha-70);
+  --color-glass-surface: var(--palette-gray-100-alpha-80);
   --color-shadow: var(--palette-black-alpha-50);
   --color-inverse-surface: var(--palette-gray-default-10);
   --color-input: var(--palette-gray-default-90);
@@ -448,7 +456,6 @@
   --color-text-primary: var(--palette-gray-default-10);
   --color-text-secondary: var(--palette-gray-default-30);
   --color-text-tertiary: var(--palette-gray-default-40);
-  --color-text-placeholder: var(--palette-gray-default-40);
   --color-text-disabled: var(--palette-gray-default-60);
   --color-text-brand: var(--palette-teal-default-30);
   --color-text-selected: var(--palette-teal-default-30);
@@ -528,4 +535,6 @@
   --color-gradient-ai-soft-end: var(--palette-blue-default-90);
   --color-gradient-ai-solid-start: var(--palette-purple-default-60);
   --color-gradient-ai-solid-end: var(--palette-blue-default-60);
+  --color-wash-1: var(--palette-teal-default-90);
+  --color-wash-2: var(--palette-cyan-default-90);
 }

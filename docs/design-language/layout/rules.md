@@ -31,9 +31,9 @@ All values are in `packages/layout/tokens.md`.
 
 ## Pages
 
-1. **Forms and questions have one column (ours).** People fill them in from top to bottom. On a Question page the column is centred. Everywhere else, content starts at the page margin.
+1. **Forms and questions have one column (ours).** People fill them in from top to bottom. On a Question page, and in a Journey without a document, the column is centred. Everywhere else, content starts at the page margin.
 2. **A page with a sidebar uses 8 columns for content and 4 for the sidebar, on large screens only (ours).** Below that, the sidebar becomes a bar at the bottom.
-3. **The bottom bar must not cover content or the focus (ours).** Leave space for it at the end of the page, and with `scroll-padding-bottom`.
+3. **The bottom bar must not cover content or the focus (ours).** Leave space for it at the end of the page, and with `scroll-padding-bottom`. The [navigation footer](page-layouts.md#navigation-footer) does both.
 
 ## Grid or Flex
 
@@ -51,4 +51,4 @@ Container, Grid, Stack and Row in [parts.md](parts.md) already follow these rule
 
 ## Page layouts
 
-There are five: Sign-in, Main, Question, Content with sidebar, and Workspace. [page-layouts.md](page-layouts.md) says when to use each one and how it changes with the screen. If none fits, ask the user before you make a sixth.
+There are six: Sign-in, Main, Journey, Question, Content with sidebar, and Workspace. [page-layouts.md](page-layouts.md) says when to use each one and how it changes with the screen. If none fits, ask the user before you make a seventh.

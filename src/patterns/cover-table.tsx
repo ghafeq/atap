@@ -6,7 +6,8 @@ import { coverFacts, policy } from "@/data/policy.ts";
 import { formatDate, pounds } from "@/lib/format.ts";
 import type { RatedAnswers } from "@/state/types.ts";
 
-function detailsOf({ covers, equipmentCover }: RatedAnswers): readonly TableDetail[] {
+/** The facts of the cover, for the table and for QuotePaper, so they never differ. */
+export function coverDetails({ covers, equipmentCover }: RatedAnswers): readonly TableDetail[] {
   return [
     ...(covers.includes("public-liability") ? [
       {
@@ -38,5 +39,5 @@ export interface CoverTableProps {
 
 /** What the quote covers. Put it below a heading "Your cover". */
 export function CoverTable({ ratedAnswers }: CoverTableProps) {
-  return <VerticalTable caption="Your cover" captionHidden details={detailsOf(ratedAnswers)} />;
+  return <VerticalTable caption="Your cover" captionHidden details={coverDetails(ratedAnswers)} />;
 }

@@ -1,0 +1,34 @@
+/* The numbers behind the price. With little room, each is a row with its name on the left. */
+.price-facts-room {
+  container: price-facts / inline-size;
+}
+
+.price-facts {
+  display: grid;
+  gap: var(--space-gap-small) var(--space-gap-medium);
+  margin: 0;
+  padding-block-start: var(--space-gap-medium);
+  border-block-start: var(--border-width-divider) solid var(--color-border-subtle);
+}
+
+.price-facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--space-gap-medium);
+}
+
+.price-facts dd {
+  margin: 0;
+}
+
+@container price-facts (min-width: 22rem) {
+  .price-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .price-facts > div {
+    display: block;
+  }
+}

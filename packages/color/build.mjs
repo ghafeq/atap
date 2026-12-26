@@ -94,11 +94,11 @@ const colourRows = (level) =>
 const paletteMd = [
   "# Colour palette",
   "",
-  `The IBM Carbon colours from the Gōshi Figma file, plus our see-through Alpha colours: ${palettePaths.length} colours. Written by \`build.mjs\` from [palette.json](palette.json). Do not edit.`,
+  `The IBM Carbon colours from the Gōshi Figma file, plus our see-through Alpha colours and Gray 5: ${palettePaths.length} colours. Written by \`build.mjs\` from [palette.json](palette.json). Do not edit.`,
   "",
   "These are raw colours. Components do not use them directly. They use [the semantic tokens](tokens.md).",
   "",
-  "In `Default` and `Hover`, the last part of the name is the shade. In `Alpha`, it is the opacity. `Gray/Alpha` is always `Gray/Default/50`, made see-through.",
+  "In `Default` and `Hover`, the last part of the name is the shade. In `Alpha`, it is the opacity. `Gray/Alpha` is always `Gray/Default/50`, made see-through, and `Gray 100/Alpha` is `Gray/Default/100`.",
   "",
   ...Object.entries(palette).flatMap(([family, level]) => [
     `## ${family}`,

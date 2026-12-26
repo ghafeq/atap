@@ -7,15 +7,20 @@ import { fileURLToPath } from "node:url";
 
 const at = (name) => new URL(name, import.meta.url);
 export const source = JSON.parse(readFileSync(at("tokens.json"), "utf8"));
-const { shadows, layers, tokens } = source;
+const { shadows, blurs, layers, tokens } = source;
 
 const isShadow = (name) => name.startsWith("shadow-");
+const isBlur = (name) => name.startsWith("blur-");
 
-/** `shadow-…` points to a shadow and adds the colour. `layer-…` points to a layer. */
+/** `shadow-…` points to a shadow and adds the colour. `blur-…` points to a blur. `layer-…` points to a layer. */
 export function declare(name, step) {
   if (isShadow(name)) {
     if (!Object.hasOwn(shadows, step)) throw new Error(`${name}: ${step} is not in the scale`);
     return `--${name}: var(--sh-${step}) var(--color-shadow);`;
+  }
+  if (isBlur(name)) {
+    if (!blurs.includes(step)) throw new Error(`${name}: ${step} is not in the scale`);
+    return `--${name}: blur(var(--gl-${step}));`;
   }
   if (!layers.includes(step)) throw new Error(`${name}: ${step} is not in the scale`);
   return `--${name}: var(--z-${step});`;
@@ -34,7 +39,7 @@ ${lines.map((line) => `  ${line}`).join("\n")}
 `;
 
 const list = Object.entries(tokens);
-const lines = (shadow) => list.filter(([name]) => isShadow(name) === shadow).map(([name, t]) => declare(name, t.value));
+const lines = (is) => list.filter(([name]) => is(name)).map(([name, t]) => declare(name, t.value));
 
 const css = `/*
  * Elevation tokens. Written by build.mjs from tokens.json. Do not edit.
@@ -44,20 +49,24 @@ const css = `/*
 :root {
   /* Raw values. Components do not use these. */
 ${Object.entries(shadows).map(([step, { down, blur }]) => `  --sh-${step}: 0 ${down}px ${blur}px;`).join("\n")}
+${blurs.map((step) => `  --gl-${step}: ${step}px;`).join("\n")}
 ${layers.map((step) => `  --z-${step}: ${step};`).join("\n")}
 
+  /* What components use: the blur of glass, for \`backdrop-filter\`. */
+${lines(isBlur).map((line) => `  ${line}`).join("\n")}
+
   /* What components use: layers inside the page. */
-${lines(false).map((line) => `  ${line}`).join("\n")}
+${lines((name) => !isShadow(name) && !isBlur(name)).map((line) => `  ${line}`).join("\n")}
 }
 
 /* What components use: the shadow. */
-${shadowCss(lines(true))}`;
+${shadowCss(lines(isShadow))}`;
 
-const show = (name, step) => `\`${isShadow(name) ? "sh" : "z"}-${step}\``;
+const show = (name, step) => `\`${isShadow(name) ? "sh" : isBlur(name) ? "gl" : "z"}-${step}\``;
 const md = [
   "# Elevation tokens", "",
   "Written by `build.mjs` from [tokens.json](tokens.json). Do not edit.", "",
-  "The colour of the shadow is `color-shadow`, in [Colour](../color/tokens.md).", "",
+  "The colour of the shadow is `color-shadow`, and that of glass is `color-glass-surface`. Both are in [Colour](../color/tokens.md).", "",
   "| Token | Used for | Value | A brand can pick |",
   "| --- | --- | --- | --- |",
   ...list.map(([name, t]) => `| \`${name}\` | ${t.use} | ${show(name, t.value)} | ${t.brand?.map((step) => show(name, step)).join(", ") ?? ""} |`), "",
@@ -66,6 +75,7 @@ const md = [
   "| Shadow | Down | Blur |",
   "| --- | --- | --- |",
   ...Object.entries(shadows).map(([step, { down, blur }]) => `| \`sh-${step}\` | ${down}px | ${blur}px |`), "",
+  `Blurs: ${blurs.map((step) => `\`gl-${step}\``).join(", ")}. The number is in pixels.`, "",
   `Layers: ${layers.map((step) => `\`z-${step}\``).join(", ")}. The number is the \`z-index\`.`, "",
 ].join("\n");
 

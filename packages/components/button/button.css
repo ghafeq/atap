@@ -311,3 +311,8 @@
     outline-color: CanvasText;
   }
 }
+
+/* Next to a title, the words stand on its line, and not the bottom of the icon. */
+.button-content > .icon + .button-label {
+  align-self: baseline;
+}

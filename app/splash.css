@@ -1,0 +1,27 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-splash);
+  display: grid;
+  place-items: center;
+  padding: var(--space-page-margin);
+  background: var(--color-surface-shell);
+}
+
+.splash-dog {
+  width: min(100%, var(--layout-card-min));
+  height: auto;
+}
+
+/* The page can be used while it leaves. */
+.splash[data-leaves] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-duration-panel-exit) var(--motion-ease-exit);
+}
+
+@media print {
+  .splash {
+    display: none;
+  }
+}

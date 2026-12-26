@@ -36,7 +36,14 @@
 }
 
 .select-trigger[data-empty]:enabled {
-  color: var(--color-text-placeholder);
+  color: var(--color-text-tertiary);
+}
+
+/* The grey of the hover makes the placeholder too weak. */
+@media (hover: hover) {
+  .text-input-box:hover .select-trigger[data-empty]:enabled {
+    color: var(--color-text-secondary);
+  }
 }
 
 .select-trigger:disabled {
@@ -50,6 +57,11 @@
 .select-chevron {
   flex: none;
   color: var(--color-icon-secondary);
+}
+
+/* It says that this is a select, but nothing opens. */
+.text-input-box:has(.text-input-value > input:read-only:enabled) > .select-chevron {
+  color: var(--color-text-disabled);
 }
 
 .text-input-box:has(.select-trigger:disabled) > .select-chevron,
@@ -160,6 +172,8 @@
 
 .select-list {
   --select-max: var(--size-list-max);
+  --select-search-height: var(--size-control-medium);
+  --select-row-inset: var(--space-inset-small);
 
   width: max-content;
   max-height: var(--select-max);
@@ -167,10 +181,21 @@
   cursor: default;
 }
 
+/* The search is as high as its field, and all words start on the same line as the words of the field. */
+.text-input[data-size="small"] .select-list {
+  --select-search-height: var(--size-control-small);
+  --select-row-inset: calc(var(--space-inset-small) - var(--space-inset-xsmall));
+}
+
+.text-input[data-size="large"] .select-list {
+  --select-search-height: var(--size-control-large);
+  --select-row-inset: calc(var(--space-inset-large) - var(--space-inset-xsmall));
+}
+
 /* With a search, only the options scroll. */
 
 .select-list[data-searches] {
-  --select-max: calc(var(--size-list-max) + var(--size-control-medium));
+  --select-max: calc(var(--size-list-max) + var(--select-search-height));
 
   padding: 0;
   overflow: hidden;
@@ -186,8 +211,9 @@
   flex: none;
   align-items: center;
   gap: var(--space-gap-small);
-  min-height: var(--size-control-medium);
-  padding-inline: calc(var(--space-inset-xsmall) + var(--space-inset-small));
+  box-sizing: border-box;
+  min-height: var(--select-search-height);
+  padding-inline: calc(var(--space-inset-xsmall) + var(--select-row-inset));
   border-block-end: var(--border-width-divider) solid var(--color-border-subtle);
 }
 
@@ -212,7 +238,7 @@
 }
 
 .select-search > input::placeholder {
-  color: var(--color-text-placeholder);
+  color: var(--color-text-tertiary);
   opacity: 1;
 }
 
@@ -229,7 +255,7 @@
 
 .select-none {
   margin: 0;
-  padding: var(--space-inset-medium) calc(var(--space-inset-xsmall) + var(--space-inset-small));
+  padding: var(--space-inset-medium) calc(var(--space-inset-xsmall) + var(--select-row-inset));
   color: var(--color-text-secondary);
 }
 
@@ -239,7 +265,7 @@
   gap: var(--space-gap-small);
   min-height: var(--size-control-medium);
   padding-block: calc((var(--size-control-medium) - 1lh) / 2);
-  padding-inline: var(--space-inset-small);
+  padding-inline: var(--select-row-inset, var(--space-inset-small));
   border-radius: var(--radius-detail);
   cursor: pointer;
 }
@@ -264,13 +290,9 @@
   visibility: hidden;
 }
 
-/* Chosen: the colours of a choice, and a tick. With checkboxes, the box says it. */
+/* Chosen: a quiet grey, and a tick. With checkboxes, the box says it. */
 .select-option[aria-selected="true"]:not([data-many]) {
-  background: var(--color-selection);
-}
-
-.select-option[aria-selected="true"]:not([data-many], [aria-disabled]) {
-  color: var(--color-text-selected);
+  background: var(--color-surface-3);
 }
 
 /* The highlight changes at once. It happens often, and a fade would trail behind the pointer. */
@@ -279,7 +301,7 @@
 }
 
 .select-option[data-active][aria-selected="true"]:not([data-many]) {
-  background: var(--color-selection-hover);
+  background: var(--color-surface-hover);
 }
 
 .select-option[data-active="keys"] {
@@ -303,7 +325,7 @@
 
 .select-group-label {
   padding-block: var(--space-inset-xsmall);
-  padding-inline: var(--space-inset-small);
+  padding-inline: var(--select-row-inset, var(--space-inset-small));
   color: var(--color-text-secondary);
 }
 

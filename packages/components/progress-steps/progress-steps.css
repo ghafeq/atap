@@ -101,7 +101,8 @@ button.steps-words::after {
   transition: color var(--motion-duration-feedback) var(--motion-ease-enter);
 }
 
-.steps-item:is([data-passed], [data-here]) .steps-name {
+/* The current step stands out. The others are quieter. */
+.steps-item[data-here] .steps-name {
   color: var(--color-text-primary);
 }
 
@@ -117,7 +118,8 @@ button.steps-words::after {
 /* The circle. It grows with its number. */
 
 .steps-marker {
-  --steps-fill: var(--color-status-neutral-soft);
+  --steps-fill: transparent;
+  --steps-edge: var(--color-border-subtle);
   --steps-ring: transparent;
 
   position: relative;
@@ -130,9 +132,11 @@ button.steps-words::after {
   outline: var(--border-width-emphasis) solid var(--steps-ring);
   outline-offset: var(--border-width-emphasis);
   background: var(--steps-fill);
-  color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 var(--border-width-default) var(--steps-edge);
+  color: var(--color-text-secondary);
   transition:
     background-color var(--motion-duration-feedback) var(--motion-ease-enter),
+    box-shadow var(--motion-duration-feedback) var(--motion-ease-enter),
     color var(--motion-duration-feedback) var(--motion-ease-enter),
     outline-color var(--motion-duration-feedback) var(--motion-ease-enter);
 }
@@ -153,6 +157,7 @@ button.steps-words::after {
 
 .steps-item[data-here] .steps-marker {
   --steps-fill: var(--color-action-primary);
+  --steps-edge: transparent;
   --steps-ring: var(--color-border-brand);
 
   color: var(--color-text-on-brand);
@@ -160,13 +165,15 @@ button.steps-words::after {
 }
 
 .steps-item[data-state="done"] .steps-marker {
-  --steps-fill: var(--color-status-success-solid);
+  --steps-fill: var(--status-soft);
+  --steps-edge: transparent;
 
-  color: var(--color-text-on-color);
+  color: var(--status-icon);
 }
 
 .steps-item[data-state="danger"] .steps-marker {
   --steps-fill: var(--color-status-danger-solid);
+  --steps-edge: transparent;
 
   color: var(--color-text-on-color);
 }
@@ -177,6 +184,7 @@ button.steps-words::after {
 
 .steps-item[data-state="skipped"] .steps-marker {
   --steps-fill: var(--color-status-neutral-soft);
+  --steps-edge: transparent;
 
   color: var(--color-text-secondary);
 }
@@ -216,23 +224,33 @@ button.steps-words::after {
   }
 }
 
-/* From one circle to the next. */
+/* From the edge of one circle to the edge of the next, without a gap. At the current step it ends on the ring. */
 .steps-line {
+  --steps-from: 0px;
+  --steps-to: 0px;
+
   position: absolute;
   inset-block-start: calc(var(--steps-top) + (var(--size-step-marker) - var(--border-width-emphasis)) / 2);
-  inset-inline-start: calc(50% + var(--size-step-marker) / 2 + var(--steps-gap));
+  inset-inline-start: calc(50% + var(--size-step-marker) / 2 + var(--steps-from));
   overflow: hidden;
-  width: max(0px, 100% - var(--size-step-marker) - 2 * var(--steps-gap));
+  width: max(0px, 100% - var(--size-step-marker) - var(--steps-from) - var(--steps-to));
   height: var(--border-width-emphasis);
-  border-radius: var(--radius-round);
   background: var(--color-border-subtle);
+}
+
+.steps-item[data-here] > .steps-line {
+  --steps-from: calc(var(--border-width-emphasis) * 2);
+}
+
+.steps-item:has(+ [data-here]) > .steps-line {
+  --steps-to: calc(var(--border-width-emphasis) * 2);
 }
 
 .steps-line::after {
   content: "";
   display: block;
   height: 100%;
-  background: var(--color-status-success-solid);
+  background: var(--color-border-success-subtle);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--motion-duration-move) var(--motion-ease-enter) var(--steps-draw);
@@ -284,7 +302,7 @@ button.steps-words::after {
 
   .steps-words > * { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
 
-  .steps-line { inset-inline-start: calc(var(--size-step-marker) + var(--steps-gap)); }
+  .steps-line { inset-inline-start: calc(var(--size-step-marker) + var(--steps-from)); }
 
   .steps-now { display: block; margin-block-start: var(--space-gap-small); }
 }
@@ -305,9 +323,59 @@ button.steps-words::after {
 
   [data-many] .steps-words > * { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
 
-  [data-many] .steps-line { inset-inline-start: calc(var(--size-step-marker) + var(--steps-gap)); }
+  [data-many] .steps-line { inset-inline-start: calc(var(--size-step-marker) + var(--steps-from)); }
 
   [data-many] .steps-now { display: block; margin-block-start: var(--space-gap-small); }
+}
+
+/*
+ * Under each other. The page decides when there is a column for them, so this follows the screen and not a container.
+ * Without a container of its own, none of the rules for little room above match.
+ */
+@media screen and (min-width: 64rem) {
+  .steps[data-layout="side"] {
+    container-type: normal;
+  }
+
+  /* Every step is as high as the highest one, so the lines are equally long. */
+  [data-layout="side"] .steps-list {
+    display: grid;
+    grid-auto-rows: 1fr;
+    row-gap: var(--space-gap-large);
+    /* Room for the ring, on all sides. */
+    padding: calc(var(--border-width-emphasis) * 2);
+  }
+
+  [data-layout="side"] .steps-item {
+    display: grid;
+    align-items: center;
+  }
+
+  [data-layout="side"] .steps-step {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    column-gap: var(--space-gap-medium);
+    margin-inline: 0;
+    padding-inline: 0 var(--space-gap-xsmall);
+    text-align: start;
+  }
+
+  [data-layout="side"] .steps-line {
+    inset-block-start: calc(50% + var(--size-step-marker) / 2 + var(--steps-from));
+    inset-inline-start: calc((var(--size-step-marker) - var(--border-width-emphasis)) / 2);
+    width: var(--border-width-emphasis);
+    height: calc(100% + var(--space-gap-large) - var(--size-step-marker) - var(--steps-from) - var(--steps-to));
+  }
+
+  [data-layout="side"] .steps-line::after {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  [data-layout="side"] [data-passed] > .steps-line::after {
+    transform: none;
+  }
 }
 
 /* Only fades stay. */

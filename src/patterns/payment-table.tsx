@@ -5,7 +5,8 @@ import { payments } from "@/data/policy.ts";
 import { pounds } from "@/lib/format.ts";
 import type { Quote } from "@/state/types.ts";
 
-function detailsOf({ monthlyPrice, ratedAnswers }: Quote, total: number): readonly TableDetail[] {
+/** The payments, for the table and for QuotePaper. */
+export function paymentDetails({ monthlyPrice, ratedAnswers }: Quote, total: number): readonly TableDetail[] {
   return [
     { id: "employees", label: "Number of employees", kind: "number", value: ratedAnswers.employees.toLocaleString("en-GB") },
     { id: "monthlyPrice", label: "Monthly price", kind: "number", value: pounds(monthlyPrice) },
@@ -24,5 +25,5 @@ export interface PaymentTableProps {
 
 /** What Alex pays, and when. Put it below a heading "Your payments". */
 export function PaymentTable({ quote, total }: PaymentTableProps) {
-  return <VerticalTable caption="Your payments" captionHidden details={detailsOf(quote, total)} />;
+  return <VerticalTable caption="Your payments" captionHidden details={paymentDetails(quote, total)} />;
 }

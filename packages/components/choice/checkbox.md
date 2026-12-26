@@ -68,7 +68,7 @@ Everything else that an `input` accepts goes to the `input` of a Checkbox. There
 | Box for all | You build it | You build it | You build it | `allLabel` |
 | Next to each other | Not shown | Not shown | Yes | `direction="row"` |
 | Chosen words crossed out | No | No | Yes | No. That is for a task list. |
-| In a card or as a chip | No | No | Yes | Not here. That is the Choice Card. |
+| In a card or as a chip | No | No | Yes | In a card: `variant="card"` on a CheckboxGroup. See [Choice Card](radio.md#choice-card). |
 
 Sources: Primer [Checkbox](https://primer.style/product/components/checkbox/), Atlassian [Checkbox](https://atlassian.design/components/checkbox/examples), shadcn/studio [Checkbox](https://shadcnstudio.com/docs/components/checkbox?base=base).
 

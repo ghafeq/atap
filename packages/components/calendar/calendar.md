@@ -81,7 +81,7 @@ From the [date grid](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examp
 | One day, and the first and last day of a range | `color-control-checked`, with `color-control-mark` |
 | The days between, and the range up to the pointer | `color-selection`, with the usual numbers, so another month stays quieter |
 | Free days that touch it | `color-surface-1`. It cannot be seen if the calendar stands on a card of that colour. Use the page, `color-surface-2` or a popup. |
-| Today | An edge in `color-border-brand` |
+| Today | An edge in `color-border-brand`. No edge while it is chosen. |
 | Corners | `radius-round`: a day and the ends of a range are pills, also where the shape goes inwards. The owner chose this on 2026-12-25. |
 | The arrows | [`IconButton`](../button/button.md), `ghost` with `shape="pill"` |
 | A day | `size-control-medium` high, 40px wide with a mouse, 41px on a 320px phone |

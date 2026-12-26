@@ -26,7 +26,7 @@ test.each<[keyof BusinessDraft, string, string]>([
   ["businessName", " ", "Enter your business name"],
   ["premises", "", "Choose your type of premises"],
   ["premises", "A shop", "Choose your type of premises"],
-  ["addressLine", " ", "Enter the first line of your address"],
+  ["addressLine", " ", "Enter your street address"],
   ["town", " ", "Enter your town or city"],
   ["postcode", "", "Enter a UK postcode, such as BS1 4QA"],
   ["postcode", "12345", "Enter a UK postcode, such as BS1 4QA"],

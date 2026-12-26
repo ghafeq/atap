@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { type CardDraft, emptyCard, testCardDraft, validateCard } from "./card.ts";
+import { type CardDraft, cardFormOf, emptyCard, testCardDraft, validateCard } from "./card.ts";
 
 const card = testCardDraft("Alex Morgan");
 
@@ -44,4 +44,28 @@ test("an empty card gives every error in page order", () => {
     { field: "securityCode", message: codeError },
     { field: "cardName", message: nameError },
   ]);
+});
+
+test.each([
+  ["", null],
+  ["4", "visa"],
+  ["5", null],
+  ["51", "mastercard"],
+  ["55", "mastercard"],
+  ["56", null],
+  ["2220", null],
+  ["2221", "mastercard"],
+  ["2720", "mastercard"],
+  ["2721", null],
+  ["34", "amex"],
+  ["37", "amex"],
+  ["36", null],
+])("a card that starts with %j is %s", (start, brand) => {
+  expect(cardFormOf(start).brand).toBe(brand);
+});
+
+test("American Express has 15 digits and a code of 4, but it still cannot pay here", () => {
+  expect(cardFormOf("37").mask.replaceAll(" ", "")).toHaveLength(15);
+  expect(validateCard({ ...card, cardNumber: "378282246310005", securityCode: "1234" })).toEqual([{ field: "cardNumber", message: numberError }]);
+  expect(validateCard({ ...card, cardNumber: "378282246310005" })).toContainEqual({ field: "securityCode", message: "Enter the 4 digits of the security code" });
 });

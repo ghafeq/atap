@@ -16,9 +16,10 @@ All values are in `packages/elevation/tokens.md`. All colours are in `packages/c
 
 | Level | Parts | Surface | Edge | Shadow |
 | --- | --- | --- | --- | --- |
-| **Flat** | Choice Card, Alert, field, a card in a card, Card with `variant="filled"` or `"outline"` | As in Colour | As in Borders | None |
-| **Card** | Card with any other type, CardGroup | `color-surface-2` | 1px, as in Borders | `shadow-card` |
-| **Sticky** | Header, bottom bar | `color-surface-page` | A divider | None |
+| **Flat** | Choice Card, the panel of a Journey, Alert, field, a card in a card, Card with `variant="filled"` or `"outline"` | As in Colour | As in Borders | None |
+| **Card** | Card with any other type, CardGroup, the paper of a [Journey](../layout/page-layouts.md#journey) | `color-surface-2` | 1px, as in Borders | `shadow-card` |
+| **Sticky** | Header, bottom bar | `color-surface-page`, or [glass](#glass) | A divider | None |
+| **Splash** | Splash screen, over the whole page | `color-surface-shell` | None | None |
 | **Overlay** | Menu, open list, calendar popup, Dialog | `color-overlay-surface` | 1px, `color-border-subtle` | `shadow-overlay` |
 | **Overlay, no edge** | Toast | `color-overlay-surface`. The ones behind are grey. | 1px, see-through | `shadow-overlay` on the front one, and on all when they spread |
 | **Overlay, no shadow** | Drawer | `color-overlay-surface` | 1px, `color-border-subtle` | None. The backdrop separates it. |
@@ -33,10 +34,20 @@ All values are in `packages/elevation/tokens.md`. All colours are in `packages/c
 5. **Sticky bars have a line, not a shadow (source: Atlassian).**
 6. **A shadow never shows a state or the focus alone (ours).** Windows high contrast removes it.
 
+## Glass
+
+Glass lets people see that the page goes on under a bar. The class `glass` in `packages/components/shared/glass.css` holds all of it: `color-glass-surface`, `blur-glass` and the solid versions.
+
+1. **Glass is only for a bar that stays on screen while the page scrolls under it (ours),** such as the [navigation footer](../layout/page-layouts.md#navigation-footer). Never use it on a card, a menu, a dialog or as decoration. There, it says nothing.
+2. **The colour and the blur always go together (ours).** Without the blur, the words below run through the words on the bar.
+3. **On glass, use only `color-text-primary`, `color-text-secondary`, and primary or secondary buttons (ours).** `npm test` in Colour checks the text and the focus ring with pure black and pure white below, which is the worst case. Brand text and edges of fields are too weak there.
+4. **It becomes solid when people ask for it (ours):** with less transparency, more contrast, or Windows high contrast. It is also solid in a browser that cannot blur.
+5. **Never put glass on glass (ours).** At most one such bar stands at each edge of the screen.
+
 ## Layers
 
 1. **Overlays use the browser's top layer, with `popover="manual"` (ours).** No parent can then crop or cover them. They need no `z-index`.
-2. **`z-index` is only for parts of the page, and only with the layer tokens (ours).** Numbers that people invent always grow.
+2. **`z-index` is only for parts of the page, and only with the layer tokens (ours).** Numbers that people invent always grow. The splash screen is one of them, because the server draws it before any script can open the top layer.
 3. **A component keeps its own layers inside itself (ours).** Put `isolation: isolate` on it. Inside, it may use small numbers of its own.
 4. **Use `layer-focus` only on parts that stand close together,** such as calendar days (ours). It needs `position: relative`, so never set it on everything with the focus. That would move a dialog, a sticky bar or the skip link out of place.
 5. **A sticky bar never covers the focused part (ours).** Leave room with `scroll-padding-top` and `scroll-padding-bottom`. [Accessibility](../accessibility/rules.md) holds the minimum.
@@ -47,11 +58,11 @@ All values are in `packages/elevation/tokens.md`. All colours are in `packages/c
 2. **An overlay that opens from a dialog sits inside that dialog in the code (ours).** `useModal` switches off everything beside the dialog.
 3. **A menu handles Escape itself, and calls `preventDefault()` (ours).** `useModal` then ignores the key, so one press closes one thing. With `popover="auto"` the browser closes the menu, but the key still reaches the dialog.
 4. **No toast shows while a dialog is open.** [Interaction](../interaction/rules.md#announcements) says what happens to it.
-5. **Only a Dialog or a Drawer dims the page (ours),** with `color-overlay-backdrop`. The backdrop is never blurred.
+5. **Only a Dialog or a Drawer dims the page (ours),** with `color-overlay-backdrop`. The backdrop is never blurred. Glass is for bars.
 6. **One dialog at a time (ours).** `useModal` is made for one.
 
 ## Brands
 
 1. **A brand can pick `sh-1` or `sh-2` for `shadow-overlay` (ours).** The brand build checks this.
 2. **A brand cannot remove the shadow (ours).** On a white page, only a pale line would be left of a white menu.
-3. **The layers, `shadow-card` and `color-shadow` are locked (ours).**
+3. **The layers, `shadow-card`, `color-shadow` and glass are locked (ours).**

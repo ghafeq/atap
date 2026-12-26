@@ -15,7 +15,7 @@ type GroupProps = Omit<ChoiceGroupBase<string>, "options" | "name" | "id"> & {
   children: ReactNode;
 };
 
-export function Group({ id, role, label, hint, status, statusLabel, direction = "column", disabled, required, className, parent, children }: GroupProps) {
+export function Group({ id, role, label, hint, status, statusLabel, direction = "column", variant = "plain", disabled, required, className, parent, children }: GroupProps) {
   const words = (status && statusLabel) || undefined;
   const result = words ? status : undefined;
   const radio = role === "radiogroup";
@@ -38,7 +38,7 @@ export function Group({ id, role, label, hint, status, statusLabel, direction = 
       </legend>
       {hint && <p id={`${id}-hint`} className="field-hint">{hint}</p>}
       {parent}
-      <div className="choice-options" data-direction={direction} data-nested={parent ? true : undefined}>{children}</div>
+      <div className="choice-options" data-direction={direction} data-variant={variant} data-nested={parent ? true : undefined}>{children}</div>
       <Result id={`${id}-message`} status={result} words={words} />
     </fieldset>
   );

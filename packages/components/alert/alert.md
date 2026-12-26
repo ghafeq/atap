@@ -32,7 +32,7 @@ News that belongs to a page or a part of it. It stays until it is no longer true
 | `status` | info, success, warning, danger, neutral |
 | `variant` | soft, outline, solid, accent, boxed, gradient, badge, panel |
 | `picture` | A small picture in the place of the icon, such as the photo of a person |
-| `action` | One or two small Buttons |
+| `action` | One or two Buttons: small in a tight place, or large, as in Atap |
 | `onDismiss` | Shows a close button. Leave it out while the news is still true and important. |
 | `statusLabel`, `dismissLabel` | The hidden words for the icon and the close button, for other languages |
 

@@ -6,7 +6,7 @@ export type { CardProps, CardVariant } from "./card.types.ts";
 
 /** Things that belong together. With `href` or `onClick`, the whole card can be pressed. Guide: card.md */
 export function Card({
-  variant = "default", picture, title, headingLevel = 3, description, lead, action, children, footer, className, ...rest
+  variant = "default", picture, title, headingLevel = 3, description, lead, action, children, footer, compact, className, ...rest
 }: CardProps) {
   const titleId = useId();
   const Heading = `h${headingLevel}` as const;
@@ -16,6 +16,7 @@ export function Card({
       {...root}
       className={`card font-body${className ? ` ${className}` : ""}`}
       data-variant={variant}
+      data-compact={compact || undefined}
       data-press={press}
       aria-labelledby={Root === "section" && title ? titleId : undefined}
     >

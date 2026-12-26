@@ -20,7 +20,7 @@ Buttons, icon buttons, fields, selects, steppers and date fields share three hei
 | --- | --- | --- | --- | --- |
 | Small | 32 | 28 | `space-inset-small` | Tables, toolbars, Workspace |
 | **Medium**, the default | 44 | 32 | `space-inset-medium` | Most screens |
-| Large | 48 | 40 | `space-inset-large` | Main button and fields on Sign-in, Question and Checkout |
+| Large | 48 | 40 | `space-inset-large` | Main button and fields on Sign-in, Question and Checkout. Every control in Atap |
 
 **Mouse** means a screen from 1024px wide, with a mouse or trackpad. **Touch** is everything else.
 

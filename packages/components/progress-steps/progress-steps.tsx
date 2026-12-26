@@ -4,6 +4,7 @@ import { type ComponentPropsWithRef, type ReactNode, useState } from "react";
 import "../../icon/styles.css";
 import "../shared/draw.css";
 import "../shared/press.css";
+import "../shared/status.css";
 import "../shared/visually-hidden.css";
 import "./progress-steps.css";
 
@@ -30,6 +31,11 @@ export type ProgressStepsProps = Omit<ComponentPropsWithRef<"nav">, "children" |
   steps: readonly Step[];
   /** The step people are at. The first is 0. As many as there are steps: all of them are done. */
   current: number;
+  /**
+   * - `row`: next to each other. The default.
+   * - `side`: under each other on a large screen, for a narrow column beside the page. Below that, a row.
+   */
+  layout?: "row" | "side";
   /** Makes the steps before this one buttons, to go back to. */
   onSelect?: (index: number) => void;
   /** Read after the name of a step that is done. Default: "Done". */
@@ -45,7 +51,7 @@ export type ProgressStepsProps = Omit<ComponentPropsWithRef<"nav">, "children" |
 /** Where people are in a task with a fixed order. Guide: progress-steps.md */
 export function ProgressSteps({
   steps, current, onSelect, doneLabel = "Done", countLabel = (step, total) => `Step ${step} of ${total}`,
-  finishedLabel = "All steps are done", className, ...rest
+  finishedLabel = "All steps are done", layout = "row", className, ...rest
 }: ProgressStepsProps) {
   // Only a change moves. A page that opens at step 3 just shows step 3.
   const [move, setMove] = useState({ now: current, from: current });
@@ -55,7 +61,7 @@ export function ProgressSteps({
   const about = (step: Step) => step.statusLabel ?? step.description;
 
   return (
-    <nav {...rest} className={`steps font-body${className ? ` ${className}` : ""}`} data-way={way} data-many={steps.length > 4 || undefined}>
+    <nav {...rest} className={`steps font-body${className ? ` ${className}` : ""}`} data-layout={layout} data-way={way} data-many={steps.length > 4 || undefined}>
       <ol className="steps-list">
         {steps.map((step, index) => {
           const state = step.status ?? (index < current ? "done" : index === current ? "current" : "next");
@@ -63,8 +69,8 @@ export function ProgressSteps({
           const words = about(step);
           const inside = (
             <>
-              <span className="steps-name font-heading-small">{step.name}{state === "done" && <span className="visually-hidden">, {doneLabel}</span>}</span>
-              {words && <span className="steps-about"><span className="visually-hidden">, </span>{words}</span>}
+              <span className="steps-name fw-medium">{step.name}{state === "done" && <span className="visually-hidden">, {doneLabel}</span>}</span>
+              {words && <span className="steps-about font-body-small"><span className="visually-hidden">, </span>{words}</span>}
             </>
           );
           return (
@@ -79,7 +85,7 @@ export function ProgressSteps({
             >
               {/* The circle stays the same element when a step becomes a button, or its tick could not draw itself. */}
               <span className={`steps-step${opens ? " press-row" : ""}`}>
-                <span className="press-part"><Marker number={index + 1} /></span>
+                <span className="press-part"><Marker number={index + 1} done={state === "done"} /></span>
                 {opens
                   ? <button type="button" className="steps-words" onClick={() => onSelect(index)}>{inside}</button>
                   : <span className="steps-words">{inside}</span>}
@@ -92,8 +98,8 @@ export function ProgressSteps({
       {/* With little room, only this step has words. The list still has all of them for screen readers. */}
       <p className="steps-now" aria-hidden="true" data-state={at?.status}>
         <Swap on={current}>
-          {at ? <><span className="steps-count">{countLabel(current + 1, steps.length)}</span><span className="font-heading-small">{at.name}</span></> : <span className="font-heading-small">{finishedLabel}</span>}
-          {at && about(at) && <span className="steps-about">{about(at)}</span>}
+          {at ? <><span className="steps-count">{countLabel(current + 1, steps.length)}</span><span className="fw-medium">{at.name}</span></> : <span className="fw-medium">{finishedLabel}</span>}
+          {at && about(at) && <span className="steps-about font-body-small">{about(at)}</span>}
         </Swap>
       </p>
     </nav>
@@ -109,9 +115,9 @@ function Swap({ on, children }: { on: number; children: ReactNode }) {
 }
 
 /** All signs are always there, so each one can fade or draw, and can turn back halfway. */
-function Marker({ number }: { number: number }) {
+function Marker({ number, done }: { number: number; done: boolean }) {
   return (
-    <span className="steps-marker fw-medium font-numeric" aria-hidden="true">
+    <span className="steps-marker status-colors fw-medium font-numeric" data-status={done ? "success" : undefined} aria-hidden="true">
       <span className="steps-number">{number}</span>
       <svg className="icon icon-small steps-tick" viewBox="0 0 24 24"><path className="draw" d="M4 12l5 5L20 6" pathLength="1" /></svg>
       <svg className="icon icon-small steps-danger" viewBox="0 0 24 24"><path d="M12 5v8M12 18h.01" /></svg>

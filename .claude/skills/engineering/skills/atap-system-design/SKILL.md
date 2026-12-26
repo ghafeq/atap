@@ -76,10 +76,12 @@ Ignore a reply if its attemptId or answersVersion is no longer current.
 
 ## Storage
 
-- The server cannot read localStorage. Read it after the page loads, and show Skeletons while status is loading.
+- The server cannot read localStorage. Read it after the page loads, and show Skeletons while status is loading. The first time in a tab, the splash screen in app/splash.tsx lies over them.
 - Save with a format version. Unreadable or old data gives a fresh start and a short message.
 - Open tabs share one state through the "storage" event. A tab never saves what it took over, or the tabs would keep answering each other.
 - Never store card number, expiry, security code or name on card.
+- `src/lib/card.ts` reads the brand from the first digits: Visa, Mastercard or American Express. It only changes the logo, the form of the number and the length of the code. Still only the test card can pay.
+- PayPal and Apple Pay are only words and a logo. They ask for nothing, call `pay` directly, and never copy a sign-in of these companies.
 - After a reload with a request working, continue with the same attemptId.
 
 ## Route access
@@ -132,10 +134,10 @@ The two prices apply only when the other rated answers equal this table. Never i
 | Business | TextInput, RadioGroup |
 | Cover | CheckboxGroup, TextInput with a £ prefix |
 | Details | TextInput, NumberInput, RadioGroup, DatePicker |
-| Check answers | VerticalTable, Button, Alert |
+| Check answers | AnswerSummary, Button, Alert |
 | Quote | Card, VerticalTable, StatusTag, Drawer, NumberInput, Alert |
 | Accept | VerticalTable, Checkbox, Button |
-| Payment | MaskedInput, TextInput, Alert, Button |
+| Payment | Tabs, MaskedInput, TextInput, Alert, Card, Button |
 | Confirmation | Card, VerticalTable, StatusTag, Button |
 
 - The activity must be one from src/data/activities.ts. Free text is not valid. The list is dummy data, not the official SIC codes.
@@ -148,7 +150,7 @@ The two prices apply only when the other rated answers equal this table. Never i
 ## Do not
 
 - Copy a price or answer into page state.
-- Use a timer in a page to fake loading. Delays belong to the service.
+- Use a timer in a page to fake loading. Delays belong to the service. The splash screen is the one exception: it stays for five walks of the dog, and any press ends it.
 - Add a state library, a UI library or a backend.
 
 ## Before you finish

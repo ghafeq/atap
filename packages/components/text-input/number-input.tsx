@@ -9,7 +9,7 @@ import { RollingNumber } from "./rolling-number.tsx";
 import "../shared/press.css";
 import type { FieldBase, FieldStates } from "./text-input.types.ts";
 
-export type NumberInputProps = Omit<FieldBase, "value" | "defaultValue" | "onChange" | "min" | "max" | "step" | "placeholder" | "leadingIcon"> & FieldStates & {
+export type NumberInputProps = Omit<FieldBase, "value" | "defaultValue" | "onChange" | "min" | "max" | "step" | "leadingIcon"> & FieldStates & {
   /** `null` is an empty field. */
   value?: number | null;
   defaultValue?: number;

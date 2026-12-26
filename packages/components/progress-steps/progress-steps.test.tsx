@@ -83,9 +83,16 @@ test("the circle stays the same element when its step becomes a button, so the t
   assert.equal(page.querySelector(".steps-marker"), before);
 });
 
+test("the steps stand in a row, unless the page has a column for them", () => {
+  show(<ProgressSteps aria-label="Buy" steps={STEPS} current={1} />);
+  assert.equal(page.querySelector("nav")?.dataset.layout, "row");
+  show(<ProgressSteps aria-label="Buy" steps={STEPS} current={1} layout="side" />);
+  assert.equal(page.querySelector("nav")?.dataset.layout, "side");
+});
+
 test("the CSS only uses tokens that exist, and no raw colours", () => {
   const css = read("progress-steps.css").replace(/\/\*[^]*?\*\//g, "");
-  const tokens = ["color", "typography", "spacing", "sizing", "icon", "shape", "border", "motion"].map((name) => read(`../../${name}/tokens.css`)).join("") + read("../shared/draw.css");
+  const tokens = ["color", "typography", "spacing", "sizing", "icon", "shape", "border", "motion"].map((name) => read(`../../${name}/tokens.css`)).join("") + read("../shared/draw.css") + read("../shared/status.css");
   for (const [, name] of css.matchAll(/var\((--[a-z0-9-]+)/g)) {
     assert.ok(name && (name.startsWith("--steps-") ? css : tokens).includes(`${name}:`), name);
     assert.doesNotMatch(name, /^--(palette|sz|sp|rd|bw|fs|lh|ls|fw|du|ea|sc)-/);
@@ -93,6 +100,6 @@ test("the CSS only uses tokens that exist, and no raw colours", () => {
   assert.doesNotMatch(css, /#[0-9a-f]{3}|rgb\(|\dms\b/i);
 });
 
-test("every name is a title, also the one that is shown with little room", () => {
-  assert.equal(read("progress-steps.tsx").match(/font-heading-small/g)?.length, 3);
+test("every name is a label, also the one that is shown with little room", () => {
+  assert.equal(read("progress-steps.tsx").match(/<span className="(steps-name )?fw-medium">/g)?.length, 3);
 });

@@ -4,6 +4,9 @@ import { correctedEmployees, sampleAnswers } from "./sample.ts";
 /** Always the same day, so the demo never goes out of date. */
 export const today = "2026-12-07";
 
+/** The only country where Atap insures businesses. */
+export const country = "United Kingdom";
+
 export const policy = { reference: "DEMO-WB-001", startsOn: "2026-12-07", endsOn: "2027-12-06" };
 
 export const coverFacts = {

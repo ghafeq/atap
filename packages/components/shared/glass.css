@@ -1,0 +1,27 @@
+/*
+ * Glass: a bar that stays on screen, and the page shows through it, blurred, while it scrolls under it.
+ * Put the class `glass` on the bar. The bar itself sets its place, its divider and its layer.
+ * On it: `color-text-primary`, `color-text-secondary`, and buttons. Rules: docs/design-language/elevation/rules.md#glass
+ * Needs the tokens of color and elevation on the page.
+ */
+.glass {
+  background: var(--color-glass-surface);
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
+}
+
+/* Without a blur, the words below would run through the words on the bar. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--color-surface-page);
+  }
+}
+
+/* Solid for people who ask for it. High contrast keeps how see-through a colour is, so it also needs the solid one. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .glass {
+    background: var(--color-surface-page);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

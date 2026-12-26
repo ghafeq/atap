@@ -69,8 +69,8 @@ export function EditDrawer<P extends PageId>({ page, open, startAtEmployees, onC
       description={words[page].description}
       footer={
         <>
-          <Button onClick={cancel}>Cancel</Button>
-          <Button type="submit" form={formId} variant="primary">Save changes</Button>
+          <Button size="large" onClick={cancel}>Cancel</Button>
+          <Button size="large" type="submit" form={formId} variant="primary">Save changes</Button>
         </>
       }
     >

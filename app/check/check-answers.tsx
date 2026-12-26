@@ -4,10 +4,9 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Alert } from "@kit/alert/alert.tsx";
 import { AlertSlot } from "@kit/alert/alert-slot.tsx";
-import { Button } from "@kit/button/button.tsx";
-import { Stack } from "@layout/stack.tsx";
-import { AnswerTables } from "@/patterns/answer-tables.tsx";
-import { QuestionFrame } from "@/patterns/question-frame.tsx";
+import { AnswerSummary } from "@/patterns/answer-summary.tsx";
+import { JourneyPage } from "@/patterns/journey-page.tsx";
+import { useScrollToNotice } from "@/patterns/use-scroll-to-notice.ts";
 import { useAtap } from "@/state/provider.tsx";
 import { useOpenQuestion } from "../use-open-question.ts";
 
@@ -33,19 +32,25 @@ export function CheckAnswers({ title }: { title: string }) {
   /** Alex came back. While the page moves on to /quote it keeps its look, so nothing flashes. */
   const hasQuote = quote !== null && !arrived;
 
+  const notice = useScrollToNotice(request === "failed" || request === "no-demo-price");
+
   return (
-    <QuestionFrame
-      step="finished"
+    <JourneyPage
       title={title}
       description={hasQuote
         ? "You already have a quote. Change your answers there."
         : "Make sure everything is right. Your price depends on it."}
       onBack={() => router.push("/details")}
-      onSelectStep={openQuestion}
+      action={{
+        label: hasQuote ? "Go to my quote" : request === "failed" ? "Try again" : "Get my quote",
+        loading: waits,
+        loadingLabel: "Preparing your quote",
+        onPress: hasQuote ? () => router.push("/quote") : actions.askForQuote,
+      }}
     >
-      <AnswerTables answers={answers} onEdit={hasQuote ? undefined : openQuestion} />
-      {/* Beside the button and not at the top: the page is long, so Alex would not see it on a phone. */}
-      <Stack gap="medium">
+      <AnswerSummary answers={answers} onEdit={hasQuote ? undefined : openQuestion} />
+      {/* At the end and not at the top: it stands just above the button in the footer. */}
+      <div ref={notice}>
         <AlertSlot>
           {request === "failed" ? (
             <Alert status="danger" title="We could not prepare your quote">
@@ -57,18 +62,7 @@ export function CheckAnswers({ title }: { title: string }) {
             </Alert>
           )}
         </AlertSlot>
-        {/* One button for every state, so it keeps the focus. */}
-        <Button
-          variant="primary"
-          size="large"
-          fullWidthOnPhone
-          loading={waits}
-          loadingLabel="Preparing your quote"
-          onClick={hasQuote ? () => router.push("/quote") : actions.askForQuote}
-        >
-          {hasQuote ? "Go to my quote" : request === "failed" ? "Try again" : "Get my quote"}
-        </Button>
-      </Stack>
-    </QuestionFrame>
+      </div>
+    </JourneyPage>
   );
 }

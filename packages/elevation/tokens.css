@@ -7,14 +7,20 @@
   /* Raw values. Components do not use these. */
   --sh-1: 0 2px 4px;
   --sh-2: 0 8px 12px;
+  --gl-16: 16px;
   --z-1: 1;
   --z-100: 100;
   --z-200: 200;
+  --z-300: 300;
+
+  /* What components use: the blur of glass, for `backdrop-filter`. */
+  --blur-glass: blur(var(--gl-16));
 
   /* What components use: layers inside the page. */
   --layer-focus: var(--z-1);
   --layer-sticky: var(--z-100);
   --layer-skip-link: var(--z-200);
+  --layer-splash: var(--z-300);
 }
 
 /* What components use: the shadow. */

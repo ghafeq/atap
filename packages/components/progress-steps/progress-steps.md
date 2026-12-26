@@ -33,6 +33,7 @@ Shows where people are in a task with a fixed order. "Source" is Stepper 3 of [s
 | `aria-label` | Required. What the steps lead to. |
 | `steps` | Each has a `name`, and may have a `description`, a `status` with its `statusLabel`, and `disabled` |
 | `current` | The step people are at. The first is 0. As many as there are steps: all are done. |
+| `layout` | `row`, the default. Or `side`: under each other from 64rem wide, in a narrow column beside the page. Below that, a row. |
 | `onSelect` | Makes the steps before this one buttons. It gives the number of the step. |
 | `doneLabel`, `countLabel`, `finishedLabel` | "Done", "Step 2 of 4" and "All steps are done", for other languages |
 
@@ -40,14 +41,14 @@ Shows where people are in a task with a fixed order. "Source" is Stepper 3 of [s
 
 | State | Circle | Words |
 | --- | --- | --- |
-| Done | Green, with a tick | Name in the main colour |
-| Current | Brand colour, its number, and a ring | The same |
-| Upcoming | Pale, with its number | Quiet |
+| Done | Soft green, with a green tick | Quiet |
+| Current | Brand colour, its number, and a ring | Name in the main colour |
+| Upcoming | An empty circle with a thin edge and its number | Quiet |
 | `danger` | Red, with "!" | `statusLabel` in red, in the place of the description |
 | `skipped` | Pale, with a dash | `statusLabel`, such as "Skipped" |
 | `disabled` | As it is | Not a button, so people cannot go back to it |
 
-**The name is a title:** `font-heading-small`, 16px bold and 18 on phones, above a description in `font-body`. All names have the same size and weight, so nothing moves when a step changes. Only the colour says which ones are still to come.
+**The name is a label:** `font-body` + medium, above a description in `font-body-small` (the owner, 2026-12-26). All names have the same size and weight, so nothing moves when a step changes. Only the current one has the main colour, so it stands out. The circles say which ones are done (the owner asked for this redesign on 2026-12-26).
 
 ## Rules
 
@@ -55,11 +56,21 @@ Shows where people are in a task with a fixed order. "Source" is Stepper 3 of [s
 2. **A step is done when its answers are saved,** not when people open the next one.
 3. **Say it in words too:** the page has the name of the step as its `h1`. Move the focus there when the step changes. ProgressSteps announces nothing by itself.
 4. **Short names,** one or two words. Each has another name.
-5. **Not on the confirmation page,** as [Page layouts](../../../docs/design-language/layout/page-layouts.md#question) says.
+5. **On the confirmation page only beside it,** with every step done. In a row above the page they would push the good news down. See [Page layouts](../../../docs/design-language/layout/page-layouts.md#journey).
 
 ## Little room
 
 Below 32rem of its own width, or 48rem with five steps or more, the circles stay and only the current step has words, below them: "Step 2 of 4", its name and its description. Screen readers still get all names.
+
+## Beside the page
+
+`layout="side"` is for a journey with its steps in a column of their own. The owner chose it on 2026-12-26.
+
+- The circle stands before its words, on their middle, and the line runs down to the next circle. All steps are equally high, so the circles stand equally far apart.
+- **The lines touch the circles, in every layout (the owner, 2026-12-26).** At the current step they end on its ring.
+- It follows the width of the screen, not its own width, because the page decides when there is a column. All names stay in view.
+- Below 64rem it is the same row as always, also with its rules for little room.
+- The movement is the same. The line fills from the top.
 
 ## Motion
 
@@ -86,7 +97,7 @@ Forward, one thing leads to the next. Everything has its place after 360ms, and 
 
 ## Checked
 
-- 8 tests. In one desktop browser: light, dark with the Lime brand, right to left, focus ring, reduced motion, 320px, and text at 200%.
+- 9 tests. In one desktop browser: light, dark with the Lime brand, right to left, focus ring, reduced motion, 320px, and text at 200%.
 - **Not checked:** a screen reader, a real phone, Safari, Firefox, Windows high contrast.
 
 ## To change it

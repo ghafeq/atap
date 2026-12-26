@@ -14,12 +14,13 @@ The page needs `styles.css` from `packages/typography`, and `tokens.css` from `c
 
 ## Variants
 
-`variant` chooses how the card looks. All seven are from the source; the names are ours.
+`variant` chooses how the card looks. Seven are from the source; the names are ours. `brand` is our own.
 
 | `variant` | Looks | Use it for |
 | --- | --- | --- |
 | `default` | White, a quiet edge and a soft shadow | Almost everything |
 | `filled` | Grey, no shadow | Something quiet, such as a tip |
+| `brand` | The soft gradient of the brand, no shadow | The one card of a page that matters most, such as a price. Never two on a page. |
 | `outline` | No fill, a line in the colour of the brand | One card that should stand out |
 | `picture-top` | The picture above the words, 16 by 9 | Trips, products, articles |
 | `picture-bottom` | The picture below the words | When the words matter more |
@@ -36,6 +37,7 @@ The page needs `styles.css` from `packages/typography`, and `tokens.css` from `c
 | `action` | Small controls in the top corner |
 | `children` | The content: words, a list, fields, tabs |
 | `footer` | Buttons or small facts. Always at the bottom. |
+| `compact` | 12px around the content and no shadow, as a [Choice Card](../choice/radio.md#choice-card). For several cards in one column, such as a summary. The owner wanted both to look the same on 2026-12-26. |
 | `picture` | An `img`, for the four picture variants |
 | `href` | The whole card is a link (ours) |
 | `onClick` | The whole card is a button (ours). It can also be `disabled`. |
@@ -51,7 +53,7 @@ Everything else goes to the link or the button, such as `target` or `aria-expand
 4. **Use one `variant` in a group of the same things.** `outline` may mark one of them.
 5. **`CardGroup` is for a few cards in one column that belong to one thing.** Cards that people can press on their own look better with space between them.
 6. **A card in a card is grey and has no shadow. Do not go deeper.**
-7. **To choose one of several cards, this is the wrong part.** That is the Choice Card, which is not built yet.
+7. **To choose one of several cards, this is the wrong part.** That is the [Choice Card](../choice/radio.md#choice-card).
 8. **In a card that can be pressed, people cannot select the text with a mouse.** If they need to copy it, put a link inside instead.
 
 ## Different from shadcn/studio
@@ -71,7 +73,7 @@ Everything else goes to the link or the button, such as `target` or `aria-expand
 
 ## Checked
 
-- 7 tests. In one desktop browser: light and dark, the contrast of words with our brand, Berry and Lime, which part reacts at which place, the focus ring, right to left, 320px, and text at 200%.
+- 8 tests. In one desktop browser: light and dark, the contrast of words with our brand, Berry and Lime, which part reacts at which place, the focus ring, right to left, 320px, and text at 200%.
 - **Not checked:** a screen reader, a real phone, Safari, Firefox, Windows high contrast.
 
 ## To change it

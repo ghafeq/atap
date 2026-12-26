@@ -16,6 +16,10 @@ export interface ChoiceOption<V extends string = string> {
   label: string;
   /** Extra words under the label. */
   hint?: string;
+  /** Only in a card: the one fact that people compare, such as "Up to £1,000,000". It stands at the bottom. */
+  detail?: string;
+  /** Only in a card: the address of a square, decorative picture, such as "/covers/fire.webp". The words must say the same. */
+  picture?: string;
   disabled?: boolean;
 }
 
@@ -28,6 +32,8 @@ export type ChoiceGroupBase<V extends string> = ChoiceResult & {
   options: readonly ChoiceOption<V>[];
   /** `row`: next to each other, for two or three short answers. It wraps when there is no room. Default: `column`. */
   direction?: "column" | "row";
+  /** `card`: every option stands in its own card, in two columns when there is room. For a few answers that need space. Default: `plain`. */
+  variant?: "plain" | "card";
   /** Turns the whole group off. */
   disabled?: boolean;
   required?: boolean;

@@ -5,11 +5,13 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Alert } from "@kit/alert/alert.tsx";
 import { AlertSlot } from "@kit/alert/alert-slot.tsx";
 import { Button } from "@kit/button/button.tsx";
-import { Container } from "@layout/container.tsx";
+import { Icon } from "@kit/icon/icon.tsx";
+import "@kit/shared/visually-hidden.css";
 import { Stack } from "@layout/stack.tsx";
-import { AnswerTables } from "@/patterns/answer-tables.tsx";
+import { AnswerSummary } from "@/patterns/answer-summary.tsx";
 import { CoverTable } from "@/patterns/cover-table.tsx";
-import { PageMain } from "@/patterns/page-main.tsx";
+import { JourneyPage } from "@/patterns/journey-page.tsx";
+import { QuotePaper } from "@/patterns/quote-paper.tsx";
 import { useAtap } from "@/state/provider.tsx";
 import { pagesWithChanges } from "@/state/rules.ts";
 import type { PageId } from "@/state/types.ts";
@@ -29,7 +31,7 @@ interface Edit {
 }
 
 export function QuoteReview({ title }: { title: string }) {
-  const { state, isPriceCurrent, isPaymentWorking, actions } = useAtap();
+  const { state, isPriceCurrent, isPaymentWorking, totalPrice, actions } = useAtap();
   const { answers, quote } = state;
   const router = useRouter();
   const id = useId();
@@ -53,14 +55,23 @@ export function QuoteReview({ title }: { title: string }) {
     priceCard.current?.focus();
   }, [isEditing]);
 
-  // The route guard moves Alex. These two are there together.
-  if (!quote || !answers.business) return null;
+  // The route guard moves Alex. These three are there together.
+  if (!quote || totalPrice === null || !answers.business) return null;
 
   return (
-    <Container width="reading" align="center">
-      <PageMain
+    <>
+      <JourneyPage
         title={title}
         description={`For ${answers.business.businessName}. Check the price, the cover and your answers.`}
+        action={isPriceCurrent ? { label: "Continue", onPress: () => router.push("/accept") } : undefined}
+        paper={
+          <QuotePaper
+            businessName={answers.business.businessName}
+            quote={quote}
+            total={totalPrice}
+            isCurrent={isPriceCurrent}
+          />
+        }
       >
         <Stack gap="section">
           <Stack gap="medium">
@@ -72,12 +83,12 @@ export function QuoteReview({ title }: { title: string }) {
                   action={
                     <>
                       {!isPaymentWorking && (
-                        <Button size="small" onClick={() => openEdit(firstUnsaved, { fromNotice: true })}>
+                        <Button size="large" onClick={() => openEdit(firstUnsaved, { fromNotice: true })}>
                           Continue editing
                         </Button>
                       )}
                       <Button
-                        size="small"
+                        size="large"
                         onClick={() => {
                           // The notice speaks about all changes, so none stays behind.
                           for (const page of unsavedPages) actions.cancelEdit(page);
@@ -107,38 +118,40 @@ export function QuoteReview({ title }: { title: string }) {
 
           {/* The note stands close to the cover, because it says what the cover leaves out. */}
           <Stack gap="large">
-            <Stack as="section" aria-labelledby={`${id}-cover`} gap="small">
+            <Stack as="section" aria-labelledby={`${id}-cover`} gap="small" className="journey-narrow">
               <h2 id={`${id}-cover`} className="font-heading-medium">Your cover</h2>
-              {!isPriceCurrent && <p>This is the cover in your old quote.</p>}
+              {!isPriceCurrent && <p className="text-secondary">This is the cover in your old quote.</p>}
               <CoverTable ratedAnswers={quote.ratedAnswers} />
             </Stack>
-            <Alert status="info" title="Claims from your staff">
+            {/* Grey: it only informs. Colour is for what needs an action. */}
+            <Alert status="neutral" title="Claims from your staff">
               <p>
                 This quote does not cover claims from your staff. That needs employers' liability insurance, which most UK employers must have by law.
               </p>
-              <a className="quote-staff-link" href="https://www.gov.uk/employers-liability-insurance">Read more on GOV.UK</a>
+              <a className="quote-staff-link" href="https://www.gov.uk/employers-liability-insurance" target="_blank" rel="noopener">
+                Read more on GOV.UK
+                <Icon name="external" size="small" />
+                <span className="visually-hidden">(opens in a new tab)</span>
+              </a>
             </Alert>
           </Stack>
 
           <Stack as="section" aria-labelledby={`${id}-answers`} gap="medium">
             <h2 id={`${id}-answers`} className="font-heading-medium">Your answers</h2>
-            <AnswerTables
+            <AnswerSummary
               answers={answers}
               headingLevel={3}
               onEdit={isPaymentWorking ? undefined : (page) => openEdit(page)}
             />
           </Stack>
 
-          {isPriceCurrent ? (
-            <Stack gap="medium">
-              <p>You pay nothing yet. Next, you accept this quote.</p>
-              <Button variant="primary" size="large" fullWidthOnPhone onClick={() => router.push("/accept")}>Continue</Button>
-            </Stack>
-          ) : (
-            <p>You can continue when you have a new price.</p>
-          )}
+          <p className="text-secondary">
+            {isPriceCurrent
+              ? "You pay nothing yet. Next, you accept this quote."
+              : "You can continue when you have a new price."}
+          </p>
         </Stack>
-      </PageMain>
+      </JourneyPage>
       {edit && (
         <EditDrawer
           key={edit.id}
@@ -156,6 +169,6 @@ export function QuoteReview({ title }: { title: string }) {
           }}
         />
       )}
-    </Container>
+    </>
   );
 }

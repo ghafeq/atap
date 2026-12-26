@@ -1,11 +1,11 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
 
-export type CardVariant = "default" | "filled" | "outline" | "picture-top" | "picture-bottom" | "picture-side" | "picture-cover";
+export type CardVariant = "default" | "filled" | "brand" | "outline" | "picture-top" | "picture-bottom" | "picture-side" | "picture-cover";
 
 type Look =
   | {
       /** How the card looks. Default: `default`, white with a soft shadow. */
-      variant?: "default" | "filled" | "outline";
+      variant?: "default" | "filled" | "brand" | "outline";
       picture?: undefined;
     }
   | {
@@ -16,6 +16,8 @@ type Look =
     };
 
 type Parts = {
+  /** Less space and no shadow, as a Choice Card. For several cards in one column, such as a summary. */
+  compact?: boolean;
   /** The heading. If the card can be pressed, it is also its name, so it says what a press does. */
   title?: ReactNode;
   /** The level of the heading, so that it fits the page. Default: 3. */

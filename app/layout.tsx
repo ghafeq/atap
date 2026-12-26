@@ -13,10 +13,12 @@ import "../packages/layout/tokens.css";
 import "../packages/motion/tokens.css";
 import "../packages/accessibility/tokens.css";
 import "./globals.css";
-import { SiteHeader } from "@/patterns/site-header.tsx";
+import { JourneyShell } from "@/patterns/journey-shell.tsx";
 import { AtapProvider } from "@/state/provider.tsx";
 import { DemoControls } from "./demo-controls.tsx";
+import { JourneySteps } from "./journey-steps.tsx";
 import { RouteGuard } from "./route-guard.tsx";
+import { Splash } from "./splash.tsx";
 
 const description =
   "A demo for buying small business insurance online, from the first question to an active policy. Fictional data only.";
@@ -35,8 +37,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en-GB">
       <body className="font-body">
         <AtapProvider>
-          <SiteHeader action={<DemoControls />} />
-          <RouteGuard>{children}</RouteGuard>
+          <Splash />
+          <JourneyShell action={<DemoControls />} steps={<JourneySteps />}>
+            <RouteGuard>{children}</RouteGuard>
+          </JourneyShell>
         </AtapProvider>
       </body>
     </html>

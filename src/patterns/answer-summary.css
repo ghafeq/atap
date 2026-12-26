@@ -1,0 +1,49 @@
+.answer-summary {
+  container: answer-summary / inline-size;
+  display: grid;
+  /* As between two Choice Cards. */
+  gap: var(--space-gap-small);
+}
+
+.answer-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-gap-small);
+  margin: 0;
+}
+
+.answer-facts > div {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.answer-facts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.answer-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.answer-list > li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-xsmall);
+}
+
+.answer-list .icon {
+  flex: none;
+  color: var(--color-icon-success);
+}
+
+/* One answer on each line. All names stand in one column and all answers in the next, in every card, so people read straight down. */
+@container answer-summary (min-width: 24rem) {
+  .answer-facts > div {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: var(--space-gap-medium);
+  }
+}
