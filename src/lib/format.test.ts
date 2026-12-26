@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from "vitest";
-import { formatDate, parsePounds, pounds, poundsForField } from "./format.ts";
+import { employeeCount, formatDate, parsePounds, pounds, poundsForField } from "./format.ts";
 
 test.each([
   [8200, "£82"],
@@ -41,4 +41,12 @@ test.each([
 test("poundsForField writes text that parsePounds reads back", () => {
   expect(poundsForField(1500000)).toBe("15,000");
   expect(parsePounds(poundsForField(1500050))).toBe(1500050);
+});
+
+test.each([
+  [1, "1 employee"],
+  [2, "2 employees"],
+  [1200, "1,200 employees"],
+])("employeeCount(%i) is %s", (count, text) => {
+  expect(employeeCount(count)).toBe(text);
 });

@@ -29,3 +29,8 @@ const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", ye
 export function formatDate(date: string): string {
   return day.format(new Date(`${date}T00:00:00Z`));
 }
+
+/** Writes a number of employees with its word: 1 employee, 4 employees. */
+export function employeeCount(count: number): string {
+  return `${count.toLocaleString("en-GB")} ${count === 1 ? "employee" : "employees"}`;
+}
