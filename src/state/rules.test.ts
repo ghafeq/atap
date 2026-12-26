@@ -1,0 +1,96 @@
+import { expect, test } from "vitest";
+import { sampleAnswers } from "../data/sample.ts";
+import { initialState } from "./reducer.ts";
+import { canOpen, isPriceCurrent, needsNewQuote, nextStep, priceChange, ratedAnswers, totalPrice } from "./rules.ts";
+import type { AtapState, PageId, Path, Quote } from "./types.ts";
+
+const paths: Path[] = ["/", "/business", "/cover", "/details", "/check", "/quote", "/accept", "/payment", "/confirmation"];
+const quoteOf = (id: string, monthlyPrice: number, employees: number): Quote => ({
+  id,
+  monthlyPrice,
+  ratedAnswers: { ...sampleAnswers.cover, ...sampleAnswers.details, employees },
+});
+const quote65 = quoteOf("q65", 6500, 2);
+const quote82 = quoteOf("q82", 8200, 4);
+
+const empty: AtapState = { ...initialState, status: "ready" };
+const upTo = (...pages: PageId[]): AtapState => ({ ...empty, completedPages: pages });
+const complete: AtapState = {
+  ...upTo("activity", "business", "cover", "details"),
+  answers: sampleAnswers,
+  answersVersion: 4,
+};
+const quoted: AtapState = { ...complete, quote: quote65 };
+const outOfDate: AtapState = { ...complete, quote: quote82 };
+const accepted: AtapState = { ...quoted, acceptance: { quoteId: "q65", answersVersion: 4 } };
+const bought: AtapState = {
+  ...accepted,
+  purchase: {
+    reference: "DEMO-WB-001",
+    receipt: { amountPaid: 6500, paidOn: "2026-12-07", paymentsLeft: 11 },
+    startsOn: "2026-12-07",
+    endsOn: "2027-12-06",
+    employees: 2,
+    monthlyPrice: 6500,
+  },
+};
+
+const questions: Path[] = ["/", "/business", "/cover", "/details"];
+test.each<[string, AtapState, Path[], Path]>([
+  ["at the start", empty, ["/"], "/"],
+  ["after activity", upTo("activity"), ["/", "/business"], "/business"],
+  ["after business", upTo("activity", "business"), ["/", "/business", "/cover"], "/cover"],
+  ["after cover", upTo("activity", "business", "cover"), questions, "/details"],
+  ["with all answers", complete, [...questions, "/check"], "/check"],
+  ["with a current quote", quoted, [...questions, "/check", "/quote", "/accept"], "/quote"],
+  ["with an out of date quote", outOfDate, [...questions, "/check", "/quote"], "/quote"],
+  ["after acceptance", accepted, [...questions, "/check", "/quote", "/accept", "/payment"], "/payment"],
+  ["after the purchase", bought, ["/confirmation"], "/confirmation"],
+])("%s: the open addresses and the next step", (_, state, open, next) => {
+  expect(paths.filter((path) => canOpen(state, path))).toEqual(open);
+  expect(nextStep(state)).toBe(next);
+  expect(canOpen(state, nextStep(state))).toBe(true);
+});
+
+test("an acceptance of another quote or older answers does not open payment", () => {
+  expect(canOpen({ ...quoted, acceptance: { quoteId: "q82", answersVersion: 4 } }, "/payment")).toBe(false);
+  expect(canOpen({ ...quoted, acceptance: { quoteId: "q65", answersVersion: 3 } }, "/payment")).toBe(false);
+});
+
+test("the order of covers does not make a price out of date", () => {
+  const cover = { ...sampleAnswers.cover, covers: ["business-equipment", "public-liability"] as const };
+  expect(isPriceCurrent({ ...quoted, answers: { ...sampleAnswers, cover } })).toBe(true);
+});
+
+test.each([
+  ["covers", { covers: ["public-liability"] as const }],
+  ["equipmentCover", { equipmentCover: 1 }],
+  ["tradingSince", { tradingSince: 2022 }],
+  ["annualTurnover", { annualTurnover: 1 }],
+  ["employees", { employees: 4 }],
+  ["previousClaims", { previousClaims: "some" as const }],
+  ["coverStart", { coverStart: "2026-12-08" }],
+])("a change of %s makes the price out of date", (_, change) => {
+  expect(isPriceCurrent({ ...quoted, quote: { ...quote65, ratedAnswers: { ...quote65.ratedAnswers, ...change } } })).toBe(false);
+});
+
+test("rated answers are missing until cover and details are saved", () => {
+  expect(ratedAnswers(empty.answers)).toBeNull();
+  expect(ratedAnswers({ ...sampleAnswers, details: null })).toBeNull();
+  expect(ratedAnswers(sampleAnswers)).toEqual(quote65.ratedAnswers);
+});
+
+test("only an out of date price needs a new quote", () => {
+  expect([complete, quoted, outOfDate].map(needsNewQuote)).toEqual([false, false, true]);
+});
+
+test.each([[8200, 98400], [6500, 78000]])("the total of %i is %i", (monthly, total) => {
+  expect(totalPrice(monthly)).toBe(total);
+});
+
+test("the price change has the difference, the direction and both counts", () => {
+  expect(priceChange(quote82, quote65)).toEqual({ amount: 1700, direction: "up", employeesBefore: 2, employeesNow: 4 });
+  expect(priceChange(quote65, quote82)).toEqual({ amount: 1700, direction: "down", employeesBefore: 4, employeesNow: 2 });
+  expect(priceChange(quote65, null)).toBeNull();
+  expect(priceChange(null, null)).toBeNull();
+});

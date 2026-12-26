@@ -1,0 +1,86 @@
+import { payments, sameRatedAnswers } from "../data/policy.ts";
+import type { PageId, Path, PriceChange, Quote, RatedAnswers, SavedAnswers, StoredState } from "./types.ts";
+
+/** The question pages in order, with their addresses. */
+export const questionPages: readonly { page: PageId; path: Path }[] = [
+  { page: "activity", path: "/" },
+  { page: "business", path: "/business" },
+  { page: "cover", path: "/cover" },
+  { page: "details", path: "/details" },
+];
+
+/** The answers that decide the price, or `null` while some are missing. */
+export function ratedAnswers({ cover, details }: SavedAnswers): RatedAnswers | null {
+  return cover && details ? { ...cover, ...details } : null;
+}
+
+export function isPriceCurrent({ quote, answers }: StoredState): boolean {
+  const rated = ratedAnswers(answers);
+  return quote !== null && rated !== null && sameRatedAnswers(quote.ratedAnswers, rated);
+}
+
+/** True when the acceptance is for this quote and these answers. */
+export function isAccepted({ quote, acceptance, answersVersion }: StoredState): boolean {
+  return quote !== null && acceptance?.quoteId === quote.id && acceptance.answersVersion === answersVersion;
+}
+
+export function isPaymentOpen(state: StoredState): boolean {
+  return isPriceCurrent(state) && isAccepted(state) && state.purchase === null;
+}
+
+/** True when a saved edit made the price out of date. The first quote waits for "Get my quote". */
+export function needsNewQuote(state: StoredState): boolean {
+  return state.quote !== null && !isPriceCurrent(state);
+}
+
+export function areQuestionsComplete({ completedPages }: StoredState): boolean {
+  return questionPages.every(({ page }) => completedPages.includes(page));
+}
+
+export function canOpen(state: StoredState, path: Path): boolean {
+  if (state.purchase) return path === "/confirmation";
+  switch (path) {
+    case "/":
+    case "/business":
+    case "/cover":
+    case "/details": {
+      const before = questionPages.slice(0, questionPages.findIndex((question) => question.path === path));
+      return before.every(({ page }) => state.completedPages.includes(page));
+    }
+    case "/check":
+      return areQuestionsComplete(state);
+    case "/quote":
+      return state.quote !== null;
+    case "/accept":
+      return isPriceCurrent(state);
+    case "/payment":
+      return isPaymentOpen(state);
+    case "/confirmation":
+      return false;
+  }
+}
+
+/** The next unfinished step. A quote that is not accepted leads to /quote, so Alex always sees the price first. */
+export function nextStep(state: StoredState): Path {
+  if (state.purchase) return "/confirmation";
+  const open = questionPages.find(({ page }) => !state.completedPages.includes(page));
+  if (open) return open.path;
+  if (!state.quote) return "/check";
+  return isPaymentOpen(state) ? "/payment" : "/quote";
+}
+
+export function totalPrice(monthly: number): number {
+  return monthly * payments.count;
+}
+
+/** What changed since the quote before, or `null` when there is none or the price is the same. */
+export function priceChange(quote: Quote | null, previousQuote: Quote | null): PriceChange | null {
+  if (!quote || !previousQuote || quote.monthlyPrice === previousQuote.monthlyPrice) return null;
+  const difference = quote.monthlyPrice - previousQuote.monthlyPrice;
+  return {
+    amount: Math.abs(difference),
+    direction: difference > 0 ? "up" : "down",
+    employeesBefore: previousQuote.ratedAnswers.employees,
+    employeesNow: quote.ratedAnswers.employees,
+  };
+}

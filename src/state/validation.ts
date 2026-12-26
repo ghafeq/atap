@@ -1,0 +1,131 @@
+import { today } from "../data/policy.ts";
+import { formatDate, parsePounds, poundsForField } from "../lib/format.ts";
+import type { CoverId, FieldError, PageAnswers, PageDrafts, PageId, StoredState, Validation } from "./types.ts";
+
+export const emptyDrafts: PageDrafts = {
+  activity: { activity: "" },
+  business: { businessName: "", premises: "", addressLine: "", town: "", postcode: "", contactName: "", email: "" },
+  cover: { covers: [], equipmentCover: "" },
+  details: { tradingSince: "", annualTurnover: "", employees: null, previousClaims: null, coverStart: null },
+};
+
+const toDraft: { [P in PageId]: (answers: PageAnswers[P]) => PageDrafts[P] } = {
+  activity: (answers) => answers,
+  business: (answers) => answers,
+  cover: ({ covers, equipmentCover }) => ({
+    covers,
+    equipmentCover: equipmentCover === null ? "" : poundsForField(equipmentCover),
+  }),
+  details: (answers) => ({
+    ...answers,
+    tradingSince: String(answers.tradingSince),
+    annualTurnover: poundsForField(answers.annualTurnover),
+  }),
+};
+
+/** Writes saved answers the way the form shows them. */
+export function draftFromAnswers<P extends PageId>(page: P, answers: PageAnswers[P]): PageDrafts[P] {
+  return toDraft[page](answers);
+}
+
+/** What the form of a page shows: unsaved typing, else the saved answers, else empty fields. */
+export function draftOf<P extends PageId>(state: StoredState, page: P): PageDrafts[P] {
+  const draft = state.draft[page];
+  if (draft) return draft;
+  const answers = state.answers[page];
+  return answers ? draftFromAnswers(page, answers) : emptyDrafts[page];
+}
+
+/** Always this order, so choosing the same covers in another order is not a change. */
+const coverOrder: readonly CoverId[] = ["public-liability", "business-equipment"];
+
+/** Capitals and one space, or `null` when it is not a UK postcode. */
+function cleanPostcode(text: string): string | null {
+  const parts = /^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/.exec(text.replace(/\s/g, "").toUpperCase());
+  return parts ? `${parts[1]} ${parts[2]}` : null;
+}
+
+function isRealDate(text: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
+  const date = new Date(`${text}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(text);
+}
+
+function employeesProblem(employees: number | null): string | null {
+  if (employees === null) return "Enter the number of employees";
+  if (employees <= 0) return "Enter 1 or more";
+  if (!Number.isInteger(employees)) return "Enter a whole number, such as 2";
+  return null;
+}
+
+const validators: { [P in PageId]: (draft: PageDrafts[P]) => Validation<P> } = {
+  activity(draft) {
+    const activity = draft.activity.trim();
+    return activity
+      ? { ok: true, answers: { activity } }
+      : { ok: false, errors: [{ field: "activity", message: "Enter what your business does" }] };
+  },
+
+  business(draft) {
+    const errors: FieldError<"business">[] = [];
+    const postcode = cleanPostcode(draft.postcode);
+    const answers = {
+      businessName: draft.businessName.trim(),
+      premises: draft.premises.trim(),
+      addressLine: draft.addressLine.trim(),
+      town: draft.town.trim(),
+      postcode: postcode ?? "",
+      contactName: draft.contactName.trim(),
+      email: draft.email.trim(),
+    };
+    if (!answers.businessName) errors.push({ field: "businessName", message: "Enter your business name" });
+    if (!answers.premises) errors.push({ field: "premises", message: "Choose your type of premises" });
+    if (!answers.addressLine) errors.push({ field: "addressLine", message: "Enter the first line of your address" });
+    if (!answers.town) errors.push({ field: "town", message: "Enter your town or city" });
+    if (!postcode) errors.push({ field: "postcode", message: "Enter a UK postcode, such as BS1 4QA" });
+    if (!answers.contactName) errors.push({ field: "contactName", message: "Enter a contact name" });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(answers.email)) {
+      errors.push({ field: "email", message: "Enter an email with an @, such as name@example.com" });
+    }
+    return errors.length > 0 ? { ok: false, errors } : { ok: true, answers };
+  },
+
+  cover(draft) {
+    const errors: FieldError<"cover">[] = [];
+    const covers = coverOrder.filter((cover) => draft.covers.includes(cover));
+    const equipmentCover = covers.includes("business-equipment") ? parsePounds(draft.equipmentCover) : null;
+    if (covers.length === 0) errors.push({ field: "covers", message: "Choose at least one type of cover" });
+    // No cover for £0, so an amount of 0 is wrong too.
+    if (covers.includes("business-equipment") && !equipmentCover) {
+      errors.push({ field: "equipmentCover", message: "Enter an amount in pounds, such as 15,000" });
+    }
+    return errors.length > 0 ? { ok: false, errors } : { ok: true, answers: { covers, equipmentCover } };
+  },
+
+  details({ employees, previousClaims, coverStart, ...typed }) {
+    const errors: FieldError<"details">[] = [];
+    const year = typed.tradingSince.trim();
+    const annualTurnover = parsePounds(typed.annualTurnover);
+    const employeesMessage = employeesProblem(employees);
+    if (!/^\d{4}$/.test(year) || year > today.slice(0, 4)) {
+      errors.push({ field: "tradingSince", message: "Enter a year, such as 2023" });
+    }
+    if (annualTurnover === null) {
+      errors.push({ field: "annualTurnover", message: "Enter your annual turnover in pounds" });
+    }
+    if (employeesMessage) errors.push({ field: "employees", message: employeesMessage });
+    if (!previousClaims) errors.push({ field: "previousClaims", message: "Choose if you have made a claim" });
+    if (!coverStart || !isRealDate(coverStart) || coverStart < today) {
+      errors.push({ field: "coverStart", message: `Choose a start date from ${formatDate(today)}` });
+    }
+    if (errors.length > 0 || annualTurnover === null || employees === null || !previousClaims || !coverStart) {
+      return { ok: false, errors };
+    }
+    return { ok: true, answers: { tradingSince: Number(year), annualTurnover, employees, previousClaims, coverStart } };
+  },
+};
+
+/** Gives clean answers, or an error for each wrong field in page order. It never changes the draft. */
+export function validatePage<P extends PageId>(page: P, draft: PageDrafts[P]): Validation<P> {
+  return validators[page](draft);
+}
