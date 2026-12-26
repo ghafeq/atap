@@ -14,11 +14,19 @@ interface AnswerForm<P extends PageId> extends AnswerFields<P> {
   save(): boolean;
 }
 
+/** What the last `save` found, and the draft it looked at. */
+interface Checked<P extends PageId> {
+  errors: readonly FieldError<P>[];
+  draft: PageDrafts[P];
+}
+
 /** Connects the fields of one question to the state. Give each field its name in the draft as `id`. */
 export function useAnswerForm<P extends PageId>(page: P): AnswerForm<P> {
   const { draftOf, actions } = useAtap();
-  const [errors, setErrors] = useState<readonly FieldError<P>[]>([]);
   const draft = draftOf(page);
+  const [checked, setChecked] = useState<Checked<P>>({ errors: [], draft });
+  // Demo controls can change a field without `edit`. An error counts only for the value that was checked.
+  const errors = checked.errors.filter(({ field }) => Object.is(draft[field], checked.draft[field]));
 
   return {
     draft,
@@ -26,7 +34,8 @@ export function useAnswerForm<P extends PageId>(page: P): AnswerForm<P> {
       const drafts: Partial<PageDrafts> = {};
       drafts[page] = { ...draft, ...change };
       actions.editDraft(drafts);
-      setErrors((shown) => shown.filter(({ field }) => !(field in change)));
+      // For good, so an old error does not come back when the field gets its old value again.
+      setChecked((last) => ({ ...last, errors: last.errors.filter(({ field }) => !(field in change)) }));
     },
     resultOf(field) {
       const error = errors.find((shown) => shown.field === field);
@@ -39,7 +48,7 @@ export function useAnswerForm<P extends PageId>(page: P): AnswerForm<P> {
       const result = actions.savePage(page);
       if (result === "blocked") return false;
       // On the page before the focus moves, so a screen reader reads the field together with its error.
-      flushSync(() => setErrors(result));
+      flushSync(() => setChecked({ errors: result, draft }));
       const first = result[0];
       if (first) focusField(String(first.field));
       return !first;

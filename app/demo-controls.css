@@ -1,0 +1,6 @@
+/* The printed copy is for Alex, not for reviewers. This also hides the open drawer. */
+@media print {
+  .demo-controls {
+    display: none;
+  }
+}

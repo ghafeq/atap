@@ -1,11 +1,18 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Container } from "@layout/container.tsx";
+import { Row } from "@layout/row.tsx";
 import { focusField } from "./focus-field.ts";
 import "./site-header.css";
 
+export interface SiteHeaderProps {
+  /** Stands at the end of the line, such as a small Button. */
+  action?: ReactNode;
+}
+
 /** The "Skip to content" link and the name of the site. Every page has an element with the id `content`. */
-export function SiteHeader() {
+export function SiteHeader({ action }: SiteHeaderProps) {
   return (
     <>
       <a
@@ -21,7 +28,10 @@ export function SiteHeader() {
       </a>
       <header className="site-header">
         <Container width="reading" align="center">
-          <span className="site-name font-heading-medium">Atap</span>
+          <Row justify="between">
+            <span className="site-name font-heading-medium">Atap</span>
+            {action}
+          </Row>
         </Container>
       </header>
     </>

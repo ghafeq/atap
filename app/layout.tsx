@@ -15,6 +15,7 @@ import "../packages/accessibility/tokens.css";
 import "./globals.css";
 import { SiteHeader } from "@/patterns/site-header.tsx";
 import { AtapProvider } from "@/state/provider.tsx";
+import { DemoControls } from "./demo-controls.tsx";
 import { RouteGuard } from "./route-guard.tsx";
 
 export const metadata: Metadata = { title: { default: "Atap", template: "%s | Atap" } };
@@ -25,7 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en-GB">
       <body className="font-body">
         <AtapProvider>
-          <SiteHeader />
+          <SiteHeader action={<DemoControls />} />
           <RouteGuard>{children}</RouteGuard>
         </AtapProvider>
       </body>
