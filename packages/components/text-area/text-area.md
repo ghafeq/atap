@@ -32,7 +32,7 @@ Everything else that a `textarea` accepts goes to it, such as `value`, `onChange
 
 ## Rules
 
-1. **Start with at least three lines (ours).** See [Sizing](../../../.claude/skills/sizing-design/references/rules.md). It shows that a longer answer is welcome.
+1. **Start with at least three lines (ours).** See [Sizing](../../../docs/design-language/sizing/rules.md). It shows that a longer answer is welcome.
 2. **Prefer `auto` (ours).** People see all of their text. Use `none` only where the page must not move.
 3. **An overlapping label or one inside is only for a short label (ours).** It stays on one line and is cut off if it does not fit. Use one position in a form.
 4. **Pass `status` from the start, also when it is `undefined` (ours).** The field then keeps a place for the sign, and the text does not break in another way when it comes.

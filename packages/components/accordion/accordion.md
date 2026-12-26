@@ -68,7 +68,7 @@ From the W3C. Every title is a button in a heading.
 | The height flows, and what stands below moves along. The arrow turns. | `move`, `ease-enter`, both ways |
 | The content fades in | `popup` |
 | The content fades out | `feedback-exit` |
-| A press | The arrow bounces, and the title changes its colour: [Press](../../../.claude/skills/motion-design/references/specs/press.md) |
+| A press | The arrow bounces, and the title changes its colour: [Press](../../../docs/design-language/motion/specs/press.md) |
 | Pressed again on its way | It turns back from where it is |
 | With reduced motion | The height is there at once. Only the fade is left. |
 

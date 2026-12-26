@@ -55,7 +55,7 @@ Shows where people are in a task with a fixed order. "Source" is Stepper 3 of [s
 2. **A step is done when its answers are saved,** not when people open the next one.
 3. **Say it in words too:** the page has the name of the step as its `h1`. Move the focus there when the step changes. ProgressSteps announces nothing by itself.
 4. **Short names,** one or two words. Each has another name.
-5. **Not on the confirmation page,** as [Page layouts](../../../.claude/skills/layout-design/references/page-layouts.md#question) says.
+5. **Not on the confirmation page,** as [Page layouts](../../../docs/design-language/layout/page-layouts.md#question) says.
 
 ## Little room
 
@@ -76,13 +76,13 @@ Forward, one thing leads to the next. Everything has its place after 360ms, and 
 - **The first look is still.** A page that opens at step 3 just shows step 3.
 - **Quicker than the source,** which takes about 830ms, because people wait for the next question.
 - **Reduced motion:** only fades, all at once.
-- **The pop is an exception (the owner, 2026-12-25).** [Motion](../../../.claude/skills/motion-design/references/rules.md#springs) says that only a flick and a pressed control may go too far. Here it marks the moment when a step is done.
+- **The pop is an exception (the owner, 2026-12-25).** [Motion](../../../docs/design-language/motion/rules.md#springs) says that only a flick and a pressed control may go too far. Here it marks the moment when a step is done.
 
 ## Changed from the sources
 
-- **Circles, not squares,** as [Iconography](../../../.claude/skills/iconography-design/references/rules.md#size-and-line) says.
+- **Circles, not squares,** as [Iconography](../../../docs/design-language/iconography/rules.md#size-and-line) says.
 - **Done is green.** In the source, done and current have one colour.
-- **A stronger ring** around the current step: 2px in the brand colour, as [Borders](../../../.claude/skills/border-design/references/rules.md) says.
+- **A stronger ring** around the current step: 2px in the brand colour, as [Borders](../../../docs/design-language/border/rules.md) says.
 
 ## Checked
 

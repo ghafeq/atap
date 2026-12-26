@@ -36,7 +36,7 @@ interface PopSpreadProps extends PopBaseProps {
 }
 
 /**
- * Spec: .claude/skills/motion-design/references/specs/pop.md
+ * Spec: docs/design-language/motion/specs/pop.md
  *
  * There is no "finished" callback, because motion never sets state.
  */

@@ -19,7 +19,7 @@ Work is going on, and nobody knows how long it takes. If you know the progress, 
 
 1. **The line is as thick as the icons.** It uses the icon classes and has no thickness of its own: 1.5px, or what the brand picks.
 2. **It does not announce itself (source: Primer).** Put it in a region with `role="status"` that is on the page before the work starts. Button and SkeletonGroup do this for you.
-3. **Use it for short waits.** For work over five seconds next to other content, see [Motion](../../../.claude/skills/motion-design/references/rules.md#loading).
+3. **Use it for short waits.** For work over five seconds next to other content, see [Motion](../../../docs/design-language/motion/rules.md#loading).
 
 ## When it ends
 

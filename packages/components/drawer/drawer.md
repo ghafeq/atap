@@ -70,7 +70,7 @@ The page needs the same files as Dialog.
 
 ## Motion
 
-From the [spec](../../../.claude/skills/motion-design/references/specs/dialog-sheet.md).
+From the [spec](../../../docs/design-language/motion/specs/dialog-sheet.md).
 
 | What | Values |
 | --- | --- |

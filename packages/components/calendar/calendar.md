@@ -95,13 +95,13 @@ From the [date grid](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examp
 
 | What happens | Motion | Source |
 | --- | --- | --- |
-| Any day is pressed | It shrinks to `scale-press-small` and bounces back: [Press](../../../.claude/skills/motion-design/references/specs/press.md). Also after a very quick click. | Owner |
+| Any day is pressed | It shrinks to `scale-press-small` and bounces back: [Press](../../../docs/design-language/motion/specs/press.md). Also after a very quick click. | Owner |
 | Another day, or a range that moves | The solid pills slide there, and the pale shape goes with them: `move`, `ease-enter` | Video |
 | The last day is chosen | Its pill grows from `scale-pop`. The first pill stays, also if it becomes the last day. | Ours |
 | The first choice | It grows from `scale-pop`: `move`, `ease-enter` | Transitions |
 | The range up to the pointer | `feedback` | Ours |
 | Another month | It slides `distance-enter` with a small blur: `popup`, and `popup-exit` for the old one | Transitions |
-| Anything with the keyboard | None | [Motion](../../../.claude/skills/motion-design/references/rules.md) |
+| Anything with the keyboard | None | [Motion](../../../docs/design-language/motion/rules.md) |
 
 - **Each number changes colour exactly where a solid pill passes over it.** A pill is a layer with the same numbers in the other colour, and `region.ts` cuts it out.
 - **Only the pressed day bounces, never the shape.** A liquid shape with drops and a wobble was tried on 2026-12-25, and the owner took it out.

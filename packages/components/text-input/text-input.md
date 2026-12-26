@@ -53,7 +53,7 @@ Everything else that an `input` accepts goes to the `input`, such as `value`, `o
 3. **Explain the asterisk once at the top of the form (source: Atlassian):** "Required fields are marked with an asterisk *".
 4. **Read-only is for a value that people may copy. Disabled is for one that does not count now.** Say near it why.
 
-5. **Use `monospaced` only where each character matters,** such as a policy number. Not for amounts, see [Typography](../../../.claude/skills/typography-design/references/rules.md).
+5. **Use `monospaced` only where each character matters,** such as a policy number. Not for amounts, see [Typography](../../../docs/design-language/typography/rules.md).
 
 ## The other fields
 
@@ -82,7 +82,7 @@ They take the same props, except where the table says so.
 Also: `autoComplete` (required), `rules`, `strengthLabels`, `showLabel`, `hideLabel`. No prefix, suffix or clear button.
 
 1. **The eye shows and hides it.** It is hidden again before the form is sent.
-2. **People can paste, and password managers work** ([Sign-in](../../../.claude/skills/layout-design/references/page-layouts.md#sign-in)).
+2. **People can paste, and password managers work** ([Sign-in](../../../docs/design-language/layout/page-layouts.md#sign-in)).
 3. **`rules` is only for a new password.** The bar has one part for each rule. All met is strong, more than half is medium.
 4. **The bar counts your rules. It does not know if a password is easy to guess.** Length helps more than special characters, so check on the server for known, leaked passwords too.
 5. **Rules that are not met yet are empty circles, not crosses (ours).** Nothing is wrong while people are still typing.
@@ -148,8 +148,8 @@ The source for all of it is [Family Values](https://benji.org/family-values): wh
 2. **The circle in the field becomes the sign of the result.** It is the mark of the [Loader](../loader/loader.md). It stands before the suffix and the clear button, so they do not move.
 3. **The old words leave first, then the new ones arrive.** Screen readers get the new ones at once.
 4. **With reduced motion** the space opens at once, and only fades stay.
-5. **Minus and plus bounce on press.** Only the sign, because the button is a fixed part of the field: see [Press](../../../.claude/skills/motion-design/references/specs/press.md).
-6. **Only the digits that change move,** up when the number goes up, down when it goes down (source: [Number subtle change](https://transitions.dev/detail.html?t=number-subtle-change)). It is our [Roll](../../../.claude/skills/motion-design/references/usage/roll.md), slower and with less travel:
+5. **Minus and plus bounce on press.** Only the sign, because the button is a fixed part of the field: see [Press](../../../docs/design-language/motion/specs/press.md).
+6. **Only the digits that change move,** up when the number goes up, down when it goes down (source: [Number subtle change](https://transitions.dev/detail.html?t=number-subtle-change)). It is our [Roll](../../../docs/design-language/motion/usage/roll.md), slower and with less travel:
 
    | | transitions.dev | Roll | Here |
    | --- | --- | --- | --- |
@@ -187,7 +187,7 @@ Sources: Primer [TextInput](https://primer.style/product/components/text-input/)
 
 By the owner on 2026-12-25:
 
-- **No coloured edge for success and warning.** Only an error has one. See [Borders](../../../.claude/skills/border-design/references/rules.md#which-part-has-which-edge).
+- **No coloured edge for success and warning.** Only an error has one. See [Borders](../../../docs/design-language/border/rules.md#which-part-has-which-edge).
 - **A lighter edge and an orange warning, in light mode only.** These tokens are shared, so every component has them.
 
   | Token | Before | Now | Contrast on white |

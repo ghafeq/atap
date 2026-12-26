@@ -1,7 +1,7 @@
 /*
  * Press: a control shrinks while it is held, and bounces back when it is let go.
  * Put the class `press` on the control. If people press more than what should bounce, such as a checkbox with its
- * words, put `press-row` on what they press and `press-part` on what bounces. Spec: .claude/skills/motion-design/references/specs/press.md
+ * words, put `press-row` on what they press and `press-part` on what bounces. Spec: docs/design-language/motion/specs/press.md
  * Needs the tokens of motion on the page.
  *
  * A control with a transition of its own adds `var(--press-motion)` to it, or the bounce is lost.

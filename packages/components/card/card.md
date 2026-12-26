@@ -58,15 +58,15 @@ Everything else goes to the link or the button, such as `target` or `aria-expand
 
 | | shadcn/studio | Ours | Why |
 | --- | --- | --- | --- |
-| Corners | 14px | 8px, or the brand's | [Shape](../../../.claude/skills/shape-design/references/rules.md) |
-| Space between the parts | 24px | 16px, and 24px around them | [Spacing](../../../.claude/skills/spacing-design/references/rules.md): parts of a card |
+| Corners | 14px | 8px, or the brand's | [Shape](../../../docs/design-language/shape/rules.md) |
+| Space between the parts | 24px | 16px, and 24px around them | [Spacing](../../../docs/design-language/spacing/rules.md): parts of a card |
 | Shadow | 1px down, 3px blur | `shadow-card`: 2px down, 4px blur | The smallest one in our Foundations |
-| Outline | Black | The colour of the brand | [Borders](../../../.claude/skills/border-design/references/rules.md): `color-border-brand` |
+| Outline | Black | The colour of the brand | [Borders](../../../docs/design-language/border/rules.md): `color-border-brand` |
 | Words on a picture | A tint of the main colour | The dark theme and our backdrop | Readable on any picture, also a white one |
 | The whole card as a link or button | Not there | `href` or `onClick`, with a strong edge | People need it often, and it is easy to build wrongly |
-| Two animated cards: one glows, one tilts under the pointer | There | Left out | [Motion](../../../.claude/skills/motion-design/references/rules.md) needs a purpose, and touch screens have no pointer |
+| Two animated cards: one glows, one tilts under the pointer | There | Left out | [Motion](../../../docs/design-language/motion/rules.md) needs a purpose, and touch screens have no pointer |
 
-- **No bounce on a press.** A large card only changes its colour: see [Press](../../../.claude/skills/motion-design/references/specs/press.md). On a picture it gets darker.
+- **No bounce on a press.** A large card only changes its colour: see [Press](../../../docs/design-language/motion/specs/press.md). On a picture it gets darker.
 - **The login, team, post, product, review and message cards** of the source are not types. They are the same Card with other content: see section D of the sample page.
 
 ## Checked

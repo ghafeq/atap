@@ -71,11 +71,11 @@ From the W3C. The row is one stop for the Tab key.
 | --- | --- | --- |
 | The pill slides to the chosen tab, and takes its width | `move`, `ease-enter` | Slide has 250ms with nearly the same curve |
 | Only what is under the pointer grows | Icons `scale-near-icon` 1.32, words `scale-near` 1.08, `move`, `ease-enter` | Dock |
-| A press | [Press](../../../.claude/skills/motion-design/references/specs/press.md) | |
+| A press | [Press](../../../docs/design-language/motion/specs/press.md) | |
 | The scroll bar: 4px, under the pointer 6px, held 8px in the colour of the chosen tab | `feedback` when it is pressed, `bounce` when it is let go | Ours, as in Press |
-| While it is dragged, or pressed beside its thumb | None. The row follows the pointer. | [Motion](../../../.claude/skills/motion-design/references/rules.md) |
+| While it is dragged, or pressed beside its thumb | None. The row follows the pointer. | [Motion](../../../docs/design-language/motion/rules.md) |
 | The new content appears | `feedback`, only a fade | |
-| With the keys | The pill is just there | [Motion](../../../.claude/skills/motion-design/references/rules.md#when-to-use-no-motion) |
+| With the keys | The pill is just there | [Motion](../../../docs/design-language/motion/rules.md#when-to-use-no-motion) |
 | With reduced motion | Nothing slides or grows | |
 
 **Not taken from Dock:** the growth of the neighbours (the owner, 2026-12-25). The lift of 8px, because icons would leave their pill. The small bounce, because only a flick and a press may go too far. The sounds. On touch there is no pointer, so nothing grows.

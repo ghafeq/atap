@@ -1,6 +1,6 @@
 /*
  * Fold: room opens for something, and closes again. What stands beside it moves along and does not jump.
- * It can turn back at any moment, from where it is. Which motion to use: .claude/skills/motion-design/references/rules.md
+ * It can turn back at any moment, from where it is. Which motion to use: docs/design-language/motion/rules.md
  * Needs the tokens of motion on the page.
  *
  * `fold`, down: it has one child, which holds the content. `data-open` opens it.

@@ -1,6 +1,6 @@
 /*
  * Motion tokens. Keep in step with tokens.ts: `npm test` fails if they differ.
- * Reasons and sources: .claude/skills/motion-design/references/rules.md
+ * Reasons and sources: docs/design-language/motion/rules.md
  */
 :root {
   /* Raw scale. Components never use these. They use the --motion-... tokens below. */

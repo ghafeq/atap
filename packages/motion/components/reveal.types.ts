@@ -46,7 +46,7 @@ export interface RevealDustProps extends RevealBaseProps {
 }
 
 /**
- * Spec: .claude/skills/motion-design/references/specs/reveal.md
+ * Spec: docs/design-language/motion/specs/reveal.md
  *
  * There is no "finished" callback, because motion never sets state.
  */

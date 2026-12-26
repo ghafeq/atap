@@ -52,7 +52,7 @@ The page needs what [Select](../select/select.md) needs.
 
 ## Keys and motion
 
-The keys and the list are those of [Select](../select/select.md#keys). The tag changes as a StatusTag does: its circle becomes the sign, and the width and colour flow. It bounces on [press](../../../.claude/skills/motion-design/references/specs/press.md).
+The keys and the list are those of [Select](../select/select.md#keys). The tag changes as a StatusTag does: its circle becomes the sign, and the width and colour flow. It bounces on [press](../../../docs/design-language/motion/specs/press.md).
 
 While it saves, it keeps the focus and does not open. A screen reader hears "Saving", then the new status.
 

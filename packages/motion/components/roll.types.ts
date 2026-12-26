@@ -37,7 +37,7 @@ export interface RollItemProps extends RollBaseProps {
 }
 
 /**
- * Spec: .claude/skills/motion-design/references/specs/roll.md
+ * Spec: docs/design-language/motion/specs/roll.md
  *
  * There is no "finished" callback, because motion never sets state.
  */

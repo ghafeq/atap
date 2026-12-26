@@ -1,7 +1,7 @@
 /**
  * Motion tokens. Keep in step with tokens.css: `npm test` fails if they differ.
  * The raw scale is in tokens.css. Every value here must be on it.
- * Reasons and sources: .claude/skills/motion-design/references/rules.md
+ * Reasons and sources: docs/design-language/motion/rules.md
  */
 
 type CubicBezier = readonly [x1: number, y1: number, x2: number, y2: number];

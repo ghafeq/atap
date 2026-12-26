@@ -69,7 +69,7 @@ export const declare = (name, path) => `--${name}: var(${variable(path)});`;
 
 const tokensCss = `/*
  * Semantic colours. Written by build.mjs from tokens.json. Do not edit.
- * Rules: .claude/skills/color-design/references/rules.md
+ * Rules: docs/design-language/color/rules.md
  *
  * Light and dark follow the system. To choose one, put data-theme="light" or
  * data-theme="dark" on the page, or on any part of it.

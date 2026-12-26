@@ -68,10 +68,10 @@ The page needs `styles.css` from `packages/typography`, and `tokens.css` from `c
 | | transitions.dev | Ours | Why |
 | --- | --- | --- | --- |
 | Files | One at a time, and a new one replaces the last | A list, or one | Claims often need several |
-| Tick | A line | Filled | [Icons](../../../.claude/skills/iconography-design/references/rules.md): the sign for how work ended |
+| Tick | A line | Filled | [Icons](../../../docs/design-language/iconography/rules.md): the sign for how work ended |
 | Area while dragging | Grows by 1% | Keeps its size and changes colour | We have no token for it, and the colour says more |
 | Percentage to tick | Blurs | Fades and shrinks | As in our other statuses |
-| Corners | 16px | 8px, or the brand's | [Shape](../../../.claude/skills/shape-design/references/rules.md) |
+| Corners | 16px | 8px, or the brand's | [Shape](../../../docs/design-language/shape/rules.md) |
 | Failed, warning, removing, Retry | Not there | There | Uploads fail often |
 
 ## Screen readers and keys

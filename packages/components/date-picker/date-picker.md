@@ -65,7 +65,7 @@ Both take `label`, `labelPosition`, `hint`, `size`, `status`, `loading`, `requir
 | Closes | `popup-exit`, `ease-exit` |
 | Reduced motion | Only fades |
 
-It starts at 95% of its size, as [Motion](../../../.claude/skills/motion-design/references/rules.md) asks for a surface this large.
+It starts at 95% of its size, as [Motion](../../../docs/design-language/motion/rules.md) asks for a surface this large.
 
 ## Choosing
 

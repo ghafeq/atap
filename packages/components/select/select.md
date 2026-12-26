@@ -92,13 +92,13 @@ From the [select-only combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobo
 | Tab | Goes on | Chooses what the arrow keys pointed at, and goes on |
 | Escape | | Closes only the list, and changes nothing |
 
-It opens when the pointer lets go, as [Interaction](../../../.claude/skills/interaction-design/references/rules.md) says.
+It opens when the pointer lets go, as [Interaction](../../../docs/design-language/interaction/rules.md) says.
 
 ## Look and motion
 
 - **The list** lies on top with `shadow-overlay`, opens under the field, and goes above it if there is more room. It stops at `size-list-max` and scrolls.
 - **Under the pointer:** `color-surface-hover`, at once. With the keys there is a focus ring too.
-- **Chosen:** `color-surface-3`, a quiet grey, with a tick, so it does not depend on colour alone. The owner chose grey on 2026-12-25. [Colour](../../../.claude/skills/color-design/references/rules.md#states) uses teal for what is chosen elsewhere.
+- **Chosen:** `color-surface-3`, a quiet grey, with a tick, so it does not depend on colour alone. The owner chose grey on 2026-12-25. [Colour](../../../docs/design-language/color/rules.md#states) uses teal for what is chosen elsewhere.
 
 | What | Token |
 | --- | --- |
@@ -108,7 +108,7 @@ It opens when the pointer lets go, as [Interaction](../../../.claude/skills/inte
 | The arrow turns, the select flows to a new width | `move`, `ease-enter` |
 | The words change | `feedback` |
 
-These are the values that [Motion](../../../.claude/skills/motion-design/references/rules.md) gives for a select. The spec for a [Menu](../../../.claude/skills/motion-design/references/specs/menu.md) is still a draft. This does not approve it.
+These are the values that [Motion](../../../docs/design-language/motion/rules.md) gives for a select. The spec for a [Menu](../../../docs/design-language/motion/specs/menu.md) is still a draft. This does not approve it.
 
 ## Where shadcn/studio differs, or we do
 

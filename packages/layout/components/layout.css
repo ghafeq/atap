@@ -1,6 +1,6 @@
 /*
  * Container, Grid, Stack and Row.
- * Spec: .claude/skills/layout-design/references/parts.md
+ * Spec: docs/design-language/layout/parts.md
  * Needs tokens.css from packages/spacing and packages/layout on the page.
  * They only arrange: no colour, edge, shadow or text style.
  */

@@ -83,7 +83,7 @@ Needs `packages/elevation/tokens.css` too.
 | Changed halfway | It turns back from where it is, because everything is a transition | |
 | Reduced motion | It is there at once. Only the fades stay. | |
 
-Entering content moves 8px, but a toast comes its own height from the edge, so people see where it came from and where it goes. Its `width` and `height` may move too. [Motion](../../../.claude/skills/motion-design/references/rules.md#alert-and-toast) allows both here.
+Entering content moves 8px, but a toast comes its own height from the edge, so people see where it came from and where it goes. Its `width` and `height` may move too. [Motion](../../../docs/design-language/motion/rules.md#alert-and-toast) allows both here.
 
 ## Different from Sonner
 

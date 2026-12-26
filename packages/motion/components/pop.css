@@ -1,6 +1,6 @@
 /*
  * Pop: a small group of items arrives.
- * Spec: .claude/skills/motion-design/references/specs/pop.md
+ * Spec: docs/design-language/motion/specs/pop.md
  * Needs tokens.css on the page. Pop sets the --pop-* values.
  */
 .motion-pop {

@@ -62,7 +62,7 @@ News that belongs to a page or a part of it. It stays until it is no longer true
 | Changed halfway | It turns back from where it is | The same |
 | Reduced motion | The room is there at once. Only the fade stays. | The same |
 
-The `height` of the slot moves, because otherwise the page jumps under the pointer. [Motion](../../../.claude/skills/motion-design/references/rules.md#alert-and-toast) allows it here.
+The `height` of the slot moves, because otherwise the page jumps under the pointer. [Motion](../../../docs/design-language/motion/rules.md#alert-and-toast) allows it here.
 
 ## Look
 

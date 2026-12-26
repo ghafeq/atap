@@ -51,8 +51,8 @@ It also takes the usual input props, such as `name`, `disabled` and `ref`.
 ## Look and motion
 
 - **Size:** the row is 44px high on touch and 32px with a mouse, and all of it reacts. The knob is as large as the box of a Checkbox.
-- **Like a drop (ours):** the front of the knob leaves fast and the back follows, so it stretches, gets thinner, and pulls itself together. 240ms, and the knob itself does not go too far. Its real width moves, as [Motion](../../../.claude/skills/motion-design/references/rules.md#width-of-a-control) allows, because scaling would bend its round ends. Turned back halfway, it goes on from where it is.
-- **Under the finger (ours):** while pressed, the knob swells 4px to the side it will go to. The whole switch shrinks a little, and bounces back when it is let go: see [Press](../../../.claude/skills/motion-design/references/specs/press.md).
+- **Like a drop (ours):** the front of the knob leaves fast and the back follows, so it stretches, gets thinner, and pulls itself together. 240ms, and the knob itself does not go too far. Its real width moves, as [Motion](../../../docs/design-language/motion/rules.md#width-of-a-control) allows, because scaling would bend its round ends. Turned back halfway, it goes on from where it is.
+- **Under the finger (ours):** while pressed, the knob swells 4px to the side it will go to. The whole switch shrinks a little, and bounces back when it is let go: see [Press](../../../docs/design-language/motion/specs/press.md).
 - **Saving:** once the knob is round again, its edge turns until the change is saved. The word flows to its new width.
 - **Little room:** if a word of the label does not fit, the switch goes below it.
 - **Reduced motion:** the knob is on the other side at once, without a stretch, a swell or a bounce. Colours and words fade.

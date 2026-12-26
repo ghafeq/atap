@@ -57,7 +57,7 @@ Both follow the basic tooltip of [shadcn/studio](https://shadcnstudio.com/docs/c
 | Escape | No motion | none |
 | Reduced motion | Only fades | the same |
 
-They take 150ms, and use the same motion for the next one. Ours follows [Motion](../../../.claude/skills/motion-design/references/rules.md): 120ms, and none for the next one.
+They take 150ms, and use the same motion for the next one. Ours follows [Motion](../../../docs/design-language/motion/rules.md): 120ms, and none for the next one.
 
 **Left out from shadcn/studio:**
 

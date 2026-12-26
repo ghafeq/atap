@@ -1,7 +1,7 @@
 /*
  * Grid and layout tokens. Written by build.mjs from tokens.json. Do not edit.
  * Page margins and column gaps are in packages/spacing.
- * Rules: .claude/skills/layout-design/references/rules.md
+ * Rules: docs/design-language/layout/rules.md
  */
 :root {
   --layout-columns: 4;

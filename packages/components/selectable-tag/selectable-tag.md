@@ -44,7 +44,7 @@ Everything else that a checkbox accepts works too, such as `name`, `value` and `
 ## Motion
 
 - **The tick opens its own room and draws itself** in 240ms, and the width flows. The tags after it move along. Pressed again halfway, it goes on from where it is.
-- **It bounces on press,** as a Button: see [Press](../../../.claude/skills/motion-design/references/specs/press.md).
+- **It bounces on press,** as a Button: see [Press](../../../docs/design-language/motion/specs/press.md).
 - **With reduced motion** the room is there at once, and only fades stay.
 
 ## Looks

@@ -38,7 +38,7 @@ const values = (group) => Object.entries(group).map(([name, { value }]) => `--${
 
 const tokensCss = `/*
  * Typography tokens. Written by build.mjs from tokens.json. Do not edit.
- * Rules: .claude/skills/typography-design/references/rules.md
+ * Rules: docs/design-language/typography/rules.md
  */
 :root {
   /* Raw values. Components do not use --fs-, --lh- or --ls-. The numbers in names are pixels. */

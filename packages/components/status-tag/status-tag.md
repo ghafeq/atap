@@ -64,7 +64,7 @@ A tag that has `loading`, also `loading={false}`, reads out its changes at the n
 
 | | shadcn/studio | Ours | Why |
 | --- | --- | --- | --- |
-| Corners | Pill, or rounded | 4px | [Shape](../../../.claude/skills/shape-design/references/rules.md): a tag must not look like a pill button |
+| Corners | Pill, or rounded | 4px | [Shape](../../../docs/design-language/shape/rules.md): a tag must not look like a pill button |
 | Status | A dot or a line icon | A filled sign | The same signs as in the Button |
 | Change of status | None | Flows | The request |
 | Selectable | Yes | [SelectableTag](../selectable-tag/selectable-tag.md) | It is a control, so it has other looks, states and a larger target |

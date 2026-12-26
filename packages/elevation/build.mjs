@@ -38,7 +38,7 @@ const lines = (shadow) => list.filter(([name]) => isShadow(name) === shadow).map
 
 const css = `/*
  * Elevation tokens. Written by build.mjs from tokens.json. Do not edit.
- * Rules: .claude/skills/elevation-design/references/rules.md
+ * Rules: docs/design-language/elevation/rules.md
  * Needs packages/color/tokens.css, for the colour of the shadow.
  */
 :root {

@@ -40,7 +40,7 @@ Everything else that the element accepts works too, such as `type`, `form` and `
 1. **At most one primary button in a view (source: Primer, Atlassian).** Secondary is the default.
 2. **Danger is for what cannot be undone (source: Atlassian).**
 3. **Words start with a verb, in sentence case (source: Atlassian).** "Save changes", not "Changes".
-4. **A leading icon says what the button does. A trailing one says where it leads.** See [Iconography](../../../.claude/skills/iconography-design/references/rules.md#next-to-text).
+4. **A leading icon says what the button does. A trailing one says where it leads.** See [Iconography](../../../docs/design-language/iconography/rules.md#next-to-text).
 5. **`subtle` is for a button that is not the main thing where it stands (source: Atlassian).** Its icon is grey: the cross of a dialog, or a button in a field. Its words have the colour of the text: "Next" in a Pagination. Every cross that closes or removes something uses it, except in an Alert.
 6. **`outline` has a grey edge and no fill (ours).** It is quieter than `tertiary`, which has the colour of the brand. A Pagination uses it for the current page.
 7. **`inherit` takes the colour of the text around it (ours).** Use it only on a coloured surface, where our other colours would compete or be hard to read. An Alert uses it for its cross. An IconButton gets no edge.
@@ -57,7 +57,7 @@ Everything else that the element accepts works too, such as `type`, `form` and `
 ## Loading
 
 1. **The spinner replaces the leading icon, or else the trailing one (source: Primer).** Without an icon it takes the place of the words. The button is as wide as what it says at that moment.
-2. **Give an icon, or a `loadingLabel` (ours).** Otherwise only the spinner is seen, and [Interaction](../../../.claude/skills/interaction-design/references/rules.md#loading) asks for words. If you cannot, say it in words nearby.
+2. **Give an icon, or a `loadingLabel` (ours).** Otherwise only the spinner is seen, and [Interaction](../../../docs/design-language/interaction/rules.md#loading) asks for words. If you cannot, say it in words nearby.
 3. **It keeps the focus and ignores presses (source: Primer).** It also does not send its form.
 4. **Pass `loading={false}` before the work starts (ours).** The announcement then has its place on the page already. With `status`, the button announces the result too. Without it, announce the result yourself.
 
@@ -90,15 +90,15 @@ Everything else that the element accepts works too, such as `type`, `form` and `
 | Main choices | primary, default, invisible, danger | primary, default, subtle, warning, danger, discovery, rovo | Our approved five |
 | Size | small, medium, large | default, compact | As Primer |
 | Long words | Do not wrap | Cut off with "…" | Wrap, so nothing is lost at 200% text |
-| Full width | Always | Always | Only on a phone, from [Sizing](../../../.claude/skills/sizing-design/references/rules.md#button-widths) |
-| Stays on | Not found | Any button | Only ghost, from [Borders](../../../.claude/skills/border-design/references/rules.md) |
+| Full width | Always | Always | Only on a phone, from [Sizing](../../../docs/design-language/sizing/rules.md#button-widths) |
+| Stays on | Not found | Any button | Only ghost, from [Borders](../../../docs/design-language/border/rules.md) |
 | Name of an icon button | Required | Not found | Required |
 
 Sources: Primer [Button](https://primer.style/product/components/button/), [guidelines](https://primer.style/product/components/button/guidelines/), [IconButton](https://primer.style/product/components/icon-button/) and its [published code](https://github.com/primer/react/tree/main/packages/react/src/Button). Atlassian [usage](https://atlassian.design/components/button/usage) and [examples](https://atlassian.design/components/button/examples), and its published types.
 
 ## Not there yet
 
-- **It bounces on press.** It shrinks while held, then bounces back: see [Press](../../../.claude/skills/motion-design/references/specs/press.md). With reduced motion only the colour changes.
+- **It bounces on press.** It shrinks while held, then bounces back: see [Press](../../../docs/design-language/motion/specs/press.md). With reduced motion only the colour changes.
 - **In a part that scrolls, such as a wide table, give that part `position: relative`.** The hidden words for screen readers stay inside it then. Otherwise they can make the whole page wider.
 - **If the `icon` changes, the new one fades in over the old one (ours),** such as `show` and `hide` for a password.
 - **`clear` empties a field (ours).** It is the only icon that is always filled. In a field, the icons are grey: see [TextInput](../text-input/text-input.md#the-buttons-in-the-field).

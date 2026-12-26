@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from "react";
 
-/** Spec: .claude/skills/motion-design/references/specs/track.md */
+/** Spec: docs/design-language/motion/specs/track.md */
 export interface TrackProps {
   /** The items in the row. Each child is one item. */
   children: ReactNode;

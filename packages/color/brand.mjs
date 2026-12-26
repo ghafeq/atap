@@ -4,7 +4,7 @@
  *   npm run build:brand -- path/to/brand.json
  *
  * writes path/to/brand.css, or stops and says what is wrong.
- * Load that file after tokens.css. Rules: .claude/skills/theming-design/references/rules.md
+ * Load that file after tokens.css. Rules: docs/design-language/theming/rules.md
  *
  * A brand file has:
  * - name

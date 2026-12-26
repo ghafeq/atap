@@ -41,7 +41,7 @@ The page needs what [Button](../button/button.md) and [Select](../select/select.
 
 1. **Where there is little room, `numbers` becomes `compact` by itself.** It looks at its own width, not at the screen.
 2. **From eight pages on there are always seven places (ours).** So "Next" stays under the pointer.
-3. **"Previous" and "Next" always have words (ours).** The [icon rules](../../../.claude/skills/iconography-design/references/rules.md) do not let these arrows stand alone.
+3. **"Previous" and "Next" always have words (ours).** The [icon rules](../../../docs/design-language/iconography/rules.md) do not let these arrows stand alone.
 
 ## What it does by itself
 

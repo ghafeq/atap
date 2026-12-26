@@ -43,7 +43,7 @@ export interface SequenceRevealProps extends SequenceBaseProps {
 }
 
 /**
- * Spec: .claude/skills/motion-design/references/specs/sequence.md
+ * Spec: docs/design-language/motion/specs/sequence.md
  *
  * There is no "finished" callback, because motion never sets state.
  */

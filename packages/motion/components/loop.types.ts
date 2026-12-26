@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Spec: .claude/skills/motion-design/references/specs/loop.md */
+/** Spec: docs/design-language/motion/specs/loop.md */
 export interface LoopProps {
   /**
    * True only while work goes on. Set by interaction.

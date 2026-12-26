@@ -17,7 +17,7 @@ export function declare(name, step) {
 
 const css = `/*
  * Spacing tokens. Written by build.mjs from tokens.json. Do not edit.
- * Rules: .claude/skills/spacing-design/references/rules.md
+ * Rules: docs/design-language/spacing/rules.md
  */
 :root {
   /* Raw values. Components do not use these. The numbers in names are pixels. */

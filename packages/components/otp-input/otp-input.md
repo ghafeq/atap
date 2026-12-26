@@ -84,7 +84,7 @@ Source: the [One-time code](https://bencho.dev/blocks/one-time-code) of Bencho, 
 | The tag is there | It lands a little too wide, then right | `scale-near`, `duration-bounce` |
 | A wrong code comes back | The boxes shake, each a little later than the one before | `distance-exit`, `duration-bounce` |
 
-- **The arrow keys move nothing,** as [Motion](../../../.claude/skills/motion-design/references/rules.md#when-to-use-no-motion) asks. Typing does, because the owner chose this reference.
+- **The arrow keys move nothing,** as [Motion](../../../docs/design-language/motion/rules.md#when-to-use-no-motion) asks. Typing does, because the owner chose this reference.
 - **An error that is there when the page opens does not shake.**
 - The cursor blinks once per `motion-duration-wait`.
 - The red tag stays for `motion-duration-bounce`. Then it moves down with `motion-duration-move` while the boxes return.

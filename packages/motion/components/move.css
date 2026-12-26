@@ -1,6 +1,6 @@
 /*
  * Move: a card grows into the full screen it opens, and returns.
- * Spec: .claude/skills/motion-design/references/specs/move.md
+ * Spec: docs/design-language/motion/specs/move.md
  * Needs tokens.css on the page. The spring runs in move-engine.ts.
  */
 

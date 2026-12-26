@@ -49,13 +49,13 @@ Everything else that an `input` accepts goes to the `input` of a Checkbox. There
 
 ## How it looks and moves
 
-- **It bounces on press, and so does a radio.** Only the box or circle shrinks and springs back. The words stand still: see [Press](../../../.claude/skills/motion-design/references/specs/press.md).
+- **It bounces on press, and so does a radio.** Only the box or circle shrinks and springs back. The words stand still: see [Press](../../../docs/design-language/motion/specs/press.md).
 - **The whole row reacts, also the hint.** It is as high as a medium button: 44px on touch, 32px with a mouse. The box is `size-mark`: 20px and 16px.
 - **The tick draws itself in 240ms, and bends into the dash** when only some are chosen. It is one line the whole time, as in [Family Values](https://benji.org/family-values). Safari may switch without bending.
 - **It has the thickness of our icons.**
 - **The message opens its own space,** so what is below slides. It is the message of [TextInput](../text-input/text-input.md).
 - **With reduced motion,** only fades stay.
-- **With a status,** open boxes get its edge: 2px for an error, 1px for the others, as in [Borders](../../../.claude/skills/border-design/references/rules.md#which-part-has-which-edge). A chosen box keeps its colour.
+- **With a status,** open boxes get its edge: 2px for an error, 1px for the others, as in [Borders](../../../docs/design-language/border/rules.md#which-part-has-which-edge). A chosen box keeps its colour.
 - **In Windows high contrast,** the browser draws its own box.
 
 ## Where the examples differ, or we do

@@ -17,7 +17,7 @@ function declare(name, value) {
 
 const css = `/*
  * Border tokens. Written by build.mjs from tokens.json. Do not edit.
- * Rules: .claude/skills/border-design/references/rules.md
+ * Rules: docs/design-language/border/rules.md
  */
 :root {
   /* Raw values. Components do not use these. Pixels, not rem, so a line never gets thinner with smaller text. */

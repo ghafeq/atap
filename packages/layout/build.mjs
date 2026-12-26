@@ -12,7 +12,7 @@ export const tokens = JSON.parse(readFileSync(at("tokens.json"), "utf8"));
 const css = `/*
  * Grid and layout tokens. Written by build.mjs from tokens.json. Do not edit.
  * Page margins and column gaps are in packages/spacing.
- * Rules: .claude/skills/layout-design/references/rules.md
+ * Rules: docs/design-language/layout/rules.md
  */
 ${rootCss((screen) =>
   Object.entries(tokens).flatMap(([name, token]) => (token[screen] === undefined ? [] : [`--${name}: ${token[screen]};`])))}`;

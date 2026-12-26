@@ -38,7 +38,7 @@ const sizeLines = (input) =>
 const css = `/*
  * Icon tokens. Written by build.mjs from tokens.json. Do not edit.
  * Load packages/sizing/tokens.css first. The sizes come from its raw scale.
- * Rules: .claude/skills/iconography-design/references/rules.md
+ * Rules: docs/design-language/iconography/rules.md
  *
  * The line tokens are numbers on Lucide's grid of ${grid}, not pixels. Each one gives a line of ${stroke.value}px.
  */

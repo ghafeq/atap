@@ -40,7 +40,7 @@ ${block(linesFor("mouse"), "  ")}}
 
 const css = `/*
  * Sizing tokens. Written by build.mjs from tokens.json. Do not edit.
- * Rules: .claude/skills/sizing-design/references/rules.md
+ * Rules: docs/design-language/sizing/rules.md
  */
 :root {
   /* Raw values. Components do not use these. The numbers in names are pixels. */

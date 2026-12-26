@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Spec: .claude/skills/motion-design/references/specs/move.md */
+/** Spec: docs/design-language/motion/specs/move.md */
 export interface MoveProps {
   /** Set by interaction. Move reads it and never changes it. */
   open: boolean;

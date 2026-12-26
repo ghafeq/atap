@@ -100,17 +100,18 @@ The same word means the same thing in every component.
 
 | Existing work | Where it is | Layer |
 | --- | --- | --- |
-| Motion principles and rules | `.claude/skills/motion-design/` | 1. Design Language |
-| Interaction rules | `.claude/skills/interaction-design/` | 1. Design Language |
-| Colour rules | `.claude/skills/color-design/` | 1. Design Language |
-| Accessibility rules and checklist | `.claude/skills/accessibility-design/` | 1. Design Language |
-| Theming rules | `.claude/skills/theming-design/` | 1. Design Language |
-| Typography rules, and the text style of each component | `.claude/skills/typography-design/` | 1. Design Language |
-| Shape rules | `.claude/skills/shape-design/` | 1. Design Language |
-| Border rules, and the edge of each part | `.claude/skills/border-design/` | 1. Design Language |
-| Elevation rules, and the level of each part | `.claude/skills/elevation-design/` | 1. Design Language |
-| Icon rules | `.claude/skills/iconography-design/` | 1. Design Language |
-| Spacing, sizing, layout and responsive rules | `.claude/skills/spacing-design/`, `sizing-design/`, `layout-design/`, `responsive-design/` | 1. Design Language |
+| Motion principles and rules | `docs/design-language/motion/` | 1. Design Language |
+| Interaction rules | `docs/design-language/interaction/` | 1. Design Language |
+| Colour rules | `docs/design-language/color/` | 1. Design Language |
+| Accessibility rules and checklist | `docs/design-language/accessibility/` | 1. Design Language |
+| Theming rules | `docs/design-language/theming/` | 1. Design Language |
+| Typography rules, and the text style of each component | `docs/design-language/typography/` | 1. Design Language |
+| Shape rules | `docs/design-language/shape/` | 1. Design Language |
+| Border rules, and the edge of each part | `docs/design-language/border/` | 1. Design Language |
+| Elevation rules, and the level of each part | `docs/design-language/elevation/` | 1. Design Language |
+| Icon rules | `docs/design-language/iconography/` | 1. Design Language |
+| Spacing, sizing, layout and responsive rules | `docs/design-language/spacing/`, `sizing/`, `layout/`, `responsive/` | 1. Design Language |
+| Skills: short steps that send Claude to these rules, one for each foundation | `.claude/skills/design-system/` | 1. Design Language |
 | Motion tokens | `packages/motion/tokens.css`, `tokens.ts` | 2. Design Tokens |
 | Colour palette and semantic tokens | `packages/color/` | 2. Design Tokens |
 | Typography scale and text styles | `packages/typography/` | 2. Design Tokens |
@@ -154,10 +155,10 @@ The same word means the same thing in every component.
 | DatePicker, for a day or a range, and DateInput, to type a day. Approved on 2026-12-25. | `packages/components/date-picker/`, with the guide `date-picker.md` | 3. Components |
 | OtpInput, for a one-time code. Approved on 2026-12-25. | `packages/components/otp-input/`, with the guide `otp-input.md` | 3. Components |
 | `useModal` | `packages/motion/interaction/` | 3. Components: shared behaviour, with no look of its own |
-| Specs and usage notes | `motion-design/references/` | 3. Components: their documentation |
-| Trigger, state and focus tables for each motion | `interaction-design/references/patterns.md` | 3. Components: their documentation |
-| Spec of the four layout parts | `layout-design/references/parts.md` | 3. Components: their documentation |
-| Specs of the five page layouts | `layout-design/references/page-layouts.md` | 4. Patterns: their documentation. Not built. |
+| Specs and usage notes | `docs/design-language/motion/specs/` and `usage/` | 3. Components: their documentation |
+| Trigger, state and focus tables for each motion | `docs/design-language/interaction/patterns.md` | 3. Components: their documentation |
+| Spec of the four layout parts | `docs/design-language/layout/parts.md` | 3. Components: their documentation |
+| Specs of the five page layouts | `docs/design-language/layout/page-layouts.md` | 4. Patterns: their documentation. Not built. |
 | Move used with `useModal` | Only in the Move example | 4. Patterns: a candidate, not built as a pattern |
 | Examples | `packages/motion/examples/` | None: they are for testing, not a product |
 
@@ -178,7 +179,7 @@ These are notes only. Nothing was changed.
 
 ## 6. Order of work
 
-Each foundation goes through the same steps: **discuss → approve the rules → create its skill and tokens.** The next one starts when the one before is approved.
+Each foundation goes through the same steps: **discuss → approve the rules → write its rules, skill and tokens.** The next one starts when the one before is approved.
 
 | Step | Foundation | Why now |
 | --- | --- | --- |
