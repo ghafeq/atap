@@ -1,0 +1,24 @@
+/*
+ * Border tokens. Written by build.mjs from tokens.json. Do not edit.
+ * Rules: .claude/skills/border-design/references/rules.md
+ */
+:root {
+  /* Raw values. Components do not use these. Pixels, not rem, so a line never gets thinner with smaller text. */
+  --bw-1: 1px;
+  --bw-2: 2px;
+  --bw-6: 6px;
+
+  /* What components use. The same on every screen and for every brand. */
+  --border-width-default: var(--bw-1);
+  --border-width-divider: var(--bw-1);
+  --border-width-emphasis: var(--bw-2);
+  --border-width-accent: var(--bw-6);
+  --focus-ring-width: var(--bw-2);
+  --focus-ring-gap: var(--bw-2);
+  --focus-ring-inside: calc(-1 * var(--bw-2));
+}
+
+/* The whole ring: `outline: var(--focus-ring)`. On every element, so that it takes the colour of the theme it stands in. */
+* {
+  --focus-ring: var(--focus-ring-width) solid var(--color-focus);
+}

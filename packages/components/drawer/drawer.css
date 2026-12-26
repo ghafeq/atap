@@ -1,0 +1,210 @@
+/*
+ * Drawer.
+ * Guide: drawer.md
+ * Its header, body and footer are the parts of Dialog, in ../dialog/dialog.css.
+ *
+ * The drawer is a little larger than what people see: a strip hangs over the edge of the screen.
+ * A flick can carry it a little too far, and then no gap shows.
+ */
+.drawer-layer {
+  /* Where it is when it is closed. */
+  --drawer-x: 100%;
+  --drawer-y: 0;
+  --drawer-strip: var(--space-inset-xlarge);
+
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  border: 0;
+  background: none;
+  pointer-events: none;
+  transition:
+    display var(--motion-duration-panel-exit) allow-discrete,
+    overlay var(--motion-duration-panel-exit) allow-discrete;
+}
+
+.drawer-layer[data-side="start"],
+.drawer-layer[data-side="end"]:dir(rtl) {
+  --drawer-x: -100%;
+}
+
+.drawer-layer[data-side="start"]:dir(rtl) {
+  --drawer-x: 100%;
+}
+
+.drawer-layer[data-side="bottom"] {
+  --drawer-x: 0;
+  --drawer-y: 100%;
+}
+
+.drawer-layer:popover-open {
+  display: block;
+}
+
+/* While it closes, the page can be used already. */
+.drawer-layer[data-open] {
+  pointer-events: auto;
+}
+
+.drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay-backdrop);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-duration-panel-exit) var(--motion-ease-exit);
+}
+
+.drawer {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: calc(-1 * var(--drawer-strip));
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  /* Some of the page stays in view, wide enough to press. Large text does not make it wider. */
+  width: calc(min(var(--size-box-max), 100% - min(var(--size-control-medium), 15%)) + var(--drawer-strip));
+  padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+  padding-inline-end: calc(var(--drawer-strip) + env(safe-area-inset-right, 0px));
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-block-width: 0;
+  outline: 0;
+  background: var(--color-overlay-surface);
+  color: var(--color-text-primary);
+  text-align: start;
+  overflow-wrap: break-word;
+  translate: var(--drawer-x) var(--drawer-y);
+  transition:
+    translate var(--motion-duration-panel-exit) var(--motion-ease-exit),
+    opacity var(--motion-duration-panel-exit) var(--motion-ease-exit);
+}
+
+.drawer-layer[data-size="medium"] > .drawer {
+  width: calc(min(var(--layout-reading-max), 100% - min(var(--size-control-medium), 15%)) + var(--drawer-strip));
+}
+
+.drawer-layer[data-side="start"] > .drawer {
+  inset-inline: calc(-1 * var(--drawer-strip)) auto;
+  padding-inline: calc(var(--drawer-strip) + env(safe-area-inset-left, 0px)) 0;
+}
+
+/* Only its top corners are inside the screen, so only they are round. */
+.drawer-layer[data-side="bottom"] > .drawer {
+  inset: auto 0 calc(-1 * var(--drawer-strip));
+  width: 100%;
+  max-width: var(--layout-reading-max);
+  max-height: calc(var(--size-sheet-max) + var(--drawer-strip));
+  margin-inline: auto;
+  padding: 0 0 calc(var(--drawer-strip) + env(safe-area-inset-bottom, 0px));
+  border-block-start-width: var(--border-width-default);
+  border-start-start-radius: var(--radius-dialog);
+  border-start-end-radius: var(--radius-dialog);
+}
+
+.drawer-layer:popover-open > .drawer {
+  translate: 0 0;
+  transition:
+    translate var(--motion-duration-panel) var(--motion-ease-enter),
+    opacity var(--motion-duration-panel) var(--motion-ease-enter);
+}
+
+.drawer-layer:popover-open > .drawer-backdrop {
+  opacity: 1;
+  transition: opacity var(--motion-duration-panel) var(--motion-ease-enter);
+}
+
+@starting-style {
+  .drawer-layer:popover-open > .drawer {
+    translate: var(--drawer-x) var(--drawer-y);
+  }
+
+  .drawer-layer:popover-open > .drawer-backdrop {
+    opacity: 0;
+  }
+}
+
+/* The keyboard closed it. Or a finger holds it, or let go of it, and TypeScript moves it. */
+.drawer-layer[data-still],
+.drawer-layer[data-still] > *,
+.drawer-layer[data-held]:popover-open > .drawer,
+.drawer-layer[data-held]:popover-open > .drawer-backdrop {
+  transition: none;
+}
+
+/* The parts */
+
+.drawer-top {
+  flex: none;
+  /* A finger that goes sideways drags it. Up and down still scrolls. */
+  touch-action: pan-y;
+}
+
+.drawer-layer[data-side="bottom"] .drawer-top {
+  touch-action: none;
+}
+
+.drawer-handle {
+  display: grid;
+  justify-content: center;
+  padding-block: var(--space-inset-small);
+  margin-block-end: calc(-1 * var(--space-inset-small));
+  cursor: grab;
+}
+
+.drawer-layer[data-held] .drawer-handle {
+  cursor: grabbing;
+}
+
+.drawer-handle::before {
+  content: "";
+  width: var(--size-control-medium);
+  height: var(--size-progress);
+  border-radius: var(--radius-round);
+  background: var(--color-border-strong);
+}
+
+.drawer .dialog-body {
+  flex-grow: 1;
+}
+
+/* Without travel it only fades. The finger can still move it. */
+@media (prefers-reduced-motion: reduce) {
+  .drawer-layer[data-side][data-size] {
+    --drawer-x: 0;
+    --drawer-y: 0;
+  }
+
+  .drawer-layer:not(:popover-open) > .drawer {
+    opacity: 0;
+  }
+
+  @starting-style {
+    .drawer-layer:popover-open > .drawer {
+      opacity: 0;
+    }
+  }
+}
+
+[data-reduced-motion="true"] .drawer-layer[data-side][data-size] {
+  --drawer-x: 0;
+  --drawer-y: 0;
+}
+
+[data-reduced-motion="true"] .drawer-layer:not(:popover-open) > .drawer {
+  opacity: 0;
+}
+
+@starting-style {
+  [data-reduced-motion="true"] .drawer-layer:popover-open > .drawer {
+    opacity: 0;
+  }
+}

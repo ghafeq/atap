@@ -1,0 +1,28 @@
+/*
+ * The words around a control: its label, the red star, and its hint. Every field and every choice uses these.
+ * Needs the tokens of color and spacing on the page.
+ */
+.field-label {
+  max-width: 100%;
+  margin-block-end: var(--space-gap-xsmall);
+  padding: 0;
+  overflow-wrap: break-word;
+}
+
+.field-required {
+  color: var(--color-text-danger);
+}
+
+/* In the words of one option, a `span`. */
+.field-hint {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* Above or below a whole field, a paragraph. */
+p.field-hint {
+  margin-block-start: var(--space-gap-xsmall);
+  overflow-wrap: break-word;
+}

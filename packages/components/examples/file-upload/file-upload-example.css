@@ -1,0 +1,4 @@
+/* Only the looks of this sample. */
+.upload-stage { align-content: start; gap: var(--space-gap-medium); min-height: 24rem; }
+.upload-one { max-width: 30rem; }
+.upload-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); align-items: start; gap: var(--space-column-gap); }

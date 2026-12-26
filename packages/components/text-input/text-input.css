@@ -1,0 +1,480 @@
+/*
+ * TextInput.
+ * Guide: text-input.md
+ * Needs the tokens of color, typography, spacing, sizing, icon, shape, border and motion on the page.
+ */
+.text-input {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  width: 100%;
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+
+.text-input[hidden] {
+  display: none;
+}
+
+/* The field */
+
+.text-input-box {
+  --text-input-edge: var(--color-border-strong);
+  --text-input-gap: var(--space-gap-small);
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--text-input-gap);
+  width: 100%;
+  max-width: 100%;
+  min-height: var(--size-control-medium);
+  padding-inline: var(--space-inset-medium);
+  border: var(--border-width-default) solid var(--text-input-edge);
+  border-radius: var(--radius-field);
+  background: var(--color-input);
+  cursor: text;
+  transition:
+    background-color var(--motion-duration-feedback) var(--motion-ease-enter),
+    border-color var(--motion-duration-feedback) var(--motion-ease-enter),
+    box-shadow var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+[data-size="small"] > .text-input-box {
+  min-height: var(--size-control-small);
+  padding-inline: var(--space-inset-small);
+}
+
+[data-size="large"] > .text-input-box {
+  min-height: var(--size-control-large);
+  padding-inline: var(--space-inset-large);
+}
+
+.text-input-value {
+  position: relative;
+  display: grid;
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.text-input-value > :is(input, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-inset-control) 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  appearance: none;
+}
+
+/* Fixed text is part of the answer, such as "https://", so it stands closer. */
+.text-input-box:has(> .text-input-affix) {
+  --text-input-gap: var(--space-gap-xsmall);
+}
+
+/* On touch, Typography makes a code field larger. Its fixed text follows. */
+@media (pointer: coarse) {
+  :is(.text-input-affix, .text-input-ghost).font-code {
+    font: var(--font-body);
+    font-family: var(--ff-code);
+  }
+}
+
+/* As wide as the answer: it starts at a size that hints at it, and grows with the text. */
+.text-input-box[data-fits] {
+  width: fit-content;
+}
+
+.text-input-box[data-fits] > .text-input-value {
+  flex: 0 1 auto;
+}
+
+.text-input-box[data-fits] > .text-input-value > input {
+  width: calc(var(--text-input-characters) * 1ch);
+}
+
+@supports (field-sizing: content) {
+  .text-input-box[data-fits] > .text-input-value > input {
+    field-sizing: content;
+    width: auto;
+    min-width: calc(var(--text-input-characters) * 1ch);
+  }
+}
+
+.text-input-value > :is(input, textarea)::placeholder {
+  color: var(--color-text-placeholder);
+  opacity: 1;
+}
+
+/* We have our own clear button. */
+.text-input-value > input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.text-input-icon,
+.text-input-affix {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
+.text-input-icon {
+  color: var(--color-icon-secondary);
+}
+
+/* The circle of the check, which becomes the sign of the result. Its place opens in front of it. */
+.text-input-mark {
+  display: grid;
+  flex: none;
+  justify-items: center;
+  /* Takes back the gap while there is nothing to show. */
+  margin-inline-start: calc(-1 * var(--text-input-gap));
+  color: var(--color-loading-bar);
+  transition:
+    var(--fold-side-motion),
+    color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.text-input-mark[data-open] {
+  --fold-side-motion: var(--fold-side-open);
+
+  width: var(--size-icon-medium);
+  margin-inline-start: 0;
+  opacity: 1;
+}
+
+[data-size="small"] > .text-input-box > .text-input-mark[data-open] {
+  width: var(--size-icon-small);
+}
+
+.text-input-mark[data-status] {
+  color: var(--status-icon);
+}
+
+/* An IconButton in a field. Its look is in ../button/button.css. It never makes the field higher. */
+.text-input-box .text-input-action {
+  flex: none;
+  margin: calc(-1 * var(--border-width-default)) 0;
+}
+
+.text-input-box .text-input-action:focus-visible {
+  outline-offset: var(--focus-ring-inside);
+}
+
+.text-input-box:has(.text-input-action) {
+  padding-inline-end: var(--space-inset-xsmall);
+}
+
+[data-size="small"] > .text-input-box:has(.text-input-action) {
+  padding-inline-end: 0;
+}
+
+[data-size="large"] > .text-input-box:has(.text-input-action) {
+  padding-inline-end: var(--space-inset-small);
+}
+
+.text-input-box .text-input-clear {
+  transition:
+    opacity var(--motion-duration-feedback) var(--motion-ease-enter),
+    visibility var(--motion-duration-feedback),
+    var(--press-motion);
+}
+
+/* Nothing to clear. It keeps its place in a field that fits its text, so the field does not jump. */
+.text-input-box:has(.text-input-value > input:placeholder-shown) .text-input-clear {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* States */
+
+@media (hover: hover) {
+  .text-input-box:hover:not([data-status="danger"]):has(.text-input-value > :is(input:enabled:read-write, textarea:enabled:read-write, button:enabled)) {
+    --text-input-edge: var(--color-border-strong-hover);
+
+    background: var(--color-input-hover);
+  }
+}
+
+.text-input-box:has(.text-input-value > :focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+/* 2px, and nothing moves: the second pixel lies inside. */
+.text-input-box[data-status="danger"] {
+  --text-input-edge: var(--color-border-danger);
+
+  box-shadow: inset 0 0 0 calc(var(--border-width-emphasis) - var(--border-width-default)) var(--color-border-danger);
+}
+
+.text-input-box:has(.text-input-value > :is(input, textarea):read-only:enabled) {
+  --text-input-edge: var(--color-border-subtle);
+
+  background: transparent;
+}
+
+.text-input-box:has(.text-input-value > :disabled) {
+  --text-input-edge: var(--color-border-disabled);
+
+  background: var(--color-surface-disabled);
+  color: var(--color-text-disabled);
+  box-shadow: none;
+  cursor: default;
+}
+
+.text-input-box:has(.text-input-value > :disabled) > :is(.text-input-icon, .text-input-affix),
+.text-input-value > :is(input, textarea):disabled::placeholder {
+  color: inherit;
+}
+
+.text-input-value > :is(input, textarea):disabled {
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+}
+
+/* Under the field */
+
+/* The space opens from nothing to one or more lines: see ../shared/fold.css. */
+.text-input-message {
+  width: 100%;
+}
+
+.text-input-message-line {
+  margin: 0;
+  padding-block-start: var(--space-gap-xsmall);
+  color: var(--color-text-secondary);
+  transition: color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.text-input-message-line[data-status] {
+  color: var(--status-text);
+}
+
+/* Copy. The button opens to say "Copied". The text of the field makes room. */
+
+.text-input-box .text-input-copy {
+  grid-template-columns: auto 0fr;
+  justify-content: start;
+  justify-items: start;
+  max-width: none;
+  width: auto;
+  padding-inline: var(--space-inset-xsmall);
+  transition:
+    grid-template-columns var(--motion-duration-move) var(--motion-ease-enter),
+    var(--press-motion);
+}
+
+.text-input-box .text-input-copy[data-open] {
+  --press-size: var(--motion-scale-press);
+
+  grid-template-columns: auto 1fr;
+}
+
+.text-input-copy-words {
+  overflow: clip;
+  min-width: 0;
+  font: var(--font-body);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--motion-duration-feedback-exit) var(--motion-ease-exit);
+}
+
+.text-input-copy-words > span {
+  padding-inline-start: var(--space-gap-xsmall);
+}
+
+[data-open] > .text-input-copy-words {
+  opacity: 1;
+  transition: opacity var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+/* Mask. What is still open lies behind the text, at the same place as the text would. */
+
+.text-input-ghost {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  align-content: center;
+  overflow: clip;
+  color: var(--color-text-placeholder);
+  white-space: pre;
+  pointer-events: none;
+}
+
+.text-input-typed {
+  visibility: hidden;
+}
+
+/* Number. As in a stepper: less, the number, more. */
+
+.text-input-box[data-look="number"] {
+  padding-inline: 0;
+}
+
+.text-input-box[data-look="number"] input {
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/*
+ * While a button changes the number, a copy of it lies on top and its digits move. It is Roll, but slower and with less
+ * travel, as "Number subtle change" of transitions.dev. The input itself keeps its cursor.
+ */
+.text-input-box[data-look="number"] .text-input-ghost {
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.text-input-roll {
+  --motion-duration-feedback: var(--motion-duration-move);
+  --motion-duration-feedback-exit: var(--motion-duration-move);
+  --motion-distance-enter: var(--motion-distance-exit);
+
+  direction: ltr;
+  unicode-bidi: isolate;
+  visibility: hidden;
+}
+
+.text-input-roll[data-going] {
+  visibility: visible;
+}
+
+.text-input-value:has(.text-input-roll[data-going]) > input {
+  color: transparent;
+  caret-color: var(--color-text-primary);
+}
+
+.text-input-step {
+  --text-input-step: var(--size-control-medium);
+
+  display: grid;
+  flex: none;
+  align-self: stretch;
+  place-items: center;
+  width: var(--text-input-step);
+  margin: 0;
+  padding: 0;
+  border: 0 solid var(--color-border-subtle);
+  border-inline-end-width: var(--border-width-divider);
+  border-start-start-radius: calc(var(--radius-field) - var(--border-width-default));
+  border-end-start-radius: calc(var(--radius-field) - var(--border-width-default));
+  background: transparent;
+  color: var(--color-icon-primary);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+[data-size="small"] .text-input-step {
+  --text-input-step: var(--size-control-small);
+}
+
+[data-size="large"] .text-input-step {
+  --text-input-step: var(--size-control-large);
+}
+
+/* The second one. It stands in the box of its tooltip, or right here while the field is off. */
+:is(.text-input-value ~ .text-input-step, .text-input-value ~ * > .text-input-step) {
+  border-inline-width: var(--border-width-divider) 0;
+  border-radius: 0;
+  border-start-end-radius: calc(var(--radius-field) - var(--border-width-default));
+  border-end-end-radius: calc(var(--radius-field) - var(--border-width-default));
+}
+
+@media (hover: hover) {
+  .text-input-step:hover:not([aria-disabled]) {
+    background: var(--color-action-ghost-hover);
+  }
+}
+
+.text-input-step:active:not([aria-disabled]) {
+  background: var(--color-action-ghost-active);
+}
+
+.text-input-step[aria-disabled] {
+  color: var(--color-text-disabled);
+  cursor: default;
+}
+
+/* The label on the top edge. The edge is drawn by a frame that leaves a real gap for it. */
+
+.text-input[data-label="overlap"] {
+  isolation: isolate;
+}
+
+[data-label="overlap"] > .field-label {
+  --text-input-label-start: var(--space-inset-small);
+
+  z-index: 1;
+  overflow: hidden;
+  max-width: calc(100% - 2 * var(--text-input-label-start));
+  /* The middle of its line lies on the edge. */
+  margin-block-end: calc(-0.5lh);
+  margin-inline-start: var(--text-input-label-start);
+  padding-inline: var(--space-inset-xsmall);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-label="overlap"] > .text-input-box {
+  position: relative;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.text-input-frame {
+  position: absolute;
+  inset: calc(-1 * var(--border-width-default));
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  padding-inline-start: calc(var(--space-inset-small) - var(--text-input-frame-width, var(--border-width-default)));
+  border: var(--text-input-frame-width, var(--border-width-default)) solid var(--text-input-edge);
+  border-radius: var(--radius-field);
+  pointer-events: none;
+  transition: border-color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.text-input-frame > legend {
+  height: 0;
+  max-width: calc(100% - var(--space-inset-small));
+  padding: 0;
+  padding-inline: var(--space-inset-xsmall);
+  overflow: hidden;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.text-input-frame > legend::before {
+  content: attr(data-label);
+}
+
+[data-status="danger"] > .text-input-frame:not([data-ring]) {
+  --text-input-frame-width: var(--border-width-emphasis);
+}
+
+/* The focus ring needs the same gap, or it would cross the label. */
+[data-label="overlap"] > .text-input-box:has(.text-input-value > :focus-visible) {
+  outline: 0;
+}
+
+.text-input-frame[data-ring] {
+  --text-input-ring-space: calc(var(--border-width-default) + var(--focus-ring-gap) + var(--focus-ring-width));
+
+  inset: calc(-1 * var(--text-input-ring-space));
+  padding-inline-start: calc(var(--space-inset-small) + var(--focus-ring-gap));
+  border: var(--focus-ring-width) solid var(--color-focus);
+  border-radius: calc(var(--radius-field) + var(--focus-ring-gap) + var(--focus-ring-width));
+  opacity: 0;
+}
+
+.text-input-box:has(.text-input-value > :focus-visible) > .text-input-frame[data-ring] {
+  opacity: 1;
+}

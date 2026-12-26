@@ -1,0 +1,17 @@
+.row {
+  gap: var(--item-gap);
+}
+
+.item {
+  display: block;
+  width: var(--item-size);
+  height: var(--item-size);
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #aaa;
+}
+
+.item[aria-pressed="true"] {
+  background: #555;
+}

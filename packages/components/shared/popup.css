@@ -1,0 +1,58 @@
+/*
+ * The surface that opens from a field: the list of a Select, and the calendar of a DatePicker.
+ * Use it with `popover="manual"`. The browser's top layer shows it, so nothing can cover or crop it.
+ * `data-up`: it stands above its field. `data-still`: the keyboard did it, so it is just there, and just gone.
+ */
+.popup {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  max-width: calc(100vw - 2 * var(--space-gap-xsmall));
+  margin: 0;
+  /* The space to its field, and to the edge of the window. The code that places it reads this. */
+  scroll-margin: var(--space-gap-xsmall);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-container);
+  background: var(--color-overlay-surface);
+  box-shadow: var(--shadow-overlay);
+  color: var(--color-text-primary);
+  text-align: start;
+  opacity: 0;
+  scale: var(--motion-scale-enter);
+  transform-origin: 50% 0;
+  pointer-events: none;
+  transition:
+    opacity var(--motion-duration-popup-exit) var(--motion-ease-exit),
+    scale var(--motion-duration-popup-exit) var(--motion-ease-exit),
+    display var(--motion-duration-popup-exit) allow-discrete,
+    overlay var(--motion-duration-popup-exit) allow-discrete;
+}
+
+.popup[data-up="true"] {
+  transform-origin: 50% 100%;
+}
+
+.popup:popover-open {
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto;
+  transition:
+    opacity var(--motion-duration-popup) var(--motion-ease-enter),
+    scale var(--motion-duration-popup) var(--motion-ease-enter),
+    display var(--motion-duration-popup) allow-discrete,
+    overlay var(--motion-duration-popup) allow-discrete;
+}
+
+@starting-style {
+  .popup:popover-open {
+    opacity: 0;
+    scale: var(--motion-scale-enter);
+  }
+}
+
+.popup[data-still],
+.popup[data-still]:popover-open {
+  transition: none;
+}

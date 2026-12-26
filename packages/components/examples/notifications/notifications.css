@@ -1,0 +1,6 @@
+/* Only the looks of this sample. The components bring their own. */
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; gap: var(--space-column-gap); }
+.panel { padding: var(--space-inset-large); border: var(--border-width-default) solid var(--color-border-subtle); border-radius: var(--radius-container); }
+.dialog { position: fixed; inset: 0; margin: auto; box-sizing: border-box; width: min(var(--size-box-max), 100% - 2 * var(--space-page-margin)); height: fit-content; padding: var(--space-inset-xlarge); border: var(--border-width-default) solid var(--color-border-subtle); border-radius: var(--radius-container); background: var(--color-overlay-surface); }
+.backdrop { position: fixed; inset: 0; background: var(--color-overlay-backdrop); }
+.photo { display: grid; place-items: center; background: var(--color-status-neutral-soft); }

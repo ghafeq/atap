@@ -1,0 +1,16 @@
+/* Only the looks of this sample. The buttons bring their own. */
+.scroll { position: relative; overflow-x: auto; }
+table { border-collapse: collapse; }
+th, td { padding: var(--space-inset-small) var(--space-inset-medium); text-align: start; white-space: nowrap; }
+.narrow { max-width: 14rem; }
+
+/* Drawn states, for the tables only. */
+.look-hover .button { background: var(--button-fill-hover); }
+.look-active .button { background: var(--button-fill-active); }
+.look-focus .button { outline: var(--focus-ring); outline-offset: var(--focus-ring-gap); }
+table { width: max-content; }
+
+/* F: slow motion. Only this sample changes the tokens. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduced-motion="true"]) [data-slow] { --motion-duration-bounce: 2300ms; --motion-duration-feedback: 600ms; }
+}

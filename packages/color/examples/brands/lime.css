@@ -1,0 +1,109 @@
+/*
+ * Test brand Lime. Written by brand.mjs. Do not edit: change the .json and build again.
+ * Load it after tokens.css.
+ */
+:root {
+  --palette-lime-default-10: #f6fcdc;
+  --palette-lime-default-20: #e2f49a;
+  --palette-lime-default-30: #c5ee3b;
+  --palette-lime-default-40: #a3cc14;
+  --palette-lime-default-60: #5a7500;
+  --palette-lime-default-70: #445800;
+  --palette-lime-default-80: #344400;
+  --palette-lime-default-90: #1e2800;
+  --palette-lime-hover-10: #edf8bf;
+  --palette-lime-hover-30: #b6e01f;
+  --palette-lime-hover-60: #4b6200;
+  --palette-lime-hover-90: #2a3800;
+}
+
+:root,
+[data-theme="light"] {
+  --color-selection: var(--palette-lime-default-10);
+  --color-selection-hover: var(--palette-lime-hover-10);
+  --color-selection-active: var(--palette-lime-default-20);
+  --color-border-brand: var(--palette-lime-default-60);
+  --color-border-selected: var(--palette-lime-default-60);
+  --color-action-primary: var(--palette-lime-default-30);
+  --color-action-primary-hover: var(--palette-lime-hover-30);
+  --color-action-primary-active: var(--palette-lime-default-40);
+  --color-brand-solid: var(--palette-lime-default-30);
+  --color-control-checked: var(--palette-lime-default-60);
+  --color-control-checked-hover: var(--palette-lime-hover-60);
+  --color-loading-bar: var(--palette-lime-default-60);
+  --color-loading-1: var(--palette-lime-default-20);
+  --color-loading-2: var(--palette-lime-default-30);
+  --color-loading-3: var(--palette-lime-default-40);
+  --color-text-brand: var(--palette-lime-default-70);
+  --color-text-selected: var(--palette-lime-default-70);
+  --color-link: var(--palette-lime-default-70);
+  --color-link-hover: var(--palette-lime-default-80);
+  --color-inverse-link: var(--palette-lime-default-30);
+  --color-inverse-link-hover: var(--palette-lime-default-20);
+  --color-text-on-brand: var(--palette-gray-default-100);
+  --color-gradient-brand-soft-start: var(--palette-lime-default-20);
+  --color-gradient-brand-soft-end: var(--palette-lime-default-10);
+  --color-gradient-brand-solid-start: var(--palette-lime-default-30);
+  --color-gradient-brand-solid-end: var(--palette-lime-default-40);
+}
+
+/* :where() keeps this as weak as :root, so a brand file loaded later still wins. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme])) {
+    --color-selection: var(--palette-lime-default-90);
+    --color-selection-hover: var(--palette-lime-hover-90);
+    --color-selection-active: var(--palette-lime-default-80);
+    --color-border-brand: var(--palette-lime-default-40);
+    --color-border-selected: var(--palette-lime-default-40);
+    --color-action-primary: var(--palette-lime-default-30);
+    --color-action-primary-hover: var(--palette-lime-hover-30);
+    --color-action-primary-active: var(--palette-lime-default-40);
+    --color-brand-solid: var(--palette-lime-default-30);
+    --color-control-checked: var(--palette-lime-default-40);
+    --color-control-checked-hover: var(--palette-lime-default-30);
+    --color-loading-bar: var(--palette-lime-default-40);
+    --color-loading-1: var(--palette-lime-default-80);
+    --color-loading-2: var(--palette-lime-default-70);
+    --color-loading-3: var(--palette-lime-default-60);
+    --color-text-brand: var(--palette-lime-default-30);
+    --color-text-selected: var(--palette-lime-default-30);
+    --color-link: var(--palette-lime-default-30);
+    --color-link-hover: var(--palette-lime-default-20);
+    --color-inverse-link: var(--palette-lime-default-70);
+    --color-inverse-link-hover: var(--palette-lime-default-80);
+    --color-text-on-brand: var(--palette-gray-default-100);
+    --color-gradient-brand-soft-start: var(--palette-lime-default-80);
+    --color-gradient-brand-soft-end: var(--palette-lime-default-90);
+    --color-gradient-brand-solid-start: var(--palette-lime-default-30);
+    --color-gradient-brand-solid-end: var(--palette-lime-default-40);
+  }
+}
+
+[data-theme="dark"] {
+  --color-selection: var(--palette-lime-default-90);
+  --color-selection-hover: var(--palette-lime-hover-90);
+  --color-selection-active: var(--palette-lime-default-80);
+  --color-border-brand: var(--palette-lime-default-40);
+  --color-border-selected: var(--palette-lime-default-40);
+  --color-action-primary: var(--palette-lime-default-30);
+  --color-action-primary-hover: var(--palette-lime-hover-30);
+  --color-action-primary-active: var(--palette-lime-default-40);
+  --color-brand-solid: var(--palette-lime-default-30);
+  --color-control-checked: var(--palette-lime-default-40);
+  --color-control-checked-hover: var(--palette-lime-default-30);
+  --color-loading-bar: var(--palette-lime-default-40);
+  --color-loading-1: var(--palette-lime-default-80);
+  --color-loading-2: var(--palette-lime-default-70);
+  --color-loading-3: var(--palette-lime-default-60);
+  --color-text-brand: var(--palette-lime-default-30);
+  --color-text-selected: var(--palette-lime-default-30);
+  --color-link: var(--palette-lime-default-30);
+  --color-link-hover: var(--palette-lime-default-20);
+  --color-inverse-link: var(--palette-lime-default-70);
+  --color-inverse-link-hover: var(--palette-lime-default-80);
+  --color-text-on-brand: var(--palette-gray-default-100);
+  --color-gradient-brand-soft-start: var(--palette-lime-default-80);
+  --color-gradient-brand-soft-end: var(--palette-lime-default-90);
+  --color-gradient-brand-solid-start: var(--palette-lime-default-30);
+  --color-gradient-brand-solid-end: var(--palette-lime-default-40);
+}

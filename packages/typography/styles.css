@@ -1,0 +1,106 @@
+/*
+ * One class for each text style. Written by build.mjs from tokens.json. Do not edit.
+ * Use these and not only the token, because the CSS `font` property cannot hold
+ * letter spacing, equal-width digits or ligatures.
+ */
+@import "./fonts.css";
+@import "./tokens.css";
+
+.font-heading-xlarge {
+  font: var(--font-heading-xlarge);
+  letter-spacing: var(--ls-heading);
+}
+
+.font-heading-large {
+  font: var(--font-heading-large);
+  letter-spacing: var(--ls-heading);
+}
+
+.font-heading-medium {
+  font: var(--font-heading-medium);
+  letter-spacing: var(--ls-heading);
+}
+
+.font-heading-small {
+  font: var(--font-heading-small);
+  letter-spacing: var(--ls-heading);
+}
+
+.font-body-large {
+  font: var(--font-body-large);
+  letter-spacing: var(--ls-normal);
+}
+
+.font-body {
+  font: var(--font-body);
+  letter-spacing: var(--ls-normal);
+}
+
+.font-body-small {
+  font: var(--font-body-small);
+  letter-spacing: var(--ls-normal);
+}
+
+.font-value-large {
+  font: var(--font-value-large);
+  letter-spacing: var(--ls-normal);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-value {
+  font: var(--font-value);
+  letter-spacing: var(--ls-normal);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-code {
+  font: var(--font-code);
+  letter-spacing: var(--ls-normal);
+  font-variant-ligatures: none;
+}
+
+.font-code-small {
+  font: var(--font-code-small);
+  letter-spacing: var(--ls-normal);
+  font-variant-ligatures: none;
+}
+
+/* iPhones zoom in on smaller text when someone starts to type. */
+@media (pointer: coarse) {
+  :is(.font-code, .font-code-small):is(input, textarea, [contenteditable="true"]) {
+    font-size: var(--fs-16);
+    line-height: var(--lh-24);
+  }
+}
+
+/* Additions. Put one next to a text style. They come last, so they win. */
+
+/* Only with body styles. */
+.fw-medium {
+  font-weight: var(--fw-medium);
+}
+
+.fw-bold {
+  font-weight: var(--fw-bold);
+}
+
+/* Digits of equal width, so columns line up and changing numbers do not jump. */
+.font-numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-link {
+  text-decoration-line: underline;
+}
+
+/* An old value. Also say it in words, because a screen reader may not read the line. */
+.font-previous {
+  text-decoration-line: line-through;
+}
+
+/* Code inside a sentence. Mono looks larger, so it is a little smaller than the text around it. */
+.font-code-inline {
+  font-family: var(--ff-code);
+  font-size: 0.875em;
+  font-variant-ligatures: none;
+}

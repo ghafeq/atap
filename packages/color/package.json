@@ -1,0 +1,18 @@
+{
+  "name": "@design-system/color",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./tokens.json": "./tokens.json",
+    "./palette.css": "./palette.css",
+    "./palette.json": "./palette.json",
+    "./brand": "./brand.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "build:brand": "node brand.mjs",
+    "test": "node --test"
+  }
+}

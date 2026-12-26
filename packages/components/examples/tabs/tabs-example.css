@@ -1,0 +1,3 @@
+/* Only the looks of this sample. The tabs bring their own. */
+.narrow { max-width: 24rem; }
+.slow { --motion-duration-move: 1200ms; --motion-duration-feedback: 600ms; }

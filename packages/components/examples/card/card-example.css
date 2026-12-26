@@ -1,0 +1,14 @@
+/* Only the looks of this sample. The cards bring their own. */
+.stage > .card { width: 100%; max-width: var(--size-box-max); }
+.narrow { max-width: 14rem; }
+.one { max-width: var(--size-box-max); }
+.card-body a { color: var(--color-link); }
+.end { margin-inline-start: auto; }
+.wide { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); align-items: start; gap: var(--space-column-gap); }
+.list { margin: var(--space-gap-small) 0 0; padding-inline-start: 1.25rem; }
+.person { display: flex; align-items: center; gap: var(--space-gap-small); }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); gap: var(--space-gap-medium); }
+.avatar { display: grid; flex: none; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-round); background: var(--color-surface-3); color: var(--color-text-secondary); }
+.stars { display: flex; color: var(--color-icon-warning); }
+.photo { display: block; width: 100%; margin-block-end: var(--space-gap-medium); border-radius: var(--radius-detail); }
+.price { display: grid; }

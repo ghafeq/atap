@@ -1,0 +1,51 @@
+/*
+ * Spacing tokens. Written by build.mjs from tokens.json. Do not edit.
+ * Rules: .claude/skills/spacing-design/references/rules.md
+ */
+:root {
+  /* Raw values. Components do not use these. The numbers in names are pixels. */
+  --sp-0: 0;
+  --sp-2: 0.125rem;
+  --sp-4: 0.25rem;
+  --sp-8: 0.5rem;
+  --sp-12: 0.75rem;
+  --sp-16: 1rem;
+  --sp-24: 1.5rem;
+  --sp-32: 2rem;
+  --sp-40: 2.5rem;
+  --sp-48: 3rem;
+  --sp-64: 4rem;
+  --sp-80: 5rem;
+}
+
+/* What components use. */
+:root {
+  --space-inset-control: var(--sp-2);
+  --space-inset-xsmall: var(--sp-4);
+  --space-inset-small: var(--sp-8);
+  --space-inset-medium: var(--sp-12);
+  --space-inset-large: var(--sp-16);
+  --space-inset-xlarge: var(--sp-24);
+  --space-gap-xsmall: var(--sp-4);
+  --space-gap-small: var(--sp-8);
+  --space-gap-medium: var(--sp-16);
+  --space-gap-large: var(--sp-24);
+  --space-gap-xlarge: var(--sp-32);
+  --space-section: var(--sp-48);
+  --space-page-margin: var(--sp-16);
+  --space-column-gap: var(--sp-16);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --space-page-margin: var(--sp-24);
+    --space-column-gap: var(--sp-24);
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --space-section: var(--sp-64);
+    --space-page-margin: var(--sp-32);
+  }
+}

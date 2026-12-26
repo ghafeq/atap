@@ -1,0 +1,42 @@
+/*
+ * Icon classes. Written by build.mjs. Do not edit.
+ * Loads the tokens too. Load packages/sizing/tokens.css before it.
+ */
+@import "./tokens.css";
+
+/* The icon takes the colour of the text around it. */
+.icon {
+  --icon-size: var(--size-icon-medium);
+  stroke-width: var(--icon-stroke-medium);
+
+  flex: none;
+  box-sizing: content-box;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  /* Together with its margins, the icon is exactly one line of text high. So it sits in the middle of the first line. */
+  margin-block: calc((1lh - var(--icon-size)) / 2);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-small {
+  --icon-size: var(--size-icon-small);
+  stroke-width: var(--icon-stroke-small);
+}
+
+.icon-large {
+  --icon-size: var(--size-icon-large);
+  stroke-width: var(--icon-stroke-large);
+}
+
+/* Only for the icons that may be filled, and only while they are on. */
+.icon-filled {
+  fill: currentColor;
+}
+
+/* Only for the icons that point to the side. */
+.icon-mirror:dir(rtl) {
+  scale: -1 1;
+}

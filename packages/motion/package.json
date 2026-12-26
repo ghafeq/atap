@@ -1,0 +1,45 @@
+{
+  "name": "@design-system/motion",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tokens": "./tokens.ts",
+    "./tokens.css": "./tokens.css",
+    "./pop": "./components/pop.tsx",
+    "./roll": "./components/roll.tsx",
+    "./move": "./components/move.tsx",
+    "./sequence": "./components/sequence.tsx",
+    "./track": "./components/track.tsx",
+    "./reveal": "./components/reveal.tsx",
+    "./loop": "./components/loop.tsx",
+    "./interaction/use-modal": "./interaction/use-modal.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "example:pop": "next build examples/pop && next start examples/pop --port 4400",
+    "example:roll": "next build examples/roll && next start examples/roll --port 4401",
+    "example:move": "next build examples/move && next start examples/move --port 4402",
+    "example:sequence": "next build examples/sequence && next start examples/sequence --port 4403",
+    "example:track": "next build examples/track && next start examples/track --port 4404",
+    "example:reveal": "next build examples/reveal && next start examples/reveal --port 4405",
+    "example:loop": "next build examples/loop && next start examples/loop --port 4406"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

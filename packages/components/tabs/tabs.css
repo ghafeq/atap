@@ -1,0 +1,302 @@
+/*
+ * Tabs.
+ * Guide: tabs.md
+ * Needs the tokens of color, typography, spacing, sizing, icon, shape, border and motion on the page.
+ */
+.tabs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-gap-medium);
+  width: 100%;
+  min-width: 0;
+}
+
+/* With large text or on a small phone, the content goes under the column. */
+.tabs[data-orientation="vertical"] {
+  flex-flow: row wrap;
+}
+
+/* As wide as its tabs, and never wider than the page. */
+.tabs-bar {
+  box-sizing: border-box;
+  flex: none;
+  max-width: 100%;
+  border-radius: var(--radius-container);
+  background: var(--color-surface-1);
+}
+
+.tabs-scroller {
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  /* Ours is below. The one of the browser cannot answer to a press. */
+  scrollbar-width: none;
+}
+
+.tabs-scroller:is([data-more-before], [data-more-after]) {
+  --tabs-before: 0;
+  --tabs-after: 0;
+  --tabs-way: to right;
+
+  mask-image: linear-gradient(
+    var(--tabs-way),
+    transparent,
+    black calc(var(--tabs-before) * var(--space-inset-xlarge)),
+    black calc(100% - var(--tabs-after) * var(--space-inset-xlarge)),
+    transparent
+  );
+}
+
+.tabs-scroller:is([data-more-before], [data-more-after]):dir(rtl) {
+  --tabs-way: to left;
+}
+
+.tabs-scroller[data-more-before] {
+  --tabs-before: 1;
+}
+
+.tabs-scroller[data-more-after] {
+  --tabs-after: 1;
+}
+
+/*
+ * The scroll bar of a row that does not fit. What people can grab is higher than what they see.
+ * It gets thicker under the pointer, and once more while it is held. Let go, it bounces back.
+ */
+.tabs-scroll {
+  position: relative;
+  height: var(--space-inset-medium);
+  /* Over the space under the tabs, which is empty. */
+  margin-block-start: calc(-1 * var(--space-inset-xsmall));
+  margin-inline: var(--space-inset-small);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.tabs-scroll[hidden] {
+  display: none;
+}
+
+.tabs-thumb {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--tabs-at, 0) * (1 - var(--tabs-thumb, 1)) * 100%);
+  width: calc(var(--tabs-thumb, 1) * 100%);
+  height: var(--space-inset-xsmall);
+  margin-block: auto;
+  border-radius: var(--radius-round);
+  background: var(--color-border-strong);
+  transition:
+    height var(--motion-duration-bounce) var(--motion-ease-bounce),
+    background-color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+@media (hover: hover) {
+  .tabs-scroll:hover > .tabs-thumb {
+    height: var(--size-progress);
+    background: var(--color-border-strong-hover);
+  }
+}
+
+.tabs-scroll[data-held] {
+  cursor: grabbing;
+}
+
+.tabs-scroll[data-held] > .tabs-thumb {
+  height: var(--space-inset-small);
+  background: var(--color-border-selected);
+  transition-duration: var(--motion-duration-feedback);
+  transition-timing-function: var(--motion-ease-enter);
+}
+
+/* The space around the tabs also has room for the focus ring. */
+.tabs-list {
+  position: relative;
+  display: flex;
+  width: max-content;
+  padding: var(--space-inset-xsmall);
+}
+
+[data-orientation="vertical"] .tabs-scroller {
+  overflow: visible;
+}
+
+[data-orientation="vertical"] .tabs-list {
+  flex-direction: column;
+  width: auto;
+}
+
+.tabs-cell {
+  display: flex;
+  flex: none;
+  min-width: 0;
+}
+
+.tabs-tab {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1;
+  min-width: var(--size-control-medium);
+  min-height: var(--size-control-medium);
+  margin: 0;
+  padding: var(--space-inset-control) var(--space-inset-medium);
+  border: 0;
+  border-radius: var(--radius-button);
+  outline: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  text-align: start;
+  white-space: nowrap;
+  appearance: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--motion-duration-move) var(--motion-ease-enter);
+}
+
+[data-orientation="vertical"] .tabs-tab {
+  white-space: normal;
+}
+
+[data-icon-only] .tabs-tab {
+  padding-inline: 0;
+}
+
+.tabs-tab[aria-selected="true"] {
+  color: var(--color-text-selected);
+}
+
+.tabs-tab:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+.tabs-tab:disabled {
+  color: var(--color-text-disabled);
+  cursor: default;
+}
+
+.tabs-tab > .press-part {
+  --press-size: var(--motion-scale-press);
+
+  display: block;
+}
+
+.tabs-face {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-small);
+}
+
+[data-icon-only] .tabs-face {
+  justify-content: center;
+}
+
+/* The pill behind the chosen tab. tabs.tsx says where it stands. */
+.tabs-pill {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: var(--tabs-width, 0);
+  height: var(--tabs-height, 0);
+  translate: var(--tabs-x, 0) var(--tabs-y, 0);
+  border-radius: var(--radius-button);
+  background: var(--color-surface-2);
+}
+
+.tabs-pill:dir(rtl) {
+  translate: calc(-1 * var(--tabs-x, 0)) var(--tabs-y, 0);
+}
+
+[data-slides] .tabs-pill {
+  transition:
+    translate var(--motion-duration-move) var(--motion-ease-enter),
+    width var(--motion-duration-move) var(--motion-ease-enter),
+    height var(--motion-duration-move) var(--motion-ease-enter);
+}
+
+/* The line of the active tab. The fill alone is too faint to say which one is chosen. */
+.tabs-pill::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: var(--space-inset-medium);
+  height: var(--border-width-emphasis);
+  border-radius: var(--radius-round);
+  background: var(--color-border-selected);
+}
+
+[data-orientation="vertical"] .tabs-pill::after {
+  inset-block: var(--space-inset-small);
+  inset-inline: 0 auto;
+  width: var(--border-width-emphasis);
+  height: auto;
+}
+
+/* What is under the pointer grows. Only the drawing does, so nothing beside it moves. */
+.tabs-face {
+  transition: scale var(--motion-duration-move) var(--motion-ease-enter);
+}
+
+@media (hover: hover) {
+  .tabs-tab:hover:enabled:not([aria-selected="true"]) {
+    color: var(--color-text-primary);
+  }
+
+  .tabs-tab:hover:enabled .tabs-face {
+    scale: var(--motion-scale-near);
+  }
+
+  [data-icon-only] .tabs-tab:hover:enabled .tabs-face {
+    scale: var(--motion-scale-near-icon);
+  }
+}
+
+/* The content. It takes the room beside a column, and goes under it if a line would be too short. */
+.tabs-panel {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-detail);
+  outline: 0;
+}
+
+.tabs-panel[hidden] {
+  display: none;
+}
+
+[data-orientation="vertical"] > .tabs-panel {
+  flex: 1 1 24ch;
+  width: auto;
+}
+
+.tabs-panel:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+[data-slides] > .tabs-panel {
+  transition: opacity var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+@starting-style {
+  [data-slides] > .tabs-panel:not([hidden]) {
+    opacity: 0;
+  }
+}
+
+/* Windows high contrast removes the fills. */
+@media (forced-colors: active) {
+  .tabs-bar {
+    outline: var(--border-width-default) solid CanvasText;
+  }
+
+  .tabs-pill::after {
+    background: Highlight;
+  }
+
+  .tabs-thumb {
+    background: CanvasText;
+  }
+}

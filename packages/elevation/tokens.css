@@ -1,0 +1,26 @@
+/*
+ * Elevation tokens. Written by build.mjs from tokens.json. Do not edit.
+ * Rules: .claude/skills/elevation-design/references/rules.md
+ * Needs packages/color/tokens.css, for the colour of the shadow.
+ */
+:root {
+  /* Raw values. Components do not use these. */
+  --sh-1: 0 2px 4px;
+  --sh-2: 0 8px 12px;
+  --z-1: 1;
+  --z-100: 100;
+  --z-200: 200;
+
+  /* What components use: layers inside the page. */
+  --layer-focus: var(--z-1);
+  --layer-sticky: var(--z-100);
+  --layer-skip-link: var(--z-200);
+}
+
+/* What components use: the shadow. */
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+  --shadow-card: var(--sh-1) var(--color-shadow);
+  --shadow-overlay: var(--sh-2) var(--color-shadow);
+}

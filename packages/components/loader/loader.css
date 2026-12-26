@@ -1,0 +1,136 @@
+/*
+ * Loader.
+ * Guide: loader.md
+ * Needs the tokens of color, typography, spacing, sizing, icon and motion on the page.
+ */
+.loader {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-gap-small);
+  width: fit-content;
+  max-width: 100%;
+  color: var(--color-text-primary);
+}
+
+.loader[hidden] {
+  display: none;
+}
+
+.loader > .loader-mark {
+  color: var(--color-loading-bar);
+  transition: color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.loader > .loader-mark[data-status] {
+  color: var(--status-icon);
+}
+
+.loader-mark {
+  display: grid;
+}
+
+.loader-mark > svg {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+}
+
+/* The same turn in every language. With reduced motion the duration is 0, so it stands still. */
+.loader-ring {
+  animation: loader-spin var(--motion-duration-spin) var(--motion-ease-steady) infinite;
+}
+
+/* Both signs give way to each other as in ../shared/swap.css. Back to work, that happens at once. */
+.loader-ring {
+  --swap: 1;
+  --swap-motion: none;
+}
+
+/* It stops where it is and closes from there, so nothing jumps. */
+[data-status] > .loader-ring {
+  animation-play-state: paused;
+}
+
+/* The faint full circle, as in Primer. Inside a control it takes the colour of the words. */
+.loader-track {
+  stroke-opacity: 25%;
+}
+
+.loader > .loader-mark .loader-track {
+  stroke: var(--color-loading-track);
+  stroke-opacity: 100%;
+}
+
+/* A quarter of the circle, then all of it. The numbers are parts of `pathLength`. */
+.loader-arc {
+  stroke-dasharray: 25 100;
+  transition: stroke-dasharray var(--motion-duration-popup) var(--motion-ease-enter);
+}
+
+[data-status="success"] > .loader-ring > .loader-arc {
+  stroke-dasharray: 100 100;
+}
+
+/* A triangle or an octagon is another shape, so the ring gives way to it. */
+:is([data-status="warning"], [data-status="danger"]) > .loader-ring {
+  --swap: 0;
+  --swap-motion: var(--swap-out);
+}
+
+.loader-shape {
+  fill: currentColor;
+}
+
+.loader-result {
+  --swap-motion: none;
+}
+
+[data-status] > .loader-result {
+  --swap: 1;
+  --swap-motion: var(--swap-in);
+}
+
+/* The ring is almost closed when it fills, as in Sequence. The tick is cut out while it fills. */
+[data-status="success"] > .loader-result {
+  transition-delay: var(--motion-duration-feedback);
+}
+
+[data-status="success"] > .loader-result .draw {
+  --draw-time: var(--motion-duration-popup);
+  --draw-wait: var(--motion-duration-feedback);
+  --draw-left: 0;
+  --draw-motion: var(--draw-here);
+}
+
+@keyframes loader-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* Only fades stay. */
+@media (prefers-reduced-motion: reduce) {
+  .loader-arc {
+    transition: none;
+  }
+
+  [data-status] > .loader-result {
+    transition-delay: 0s;
+  }
+}
+
+/* The same for an in-app setting. */
+[data-reduced-motion="true"] .loader-arc {
+  transition: none;
+}
+
+[data-reduced-motion="true"] [data-status] > .loader-result {
+  transition-delay: 0s;
+}
+
+/* Windows high contrast changes text colours, but not this line. */
+@media (forced-colors: active) {
+  .loader > .loader-mark .loader-track {
+    stroke: GrayText;
+  }
+}

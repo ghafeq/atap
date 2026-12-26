@@ -1,0 +1,258 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "button",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:button"
+      ],
+      "port": 4420
+    },
+    {
+      "name": "utilities",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:utilities"
+      ],
+      "port": 4421
+    },
+    {
+      "name": "text-input",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:text-input"
+      ],
+      "port": 4422
+    },
+    {
+      "name": "choice",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:choice"
+      ],
+      "port": 4424
+    },
+    {
+      "name": "toggle-switch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:toggle-switch"
+      ],
+      "port": 4425
+    },
+    {
+      "name": "tooltip",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:tooltip"
+      ],
+      "port": 4426
+    },
+    {
+      "name": "notifications",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:notifications"
+      ],
+      "port": 4427
+    },
+    {
+      "name": "select",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:select"
+      ],
+      "port": 4428
+    },
+    {
+      "name": "calendar",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:calendar"
+      ],
+      "port": 4429
+    },
+    {
+      "name": "progress-steps",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:progress-steps"
+      ],
+      "port": 4430
+    },
+    {
+      "name": "date-picker",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:date-picker"
+      ],
+      "port": 4431
+    },
+    {
+      "name": "otp-input",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:otp-input"
+      ],
+      "port": 4432
+    },
+    {
+      "name": "status-tag",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:status-tag"
+      ],
+      "port": 4433
+    },
+    {
+      "name": "select-types",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:select-types"
+      ],
+      "port": 4434
+    },
+    {
+      "name": "tabs",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:tabs"
+      ],
+      "port": 4435
+    },
+    {
+      "name": "text-area",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:text-area"
+      ],
+      "port": 4436
+    },
+    {
+      "name": "card",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:card"
+      ],
+      "port": 4437
+    },
+    {
+      "name": "accordion",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:accordion"
+      ],
+      "port": 4438
+    },
+    {
+      "name": "file-upload",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:file-upload"
+      ],
+      "port": 4439
+    },
+    {
+      "name": "dialog",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:dialog"
+      ],
+      "port": 4440
+    },
+    {
+      "name": "table",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:table"
+      ],
+      "port": 4441
+    },
+    {
+      "name": "pagination",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:pagination"
+      ],
+      "port": 4442
+    },
+    {
+      "name": "drawer",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "packages/components",
+        "run",
+        "example:drawer"
+      ],
+      "port": 4443
+    }
+  ]
+}

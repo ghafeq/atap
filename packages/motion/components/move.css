@@ -1,0 +1,108 @@
+/*
+ * Move: a card grows into the full screen it opens, and returns.
+ * Spec: .claude/skills/motion-design/references/specs/move.md
+ * Needs tokens.css on the page. The spring runs in move-engine.ts.
+ */
+
+/* The card keeps its place in the page while it is away. */
+.motion-move-card[data-state="away"] {
+  visibility: hidden;
+}
+
+/* Still not seen, but it can already be clicked and focused. */
+.motion-move-card[data-state="returning"] {
+  opacity: 0;
+}
+
+/* A fade has no travelling surface, so the real card stays in view. */
+.motion-move[data-motion="fade"] > .motion-move-card {
+  visibility: visible;
+  opacity: 1;
+}
+
+/*
+ * A popover, so the browser draws it above the page whatever the parents do.
+ * The rest of this block undoes the browser's own popover look.
+ */
+.motion-move-surface {
+  position: fixed;
+  inset: 0;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  color: inherit;
+  background: none;
+  border: 0;
+  transform-origin: 0 0;
+}
+
+/* The page can be used as soon as closing starts. */
+.motion-move-surface[inert] {
+  pointer-events: none;
+}
+
+.motion-move-detail {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+:where(.motion-move-detail > *) {
+  box-sizing: border-box;
+  min-height: 100%;
+}
+
+.motion-move-copy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.motion-move-copy:empty {
+  display: none;
+}
+
+/* Shared parts stay above the copy, so its fade never covers them. */
+[data-move-travels] {
+  position: relative;
+  z-index: 2;
+}
+
+/* What is leaving fades at once. What is coming waits until that is done. */
+.motion-move-surface[data-motion="spring"] :is(.motion-move-copy, [data-move-fades]) {
+  transition: opacity var(--motion-duration-feedback) var(--motion-ease-enter)
+    var(--motion-duration-feedback-exit);
+}
+
+.motion-move-surface[data-content="detail"] .motion-move-copy,
+.motion-move-surface[data-content="card"] [data-move-fades] {
+  opacity: 0;
+}
+
+.motion-move-surface[data-motion="spring"][data-content="detail"] .motion-move-copy,
+.motion-move-surface[data-motion="spring"][data-content="card"] [data-move-fades] {
+  transition: opacity var(--motion-duration-feedback-exit) var(--motion-ease-exit);
+}
+
+/* Reduced motion, or the card is not in view. */
+.motion-move-surface[data-motion="fade"] {
+  transition: opacity var(--motion-duration-panel) var(--motion-ease-enter);
+}
+
+.motion-move-surface[data-shown="false"] {
+  opacity: 0;
+}
+
+.motion-move-surface[data-motion="fade"][data-shown="false"] {
+  transition: opacity var(--motion-duration-panel-exit) var(--motion-ease-exit);
+}

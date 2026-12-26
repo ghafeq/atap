@@ -1,0 +1,9 @@
+/* Only the looks of this sample. The component brings its own. */
+.stage-field { place-items: center; }
+.cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--space-gap-large) var(--space-column-gap); align-items: start; }
+.cells > div { display: grid; gap: var(--space-gap-small); min-width: 0; }
+.leave { display: grid; gap: var(--space-gap-medium); width: 100%; max-width: calc(7 * var(--size-control-large) + 2 * var(--space-inset-large)); box-sizing: border-box; padding: var(--space-inset-large); border: var(--border-width-default) solid var(--color-border-subtle); border-radius: var(--radius-container); background: var(--color-overlay-surface); }
+.leave-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-gap-medium); }
+.leave-end p { margin: 0; }
+.leave-end > div { flex: 1; min-width: min-content; }
+.leave-end > .button { flex: none; }

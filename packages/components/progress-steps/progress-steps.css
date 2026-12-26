@@ -1,0 +1,330 @@
+/*
+ * ProgressSteps.
+ * Guide: progress-steps.md
+ * Needs the tokens of color, typography, spacing, sizing, icon, shape, border and motion on the page.
+ */
+.steps {
+  /* Going back, and on the first look, nothing waits. */
+  --steps-draw: var(--motion-duration-none);
+  --steps-arrive: var(--motion-duration-none);
+  --steps-gap: calc(var(--border-width-emphasis) * 2 + var(--space-gap-small));
+  --steps-top: 0px;
+
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+
+.steps[hidden] {
+  display: none;
+}
+
+/* Forward, one thing leads to the next: the circle, its tick and the line, then the next step. */
+.steps[data-way="forward"] {
+  --steps-draw: var(--motion-duration-feedback);
+  --steps-arrive: var(--motion-duration-move);
+}
+
+.steps-list {
+  display: flex;
+  margin: 0;
+  /* Room for the ring around the current step. */
+  padding: calc(var(--border-width-emphasis) * 2) 0 0;
+  list-style: none;
+}
+
+.steps-item {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.steps-step {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-gap-small);
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: var(--steps-top) var(--space-gap-xsmall) 0;
+  border-radius: var(--radius-detail);
+  text-align: center;
+}
+
+.steps-words {
+  display: grid;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  overflow-wrap: anywhere;
+}
+
+button.steps-words {
+  outline: none;
+  cursor: pointer;
+}
+
+/* The whole step reacts, also its circle. */
+button.steps-words::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.steps-step:has(> button:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: calc(var(--border-width-emphasis) * 2);
+}
+
+@media (hover: hover) {
+  .steps-step:has(> button:hover) .steps-name {
+    text-decoration: underline;
+  }
+}
+
+.steps-name,
+.steps-count,
+.steps-about {
+  color: var(--color-text-secondary);
+}
+
+.steps-name {
+  transition: color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.steps-item:is([data-passed], [data-here]) .steps-name {
+  color: var(--color-text-primary);
+}
+
+.steps-item[data-here] .steps-name {
+  transition-delay: var(--steps-arrive);
+}
+
+.steps-item[data-state="danger"] .steps-about,
+.steps-now[data-state="danger"] .steps-about {
+  color: var(--color-text-danger);
+}
+
+/* The circle. It grows with its number. */
+
+.steps-marker {
+  --steps-fill: var(--color-status-neutral-soft);
+  --steps-ring: transparent;
+
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-width: var(--size-step-marker);
+  min-height: var(--size-step-marker);
+  border-radius: var(--radius-round);
+  outline: var(--border-width-emphasis) solid var(--steps-ring);
+  outline-offset: var(--border-width-emphasis);
+  background: var(--steps-fill);
+  color: var(--color-text-primary);
+  transition:
+    background-color var(--motion-duration-feedback) var(--motion-ease-enter),
+    color var(--motion-duration-feedback) var(--motion-ease-enter),
+    outline-color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.steps-marker > * {
+  grid-area: 1 / 1;
+}
+
+.steps-marker > .icon {
+  margin: 0;
+  opacity: 0;
+  transition: opacity var(--motion-duration-feedback-exit) var(--motion-ease-exit);
+}
+
+.steps-number {
+  transition: opacity var(--motion-duration-feedback-exit) var(--motion-ease-exit);
+}
+
+.steps-item[data-here] .steps-marker {
+  --steps-fill: var(--color-action-primary);
+  --steps-ring: var(--color-border-brand);
+
+  color: var(--color-text-on-brand);
+  transition-delay: var(--steps-arrive);
+}
+
+.steps-item[data-state="done"] .steps-marker {
+  --steps-fill: var(--color-status-success-solid);
+
+  color: var(--color-text-on-color);
+}
+
+.steps-item[data-state="danger"] .steps-marker {
+  --steps-fill: var(--color-status-danger-solid);
+
+  color: var(--color-text-on-color);
+}
+
+.steps-item[data-state="danger"][data-here] .steps-marker {
+  --steps-ring: var(--color-border-danger);
+}
+
+.steps-item[data-state="skipped"] .steps-marker {
+  --steps-fill: var(--color-status-neutral-soft);
+
+  color: var(--color-text-secondary);
+}
+
+.steps-item:is([data-state="done"], [data-state="danger"], [data-state="skipped"]) .steps-number {
+  opacity: 0;
+}
+
+.steps-item[data-state="done"] .steps-tick,
+.steps-item[data-state="danger"] .steps-danger,
+.steps-item[data-state="skipped"] .steps-skipped {
+  opacity: 1;
+  transition: opacity var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+/* The tick draws itself: see ../shared/draw.css. */
+.steps-item[data-state="done"] .steps-tick > .draw {
+  --draw-time: var(--motion-duration-popup);
+  --draw-wait: var(--steps-draw);
+  --draw-left: 0;
+  --draw-motion: var(--draw-here);
+}
+
+/* The circle of a step that was just done pops. With reduced motion the time is 0. */
+.steps-item[data-just][data-state="done"] .steps-marker {
+  animation: steps-pop var(--motion-duration-bounce) var(--motion-ease-move);
+}
+
+/* A little larger, a little smaller, then still. The sizes come from Press, so the two feel related. */
+@keyframes steps-pop {
+  35% {
+    scale: calc(2 - var(--motion-scale-press));
+  }
+
+  70% {
+    scale: var(--motion-scale-press-wide);
+  }
+}
+
+/* From one circle to the next. */
+.steps-line {
+  position: absolute;
+  inset-block-start: calc(var(--steps-top) + (var(--size-step-marker) - var(--border-width-emphasis)) / 2);
+  inset-inline-start: calc(50% + var(--size-step-marker) / 2 + var(--steps-gap));
+  overflow: hidden;
+  width: max(0px, 100% - var(--size-step-marker) - 2 * var(--steps-gap));
+  height: var(--border-width-emphasis);
+  border-radius: var(--radius-round);
+  background: var(--color-border-subtle);
+}
+
+.steps-line::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--color-status-success-solid);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-duration-move) var(--motion-ease-enter) var(--steps-draw);
+}
+
+.steps-line:dir(rtl)::after {
+  transform-origin: right;
+}
+
+.steps-item[data-passed] > .steps-line::after {
+  transform: none;
+}
+
+/* With little room: the circles stay, and only the current step has words, below them. */
+
+.steps-now {
+  display: none;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.steps-swap {
+  display: grid;
+}
+
+.steps-swap[data-arrives] {
+  transition: opacity var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+@starting-style {
+  .steps-swap[data-arrives] {
+    opacity: 0;
+  }
+}
+
+/* With very large text, the circles go on in a second row. */
+@container (max-width: 32rem) {
+  .steps-list { --steps-top: calc((var(--size-control-medium) - var(--size-step-marker)) / 2); flex-wrap: wrap; padding: 0; }
+
+  .steps-item { min-width: calc(var(--size-step-marker) + var(--steps-gap)); }
+
+  .steps-item:last-child { flex: none; min-width: 0; }
+
+  .steps-step { justify-items: start; gap: 0; width: auto; min-height: var(--size-control-medium); padding-inline: 0; }
+
+  .steps-step:has(> button:focus-visible) { outline: none; }
+
+  .steps-step:has(> button:focus-visible) .steps-marker { --steps-ring: var(--color-focus); }
+
+  .steps-words > * { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
+
+  .steps-line { inset-inline-start: calc(var(--size-step-marker) + var(--steps-gap)); }
+
+  .steps-now { display: block; margin-block-start: var(--space-gap-small); }
+}
+
+/* Five or more need more room. */
+@container (max-width: 48rem) {
+  [data-many] .steps-list { --steps-top: calc((var(--size-control-medium) - var(--size-step-marker)) / 2); flex-wrap: wrap; padding: 0; }
+
+  [data-many] .steps-item { min-width: calc(var(--size-step-marker) + var(--steps-gap)); }
+
+  [data-many] .steps-item:last-child { flex: none; min-width: 0; }
+
+  [data-many] .steps-step { justify-items: start; gap: 0; width: auto; min-height: var(--size-control-medium); padding-inline: 0; }
+
+  [data-many] .steps-step:has(> button:focus-visible) { outline: none; }
+
+  [data-many] .steps-step:has(> button:focus-visible) .steps-marker { --steps-ring: var(--color-focus); }
+
+  [data-many] .steps-words > * { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
+
+  [data-many] .steps-line { inset-inline-start: calc(var(--size-step-marker) + var(--steps-gap)); }
+
+  [data-many] .steps-now { display: block; margin-block-start: var(--space-gap-small); }
+}
+
+/* Only fades stay. */
+@media (prefers-reduced-motion: reduce) {
+  .steps[data-way] { --steps-draw: 0s; --steps-arrive: 0s; }
+}
+
+[data-reduced-motion="true"] .steps[data-way] { --steps-draw: 0s; --steps-arrive: 0s; }
+
+/* Windows high contrast removes fills. These are the person's own colours. */
+@media (forced-colors: active) {
+  .steps-marker { border: var(--border-width-default) solid CanvasText; }
+
+  .steps-item[data-here] .steps-marker { outline-color: Highlight; }
+
+  .steps-line,
+  .steps-line::after { forced-color-adjust: none; background: GrayText; }
+
+  .steps-line::after { background: CanvasText; }
+}

@@ -1,0 +1,8 @@
+/* Only the looks of this sample. The components bring their own. */
+.stage { padding-block: var(--space-inset-large); }
+.stage > *, .settings { width: 100%; max-width: 26rem; }
+.quiet { color: var(--color-text-secondary); }
+.settings { box-sizing: border-box; padding: var(--space-inset-small) var(--space-inset-large); border: var(--border-width-default) solid var(--color-border-subtle); border-radius: var(--radius-container); }
+.settings > * { padding-block: var(--space-inset-xsmall); }
+.settings > * + * { border-block-start: var(--border-width-divider) solid var(--color-border-subtle); }
+.states { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--space-gap-medium) var(--space-gap-xlarge); }

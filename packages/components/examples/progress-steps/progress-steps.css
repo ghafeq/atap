@@ -1,0 +1,10 @@
+/* Only the looks of this sample. The component brings its own. */
+.playground { grid-template-columns: minmax(0, 1fr); }
+.controls { border-inline-start: 0; border-block-start: var(--border-width-divider) solid var(--color-border-subtle); }
+.stage { gap: var(--space-gap-large); }
+.narrow { box-sizing: border-box; width: 100%; max-width: 23.4375rem; padding: var(--space-inset-large); border: var(--border-width-default) solid var(--color-border-subtle); border-radius: var(--radius-container); }
+h2, h3, .quiet { overflow-wrap: anywhere; }
+/* Slow motion: five times slower, to judge the movement by eye. Never in a product. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduced-motion="true"]) [data-slow] { --motion-duration-feedback: 600ms; --motion-duration-feedback-exit: 500ms; --motion-duration-popup: 900ms; --motion-duration-move: 1200ms; --motion-duration-bounce: 2300ms; }
+}

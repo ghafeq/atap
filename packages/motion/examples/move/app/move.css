@@ -1,0 +1,75 @@
+/* Keeps the page from shifting when its scrollbar goes away. */
+html {
+  scrollbar-gutter: stable;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #e4e4e4;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.picture {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background: #999;
+}
+
+.large {
+  width: 224px;
+  height: 224px;
+  border-radius: 32px;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.detail {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 16px;
+  background: #e4e4e4;
+}
+
+.detail .title {
+  font-size: 32px;
+}
+
+.detail p {
+  max-width: 40ch;
+}
+
+.bar button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #888;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.controls {
+  display: grid;
+  gap: 16px;
+}

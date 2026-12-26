@@ -1,0 +1,10 @@
+/* Only the looks of this sample. All widths and gaps come from the four parts. */
+body { margin: 0; background: var(--color-surface-page); color: var(--color-text-primary); }
+.page { padding-block: var(--space-section); }
+.box { box-sizing: border-box; padding: var(--space-inset-large); border: 1px solid var(--color-border-subtle); }
+.marked { background: var(--color-selection); }
+.quiet { color: var(--color-text-secondary); }
+.tag { padding: var(--space-inset-xsmall) var(--space-inset-small); background: var(--color-selection); }
+input { box-sizing: border-box; width: 100%; min-height: var(--size-control-large); padding: var(--space-inset-control) var(--space-inset-large); border: 1px solid var(--color-border-strong); background: var(--color-input); color: inherit; }
+button { min-width: var(--size-button-min); min-height: var(--size-control-large); padding: var(--space-inset-control) var(--space-inset-large); border: 1px solid var(--color-border-brand); background: none; color: var(--color-text-brand); }
+.primary { background: var(--color-action-primary); color: var(--color-text-on-brand); }

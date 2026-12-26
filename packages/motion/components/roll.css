@@ -1,0 +1,168 @@
+/*
+ * Roll: a value in one place is replaced by another.
+ * Spec: .claude/skills/motion-design/references/specs/roll.md
+ * Needs tokens.css on the page.
+ */
+
+/* Digits */
+
+.motion-roll {
+  position: relative;
+  display: inline-block;
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The one plain copy, for screen readers. */
+.motion-roll-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  user-select: none;
+}
+
+/* Numbers read left to right, also inside right-to-left text. */
+.motion-roll-chars {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* A place. It glides when the number gets wider or narrower. */
+.motion-roll-place {
+  position: relative;
+  display: inline-block;
+  translate: 0;
+  transition: translate var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+/* An empty place still needs a line, so a leaving character stays level. */
+.motion-roll-place::before {
+  content: "\200b";
+}
+
+.motion-roll-char {
+  display: inline-block;
+  opacity: 1;
+  translate: 0;
+  filter: none;
+  transition-property: opacity, translate, filter;
+  transition-duration: var(--motion-duration-feedback);
+  transition-timing-function: var(--motion-ease-enter);
+}
+
+.motion-roll-char[data-leaving] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  filter: blur(var(--motion-blur-swap));
+  pointer-events: none;
+  transition-duration: var(--motion-duration-feedback-exit);
+  transition-timing-function: var(--motion-ease-exit);
+}
+
+.motion-roll-char[data-leaving="up"] {
+  translate: 0 calc(-1 * var(--motion-distance-exit));
+}
+
+.motion-roll-char[data-leaving="down"] {
+  translate: 0 var(--motion-distance-exit);
+}
+
+/* Item */
+
+.motion-roll-window {
+  display: inline-grid;
+  overflow: clip;
+  vertical-align: middle;
+}
+
+/*
+ * Roll sets --roll-from when the wheel is already turning. The curve is `enter`,
+ * not `move`: this is often the only reply to a tap, and `move` starts too slowly.
+ */
+.motion-roll-item {
+  --roll-travel: 1;
+
+  grid-area: 1 / 1;
+  opacity: 1;
+  translate: 0;
+  filter: none;
+  transition-property: opacity, translate, filter;
+  transition-duration: var(--motion-duration-move);
+  transition-timing-function: var(--motion-ease-enter);
+}
+
+.motion-roll-item[data-entered="up"] {
+  --roll-start: 100%;
+}
+
+.motion-roll-item[data-entered="down"] {
+  --roll-start: -100%;
+}
+
+.motion-roll-item[data-leaving] {
+  opacity: 0;
+  filter: blur(var(--motion-blur-swap));
+  pointer-events: none;
+}
+
+.motion-roll-item[data-leaving="up"] {
+  translate: 0 calc(-100% * var(--roll-travel));
+}
+
+.motion-roll-item[data-leaving="down"] {
+  translate: 0 calc(100% * var(--roll-travel));
+}
+
+/* Where new parts start. Parts from the first render have no data-entered. */
+@starting-style {
+  .motion-roll-char[data-entered] {
+    opacity: 0;
+    filter: blur(var(--motion-blur-swap));
+  }
+
+  .motion-roll-char[data-entered="up"] {
+    translate: 0 var(--motion-distance-enter);
+  }
+
+  .motion-roll-char[data-entered="down"] {
+    translate: 0 calc(-1 * var(--motion-distance-enter));
+  }
+
+  .motion-roll-item[data-entered] {
+    opacity: 0;
+    filter: blur(var(--motion-blur-swap));
+    translate: 0 calc(var(--roll-from, var(--roll-start)) * var(--roll-travel));
+  }
+}
+
+[data-roll-transition="none"] :is(.motion-roll-place, .motion-roll-char, .motion-roll-item) {
+  transition: none;
+}
+
+/* The tokens switch off distance and blur. The glide and the wheel have none. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-roll-place {
+    transition: none;
+  }
+
+  .motion-roll-item {
+    --roll-travel: 0;
+
+    transition-duration: var(--motion-duration-feedback);
+  }
+}
+
+/* The same for an in-app setting. */
+[data-reduced-motion="true"] .motion-roll-place {
+  transition: none;
+}
+
+[data-reduced-motion="true"] .motion-roll-item {
+  --roll-travel: 0;
+
+  transition-duration: var(--motion-duration-feedback);
+}

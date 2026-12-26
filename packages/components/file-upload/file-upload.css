@@ -1,0 +1,255 @@
+/*
+ * FileUpload.
+ * Guide: file-upload.md
+ * Needs the tokens of color, typography, spacing, sizing, icon, shape, border and motion on the page.
+ */
+.file-upload {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  width: 100%;
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+
+/* The area. All of it can be pressed. */
+
+.file-upload-area {
+  --file-upload-edge: var(--color-border-strong);
+  --file-upload-line: var(--border-width-default);
+  --file-upload-over: transparent;
+
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--space-gap-xsmall);
+  width: 100%;
+  /* A thicker line takes its place from here, so nothing moves. */
+  padding: calc(var(--space-inset-xlarge) - var(--file-upload-line));
+  border: var(--file-upload-line) dashed var(--file-upload-edge);
+  border-radius: var(--radius-container);
+  background-color: var(--file-upload-over);
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--motion-duration-feedback) var(--motion-ease-enter),
+    border-color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.file-upload-icon {
+  display: grid;
+  place-items: center;
+  width: var(--size-control-medium);
+  height: var(--size-control-medium);
+  margin-block-end: var(--space-gap-xsmall);
+  border-radius: var(--radius-round);
+  background: var(--color-surface-1);
+  color: var(--color-icon-secondary);
+  transition:
+    translate var(--motion-duration-feedback) var(--motion-ease-enter),
+    color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+/* Both texts have the same place, so the area keeps its size. */
+.file-upload-instruction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.file-upload-instruction > * {
+  grid-area: 1 / 1;
+  align-self: center;
+  transition: opacity var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.file-upload-link {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+.file-upload-over {
+  opacity: 0;
+}
+
+/* Fingers cannot drop a file. */
+@media (pointer: coarse) {
+  .file-upload-drop {
+    display: none;
+  }
+}
+
+@media (hover: hover) {
+  .file-upload-area:hover:not([data-disabled]) {
+    --file-upload-edge: var(--color-border-strong-hover);
+    --file-upload-over: var(--color-surface-hover);
+  }
+
+  .file-upload-area:hover:not([data-disabled]) .file-upload-link {
+    color: var(--color-link-hover);
+  }
+}
+
+.file-upload-area:active:not([data-disabled]) {
+  --file-upload-over: var(--color-surface-active);
+}
+
+.file-upload-area:has(.file-upload-input:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+.file-upload-area[data-status="danger"]:not([data-over], [data-disabled]) {
+  --file-upload-edge: var(--color-border-danger);
+  --file-upload-line: var(--border-width-emphasis);
+}
+
+/* Files are over it: it takes the colour of a choice, and the icon rises a little towards them. */
+.file-upload-area[data-over] {
+  --file-upload-edge: var(--color-border-selected);
+  --file-upload-line: var(--border-width-emphasis);
+  --file-upload-over: var(--color-selection);
+}
+
+.file-upload-area[data-over] > .file-upload-icon {
+  color: var(--color-icon-primary);
+  translate: 0 calc(-1 * var(--motion-distance-exit));
+}
+
+.file-upload-area[data-over] .file-upload-choose {
+  opacity: 0;
+}
+
+.file-upload-area[data-over] .file-upload-over {
+  opacity: 1;
+}
+
+.file-upload-area[data-disabled] {
+  --file-upload-edge: var(--color-border-disabled);
+  --file-upload-over: var(--color-surface-disabled);
+
+  color: var(--color-text-disabled);
+  cursor: default;
+}
+
+.file-upload-area[data-disabled] :is(.file-upload-icon, .file-upload-link, .field-hint) {
+  color: inherit;
+}
+
+/* The list */
+
+.file-upload-list {
+  container: file-upload / inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Its space opens and closes, so what is below slides and does not jump: see `fold-item` in ../shared/fold.css. */
+.file-upload-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-small);
+  min-height: var(--size-control-medium);
+  margin-block-start: var(--space-gap-small);
+  padding: var(--space-inset-small);
+  padding-inline-start: var(--space-inset-medium);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-container);
+}
+
+.file-upload-file {
+  flex: none;
+  color: var(--color-icon-secondary);
+}
+
+.file-upload-words {
+  flex: 1;
+  min-width: 0;
+}
+
+.file-upload-name {
+  overflow-wrap: anywhere;
+}
+
+.file-upload-meta {
+  color: var(--color-text-secondary);
+  overflow-wrap: break-word;
+}
+
+.file-upload-meta[data-status] {
+  color: var(--status-text);
+}
+
+/* The bar and the Retry button fold in and out: see ../shared/fold.css. */
+.file-upload-fold > div {
+  /* Room for the focus ring of Retry. */
+  overflow-clip-margin: calc(var(--focus-ring-width) + var(--focus-ring-gap));
+}
+
+.file-upload-fold > div > * {
+  margin-block-start: var(--space-gap-xsmall);
+}
+
+/* The bar gets to its end first. */
+.file-upload-fold[data-after] {
+  transition-delay: var(--motion-duration-move);
+}
+
+.file-upload-fold > div > .button {
+  margin-block-start: var(--space-gap-small);
+}
+
+/* The percentage gives way to the sign of the result. */
+.file-upload-sign {
+  display: grid;
+  flex: none;
+  justify-items: end;
+  align-items: center;
+  /* Room for "100%", so the bar keeps its length while the number grows. */
+  min-width: 4.5ch;
+}
+
+.file-upload-sign > * {
+  grid-area: 1 / 1;
+}
+
+.file-upload-sign .loader-ring {
+  display: none;
+}
+
+.file-upload-sign[data-status] {
+  color: var(--status-icon);
+}
+
+.file-upload-percent {
+  color: var(--color-text-secondary);
+}
+
+.file-upload-percent:not([data-off]) {
+  --swap: 1;
+  --swap-motion: var(--swap-in);
+}
+
+/* Little room, such as large text on a phone: the words get a line of their own. */
+@container file-upload (max-width: 14rem) {
+  .file-upload-row {
+    flex-wrap: wrap;
+  }
+
+  .file-upload-words {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .file-upload-sign {
+    flex: 1;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,7 @@
+/* Only the looks of this sample. The field brings its own. */
+.stage-field { place-items: center stretch; }
+.narrow { display: grid; justify-items: start; gap: var(--space-gap-medium); max-width: 24rem; }
+.cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--space-gap-large) var(--space-column-gap); align-items: start; }
+.cells > div { display: grid; gap: var(--space-gap-xsmall); min-width: 0; }
+.surface { padding: var(--space-inset-large); border-radius: var(--radius-container); background: var(--color-surface-3); }
+.beside { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-gap-small); }

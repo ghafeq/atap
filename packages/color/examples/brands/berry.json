@@ -1,0 +1,105 @@
+{
+  "name": "Test brand Berry",
+  "tokens": {
+    "color-selection": {
+      "light": "Magenta/Default/10",
+      "dark": "Magenta/Default/90"
+    },
+    "color-selection-hover": {
+      "light": "Magenta/Hover/10",
+      "dark": "Magenta/Hover/90"
+    },
+    "color-selection-active": {
+      "light": "Magenta/Default/20",
+      "dark": "Magenta/Default/80"
+    },
+    "color-border-brand": {
+      "light": "Magenta/Default/60",
+      "dark": "Magenta/Default/40"
+    },
+    "color-border-selected": {
+      "light": "Magenta/Default/60",
+      "dark": "Magenta/Default/40"
+    },
+    "color-action-primary": {
+      "light": "Magenta/Default/60",
+      "dark": "Magenta/Default/60"
+    },
+    "color-action-primary-hover": {
+      "light": "Magenta/Hover/60",
+      "dark": "Magenta/Hover/60"
+    },
+    "color-action-primary-active": {
+      "light": "Magenta/Default/80",
+      "dark": "Magenta/Default/80"
+    },
+    "color-brand-solid": {
+      "light": "Magenta/Default/60",
+      "dark": "Magenta/Default/60"
+    },
+    "color-control-checked": {
+      "light": "Magenta/Default/60",
+      "dark": "Magenta/Default/40"
+    },
+    "color-control-checked-hover": {
+      "light": "Magenta/Hover/60",
+      "dark": "Magenta/Default/30"
+    },
+    "color-loading-bar": {
+      "light": "Magenta/Default/60",
+      "dark": "Magenta/Default/40"
+    },
+    "color-loading-1": {
+      "light": "Magenta/Default/20",
+      "dark": "Magenta/Default/80"
+    },
+    "color-loading-2": {
+      "light": "Magenta/Default/30",
+      "dark": "Magenta/Default/70"
+    },
+    "color-loading-3": {
+      "light": "Magenta/Default/40",
+      "dark": "Magenta/Default/60"
+    },
+    "color-text-brand": {
+      "light": "Magenta/Default/70",
+      "dark": "Magenta/Default/30"
+    },
+    "color-text-selected": {
+      "light": "Magenta/Default/70",
+      "dark": "Magenta/Default/30"
+    },
+    "color-link": {
+      "light": "Magenta/Default/70",
+      "dark": "Magenta/Default/30"
+    },
+    "color-link-hover": {
+      "light": "Magenta/Default/80",
+      "dark": "Magenta/Default/20"
+    },
+    "color-inverse-link": {
+      "light": "Magenta/Default/30",
+      "dark": "Magenta/Default/70"
+    },
+    "color-inverse-link-hover": {
+      "light": "Magenta/Default/20",
+      "dark": "Magenta/Default/80"
+    },
+    "color-gradient-brand-soft-start": {
+      "light": "Magenta/Default/20",
+      "dark": "Magenta/Default/80"
+    },
+    "color-gradient-brand-soft-end": {
+      "light": "Magenta/Default/10",
+      "dark": "Magenta/Default/90"
+    },
+    "color-gradient-brand-solid-start": {
+      "light": "Magenta/Default/60",
+      "dark": "Magenta/Default/60"
+    },
+    "color-gradient-brand-solid-end": {
+      "light": "Magenta/Default/80",
+      "dark": "Magenta/Default/80"
+    }
+  }
+}

@@ -1,0 +1,183 @@
+/*
+ * TextArea.
+ * Guide: text-area.md
+ * Its box, label, hint, result and states are those of ../text-input/text-input.css. Here is only what several lines need.
+ */
+.text-area > .text-input-box {
+  --text-area-inset: var(--space-inset-medium);
+  --text-area-inset-block: var(--space-inset-small);
+  --text-area-mark: var(--size-icon-medium);
+
+  position: relative;
+  align-items: flex-start;
+  /* The text reaches the edge, so the scrollbar and the corner to pull stand there too. */
+  gap: 0;
+  padding-inline: 0;
+}
+
+.text-area[data-size="small"] > .text-input-box {
+  --text-area-inset: var(--space-inset-small);
+  --text-area-inset-block: var(--space-inset-xsmall);
+  --text-area-mark: var(--size-icon-small);
+}
+
+.text-area[data-size="large"] > .text-input-box {
+  --text-area-inset: var(--space-inset-large);
+  --text-area-inset-block: var(--space-inset-medium);
+}
+
+.text-area .text-input-value > textarea,
+.text-area-copy {
+  box-sizing: border-box;
+  grid-area: 1 / 1;
+  padding: var(--text-area-inset-block) var(--text-area-inset);
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.text-area .text-input-value > textarea {
+  display: block;
+  resize: none;
+  overscroll-behavior: contain;
+}
+
+/* The round corner of the box would cut the corner to pull and the scrollbar. */
+.text-area .text-input-value {
+  border-radius: calc(var(--radius-field) - var(--border-width-default));
+  overflow: clip;
+}
+
+.text-area .text-input-value > textarea[data-resize="drag"] {
+  min-height: calc(3lh + 2 * var(--text-area-inset-block));
+  resize: vertical;
+}
+
+/* It grows with the text: an unseen copy of the text says how high. */
+
+/* The row is as high as the text at once. Its place follows. */
+.text-area .text-input-value:has(> .text-area-copy) {
+  grid-template-rows: max-content;
+}
+
+.text-area .text-input-value > textarea[data-resize="auto"] {
+  height: 100%;
+}
+
+.text-area-copy {
+  align-self: start;
+  min-width: 0;
+  min-height: calc(var(--text-area-rows) * 1lh + 2 * var(--text-area-inset-block));
+  max-height: calc(var(--text-area-max-rows) * 1lh + 2 * var(--text-area-inset-block));
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.text-area .text-input-value[data-moves] {
+  transition: height var(--motion-duration-move) var(--motion-ease-enter);
+}
+
+/* The icon and the sign stand at the first line. */
+
+.text-area > .text-input-box > :is(.text-input-icon, .text-input-mark) {
+  margin-block-start: calc(var(--text-area-inset-block) + (1lh - var(--text-area-mark)) / 2);
+}
+
+.text-area > .text-input-box > .text-input-icon {
+  margin-inline-start: var(--text-area-inset);
+}
+
+.text-area > .text-input-box > .text-input-icon ~ .text-input-value > :is(textarea, .text-area-copy) {
+  padding-inline-start: var(--space-gap-small);
+}
+
+.text-area > .text-input-box > .text-input-mark {
+  position: absolute;
+  inset-block-start: var(--text-area-top, 0px);
+  inset-inline-end: var(--text-area-inset);
+  width: var(--text-area-mark);
+  margin-inline-start: 0;
+  pointer-events: none;
+}
+
+.text-area .text-input-value > textarea[data-checked],
+.text-area textarea[data-checked] + .text-area-copy {
+  padding-inline-end: calc(var(--text-area-inset) + var(--text-area-mark) + var(--space-gap-small));
+}
+
+/* Room for the label. It is outside the text, so the text never scrolls through the label. */
+
+.text-area[data-label="overlap"] > .text-input-box {
+  --text-area-top: var(--space-inset-xsmall);
+
+  padding-block-start: var(--text-area-top);
+}
+
+.text-area[data-label="inset"] {
+  --text-area-label: calc(var(--space-inset-small) + 1lh);
+}
+
+.text-area[data-label="inset"] > .field-label {
+  position: absolute;
+  inset-block-start: calc(var(--border-width-default) + var(--space-inset-small));
+  inset-inline: calc(var(--border-width-default) + var(--space-inset-medium));
+  z-index: 1;
+  margin: 0;
+  max-width: none;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-area[data-label="inset"][data-size="small"] > .field-label {
+  inset-inline: calc(var(--border-width-default) + var(--space-inset-small));
+}
+
+.text-area[data-label="inset"][data-size="large"] > .field-label {
+  inset-inline: calc(var(--border-width-default) + var(--space-inset-large));
+}
+
+.text-area[data-label="inset"] > .text-input-box {
+  --text-area-top: var(--text-area-label);
+
+  padding-block-start: var(--text-area-top);
+}
+
+.text-area[data-label="inset"]:has(textarea:disabled) > .field-label {
+  color: var(--color-text-disabled);
+}
+
+/* The hint and the count share a line. If that gets too tight, the count goes below. */
+
+.text-area:has(> .text-area-count) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.text-area:has(> .text-area-count) > :is(.text-input-box, .text-input-message) {
+  flex: none;
+}
+
+.text-area:has(> .text-area-count) > .field-hint {
+  flex: 1 1 14ch;
+  margin-inline-end: var(--space-gap-medium);
+}
+
+.text-area-count {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-xsmall);
+  margin: 0;
+  margin-block-start: var(--space-gap-xsmall);
+  margin-inline-start: auto;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  transition: color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.text-area-count[data-over] {
+  color: var(--color-text-danger);
+}

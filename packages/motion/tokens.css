@@ -1,0 +1,130 @@
+/*
+ * Motion tokens. Keep in step with tokens.ts: `npm test` fails if they differ.
+ * Reasons and sources: .claude/skills/motion-design/references/rules.md
+ */
+:root {
+  /* Raw scale. Components never use these. They use the --motion-... tokens below. */
+  --du-0: 0ms;
+  --du-100: 100ms;
+  --du-120: 120ms;
+  --du-140: 140ms;
+  --du-180: 180ms;
+  --du-220: 220ms;
+  --du-240: 240ms;
+  --du-280: 280ms;
+  --du-460: 460ms;
+  --du-800: 800ms;
+  --du-1600: 1600ms;
+  --du-12000: 12000ms;
+  --ea-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ea-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ea-linear: cubic-bezier(0, 0, 1, 1);
+  --ea-bounce: linear(0, 0.116, 0.399, 0.744, 1.06, 1.284, 1.39, 1.383, 1.293, 1.16, 1.025, 0.918, 0.856, 0.841, 0.865, 0.913, 0.968, 1.017, 1.049, 1.063, 1.059, 1.044, 1.022, 1);
+  --sc-60: 0.6;
+  --sc-95: 0.95;
+  --sc-86: 0.86;
+  --sc-94: 0.94;
+  --sc-98: 0.98;
+  --sc-100: 1;
+  --sc-108: 1.08;
+  --sc-132: 1.32;
+  --di-0: 0px;
+  --di-4: 4px;
+  --di-8: 8px;
+  --bl-0: 0px;
+  --bl-2: 2px;
+  --bl-4: 4px;
+
+  /* Duration */
+  --motion-duration-none: var(--du-0);
+  --motion-duration-feedback: var(--du-120);
+  --motion-duration-popup: var(--du-180);
+  --motion-duration-move: var(--du-240);
+  --motion-duration-panel: var(--du-280);
+  --motion-duration-bounce: var(--du-460);
+  --motion-duration-spin: var(--du-800);
+  --motion-duration-wait: var(--du-1600);
+  --motion-duration-loop: var(--du-12000);
+
+  /* Exits: about 20% faster. Moves have no exit, because the object stays. */
+  --motion-duration-feedback-exit: var(--du-100);
+  --motion-duration-popup-exit: var(--du-140);
+  --motion-duration-panel-exit: var(--du-220);
+
+  /* Easing */
+  --motion-ease-enter: var(--ea-out);
+  --motion-ease-exit: var(--ea-out);
+  --motion-ease-move: var(--ea-in-out);
+  --motion-ease-steady: var(--ea-linear);
+  --motion-ease-bounce: var(--ea-bounce);
+
+  /* Scale */
+  --motion-scale-press: var(--sc-94);
+  --motion-scale-press-small: var(--sc-86);
+  --motion-scale-press-wide: var(--sc-98);
+  --motion-scale-enter: var(--sc-95);
+  --motion-scale-pop: var(--sc-60);
+  --motion-scale-near: var(--sc-108);
+  --motion-scale-near-icon: var(--sc-132);
+
+  /* Distance */
+  --motion-distance-enter: var(--di-8);
+  --motion-distance-exit: var(--di-4);
+
+  /* Blur */
+  --motion-blur-swap: var(--bl-2);
+  --motion-blur-exit: var(--bl-4);
+
+  /* Stagger: gap between items, and the longest total delay */
+  --motion-stagger-step: 40ms;
+  --motion-stagger-max: 160ms;
+}
+
+/* Fades keep their timing. Movement, loops, scaling, blur and stagger go. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-move: var(--du-0);
+    --motion-duration-bounce: var(--du-0);
+    --motion-duration-spin: var(--du-0);
+    --motion-duration-wait: var(--du-0);
+    --motion-duration-loop: var(--du-0);
+    --motion-scale-press: var(--sc-100);
+    --motion-scale-press-small: var(--sc-100);
+    --motion-scale-press-wide: var(--sc-100);
+    --motion-scale-enter: var(--sc-100);
+    --motion-scale-pop: var(--sc-100);
+    --motion-scale-near: var(--sc-100);
+    --motion-scale-near-icon: var(--sc-100);
+    --motion-distance-enter: var(--di-0);
+    --motion-distance-exit: var(--di-0);
+    --motion-blur-swap: var(--bl-0);
+    --motion-blur-exit: var(--bl-0);
+    --motion-stagger-step: 0ms;
+    --motion-stagger-max: 0ms;
+  }
+}
+
+/*
+ * The same values for an in-app setting: put data-reduced-motion="true" on any parent.
+ * It can only turn motion down. It never overrides the system setting.
+ */
+[data-reduced-motion="true"] {
+  --motion-duration-move: var(--du-0);
+  --motion-duration-bounce: var(--du-0);
+  --motion-duration-spin: var(--du-0);
+  --motion-duration-wait: var(--du-0);
+  --motion-duration-loop: var(--du-0);
+  --motion-scale-press: var(--sc-100);
+  --motion-scale-press-small: var(--sc-100);
+  --motion-scale-press-wide: var(--sc-100);
+  --motion-scale-enter: var(--sc-100);
+  --motion-scale-pop: var(--sc-100);
+  --motion-scale-near: var(--sc-100);
+  --motion-scale-near-icon: var(--sc-100);
+  --motion-distance-enter: var(--di-0);
+  --motion-distance-exit: var(--di-0);
+  --motion-blur-swap: var(--bl-0);
+  --motion-blur-exit: var(--bl-0);
+  --motion-stagger-step: 0ms;
+  --motion-stagger-max: 0ms;
+}

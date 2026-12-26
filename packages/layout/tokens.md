@@ -1,0 +1,14 @@
+# Grid and layout tokens
+
+Written by `build.mjs` from [tokens.json](tokens.json). Do not edit.
+
+| Token | Used for | Base | Medium | Large | Brand can change |
+| --- | --- | --- | --- | --- | --- |
+| `layout-columns` | Number of columns in the page grid | 4 | 8 | 12 |  |
+| `layout-page-max` | Widest a page gets, with its margins. 1280px at the normal text size. | 80rem | 80rem | 80rem | Yes |
+| `layout-reading-max` | Long text, forms and questions. About 75 characters at 16px in Inter. | 36rem | 36rem | 36rem | Yes |
+| `layout-card-min` | Narrowest a card gets in a row of cards. 280px at the normal text size. | 17.5rem | 17.5rem | 17.5rem |  |
+
+Medium starts at 48rem and large at 64rem.
+
+Page margins and column gaps are [spacing tokens](../spacing/tokens.md).

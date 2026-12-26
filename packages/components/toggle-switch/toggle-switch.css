@@ -1,0 +1,276 @@
+/*
+ * ToggleSwitch.
+ * Guide: toggle-switch.md
+ * Needs the tokens of color, typography, spacing, sizing, icon, shape, border and motion on the page.
+ */
+
+/* The two ends of the knob, from 0 (off) to 1 (on). Registered, so that each can move in its own time. */
+@property --toggle-switch-back {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --toggle-switch-front {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --toggle-switch-press {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.toggle-switch {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+
+.toggle-switch[hidden] {
+  display: none;
+}
+
+/* The whole row reacts. The switch stands next to the first line of words, or under them if one word has no room. */
+.toggle-switch-row {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-gap-xsmall) var(--space-gap-small);
+  min-width: 0;
+  min-height: var(--size-control-medium);
+  padding-block: calc((var(--size-control-medium) - 1lh) / 2);
+  cursor: pointer;
+}
+
+.toggle-switch-words {
+  flex: 1 1 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.toggle-switch-side {
+  display: flex;
+  gap: var(--space-gap-small);
+  max-width: 100%;
+  margin-inline-start: auto;
+}
+
+[data-position="start"] .toggle-switch-side {
+  display: contents;
+}
+
+.toggle-switch-state {
+  min-width: 0;
+  color: var(--color-text-secondary);
+}
+
+[data-position="start"] .toggle-switch-track {
+  order: -1;
+}
+
+[data-position="start"] .toggle-switch-words {
+  flex: 0 1 auto;
+}
+
+/* As large as the box of a checkbox: the knob. The track is just larger, and two knobs wide. */
+.toggle-switch-track {
+  --toggle-switch-room: calc(var(--border-width-default) + var(--space-inset-control));
+  --toggle-switch-height: calc(var(--size-mark) + 2 * var(--toggle-switch-room));
+
+  position: relative;
+  flex: none;
+  width: calc(2 * var(--size-mark) + 2 * var(--toggle-switch-room));
+  height: var(--toggle-switch-height);
+  margin-block: calc((1lh - var(--toggle-switch-height)) / 2);
+}
+
+.toggle-switch-track > input {
+  --toggle-switch-edge: var(--color-border-strong);
+
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: var(--border-width-default) solid var(--toggle-switch-edge);
+  border-radius: var(--radius-round);
+  background: var(--color-input);
+  appearance: none;
+  cursor: inherit;
+  transition:
+    background-color var(--motion-duration-feedback) var(--motion-ease-enter),
+    border-color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.toggle-switch-track > input:checked {
+  --toggle-switch-edge: var(--color-control-checked);
+
+  background: var(--color-control-checked);
+}
+
+/*
+ * One object, like a drop. The end that goes first is fast and the other one follows, so it stretches and
+ * pulls itself together. While it is long, it is thinner. It can turn back at any moment, from where it is.
+ */
+.toggle-switch-knob {
+  --toggle-switch-stretch: calc(var(--toggle-switch-front) - var(--toggle-switch-back));
+
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--toggle-switch-room) + var(--toggle-switch-back) * (var(--size-mark) - var(--toggle-switch-press)));
+  display: grid;
+  place-content: center;
+  width: calc(var(--size-mark) * (1 + var(--toggle-switch-stretch)) + var(--toggle-switch-press));
+  height: calc(var(--size-mark) * (1 - 0.25 * var(--toggle-switch-stretch)));
+  margin-block: auto;
+  border-radius: var(--radius-round);
+  background: var(--color-border-strong);
+  color: var(--color-input);
+  pointer-events: none;
+  transition:
+    --toggle-switch-back var(--motion-duration-move) var(--motion-ease-enter),
+    --toggle-switch-front var(--motion-duration-move) var(--motion-ease-move),
+    --toggle-switch-press var(--motion-duration-feedback) var(--motion-ease-enter),
+    background-color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.toggle-switch-track > input:checked ~ .toggle-switch-knob {
+  --toggle-switch-back: 1;
+  --toggle-switch-front: 1;
+
+  background: var(--color-control-mark);
+  color: var(--color-control-checked);
+  transition-timing-function: var(--motion-ease-move), var(--motion-ease-enter), var(--motion-ease-enter), var(--motion-ease-enter);
+}
+
+/* Under the finger, it already swells to the side it will go to. With reduced motion the distance is 0. */
+.toggle-switch-row:active input:enabled:not([aria-disabled]) ~ .toggle-switch-knob {
+  --toggle-switch-press: var(--motion-distance-exit);
+}
+
+.toggle-switch-knob > .loader-mark {
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--motion-duration-feedback-exit) var(--motion-ease-exit),
+    visibility var(--motion-duration-feedback-exit);
+}
+
+.toggle-switch-knob[data-loading] > .loader-mark {
+  opacity: 1;
+  visibility: visible;
+  /* The ring waits until the drop is round again. */
+  transition: opacity var(--motion-duration-feedback) var(--motion-ease-enter) var(--motion-duration-move);
+}
+
+.toggle-switch-knob:not([data-loading]) .loader-ring {
+  animation: none;
+}
+
+/* States */
+
+@media (hover: hover) {
+  .toggle-switch-row:hover input:enabled:not([aria-disabled]) {
+    --toggle-switch-edge: var(--color-border-strong-hover);
+
+    background: var(--color-input-hover);
+  }
+
+  .toggle-switch-row:hover input:enabled:not([aria-disabled]) ~ .toggle-switch-knob {
+    background: var(--color-border-strong-hover);
+  }
+
+  .toggle-switch-row:hover input:enabled:checked:not([aria-disabled]) {
+    --toggle-switch-edge: var(--color-control-checked-hover);
+
+    background: var(--color-control-checked-hover);
+  }
+
+  .toggle-switch-row:hover input:enabled:checked:not([aria-disabled]) ~ .toggle-switch-knob {
+    background: var(--color-control-mark);
+  }
+}
+
+.toggle-switch-track > input:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+.toggle-switch-row:has(input:is(:disabled, [aria-disabled])) {
+  cursor: default;
+}
+
+.toggle-switch-row:has(input:disabled),
+.toggle-switch-row:has(input:disabled) :is(.field-hint, .toggle-switch-state) {
+  color: var(--color-text-disabled);
+}
+
+.toggle-switch-track > input:disabled {
+  --toggle-switch-edge: var(--color-border-disabled);
+
+  background: var(--color-surface-disabled);
+}
+
+.toggle-switch-track > input:disabled ~ .toggle-switch-knob {
+  background: var(--color-control-checked-disabled);
+}
+
+.toggle-switch-track > input:disabled:checked {
+  --toggle-switch-edge: var(--color-control-checked-disabled);
+
+  background: var(--color-control-checked-disabled);
+}
+
+.toggle-switch-track > input:disabled:checked ~ .toggle-switch-knob {
+  background: var(--color-control-mark);
+}
+
+/* Windows high contrast removes fills. These are the person's own colours. */
+@media (forced-colors: active) {
+  .toggle-switch-track > input,
+  .toggle-switch-knob {
+    forced-color-adjust: none;
+  }
+
+  .toggle-switch-track > input {
+    --toggle-switch-edge: ButtonText;
+
+    background: ButtonFace;
+  }
+
+  .toggle-switch-track > input ~ .toggle-switch-knob {
+    background: ButtonText;
+    color: ButtonFace;
+  }
+
+  .toggle-switch-track > input:checked {
+    --toggle-switch-edge: Highlight;
+
+    background: Highlight;
+  }
+
+  .toggle-switch-track > input:checked ~ .toggle-switch-knob {
+    background: HighlightText;
+    color: Highlight;
+  }
+
+  .toggle-switch-track > input:disabled {
+    --toggle-switch-edge: GrayText;
+
+    background: Canvas;
+  }
+
+  .toggle-switch-track > input:disabled ~ .toggle-switch-knob {
+    background: GrayText;
+  }
+
+  .toggle-switch-track > input:focus-visible {
+    outline-color: Highlight;
+  }
+}

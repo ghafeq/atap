@@ -1,0 +1,4 @@
+/* Only the looks of this sample. The components bring their own. */
+.bar { display: inline-flex; flex-wrap: wrap; gap: var(--space-gap-xsmall); padding: var(--space-inset-xsmall); border: var(--border-width-default) solid var(--color-border-subtle); border-radius: var(--radius-container); }
+.edges { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-gap-small); }
+.sides { justify-content: center; padding-block: var(--space-inset-xlarge); }

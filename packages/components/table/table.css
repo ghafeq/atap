@@ -1,0 +1,218 @@
+/*
+ * Table.
+ * Guide: table.md
+ * Needs the tokens of color, typography, spacing, shape and border on the page.
+ */
+.table {
+  /* Solid, because the first column lies on top of the others while they move. */
+  --table-fill: var(--color-surface-page);
+  --table-quiet: var(--color-surface-1);
+  --table-row-line: var(--color-border-subtle);
+  --table-column-line: transparent;
+
+  width: 100%;
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+
+.table[hidden] {
+  display: none;
+}
+
+.card .table {
+  --table-fill: var(--color-surface-2);
+  --table-quiet: var(--color-surface-3);
+}
+
+.table-caption {
+  margin-block-end: var(--space-gap-small);
+  overflow-wrap: break-word;
+}
+
+/* The hidden words stay inside the part that scrolls. */
+.table-scroller {
+  position: relative;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.table-scroller:focus-visible {
+  outline: none;
+}
+
+/* The ring lies above the cells, because they have a fill. */
+.table-box:has(> .table-scroller:focus-visible)::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-inside);
+  pointer-events: none;
+  content: "";
+}
+
+.table table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+}
+
+/* Cells */
+
+.table :is(th, td) {
+  --table-cell: var(--table-fill);
+
+  padding: var(--space-inset-small) var(--space-inset-medium);
+  border: 0 solid var(--table-row-line);
+  border-block-end-width: var(--border-width-divider);
+  background: var(--table-cell);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.table :is(th, td)[data-kind]:not([data-kind="text"]),
+.table thead th {
+  white-space: nowrap;
+}
+
+/* Quieter than the caption above it. */
+.table thead th {
+  color: var(--color-text-secondary);
+}
+
+.table :is(th, td):is([data-kind="number"], [data-kind="action"]) {
+  text-align: end;
+}
+
+/* A tag may break its words, so the column would get narrower than them. */
+.table td[data-kind="status"] > * {
+  min-width: max-content;
+}
+
+/* The button brings its own space, so the row does not grow. */
+.table td[data-kind="action"] {
+  padding-block: var(--space-inset-control);
+}
+
+.table tfoot :is(th, td) {
+  --table-cell: var(--table-quiet);
+}
+
+/* The last line would lie on the edge, or say that more comes. */
+.table table > :last-child > tr:last-child > :is(th, td) {
+  border-block-end-width: 0;
+}
+
+.table .table-empty {
+  padding-block: var(--space-inset-xlarge);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* Variants */
+
+.table[data-variant="boxed"] > .table-box {
+  overflow: clip;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-container);
+}
+
+.table[data-variant="lines"] :is(th, td):not(:last-child) {
+  border-inline-end-width: var(--border-width-divider);
+}
+
+.table[data-variant="striped"] tbody tr:nth-child(odd) > :is(th, td) {
+  --table-cell: var(--table-quiet);
+}
+
+.table[data-variant="striped"] tfoot :is(th, td) {
+  --table-cell: var(--table-fill);
+}
+
+.table[data-variant="striped"] tbody :is(th, td) {
+  border-block-end-width: 0;
+}
+
+.table[data-variant="striped"] tfoot :is(th, td) {
+  border-block-start-width: var(--border-width-divider);
+}
+
+.table[data-variant="plain"] :is(th, td) {
+  border-block-end-width: 0;
+}
+
+.table[data-variant="plain"] thead th {
+  --table-cell: var(--table-quiet);
+}
+
+/* Little room: the columns move sideways, and fade where there is more. */
+
+.table-scroller[data-after] {
+  mask-image: linear-gradient(to left, transparent, black var(--space-inset-xlarge));
+}
+
+.table-scroller[data-after]:dir(rtl) {
+  mask-image: linear-gradient(to right, transparent, black var(--space-inset-xlarge));
+}
+
+/* The ring must be whole. */
+.table-scroller:focus-visible {
+  mask-image: none;
+}
+
+.table-box {
+  position: relative;
+  isolation: isolate;
+  container: table / inline-size;
+}
+
+/* The first column stays, so people know which row they read. With very large text it would take all the room. */
+@container table (min-width: 14rem) {
+  .table-scroller tr > :first-child:not(.table-empty) {
+    position: sticky;
+    z-index: 1;
+    inset-inline-start: 0;
+  }
+
+  .table-scroller[data-before] tr > :first-child:not(.table-empty) {
+    border-inline-end-width: var(--border-width-divider);
+  }
+}
+
+/* Vertical: names on the left, values on the right. Nothing moves sideways, because words wrap. */
+
+.table[data-vertical] table {
+  table-layout: fixed;
+}
+
+.table[data-vertical] :is(th, td)[data-kind] {
+  overflow-wrap: break-word;
+  text-align: start;
+  white-space: normal;
+}
+
+.table[data-vertical] th {
+  --table-cell: var(--table-quiet);
+
+  border-inline-end-width: var(--border-width-divider);
+}
+
+/* Very little room, or very large text: the name stands above its value. */
+@container table (max-width: 14rem) {
+  .table[data-vertical] :is(table, tbody, tr, th, td) {
+    display: block;
+  }
+
+  .table[data-vertical] th {
+    border-inline-end-width: 0;
+    border-block-end-width: 0;
+  }
+}
+
+/* Windows high contrast removes fills. */
+@media (forced-colors: active) {
+  .table[data-variant] tbody :is(th, td) {
+    border-block-end-width: var(--border-width-divider);
+  }
+}

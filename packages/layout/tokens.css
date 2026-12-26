@@ -1,0 +1,23 @@
+/*
+ * Grid and layout tokens. Written by build.mjs from tokens.json. Do not edit.
+ * Page margins and column gaps are in packages/spacing.
+ * Rules: .claude/skills/layout-design/references/rules.md
+ */
+:root {
+  --layout-columns: 4;
+  --layout-page-max: 80rem;
+  --layout-reading-max: 36rem;
+  --layout-card-min: 17.5rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --layout-columns: 8;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --layout-columns: 12;
+  }
+}

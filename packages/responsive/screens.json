@@ -1,0 +1,4 @@
+{
+  "medium": { "from": "48rem", "use": "768px at the normal text size. Two columns start to fit." },
+  "large": { "from": "64rem", "use": "1024px at the normal text size. A sidebar fits next to the content." }
+}

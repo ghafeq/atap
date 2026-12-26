@@ -1,0 +1,62 @@
+/*
+ * What a status looks like. The only place that knows it.
+ * Put the class `status-colors` on the element that has `data-status`, and use the --status- names in its CSS.
+ * Without a status, or with `neutral`, they are grey. Needs the tokens of color on the page.
+ */
+.status-colors {
+  --status-soft: var(--color-status-neutral-soft);
+  --status-solid: var(--color-inverse-surface);
+  --status-on-solid: var(--color-inverse-text);
+  --status-line: var(--color-border-strong);
+  --status-line-soft: var(--color-border-subtle);
+  --status-text: var(--color-text-primary);
+  --status-icon: var(--color-icon-secondary);
+}
+
+.status-colors[data-status="info"] {
+  --status-soft: var(--color-status-info-soft);
+  --status-soft-hover: var(--color-status-info-soft-hover);
+  --status-soft-active: var(--color-status-info-soft-active);
+  --status-solid: var(--color-status-info-solid);
+  --status-on-solid: var(--color-text-on-color);
+  --status-line: var(--color-border-info);
+  --status-line-soft: var(--color-border-info-subtle);
+  --status-text: var(--color-text-info);
+  --status-icon: var(--color-icon-info);
+}
+
+.status-colors[data-status="success"] {
+  --status-soft: var(--color-status-success-soft);
+  --status-soft-hover: var(--color-status-success-soft-hover);
+  --status-soft-active: var(--color-status-success-soft-active);
+  --status-solid: var(--color-status-success-solid);
+  --status-on-solid: var(--color-text-on-color);
+  --status-line: var(--color-border-success);
+  --status-line-soft: var(--color-border-success-subtle);
+  --status-text: var(--color-text-success);
+  --status-icon: var(--color-icon-success);
+}
+
+.status-colors[data-status="warning"] {
+  --status-soft: var(--color-status-warning-soft);
+  --status-soft-hover: var(--color-status-warning-soft-hover);
+  --status-soft-active: var(--color-status-warning-soft-active);
+  --status-solid: var(--color-status-warning-solid);
+  --status-on-solid: var(--color-text-on-warning);
+  --status-line: var(--color-border-warning);
+  --status-line-soft: var(--color-border-warning-subtle);
+  --status-text: var(--color-text-warning);
+  --status-icon: var(--color-icon-warning);
+}
+
+.status-colors[data-status="danger"] {
+  --status-soft: var(--color-status-danger-soft);
+  --status-soft-hover: var(--color-status-danger-soft-hover);
+  --status-soft-active: var(--color-status-danger-soft-active);
+  --status-solid: var(--color-status-danger-solid);
+  --status-on-solid: var(--color-text-on-color);
+  --status-line: var(--color-border-danger);
+  --status-line-soft: var(--color-border-danger-subtle);
+  --status-text: var(--color-text-danger);
+  --status-icon: var(--color-icon-danger);
+}

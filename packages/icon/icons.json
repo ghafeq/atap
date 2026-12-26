@@ -1,0 +1,54 @@
+{
+  "Actions": {
+    "close": {"lucide": "x", "use": "Close a dialog, sheet, toast or alert"},
+    "search": {"lucide": "search", "use": "Search"},
+    "plus": {"lucide": "plus", "use": "Add, or more in a stepper"},
+    "minus": {"lucide": "minus", "use": "Less in a stepper"},
+    "edit": {"lucide": "pencil", "use": "Change a value"},
+    "delete": {"lucide": "trash", "use": "Delete"},
+    "copy": {"lucide": "copy", "use": "Copy"},
+    "upload": {"lucide": "upload", "use": "Upload a file"},
+    "download": {"lucide": "download", "use": "Download a file"},
+    "undo": {"lucide": "undo-2", "use": "Undo"},
+    "retry": {"lucide": "rotate-cw", "use": "Try again, or update"},
+    "filter": {"lucide": "funnel", "use": "Filter a list"},
+    "sort": {"lucide": "arrow-up-down", "use": "Sort a column"},
+    "more": {"lucide": "ellipsis", "use": "More actions"},
+    "menu": {"lucide": "menu", "use": "Open the main menu"},
+    "settings": {"lucide": "settings", "use": "Settings"}
+  },
+  "Direction": {
+    "back": {"lucide": "arrow-left", "use": "Go to the step or page before", "mirror": true},
+    "next": {"lucide": "arrow-right", "use": "Go to the next step or page", "mirror": true},
+    "expand": {"lucide": "chevron-down", "use": "Open a select or an accordion part"},
+    "collapse": {"lucide": "chevron-up", "use": "Close an accordion part"},
+    "previous-month": {"lucide": "chevron-left", "use": "The month before in a calendar, or the page before in a list", "mirror": true},
+    "next-month": {"lucide": "chevron-right", "use": "The next month in a calendar, or the next page in a list", "mirror": true},
+    "external": {"lucide": "external-link", "use": "A link that opens in a new tab"}
+  },
+  "Status": {
+    "info": {"lucide": "info", "use": "Information"},
+    "success": {"lucide": "circle-check", "use": "It worked"},
+    "warning": {"lucide": "triangle-exclamation-point", "use": "Take care"},
+    "error": {"lucide": "octagon-alert", "use": "It failed, or something is wrong"},
+    "locked": {"lucide": "lock", "use": "Cannot be changed"},
+    "out-of-date": {"lucide": "clock", "use": "The value is old"},
+    "loading": {"lucide": "loader-circle", "use": "Work is going on"},
+    "help": {"lucide": "circle-question-mark", "use": "More explanation"}
+  },
+  "Objects": {
+    "calendar": {"lucide": "calendar", "use": "Pick a date"},
+    "file": {"lucide": "file", "use": "A file"},
+    "user": {"lucide": "user", "use": "A person or account"},
+    "cart": {"lucide": "shopping-cart", "use": "The cart. Show the number of items next to it, never fill it."},
+    "show": {"lucide": "eye", "use": "Show a password"},
+    "hide": {"lucide": "eye-off", "use": "Hide a password"},
+    "check": {"lucide": "check", "use": "A finished step, or a chosen option"},
+    "ai": {"lucide": "sparkles", "use": "Made or filled in by AI"}
+  },
+  "Can be filled": {
+    "favourite": {"lucide": "heart", "use": "Saved as a favourite", "fill": true},
+    "rating": {"lucide": "star", "use": "Given a star", "fill": true},
+    "bookmark": {"lucide": "bookmark", "use": "Saved for later", "fill": true}
+  }
+}

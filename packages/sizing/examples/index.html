@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sizing sample</title>
+<link rel="stylesheet" href="../../color/tokens.css">
+<link rel="stylesheet" href="../../typography/styles.css">
+<link rel="stylesheet" href="../../spacing/tokens.css">
+<link rel="stylesheet" href="../../layout/tokens.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  /* A sample, not finished components. Sizes and space come from tokens. Borders and corners are placeholders. */
+  body { margin: 0; background: var(--color-surface-page); color: var(--color-text-primary); }
+  h1, h2, p, fieldset { margin: 0; }
+  fieldset { padding: 0; border: 0; min-width: 0; }
+  .page { box-sizing: border-box; max-width: var(--layout-page-max); margin-inline: auto; display: grid; gap: var(--space-section);
+    padding: var(--space-section) calc(var(--space-page-margin) + env(safe-area-inset-right, 0px)) var(--space-section) calc(var(--space-page-margin) + env(safe-area-inset-left, 0px)); }
+  .group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-gap-medium); min-width: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-gap-medium); align-items: center; }
+  .quiet { color: var(--color-text-secondary); }
+  .control { box-sizing: border-box; border: 1px solid var(--color-border-strong); background: var(--color-input); color: inherit; }
+  .small { min-height: var(--size-control-small); padding: var(--space-inset-control) var(--space-inset-small); }
+  .medium { min-height: var(--size-control-medium); padding: var(--space-inset-control) var(--space-inset-medium); }
+  .large { min-height: var(--size-control-large); padding: var(--space-inset-control) var(--space-inset-large); }
+  input.control { flex: 1 1 8rem; min-width: 0; max-width: 16rem; }
+  button.control { min-width: var(--size-button-min); }
+  .icon.small { min-width: var(--size-control-small); padding: 0; }
+  .icon.medium { min-width: var(--size-control-medium); padding: 0; }
+  .icon.large { min-width: var(--size-control-large); padding: 0; }
+  .primary { border-color: transparent; background: var(--color-action-primary); color: var(--color-text-on-brand); }
+  .choice { display: flex; align-items: center; gap: var(--space-gap-small); min-height: var(--size-control-medium); }
+  .choice input { flex: none; margin: 0; width: var(--size-mark); height: var(--size-mark); accent-color: var(--color-control-checked); }
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: calc(7 * var(--size-control-medium)); }
+  .days button { min-height: var(--size-control-medium); padding: 0; border: 0; background: none; color: inherit; }
+  .days [aria-pressed="true"] { background: var(--color-action-primary); color: var(--color-text-on-brand); }
+  .list { box-sizing: border-box; max-width: 16rem; max-height: var(--size-list-max); overflow-y: auto; margin: 0; padding: 0; list-style: none; outline: 1px solid var(--color-border-strong); }
+  .list li { box-sizing: border-box; display: flex; align-items: center; min-height: var(--size-control-medium); padding: var(--space-inset-control) var(--space-inset-medium); }
+  .main-button { justify-self: stretch; }
+  @media (min-width: 48rem) { .main-button { justify-self: start; } } /* medium */
+  .tag { box-sizing: border-box; min-height: var(--size-tag); padding: var(--space-inset-xsmall) var(--space-inset-small); background: var(--color-selection); }
+  .box { box-sizing: border-box; padding: var(--space-inset-large); border: 1px solid var(--color-border-subtle); }
+</style>
+</head>
+<body class="font-body">
+<main class="page">
+  <div class="group">
+    <h1 class="font-heading-xlarge">Sizing sample</h1>
+    <p class="quiet" id="now"></p>
+  </div>
+
+  <section class="group" id="controls">
+    <h2 class="font-heading-large">Controls</h2>
+  </section>
+
+  <fieldset class="group">
+    <legend class="font-heading-large">Choices</legend>
+    <div>
+      <label class="choice"><input type="checkbox" checked> Send me a reminder</label>
+      <label class="choice"><input type="radio" name="pay" checked> Pay each month</label>
+      <label class="choice"><input type="radio" name="pay"> Pay once a year</label>
+    </div>
+  </fieldset>
+
+  <section class="group">
+    <h2 class="font-heading-large">Calendar days</h2>
+    <div class="days" id="days"></div>
+  </section>
+
+  <section class="group">
+    <h2 class="font-heading-large">Open list</h2>
+    <ul class="list" id="list" tabindex="0" aria-label="Cities"><li>Aberdeen</li><li>Bath</li><li>Belfast</li><li>Bristol</li><li>Cardiff</li><li>Derby</li><li>Dundee</li><li>Exeter</li><li>Glasgow</li><li>Leeds</li><li>London</li></ul>
+  </section>
+
+  <section class="group">
+    <h2 class="font-heading-large">Short and main buttons</h2>
+    <div class="row"><button class="control medium font-body fw-medium" id="ok">OK</button></div>
+    <button class="control large primary main-button font-body fw-medium">Continue</button>
+  </section>
+
+  <section class="group">
+    <h2 class="font-heading-large">Tag and widths</h2>
+    <div class="row"><span class="tag font-body-small fw-medium">Pending</span></div>
+    <div class="box" style="max-width: var(--size-tooltip-max)">Tooltip, up to 280px</div>
+    <div class="box" style="max-width: var(--size-box-max)">Sign-in box, confirmation dialog or toast, up to 400px</div>
+    <div class="box" style="max-width: var(--layout-reading-max)">Dialog with a form, up to 576px</div>
+  </section>
+</main>
+<script>
+  const controls = document.querySelector("#controls");
+  for (const size of ["small", "medium", "large"]) {
+    controls.insertAdjacentHTML("beforeend", `<div class="group"><p class="quiet" data-size="${size}"></p><div class="row">
+      <button class="control ${size} primary font-body fw-medium">Continue</button>
+      <button class="control ${size} font-body fw-medium">Cancel</button>
+      <button class="control ${size} icon font-body" aria-label="Add">+</button>
+      <input class="control ${size} font-body" aria-label="Full name, ${size}" value="Sam Tan"></div></div>`);
+  }
+  document.querySelector("#days").innerHTML = Array.from({ length: 14 }, (_, i) =>
+    `<button class="font-body font-numeric" aria-pressed="${i === 9}">${i + 1}</button>`).join("");
+  const update = () => {
+    const mouse = matchMedia("(min-width: 64rem) and (pointer: fine)").matches;
+    document.querySelector("#now").textContent = `Now: ${innerWidth}px wide, ${mouse ? "mouse" : "touch"} sizes.`;
+    for (const label of document.querySelectorAll("[data-size]")) {
+      const height = label.nextElementSibling.firstElementChild.getBoundingClientRect().height;
+      label.textContent = `${label.dataset.size}: ${Math.round(height * 10) / 10}px high`;
+    }
+  };
+  update();
+  addEventListener("resize", update);
+  document.fonts.ready.then(update);
+</script>
+</body>
+</html>

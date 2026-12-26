@@ -1,0 +1,321 @@
+/*
+ * Card and CardGroup.
+ * Guide: card.md
+ * Needs the tokens of color, typography, spacing, sizing, shape, border and elevation on the page.
+ *
+ * The shadow is the same in every state. Under the pointer, the colour changes.
+ */
+.card {
+  --card-fill: var(--color-surface-2);
+  --card-edge: var(--color-border-subtle);
+  --card-over: transparent;
+  --card-top: var(--radius-container);
+  --card-bottom: var(--radius-container);
+
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: var(--border-width-default) solid var(--card-edge);
+  border-radius: var(--card-top) var(--card-top) var(--card-bottom) var(--card-bottom);
+  /* The colour of a state is see-through, so it lies on top of the fill. */
+  background: linear-gradient(var(--card-over), var(--card-over)) var(--card-fill);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text-primary);
+}
+
+.card[hidden] {
+  display: none;
+}
+
+.card[data-variant="filled"] {
+  --card-fill: var(--color-surface-1);
+  --card-edge: transparent;
+
+  box-shadow: none;
+}
+
+.card[data-variant="outline"] {
+  --card-fill: transparent;
+  --card-edge: var(--color-border-brand);
+
+  box-shadow: none;
+}
+
+/* A card in a card is a part of it. It is not raised a second time. */
+.card .card {
+  box-shadow: none;
+}
+
+.card .card:not([data-variant="outline"]) {
+  --card-fill: var(--color-surface-3);
+}
+
+/* In a list, all cards of a row are as high as the highest one. */
+li > .card {
+  height: 100%;
+}
+
+/* The parts */
+
+.card-frame {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card-content {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-gap-medium);
+  min-width: 0;
+  padding: var(--space-inset-xlarge);
+  overflow-wrap: break-word;
+}
+
+/* With large text or little room, the controls go below the title. */
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-gap-small);
+}
+
+.card-header[data-lead] {
+  align-items: center;
+}
+
+.card-lead,
+.card-action {
+  flex: none;
+}
+
+.card-action {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin-inline-start: auto;
+  align-items: center;
+  gap: var(--space-gap-xsmall);
+}
+
+.card-words {
+  display: flex;
+  flex: 1 1 min-content;
+  flex-direction: column;
+  gap: var(--space-gap-xsmall);
+  min-width: 0;
+}
+
+.card-title {
+  margin: 0;
+}
+
+/* Next to a small control, the first line of the title is in its middle. */
+.card-header[data-action]:not([data-lead]) > .card-words > .card-title {
+  padding-block-start: calc((var(--size-control-small) - 1lh) / 2);
+}
+
+.card-description {
+  color: var(--color-text-secondary);
+}
+
+:is(.card-body, .card-description) > :where(:first-child) {
+  margin-block-start: 0;
+}
+
+:is(.card-body, .card-description) > :where(:last-child) {
+  margin-block-end: 0;
+}
+
+/* At the bottom, also if the card next to it is higher. */
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-gap-small);
+  margin-block-start: auto;
+}
+
+/* The picture. It is cropped, not the card, so a focus ring is never cut off. It lies below what people press. */
+
+.card-picture {
+  position: relative;
+  z-index: -1;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--card-top) - var(--border-width-default));
+  border-end-start-radius: var(--radius-none);
+  border-end-end-radius: var(--radius-none);
+}
+
+.card-picture > * {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-variant="picture-bottom"] > .card-frame > .card-picture {
+  order: 1;
+  margin-block-start: auto;
+  border-radius: calc(var(--card-bottom) - var(--border-width-default));
+  border-start-start-radius: var(--radius-none);
+  border-start-end-radius: var(--radius-none);
+}
+
+/* Beside the words if the card itself has the room, not the screen. */
+.card[data-variant="picture-side"] {
+  container: card / inline-size;
+}
+
+@container card (min-width: 20rem) {
+  [data-variant="picture-side"] > .card-frame {
+    flex-direction: row;
+  }
+
+  [data-variant="picture-side"] > .card-frame > .card-picture {
+    flex: none;
+    width: 40%;
+    aspect-ratio: auto;
+    border-radius: var(--radius-none);
+    border-start-start-radius: calc(var(--card-top) - var(--border-width-default));
+    border-end-start-radius: calc(var(--card-bottom) - var(--border-width-default));
+  }
+}
+
+/* Behind the words. The frame has the dark theme, so the dark layer keeps every text readable on any picture. */
+
+[data-variant="picture-cover"] > .card-frame {
+  color: var(--color-text-primary);
+}
+
+[data-variant="picture-cover"] > .card-frame > .card-picture {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border-radius: calc(var(--card-top) - var(--border-width-default)) calc(var(--card-top) - var(--border-width-default)) calc(var(--card-bottom) - var(--border-width-default)) calc(var(--card-bottom) - var(--border-width-default));
+}
+
+[data-variant="picture-cover"] > .card-frame > .card-picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--card-over), var(--card-over)) var(--color-overlay-backdrop);
+}
+
+/* A card that can be pressed has a strong edge. */
+
+.card[data-press] {
+  --card-edge: var(--color-border-strong);
+}
+
+.card-press {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* It covers the whole card. */
+.card-press::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--border-width-default));
+  border-radius: var(--radius-container);
+}
+
+/* Other controls lie above it, so they work on their own. */
+.card[data-press] :where(.card-description, .card-body, .card-footer, .card-action) :where(a, button, input, select, textarea, label, summary) {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) {
+  .card[data-press]:has(.card-press:not(:disabled):hover) {
+    --card-edge: var(--color-border-strong-hover);
+    --card-over: var(--color-surface-hover);
+  }
+}
+
+.card[data-press]:has(.card-press:not(:disabled):active) {
+  --card-over: var(--color-surface-active);
+}
+
+/* On a picture, a state makes the layer darker, so the words stay readable. */
+@media (hover: hover) {
+  .card[data-variant="picture-cover"]:has(.card-press:not(:disabled):hover) {
+    --card-over: var(--color-overlay-backdrop);
+  }
+}
+
+.card[data-variant="picture-cover"]:has(.card-press:not(:disabled):active) {
+  --card-over: var(--color-overlay-backdrop);
+}
+
+/* The ring goes around what reacts: the card. */
+.card[data-press]:has(.card-press:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+.card-press:focus-visible {
+  outline: none;
+}
+
+.card[data-press]:has(.card-press:disabled) {
+  --card-edge: var(--color-border-disabled);
+}
+
+.card-press:disabled {
+  color: var(--color-text-disabled);
+  cursor: default;
+}
+
+.card[data-press]:has(.card-press:disabled) :is(.card-description, .card-body) {
+  color: var(--color-text-disabled);
+}
+
+/* A group: one block, and one line between two cards. */
+
+.card-group {
+  margin: 0;
+  padding: 0;
+  border-radius: var(--radius-container);
+  box-shadow: var(--shadow-card);
+  list-style: none;
+}
+
+.card-group > li > .card {
+  box-shadow: none;
+}
+
+.card-group > li:not(:first-child) > .card {
+  --card-top: var(--radius-none);
+
+  border-block-start: 0;
+}
+
+.card-group > li:not(:last-child) > .card {
+  --card-bottom: var(--radius-none);
+}
+
+.card-group > li > .card:has(.card-press:focus-visible) {
+  z-index: var(--layer-focus);
+}

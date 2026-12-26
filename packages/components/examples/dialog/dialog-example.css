@@ -1,0 +1,3 @@
+/* Only the looks of this sample. The dialog brings its own. */
+.slow { --motion-duration-panel: 1400ms; --motion-duration-panel-exit: 1100ms; }
+h1, h2 { overflow-wrap: anywhere; }

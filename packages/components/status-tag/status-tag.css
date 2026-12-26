@@ -1,0 +1,42 @@
+/*
+ * StatusTag.
+ * Guide: status-tag.md
+ * Needs the tokens of color, typography, spacing, sizing, icon, shape, border and motion on the page.
+ *
+ * Its shape is in ../shared/tag-shape.css, and its colours in ../shared/status.css. It moves as the Button does: see ../shared/flow.css and ../loader/loader.css.
+ */
+.status-tag {
+  display: inline-grid;
+  align-content: center;
+  /* As wide as its words, also in a Stack, which stretches its children. */
+  width: fit-content;
+  background: var(--status-soft);
+  color: var(--status-text);
+  vertical-align: middle;
+  transition:
+    background-color var(--motion-duration-popup) var(--motion-ease-enter),
+    color var(--motion-duration-popup) var(--motion-ease-enter);
+}
+
+.status-tag[hidden] {
+  display: none;
+}
+
+.status-tag-content {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-gap-xsmall);
+}
+
+@starting-style {
+  .status-tag-content[data-arrives] {
+    opacity: 0;
+  }
+}
+
+/* Windows high contrast removes the fill, so there an edge shows where the tag ends. */
+@media (forced-colors: active) {
+  .status-tag {
+    outline: var(--border-width-default) solid CanvasText;
+  }
+}

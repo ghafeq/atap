@@ -1,0 +1,98 @@
+/*
+ * ProgressBar.
+ * Guide: progress-bar.md
+ * Needs the tokens of color, sizing, shape, border and motion on the page.
+ */
+.progress-bar {
+  --progress-track: var(--color-loading-track);
+  --progress-fill: var(--color-loading-bar);
+  --progress-side: -100%;
+
+  overflow: hidden;
+  width: 100%;
+  height: var(--size-progress);
+  border-radius: var(--radius-round);
+  background: var(--progress-track);
+}
+
+.progress-bar[hidden] {
+  display: none;
+}
+
+/* The colour of the icon, not the solid one: in dark mode that is too weak on the track. See ../shared/status.css. */
+.progress-bar[data-status] {
+  --progress-fill: var(--status-icon);
+}
+
+.progress-bar[data-variant="inverse"] {
+  --progress-track: color-mix(in srgb, currentColor 25%, transparent);
+  --progress-fill: currentColor;
+}
+
+/* What people see of the fill. For a known value it is the whole track. */
+.progress-bar-window {
+  overflow: hidden;
+  height: 100%;
+  border-radius: inherit;
+}
+
+/* The fill always has the full width and slides in. This is smooth on slow devices, and its end stays round. */
+.progress-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--progress-fill);
+  transform: translateX(calc(var(--progress-left) * var(--progress-side)));
+  transition:
+    transform var(--motion-duration-move) var(--motion-ease-enter),
+    background-color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+/* The bar arrives first, then turns green. The words beside it do not wait. */
+[data-status="success"] > .progress-bar-window > .progress-bar-fill {
+  transition-delay: 0s, var(--motion-duration-move);
+}
+
+/*
+ * Nobody knows the progress: a piece of 40% crosses the track in one direction, again and again.
+ * It waits until a known bar has left. With reduced motion the duration is 0, so it stands still in the middle.
+ * There it does not touch the start, so it does not look like 40% done.
+ */
+.progress-bar[data-indeterminate] {
+  --progress-left: 0.6;
+}
+
+.progress-bar[data-indeterminate] > .progress-bar-window {
+  transform: translateX(calc(-0.3 * var(--progress-side)));
+  animation: progress-cross var(--motion-duration-wait) var(--motion-ease-steady) var(--motion-duration-move) infinite backwards;
+}
+
+.progress-bar[data-paused] > .progress-bar-window {
+  animation-play-state: paused;
+}
+
+/* It starts and ends just outside the track. */
+@keyframes progress-cross {
+  from {
+    transform: translateX(calc(0.4 * var(--progress-side)));
+  }
+
+  to {
+    transform: translateX(calc(-1 * var(--progress-side)));
+  }
+}
+
+.progress-bar:dir(rtl) {
+  --progress-side: 100%;
+}
+
+/* Windows high contrast removes fills. These are the person's own colours. */
+@media (forced-colors: active) {
+  .progress-bar {
+    outline: var(--border-width-default) solid CanvasText;
+  }
+
+  .progress-bar-fill {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

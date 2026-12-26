@@ -1,0 +1,117 @@
+/*
+ * Loop: color drifts inside a shape while work goes on.
+ * Spec: .claude/skills/motion-design/references/specs/loop.md
+ * Needs tokens.css on the page.
+ */
+
+/*
+ * As real colors, not text, the browser resolves variables in them. One it
+ * cannot read becomes the initial value. Keep that the same as in webgl/css-colors.ts.
+ */
+@property --loop-color-1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: gray;
+}
+
+@property --loop-color-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: gray;
+}
+
+@property --loop-color-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: gray;
+}
+
+.motion-loop {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/*
+ * The still picture, and the CSS fallback. Taps reach what is behind it.
+ * The engine sets --loop-drawn, the colors that WebGL uses. Before it runs, the
+ * page shows the colors as they came.
+ *
+ * The transition shows nothing: `step-start` changes the color at once. It only
+ * makes the browser tell the engine that a color changed. `color` is there for
+ * `currentcolor`. `!important`, because
+ * many pages switch off all transitions while the theme changes.
+ */
+.motion-loop-color {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--loop-drawn-1, var(--loop-color-1));
+  pointer-events: none;
+  transition:
+    color var(--motion-duration-feedback) step-start,
+    --loop-color-1 var(--motion-duration-feedback) step-start,
+    --loop-color-2 var(--motion-duration-feedback) step-start,
+    --loop-color-3 var(--motion-duration-feedback) step-start !important;
+}
+
+/*
+ * Twice the size, so no corner shows while they turn. Both turn the same way,
+ * so one color never covers the other. They start like the first WebGL frame.
+ */
+.motion-loop-color::before,
+.motion-loop-color::after {
+  position: absolute;
+  inset: -50%;
+  content: "";
+  animation: motion-loop-turn var(--motion-duration-loop) var(--motion-ease-steady) infinite paused;
+}
+
+.motion-loop-color::before {
+  background: radial-gradient(circle at 40% 31%, var(--loop-drawn-2, var(--loop-color-2)), transparent 40%);
+}
+
+.motion-loop-color::after {
+  background: radial-gradient(circle at 41% 71%, var(--loop-drawn-3, var(--loop-color-3)), transparent 40%);
+}
+
+.motion-loop[data-running="true"] > .motion-loop-color:not([data-webgl])::before,
+.motion-loop[data-running="true"] > .motion-loop-color:not([data-webgl])::after {
+  animation-play-state: running;
+}
+
+/* The canvas fades in on top, so the change of picture is soft. */
+.motion-loop-color > canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  transition: opacity var(--motion-duration-panel) var(--motion-ease-enter);
+}
+
+@starting-style {
+  .motion-loop-color > canvas {
+    opacity: 0;
+  }
+}
+
+@keyframes motion-loop-turn {
+  to {
+    rotate: -1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-loop-color::before,
+  .motion-loop-color::after {
+    animation: none;
+  }
+}
+
+/* The same for an in-app setting. */
+[data-reduced-motion="true"] .motion-loop-color::before,
+[data-reduced-motion="true"] .motion-loop-color::after {
+  animation: none;
+}

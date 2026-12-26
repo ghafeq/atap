@@ -1,0 +1,13 @@
+/* Only the looks of this sample. The components bring their own. */
+.stage[data-strong] { padding: var(--space-inset-large); border-radius: var(--radius-detail); background: var(--color-brand-solid); color: var(--color-text-on-brand); }
+.upload { max-width: 24rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--space-column-gap); }
+.card { box-sizing: border-box; display: flex; flex-wrap: wrap; gap: var(--space-gap-medium); padding: var(--space-inset-large); border: var(--border-width-default) solid var(--color-border-subtle); border-radius: var(--radius-container); }
+.logo { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-detail); background: var(--color-tag-6); color: var(--color-tag-6-text); }
+#save { align-items: end; }
+/* With large text on a phone, the words go below the picture. */
+.card > :last-child { flex: 1 1 9rem; min-width: 0; }
+.playground { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 64rem) { .playground { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+h2, h3 { overflow-wrap: anywhere; }
+.playground > * { min-width: 0; }

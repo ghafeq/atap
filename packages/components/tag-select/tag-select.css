@@ -1,0 +1,90 @@
+/*
+ * TagSelect.
+ * Guide: tag-select.md
+ * Needs the tokens of color, typography, spacing, sizing, icon, shape, border, elevation and motion on the page.
+ *
+ * The button is what people press. The tag inside it is what they see, and it is smaller.
+ */
+.tag-select {
+  --press-size: var(--motion-scale-press);
+
+  box-sizing: border-box;
+  display: inline-grid;
+  place-content: center;
+  width: fit-content;
+  min-width: var(--size-control-medium);
+  max-width: 100%;
+  min-height: var(--size-control-medium);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  vertical-align: middle;
+  appearance: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tag-select > .status-tag {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-gap-xsmall);
+  /* The colours of the tag, and the bounce. */
+  transition:
+    background-color var(--motion-duration-popup) var(--motion-ease-enter),
+    color var(--motion-duration-popup) var(--motion-ease-enter),
+    box-shadow var(--motion-duration-feedback) var(--motion-ease-enter),
+    var(--press-motion);
+}
+
+.tag-select-chevron {
+  transition:
+    var(--turn-motion),
+    opacity var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+/* An edge in the colour of the words, so that it is the same for every status. */
+
+@media (hover: hover) {
+  .tag-select:hover:enabled:not([aria-disabled]) > .status-tag {
+    box-shadow: inset 0 0 0 var(--border-width-default) currentColor;
+  }
+}
+
+.tag-select[aria-expanded="true"] > .status-tag {
+  box-shadow: inset 0 0 0 var(--border-width-default) currentColor;
+}
+
+.tag-select:focus-visible > .status-tag {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+/* Nothing to open now. The arrow keeps its place, so nothing jumps. */
+.tag-select:is(:disabled, [aria-disabled]) {
+  cursor: default;
+}
+
+.tag-select[aria-disabled] .tag-select-chevron {
+  opacity: 0;
+}
+
+.tag-select:disabled > .status-tag {
+  background: var(--color-surface-disabled);
+  color: var(--color-text-disabled);
+}
+
+/* The tags in the list are higher than a line of text. */
+.select-option:has(.status-tag) {
+  align-items: center;
+  padding-block: var(--space-inset-xsmall);
+}
+
+.select-option[aria-disabled] .status-tag {
+  background: var(--color-surface-disabled);
+  color: inherit;
+}

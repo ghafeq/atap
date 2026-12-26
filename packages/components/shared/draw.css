@@ -1,0 +1,32 @@
+/*
+ * Draw: a tick draws itself. When it goes, its sign fades, and the line goes back only when nobody can see it any more.
+ * Put the class `draw` on a path with `pathLength="1"`. While it is there, the component sets
+ * `--draw-left: 0` and `--draw-motion: var(--draw-here)`, and if needed `--draw-time` and `--draw-wait`.
+ * Needs the tokens of motion on the page. A path with a transition of its own adds `var(--draw-motion)` to it.
+ */
+.draw {
+  --draw-time: var(--motion-duration-move);
+  --draw-wait: 0s;
+  --draw-here: stroke-dashoffset var(--draw-time) var(--motion-ease-enter) var(--draw-wait);
+  /* How much of the line is not drawn yet. */
+  --draw-left: 1;
+  --draw-motion: stroke-dashoffset var(--motion-duration-none) var(--motion-ease-steady) var(--motion-duration-feedback-exit);
+
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--draw-left);
+  transition: var(--draw-motion);
+}
+
+/* The line is always whole. Only the fade of its sign stays. */
+@media (prefers-reduced-motion: reduce) {
+  .draw {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}
+
+/* The same for an in-app setting. */
+[data-reduced-motion="true"] .draw {
+  stroke-dashoffset: 0;
+  transition: none;
+}

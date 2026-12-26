@@ -1,0 +1,35 @@
+/*
+ * Arrive: something new comes a small way into its place, and what was there goes on the same way.
+ * Put the class `arrive` on it, with `data-arrives` or `data-leaves`. The component sets where it comes from,
+ * in `--arrive-x` or `--arrive-y`, made from `--motion-distance-enter`. With reduced motion the tokens leave only the fade.
+ * For a value that changes where it stands, use Roll. Needs the tokens of motion on the page.
+ */
+.arrive {
+  --arrive-x: 0%;
+  --arrive-y: 0%;
+}
+
+.arrive[data-arrives] {
+  animation: arrive-in var(--motion-duration-popup) var(--motion-ease-enter) backwards;
+}
+
+.arrive[data-leaves] {
+  pointer-events: none;
+  animation: arrive-out var(--motion-duration-popup-exit) var(--motion-ease-exit) forwards;
+}
+
+@keyframes arrive-in {
+  from {
+    opacity: 0;
+    translate: var(--arrive-x) var(--arrive-y);
+    filter: blur(var(--motion-blur-swap));
+  }
+}
+
+@keyframes arrive-out {
+  to {
+    opacity: 0;
+    translate: calc(-1 * var(--arrive-x)) calc(-1 * var(--arrive-y));
+    filter: blur(var(--motion-blur-swap));
+  }
+}

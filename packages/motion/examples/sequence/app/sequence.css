@@ -1,0 +1,40 @@
+/* A fixed height, so the page below never jumps. */
+.stage {
+  height: 260px;
+}
+
+.success {
+  --sequence-tick: #fff;
+
+  gap: 16px;
+}
+
+.badge {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #888;
+}
+
+.object {
+  width: 180px;
+  height: 112px;
+  margin: 0 auto;
+  border-radius: 12px;
+  background: #888;
+}
+
+.text {
+  padding-top: 16px;
+  text-align: center;
+}
+
+.stage button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #888;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}

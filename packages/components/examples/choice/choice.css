@@ -1,0 +1,11 @@
+/* Only the looks of this sample. The components bring their own. */
+.stage { padding-block: var(--space-inset-large); }
+.stage > * { max-width: 24rem; }
+.quiet { color: var(--color-text-secondary); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; }
+th, td { padding: var(--space-inset-xsmall) var(--space-inset-medium); text-align: start; white-space: nowrap; }
+.rows tr + tr, .rows tbody tr { border-block-start: var(--border-width-divider) solid var(--color-border-subtle); }
+.rows :is(th, td):first-child { padding: 0; }
+.rows tr[data-chosen] { background: var(--color-selection); }
+.form { display: grid; justify-items: start; gap: var(--space-gap-large); max-width: 24rem; }

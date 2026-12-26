@@ -1,0 +1,24 @@
+# Elevation tokens
+
+Written by `build.mjs` from [tokens.json](tokens.json). Do not edit.
+
+The colour of the shadow is `color-shadow`, in [Colour](../color/tokens.md).
+
+| Token | Used for | Value | A brand can pick |
+| --- | --- | --- | --- |
+| `shadow-card` | Card. Not a card inside another card | `sh-1` |  |
+| `shadow-overlay` | Menus, open lists, calendar popup, Toast, Dialog | `sh-2` | `sh-1`, `sh-2` |
+| `layer-focus` | A focused part, so its ring lies above the parts next to it | `z-1` |  |
+| `layer-sticky` | Sticky header, bottom bar | `z-100` |  |
+| `layer-skip-link` | The "Skip to content" link | `z-200` |  |
+
+## Raw scales
+
+Components do not use these.
+
+| Shadow | Down | Blur |
+| --- | --- | --- |
+| `sh-1` | 2px | 4px |
+| `sh-2` | 8px | 12px |
+
+Layers: `z-1`, `z-100`, `z-200`. The number is the `z-index`.

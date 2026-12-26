@@ -1,0 +1,149 @@
+/*
+ * Container, Grid, Stack and Row.
+ * Spec: .claude/skills/layout-design/references/parts.md
+ * Needs tokens.css from packages/spacing and packages/layout on the page.
+ * They only arrange: no colour, edge, shadow or text style.
+ */
+:is(.layout-container, .layout-stack, .layout-row, .layout-grid, .layout-grid-item) {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+}
+
+:is(.layout-stack, .layout-row, .layout-grid):is(ul, ol, fieldset) {
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+/* The browser gives headings and paragraphs a margin. It would add to the gap. Any class can still set one. */
+:where(.layout-stack, .layout-row, .layout-grid) > :where(*) {
+  margin-block: 0;
+}
+
+/* Container */
+
+.layout-container {
+  width: 100%;
+  max-width: var(--layout-page-max);
+  margin-inline: auto;
+  padding-left: calc(var(--space-page-margin) + env(safe-area-inset-left, 0px));
+  padding-right: calc(var(--space-page-margin) + env(safe-area-inset-right, 0px));
+}
+
+.layout-container[data-width="full"] {
+  max-width: none;
+}
+
+/* One column inside the page width, so its start lines up with the other parts of the page. */
+.layout-container[data-width="reading"] {
+  display: grid;
+  grid-template-columns: minmax(0, var(--layout-reading-max));
+}
+
+.layout-container[data-align="center"] {
+  justify-content: center;
+}
+
+/* The outer one has the margins already. The page width includes them, so they come off here. */
+.layout-container .layout-container {
+  padding-inline: 0;
+}
+
+.layout-container .layout-container:not([data-width="full"]) {
+  max-width: calc(var(--layout-page-max) - 2 * var(--space-page-margin) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+}
+
+/* Stack and Row */
+
+.layout-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+.layout-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.layout-row > * {
+  min-width: 0;
+}
+
+.layout-row[data-align="top"] {
+  align-items: flex-start;
+}
+
+.layout-row[data-align="baseline"] {
+  align-items: baseline;
+}
+
+.layout-row[data-justify="between"] {
+  justify-content: space-between;
+}
+
+.layout-row[data-justify="end"] {
+  justify-content: flex-end;
+}
+
+:is(.layout-stack, .layout-row)[data-gap="xsmall"] {
+  gap: var(--space-gap-xsmall);
+}
+
+:is(.layout-stack, .layout-row)[data-gap="small"] {
+  gap: var(--space-gap-small);
+}
+
+:is(.layout-stack, .layout-row)[data-gap="medium"] {
+  gap: var(--space-gap-medium);
+}
+
+:is(.layout-stack, .layout-row)[data-gap="large"] {
+  gap: var(--space-gap-large);
+}
+
+.layout-stack[data-gap="xlarge"] {
+  gap: var(--space-gap-xlarge);
+}
+
+.layout-stack[data-gap="section"] {
+  gap: var(--space-section);
+}
+
+/* Grid */
+
+.layout-grid {
+  display: grid;
+  gap: var(--space-column-gap);
+}
+
+.layout-grid[data-type="columns"] {
+  grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
+}
+
+.layout-grid[data-type="cards"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--layout-card-min)), 1fr));
+}
+
+.layout-grid-item {
+  grid-column: var(--layout-span-base);
+}
+
+@media (min-width: 48rem) {
+  .layout-grid-item {
+    grid-column: var(--layout-span-medium);
+  }
+}
+
+@media (min-width: 64rem) {
+  .layout-grid-item {
+    grid-column: var(--layout-span-large);
+  }
+}
+
+/* `display` above would win from the hidden attribute. */
+:is(.layout-container, .layout-stack, .layout-row, .layout-grid, .layout-grid-item)[hidden] {
+  display: none;
+}

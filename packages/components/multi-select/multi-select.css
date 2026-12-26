@@ -1,0 +1,129 @@
+/*
+ * MultiSelect. The field is that of ../text-input/text-input.css, and the list that of ../select/select.css.
+ * Guide: multi-select.md
+ */
+.multi-select {
+  --chip-size: var(--size-tag);
+}
+
+@media (pointer: coarse) {
+  .multi-select:not([data-size="small"]) {
+    --chip-size: var(--size-control-small);
+  }
+}
+
+.multi-select .text-input-value > :is(.select-trigger, .chips) {
+  grid-area: 1 / 1;
+}
+
+/* The tags lie on the button. Only their crosses react, so a press on the words opens the list. */
+.chips {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: var(--space-gap-xsmall);
+  min-width: 0;
+  pointer-events: none;
+}
+
+.chips-line {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: var(--space-gap-xsmall);
+  min-width: 0;
+  height: var(--chip-size);
+  overflow: clip;
+}
+
+/* A tag of one line. Its shape is in ../shared/tag-shape.css. */
+.chip {
+  --tag-height: var(--chip-size);
+
+  display: flex;
+  align-items: center;
+  height: var(--tag-height);
+  padding-block: 0;
+  transition:
+    opacity var(--motion-duration-popup) var(--motion-ease-enter),
+    scale var(--motion-duration-popup) var(--motion-ease-enter);
+}
+
+@starting-style {
+  .chip {
+    opacity: 0;
+    scale: var(--motion-scale-enter);
+  }
+}
+
+.chip[data-off] {
+  visibility: hidden;
+}
+
+.chip-words {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip:has(.chip-remove) {
+  padding-inline-end: 0;
+}
+
+.chip .chip-remove.button {
+  flex: none;
+  width: var(--chip-size);
+  min-width: var(--chip-size);
+  min-height: var(--chip-size);
+  padding: 0;
+  border-radius: var(--radius-detail);
+  pointer-events: auto;
+}
+
+.chips-more {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
+.text-input-box:has(.text-input-value > :disabled) .chip,
+.text-input-box:has(.text-input-value > :disabled) .chips-more {
+  color: inherit;
+}
+
+/* Above the button, which fills the field */
+
+.multi-select .multi-clear {
+  position: relative;
+  transition:
+    opacity var(--motion-duration-feedback) var(--motion-ease-enter),
+    visibility var(--motion-duration-feedback),
+    var(--press-motion);
+}
+
+.multi-select .multi-clear-off {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* The arrow stands at the edge here, not the clear button. */
+
+.multi-select > .text-input-box {
+  --text-input-gap: var(--space-gap-xsmall);
+
+  padding-inline-end: var(--space-inset-medium);
+}
+
+.multi-select[data-size="small"] > .text-input-box {
+  padding-inline-end: var(--space-inset-small);
+}
+
+.multi-select[data-size="large"] > .text-input-box {
+  padding-inline-end: var(--space-inset-large);
+}
+
+/* The tags have an edge of their own, so they stand closer to that of the field. */
+.multi-select > .text-input-box:not(:has(> .text-input-icon)):has(.chips) {
+  padding-inline-start: var(--space-inset-xsmall);
+}

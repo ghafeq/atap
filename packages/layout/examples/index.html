@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Layout sample</title>
+<link rel="stylesheet" href="../../color/tokens.css">
+<link rel="stylesheet" href="../../accessibility/tokens.css">
+<link rel="stylesheet" href="../../typography/styles.css">
+<link rel="stylesheet" href="../../spacing/tokens.css">
+<link rel="stylesheet" href="../../sizing/tokens.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  /* A sample, not finished components. All space and widths come from tokens. Borders and corners are placeholders. */
+  html { scroll-padding-bottom: 6rem; }
+  body { margin: 0; background: var(--color-surface-page); color: var(--color-text-primary); }
+  h1, h2, h3, p, dl, dd { margin: 0; }
+  .page { box-sizing: border-box; max-width: var(--layout-page-max); margin-inline: auto; padding: var(--space-section) calc(var(--space-page-margin) + env(safe-area-inset-right, 0px)) var(--space-section) calc(var(--space-page-margin) + env(safe-area-inset-left, 0px)); display: grid; gap: var(--space-section); }
+  .page > * { min-width: 0; }
+  .grid { display: grid; grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr)); gap: var(--space-column-gap); }
+  .column { padding-block: var(--space-inset-large); text-align: center; background: var(--color-selection); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--layout-card-min)), 1fr)); gap: var(--space-column-gap); }
+  .card { display: grid; gap: var(--space-gap-small); justify-items: start; padding: var(--space-inset-large); border: 1px solid var(--color-border-subtle); }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: var(--space-inset-small) var(--space-inset-medium); border-bottom: 1px solid var(--color-border-subtle); text-align: start; }
+  .amount { text-align: end; }
+  .tag { padding: var(--space-inset-xsmall) var(--space-inset-small); background: var(--color-selection); }
+  .content, .summary { grid-column: 1 / -1; }
+  .content { display: grid; gap: var(--space-gap-xlarge); align-content: start; }
+  .group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-gap-medium); }
+  .reading { max-width: var(--layout-reading-max); }
+  form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-gap-large); }
+  .field { display: grid; gap: var(--space-gap-xsmall); }
+  .quiet { color: var(--color-text-secondary); }
+  input { box-sizing: border-box; width: 100%; min-height: var(--size-control-large); padding: var(--space-inset-control) var(--space-inset-large); border: 1px solid var(--color-border-strong); background: var(--color-input); color: inherit; }
+  .buttons { display: flex; flex-wrap: wrap; gap: var(--space-gap-medium); }
+  button { min-height: var(--size-control-large); padding: var(--space-inset-control) var(--space-inset-large); border: 1px solid var(--color-border-brand); background: none; color: var(--color-text-brand); }
+  .primary { background: var(--color-action-primary); color: var(--color-text-on-brand); }
+  .summary { position: sticky; bottom: 0; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-gap-medium); padding: var(--space-inset-large); padding-bottom: calc(var(--space-inset-large) + env(safe-area-inset-bottom, 0px)); border: 1px solid var(--color-border-brand); background: var(--color-surface-page); }
+  .details { display: none; }
+
+  @media (min-width: 64rem) { /* large */
+    .content { grid-column: span 8; }
+    .summary { grid-column: span 4; position: static; padding-bottom: var(--space-inset-large); display: grid; justify-content: stretch; align-self: start; }
+    .details { display: grid; gap: var(--space-gap-small); }
+    .details div { display: flex; justify-content: space-between; gap: var(--space-gap-medium); }
+    .more { display: none; }
+  }
+</style>
+</head>
+<body class="font-body">
+<main class="page">
+  <div class="group reading">
+    <h1 class="font-heading-xlarge">Layout sample</h1>
+    <p class="font-body-large">Resize the window. Text, space and columns change together at 768px and 1024px. This text stops at the reading width, so a line never gets too long.</p>
+    <p id="now" class="quiet"></p>
+  </div>
+
+  <section class="group">
+    <h2 class="font-heading-large">Columns</h2>
+    <div class="grid" id="columns" aria-hidden="true"></div>
+  </section>
+
+  <section class="group">
+    <h2 class="font-heading-large">Cards</h2>
+    <div class="cards">
+      <div class="card"><h3 class="font-heading-small">Basic</h3><p>Cover for one person.</p><span class="tag font-body-small fw-medium">New</span></div>
+      <div class="card"><h3 class="font-heading-small">Family</h3><p>Cover for everyone at home.</p><span class="tag font-body-small fw-medium">Popular</span></div>
+      <div class="card"><h3 class="font-heading-small">Travel</h3><p>Cover for trips abroad.</p><span class="tag font-body-small fw-medium">New</span></div>
+      <div class="card"><h3 class="font-heading-small">Business</h3><p>Cover for a small team.</p><span class="tag font-body-small fw-medium">New</span></div>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2 class="font-heading-large" id="table">Table</h2>
+    <div class="scroll" role="region" aria-labelledby="table" tabindex="0">
+      <table>
+        <thead><tr><th class="fw-medium" scope="col">Policy</th><th class="fw-medium" scope="col">Starts</th><th class="fw-medium amount" scope="col">Monthly price</th></tr></thead>
+        <tbody>
+          <tr><td>Basic</td><td class="font-numeric">1 Jan 2027</td><td class="amount font-numeric">£38.05</td></tr>
+          <tr><td>Family</td><td class="font-numeric">15 Jan 2027</td><td class="amount font-numeric">£114.90</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2 class="font-heading-large">Content with a sidebar</h2>
+    <div class="grid">
+      <div class="content">
+        <form class="reading" onsubmit="return false">
+          <div class="field">
+            <label class="fw-medium" for="name">Full name</label>
+            <span id="hint" class="quiet">As it is written on your passport</span>
+            <input id="name" class="font-body" aria-describedby="hint">
+          </div>
+          <div class="field">
+            <label class="fw-medium" for="email">Email</label>
+            <input id="email" type="email" class="font-body">
+          </div>
+          <div class="buttons">
+            <button class="font-body fw-medium primary">Continue</button>
+            <button class="font-body fw-medium">Save for later</button>
+          </div>
+        </form>
+      </div>
+      <aside class="summary" aria-label="Summary">
+        <span class="font-heading-medium">Total</span>
+        <dl class="details">
+          <div><dt class="quiet">Monthly price</dt><dd class="font-numeric">£114.90</dd></div>
+          <div><dt class="quiet">Set-up fee</dt><dd class="font-numeric">£38.05</dd></div>
+        </dl>
+        <span class="font-value">£152.95</span>
+      </aside>
+    </div>
+  </section>
+</main>
+<script>
+  const root = getComputedStyle(document.documentElement);
+  const columns = document.querySelector("#columns");
+  const update = () => {
+    const count = Number(root.getPropertyValue("--layout-columns"));
+    columns.innerHTML = Array.from({ length: count }, (_, i) => `<div class="column font-body-small">${i + 1}</div>`).join("");
+    document.querySelector("#now").textContent = `Now: ${innerWidth}px wide, ${count} columns.`;
+  };
+  update();
+  addEventListener("resize", update);
+</script>
+</body>
+</html>

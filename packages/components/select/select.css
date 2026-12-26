@@ -1,0 +1,314 @@
+/*
+ * Select, and the select inside a text field.
+ * Guide: select.md
+ * Needs text-input.css, and the tokens of color, typography, spacing, sizing, icon, shape, border, elevation and motion on the page.
+ */
+
+/* A field of its own. The whole box is the button. */
+
+.select-trigger {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-inset-control) 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  appearance: none;
+  cursor: pointer;
+}
+
+.text-input-box:has(.select-trigger) {
+  position: relative;
+}
+
+.text-input-value:has(> .select-trigger) {
+  position: static;
+}
+
+.select-trigger::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.select-trigger[data-empty]:enabled {
+  color: var(--color-text-placeholder);
+}
+
+.select-trigger:disabled {
+  cursor: default;
+}
+
+.text-input-box:not([data-status="danger"]):has(> .text-input-value > .select-trigger[aria-expanded="true"]) {
+  --text-input-edge: var(--color-border-strong-hover);
+}
+
+.select-chevron {
+  flex: none;
+  color: var(--color-icon-secondary);
+}
+
+.text-input-box:has(.select-trigger:disabled) > .select-chevron,
+.select-part:disabled > .select-chevron {
+  color: inherit;
+}
+
+/*
+ * Inside a text field, at its start or end. It is as wide as its words, and flows to a new width.
+ * With large text on a small phone there is no room for both. Then they stand under each other.
+ */
+
+.text-input > .text-input-box:has(> .select-part) {
+  --select-inset: var(--space-inset-medium);
+  --select-height: calc(var(--size-control-medium) - 2 * var(--border-width-default));
+
+  flex-wrap: wrap;
+  row-gap: 0;
+  padding-inline: var(--select-inset);
+}
+
+.text-input[data-size="small"] > .text-input-box:has(> .select-part) {
+  --select-inset: var(--space-inset-small);
+  --select-height: calc(var(--size-control-small) - 2 * var(--border-width-default));
+}
+
+.text-input[data-size="large"] > .text-input-box:has(> .select-part) {
+  --select-inset: var(--space-inset-large);
+  --select-height: calc(var(--size-control-large) - 2 * var(--border-width-default));
+}
+
+.text-input-box:has(> .select-part) > .text-input-value {
+  min-width: 5ch;
+  min-height: var(--select-height);
+}
+
+/* With a select only before it, a clear or copy button stands close to the edge, as in every field. */
+.text-input > .text-input-box:has(> .select-part[data-at="start"]):has(.text-input-action):not(:has(> .select-part[data-at="end"])) {
+  padding-inline-end: var(--space-inset-xsmall);
+}
+
+.select-part {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--space-gap-xsmall);
+  max-width: calc(100% + var(--select-inset));
+  min-height: var(--select-height);
+  margin: 0;
+  padding-block: var(--space-inset-control);
+  padding-inline: var(--space-inset-medium) var(--space-inset-small);
+  border: 0 solid var(--color-border-subtle);
+  background: transparent;
+  color: var(--color-text-primary);
+  text-align: start;
+  appearance: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+[data-size="small"] > .text-input-box > .select-part {
+  padding-inline: var(--space-inset-small) var(--space-inset-xsmall);
+}
+
+.select-part[data-at="start"] {
+  margin-inline-start: calc(-1 * var(--select-inset));
+  border-inline-end-width: var(--border-width-divider);
+  border-start-start-radius: calc(var(--radius-field) - var(--border-width-default));
+  border-end-start-radius: calc(var(--radius-field) - var(--border-width-default));
+}
+
+.select-part[data-at="end"] {
+  margin-inline: auto calc(-1 * var(--select-inset));
+  border-inline-start-width: var(--border-width-divider);
+  border-start-end-radius: calc(var(--radius-field) - var(--border-width-default));
+  border-end-end-radius: calc(var(--radius-field) - var(--border-width-default));
+}
+
+/* Keeps "https://" and "1 hour" in order from right to left. */
+.select-part .flow-word {
+  unicode-bidi: plaintext;
+}
+
+@media (hover: hover) {
+  .select-part:hover:enabled {
+    background: var(--color-action-ghost-hover);
+  }
+}
+
+.select-part:is(:active, [aria-expanded="true"]):enabled {
+  background: var(--color-action-ghost-active);
+}
+
+.select-part:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-inside);
+}
+
+.select-part:disabled {
+  color: inherit;
+  cursor: default;
+}
+
+/* The list. Its surface and its motion are in ../shared/popup.css. */
+
+.select-list {
+  --select-max: var(--size-list-max);
+
+  width: max-content;
+  max-height: var(--select-max);
+  padding: var(--space-inset-xsmall);
+  cursor: default;
+}
+
+/* With a search, only the options scroll. */
+
+.select-list[data-searches] {
+  --select-max: calc(var(--size-list-max) + var(--size-control-medium));
+
+  padding: 0;
+  overflow: hidden;
+}
+
+.select-list[data-searches]:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.select-search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-gap-small);
+  min-height: var(--size-control-medium);
+  padding-inline: calc(var(--space-inset-xsmall) + var(--space-inset-small));
+  border-block-end: var(--border-width-divider) solid var(--color-border-subtle);
+}
+
+/* One ring at a time: the arrow keys take it to an option. */
+.select-list:not(:has([data-active="keys"])) > .select-search:has(:focus-visible) {
+  border-start-start-radius: calc(var(--radius-container) - var(--border-width-default));
+  border-start-end-radius: calc(var(--radius-container) - var(--border-width-default));
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-inside);
+}
+
+.select-search > input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-inset-control) 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  appearance: none;
+}
+
+.select-search > input::placeholder {
+  color: var(--color-text-placeholder);
+  opacity: 1;
+}
+
+.select-found {
+  min-height: 0;
+  padding: var(--space-inset-xsmall);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.select-found:empty {
+  display: none;
+}
+
+.select-none {
+  margin: 0;
+  padding: var(--space-inset-medium) calc(var(--space-inset-xsmall) + var(--space-inset-small));
+  color: var(--color-text-secondary);
+}
+
+.select-option {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--space-gap-small);
+  min-height: var(--size-control-medium);
+  padding-block: calc((var(--size-control-medium) - 1lh) / 2);
+  padding-inline: var(--space-inset-small);
+  border-radius: var(--radius-detail);
+  cursor: pointer;
+}
+
+/* The edge of the checkbox from ../choice/choice.css, which stands without its group here. */
+.select-option[data-many] {
+  --choice-edge: var(--color-border-strong);
+}
+
+.select-icon {
+  color: var(--color-icon-secondary);
+}
+
+.select-words {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* It keeps its place, so the list is as wide with it as without it. */
+.select-check {
+  visibility: hidden;
+}
+
+/* Chosen: the colours of a choice, and a tick. With checkboxes, the box says it. */
+.select-option[aria-selected="true"]:not([data-many]) {
+  background: var(--color-selection);
+}
+
+.select-option[aria-selected="true"]:not([data-many], [aria-disabled]) {
+  color: var(--color-text-selected);
+}
+
+/* The highlight changes at once. It happens often, and a fade would trail behind the pointer. */
+.select-option[data-active] {
+  background: var(--color-surface-hover);
+}
+
+.select-option[data-active][aria-selected="true"]:not([data-many]) {
+  background: var(--color-selection-hover);
+}
+
+.select-option[data-active="keys"] {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-inside);
+}
+
+.select-option[aria-selected="true"] > .select-check {
+  visibility: visible;
+}
+
+.select-option[aria-disabled] {
+  color: var(--color-text-disabled);
+  cursor: default;
+}
+
+.select-option[aria-disabled] :is(.field-hint, .select-icon),
+.select-option[aria-disabled] > .select-icon {
+  color: inherit;
+}
+
+.select-group-label {
+  padding-block: var(--space-inset-xsmall);
+  padding-inline: var(--space-inset-small);
+  color: var(--color-text-secondary);
+}
+
+:is(.select-list, .select-found, .listbox) > * + .select-group {
+  margin-block-start: var(--space-gap-xsmall);
+  padding-block-start: var(--space-gap-xsmall);
+  border-block-start: var(--border-width-divider) solid var(--color-border-subtle);
+}

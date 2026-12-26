@@ -1,0 +1,25 @@
+/*
+ * Radius tokens. Written by build.mjs from tokens.json. Do not edit.
+ * Rules: .claude/skills/shape-design/references/rules.md
+ */
+:root {
+  /* Raw values. Components do not use these. The numbers in names are pixels. */
+  --rd-0: 0px;
+  --rd-2: 0.125rem;
+  --rd-4: 0.25rem;
+  --rd-6: 0.375rem;
+  --rd-8: 0.5rem;
+  --rd-12: 0.75rem;
+  --rd-16: 1rem;
+  --rd-24: 1.5rem;
+  --rd-full: 9999px;
+
+  /* What components use. The same on every screen. */
+  --radius-none: var(--rd-0);
+  --radius-detail: var(--rd-4);
+  --radius-button: var(--rd-6);
+  --radius-field: var(--rd-6);
+  --radius-container: var(--rd-8);
+  --radius-dialog: var(--rd-12);
+  --radius-round: var(--rd-full);
+}

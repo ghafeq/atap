@@ -1,0 +1,235 @@
+/*
+ * Dialog.
+ * Guide: dialog.md
+ * Needs the tokens of color, typography, spacing, sizing, icon, shape, border, elevation, layout and motion on the page.
+ *
+ * The layer is the backdrop. The browser's top layer shows it, so nothing can cover or crop it.
+ * Both fade as one, and the dialog grows a little from its middle.
+ */
+.dialog-layer {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding:
+    calc(var(--space-page-margin) + env(safe-area-inset-top, 0px))
+    calc(var(--space-page-margin) + env(safe-area-inset-right, 0px))
+    calc(var(--space-page-margin) + env(safe-area-inset-bottom, 0px))
+    calc(var(--space-page-margin) + env(safe-area-inset-left, 0px));
+  overflow: hidden;
+  border: 0;
+  background: var(--color-overlay-backdrop);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--motion-duration-panel-exit) var(--motion-ease-exit),
+    display var(--motion-duration-panel-exit) allow-discrete,
+    overlay var(--motion-duration-panel-exit) allow-discrete;
+}
+
+.dialog-layer:popover-open {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    opacity var(--motion-duration-panel) var(--motion-ease-enter),
+    display var(--motion-duration-panel) allow-discrete,
+    overlay var(--motion-duration-panel) allow-discrete;
+}
+
+.dialog {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--size-box-max);
+  max-height: 100%;
+  /* The content scrolls first. If the title and the buttons alone are too high, all of it does. */
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-dialog);
+  outline: 0;
+  background: var(--color-overlay-surface);
+  box-shadow: var(--shadow-overlay);
+  color: var(--color-text-primary);
+  text-align: start;
+  overflow-wrap: break-word;
+  scale: var(--motion-scale-enter);
+  transition: scale var(--motion-duration-panel-exit) var(--motion-ease-exit);
+}
+
+.dialog-layer:popover-open > .dialog {
+  scale: 1;
+  transition: scale var(--motion-duration-panel) var(--motion-ease-enter);
+}
+
+@starting-style {
+  .dialog-layer:popover-open {
+    opacity: 0;
+  }
+
+  .dialog-layer:popover-open > .dialog {
+    scale: var(--motion-scale-enter);
+  }
+}
+
+/* The keyboard closed it. */
+.dialog-layer[data-still],
+.dialog-layer[data-still] > .dialog {
+  transition: none;
+}
+
+/* While it closes, it keeps its place. */
+.dialog-layer:not(:popover-open) {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+
+.dialog-layer[data-size="medium"] > .dialog {
+  max-width: var(--layout-reading-max);
+}
+
+/* On a phone it reaches the edges of the screen, so it has no corners. */
+.dialog-layer[data-size="full"] {
+  padding: 0;
+}
+
+.dialog-layer[data-size="full"] > .dialog {
+  max-width: none;
+  height: 100%;
+  padding:
+    env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  border: 0;
+  border-radius: var(--radius-none);
+}
+
+@media (min-width: 48rem) {
+  .dialog-layer[data-size="full"] {
+    padding: var(--space-page-margin);
+  }
+
+  .dialog-layer[data-size="full"] > .dialog {
+    padding: 0;
+    border: var(--border-width-default) solid var(--color-border-subtle);
+    border-radius: var(--radius-dialog);
+  }
+}
+
+/* The parts. Drawer uses them too. */
+
+/* With large text on a small screen, the words need the room more than the sides. */
+.dialog-header,
+.dialog-body,
+.dialog-footer {
+  --dialog-side: min(var(--space-inset-xlarge), 10%);
+}
+
+.dialog-header {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-gap-medium);
+  padding: var(--space-inset-xlarge) var(--dialog-side) var(--space-inset-medium);
+}
+
+.dialog-words {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gap-small);
+  min-width: 0;
+}
+
+.dialog-title,
+.dialog-description {
+  margin: 0;
+}
+
+.dialog-description {
+  color: var(--color-text-secondary);
+}
+
+.dialog-mark {
+  display: grid;
+  place-content: center;
+  width: calc(var(--size-icon-large) + 2 * var(--space-inset-small));
+  height: calc(var(--size-icon-large) + 2 * var(--space-inset-small));
+  margin-block-end: var(--space-gap-small);
+  border-radius: var(--radius-round);
+  background: var(--status-soft);
+  color: var(--status-text);
+}
+
+/* As high as the first line of the title. Its drawing, not its press area, stands on the edge of the content. */
+.dialog-close {
+  display: grid;
+  align-content: center;
+  height: 1lh;
+  margin-inline-end: calc((var(--size-icon-medium) - var(--size-control-medium)) / 2);
+}
+
+/* The space at the sides also has room for the focus ring of what is inside. */
+.dialog-body {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding: var(--space-inset-xsmall) var(--dialog-side) var(--space-inset-medium);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  outline: 0;
+  border-block: var(--border-width-divider) solid transparent;
+}
+
+.dialog-layer[data-size="full"] .dialog-body {
+  flex-grow: 1;
+}
+
+.dialog-body[data-more-before] {
+  border-block-start-color: var(--color-border-subtle);
+}
+
+.dialog-body[data-more-after] {
+  border-block-end-color: var(--color-border-subtle);
+}
+
+.dialog-body:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-inside);
+}
+
+.dialog-body:last-child,
+.dialog-header:last-child {
+  padding-block-end: var(--space-inset-xlarge);
+}
+
+.dialog-content > :where(:first-child) {
+  margin-block-start: 0;
+}
+
+.dialog-content > :where(:last-child) {
+  margin-block-end: 0;
+}
+
+.dialog-footer {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-gap-small);
+  padding: var(--space-inset-medium) var(--dialog-side) var(--space-inset-xlarge);
+}
+
+/* A very low window, or very large text: the title and the buttons would leave no room, so all of it scrolls. */
+@media (max-height: 30em) {
+  .dialog-body {
+    flex: none;
+    overflow: visible;
+  }
+}

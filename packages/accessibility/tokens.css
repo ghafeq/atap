@@ -1,0 +1,10 @@
+/*
+ * Touch target minimums. The same for every brand. Sizing has the sizes that components use.
+ * Rules: .claude/skills/accessibility-design/references/rules.md
+ */
+:root {
+  /* The smallest any target may be. Only a link inside a sentence is exempt. */
+  --size-target-minimum: 24px;
+  /* Main controls on touch: buttons, fields and choices. */
+  --size-target-default: 44px;
+}

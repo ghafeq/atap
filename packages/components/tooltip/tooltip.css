@@ -1,0 +1,106 @@
+/*
+ * Tooltip.
+ * Guide: tooltip.md
+ * Needs the tokens of color, typography, spacing, sizing, shape, border and motion on the page.
+ * The browser's top layer shows it, so nothing can cover or crop it. The movement is in tooltip-motion.ts.
+ */
+.tooltip-trigger {
+  display: contents;
+}
+
+.tooltip {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(var(--size-tooltip-max), calc(100vw - 2 * var(--space-gap-small)));
+  margin: 0;
+  /* The space to its button, and to the edge of the window. tooltip.tsx reads it. */
+  scroll-margin: var(--space-gap-small);
+  padding: var(--space-inset-xsmall) var(--space-inset-medium);
+  overflow: visible;
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--radius-detail);
+  background: var(--color-inverse-surface);
+  background-clip: border-box;
+  color: var(--color-inverse-text);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: break-word;
+  cursor: default;
+}
+
+/* It grows out of the point of its arrow. tooltip.tsx sets the side and the place. */
+.tooltip[data-edge="top"] {
+  transform-origin: var(--tooltip-arrow) 100%;
+}
+
+.tooltip[data-edge="bottom"] {
+  transform-origin: var(--tooltip-arrow) 0;
+}
+
+.tooltip[data-edge="left"] {
+  transform-origin: 100% var(--tooltip-arrow);
+}
+
+.tooltip[data-edge="right"] {
+  transform-origin: 0 var(--tooltip-arrow);
+}
+
+/* A small square on its corner. Half of it is behind the tooltip. */
+.tooltip-arrow {
+  --tooltip-arrow-size: var(--space-inset-small);
+  --tooltip-arrow-along: calc(var(--tooltip-arrow) - var(--border-width-default) - var(--tooltip-arrow-size) / 2);
+  --tooltip-arrow-out: calc(-1 * var(--border-width-default) - var(--tooltip-arrow-size) / 2);
+
+  position: absolute;
+  width: var(--tooltip-arrow-size);
+  height: var(--tooltip-arrow-size);
+  background: inherit;
+  rotate: 45deg;
+  pointer-events: none;
+}
+
+[data-edge="top"] > .tooltip-arrow {
+  bottom: var(--tooltip-arrow-out);
+  left: var(--tooltip-arrow-along);
+}
+
+[data-edge="bottom"] > .tooltip-arrow {
+  top: var(--tooltip-arrow-out);
+  left: var(--tooltip-arrow-along);
+}
+
+[data-edge="left"] > .tooltip-arrow {
+  right: var(--tooltip-arrow-out);
+  top: var(--tooltip-arrow-along);
+}
+
+[data-edge="right"] > .tooltip-arrow {
+  left: var(--tooltip-arrow-out);
+  top: var(--tooltip-arrow-along);
+}
+
+/* Windows high contrast draws an edge around the tooltip, and the arrow would break it. */
+@media (forced-colors: active) {
+  .tooltip-arrow {
+    display: none;
+  }
+}
+
+.tooltip-words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-gap-xsmall) var(--space-gap-small);
+}
+
+.tooltip-words > * {
+  min-width: 0;
+}
+
+.tooltip-keys {
+  padding-inline: var(--space-inset-xsmall);
+  border: var(--border-width-default) solid currentcolor;
+  border-radius: var(--radius-detail);
+}

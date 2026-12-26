@@ -1,0 +1,230 @@
+/*
+ * Sequence: something finished, shown in a set order.
+ * Spec: .claude/skills/motion-design/references/specs/sequence.md
+ * Needs tokens.css on the page.
+ */
+
+/* Success */
+
+:where(.motion-sequence-success) {
+  display: grid;
+  justify-items: center;
+}
+
+/* Leaving: one fade for everything. Coming back midway turns it around. */
+.motion-sequence-success {
+  transition: opacity var(--motion-duration-popup) var(--motion-ease-enter);
+}
+
+.motion-sequence-success[data-done="false"] {
+  opacity: 0;
+  transition: opacity var(--motion-duration-popup-exit) var(--motion-ease-exit);
+}
+
+/* Not shown yet, or fully gone. It keeps its space, so the page never jumps. */
+.motion-sequence-success[data-entrance="none"] {
+  visibility: hidden;
+  opacity: 1;
+  transition: none;
+}
+
+.motion-sequence-badge {
+  position: relative;
+  width: fit-content;
+}
+
+.motion-sequence-tick {
+  /* Where the drawing starts. Reduced motion changes these, not the animation, so nothing replays. */
+  --sequence-draw-from: 1.1;
+  --sequence-draw-opacity: 1;
+
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--sequence-tick, currentColor);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* The path counts as 1 long. The gap is longer, so no dot shows early. */
+  stroke-dasharray: 1 2;
+}
+
+.motion-sequence-sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--sequence-badge-radius, 50%);
+  pointer-events: none;
+}
+
+.motion-sequence-sweep::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    100deg,
+    transparent 25%,
+    var(--sequence-light, rgb(255 255 255 / 0.5)) 50%,
+    transparent 75%
+  );
+  translate: 100%;
+}
+
+.motion-sequence-success[data-entrance="playing"] .motion-sequence-badge {
+  animation: motion-sequence-pop var(--motion-duration-popup) var(--motion-ease-enter) backwards;
+}
+
+.motion-sequence-success[data-entrance="playing"] .motion-sequence-tick {
+  animation: motion-sequence-draw var(--motion-duration-popup) var(--motion-ease-enter)
+    var(--motion-duration-feedback) backwards;
+}
+
+.motion-sequence-success[data-entrance="playing"] .motion-sequence-message {
+  animation: motion-sequence-rise var(--motion-duration-popup) var(--motion-ease-enter)
+    var(--motion-duration-feedback) backwards;
+}
+
+.motion-sequence-success[data-entrance="playing"] .motion-sequence-sweep::before {
+  animation: motion-sequence-sweep var(--motion-duration-panel) var(--motion-ease-move)
+    calc(var(--motion-duration-feedback) + var(--motion-duration-popup)) backwards;
+}
+
+/* Every part stops where it is while the whole fades. */
+.motion-sequence-success[data-entrance="playing"][data-done="false"]
+  :is(
+    .motion-sequence-badge,
+    .motion-sequence-tick,
+    .motion-sequence-message
+  ) {
+  animation-play-state: paused;
+}
+
+.motion-sequence-success[data-entrance="playing"][data-done="false"]
+  .motion-sequence-sweep::before {
+  animation-play-state: paused;
+}
+
+@keyframes motion-sequence-pop {
+  from {
+    opacity: 0;
+    scale: var(--motion-scale-pop);
+  }
+}
+
+@keyframes motion-sequence-draw {
+  from {
+    opacity: var(--sequence-draw-opacity);
+    stroke-dashoffset: var(--sequence-draw-from);
+  }
+}
+
+@keyframes motion-sequence-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--motion-distance-enter);
+  }
+}
+
+@keyframes motion-sequence-sweep {
+  from {
+    translate: -100%;
+  }
+}
+
+/* Reveal */
+
+.motion-sequence-reveal {
+  position: relative;
+}
+
+/* TypeScript puts the object at its old place. This takes it to the new one. */
+.motion-sequence-reveal[data-animate="true"] > .motion-sequence-object {
+  transition: translate var(--motion-duration-move) var(--motion-ease-move);
+}
+
+/* The two texts take turns: one is gone before the other starts. */
+.motion-sequence-reveal[data-animate="true"] > .motion-sequence-details {
+  transition-property: opacity, translate;
+  transition-duration: var(--motion-duration-popup);
+  transition-timing-function: var(--motion-ease-enter);
+  transition-delay: var(--motion-duration-feedback);
+}
+
+.motion-sequence-reveal[data-animate="true"] > .motion-sequence-waiting {
+  transition: opacity var(--motion-duration-popup) var(--motion-ease-enter)
+    var(--motion-duration-popup-exit);
+}
+
+/* TypeScript keeps a leaving part at its old place. */
+.motion-sequence-reveal > [data-leaving] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.motion-sequence-reveal[data-animate="true"] > .motion-sequence-details[data-leaving] {
+  transition: opacity var(--motion-duration-popup-exit) var(--motion-ease-exit);
+}
+
+.motion-sequence-reveal[data-animate="true"] > .motion-sequence-waiting[data-leaving] {
+  transition: opacity var(--motion-duration-feedback-exit) var(--motion-ease-exit);
+}
+
+@starting-style {
+  .motion-sequence-reveal[data-animate="true"] > .motion-sequence-details {
+    opacity: 0;
+    translate: 0 var(--motion-distance-enter);
+  }
+
+  .motion-sequence-reveal[data-animate="true"] > .motion-sequence-waiting {
+    opacity: 0;
+  }
+}
+
+/* One fade, all together. The tokens already switch off scale and distance. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-sequence-success[data-entrance="playing"] :is(.motion-sequence-message, .motion-sequence-tick) {
+    animation-delay: 0ms;
+  }
+
+  .motion-sequence-tick {
+    --sequence-draw-from: 0;
+    --sequence-draw-opacity: 0;
+  }
+
+  .motion-sequence-sweep {
+    visibility: hidden;
+  }
+
+  .motion-sequence-reveal[data-animate="true"] > :is(.motion-sequence-details, .motion-sequence-waiting) {
+    transition-delay: 0ms;
+  }
+
+  .motion-sequence-reveal[data-animate="true"] > .motion-sequence-object {
+    transition: opacity var(--motion-duration-popup) var(--motion-ease-enter);
+  }
+}
+
+/* The same for an in-app setting. */
+[data-reduced-motion="true"] .motion-sequence-success[data-entrance="playing"] :is(.motion-sequence-message, .motion-sequence-tick) {
+  animation-delay: 0ms;
+}
+
+[data-reduced-motion="true"] .motion-sequence-tick {
+  --sequence-draw-from: 0;
+  --sequence-draw-opacity: 0;
+}
+
+[data-reduced-motion="true"] .motion-sequence-sweep {
+  visibility: hidden;
+}
+
+[data-reduced-motion="true"] .motion-sequence-reveal[data-animate="true"] > :is(.motion-sequence-details, .motion-sequence-waiting) {
+  transition-delay: 0ms;
+}
+
+[data-reduced-motion="true"] .motion-sequence-reveal[data-animate="true"] > .motion-sequence-object {
+  transition: opacity var(--motion-duration-popup) var(--motion-ease-enter);
+}

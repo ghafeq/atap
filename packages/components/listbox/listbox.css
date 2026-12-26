@@ -1,0 +1,42 @@
+/*
+ * Listbox. The label, the edge and the result are those of ../text-input/text-input.css, and the options those of ../select/select.css.
+ * Guide: listbox.md
+ */
+.listbox-field > .text-input-box {
+  position: relative;
+  padding: 0;
+  cursor: default;
+}
+
+.listbox {
+  box-sizing: border-box;
+  min-width: 0;
+  /* Half an option at the end shows that there is more. */
+  max-height: var(--size-list-max);
+  padding: var(--space-inset-xsmall);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border-radius: calc(var(--radius-field) - var(--border-width-default));
+  outline: 0;
+}
+
+/* The ring is around the option that the keys are on, as in every list. */
+.text-input-box:has(> .text-input-value > .listbox:focus-visible) {
+  outline: 0;
+}
+
+/* The words below say the result. A mark next to a list would make it narrower. */
+.listbox-field > .text-input-box > .text-input-mark {
+  display: none;
+}
+
+.text-input-box:has(> .text-input-value > .listbox[aria-disabled]) {
+  --text-input-edge: var(--color-border-disabled);
+
+  background: var(--color-surface-disabled);
+  box-shadow: none;
+}
+
+.listbox[aria-disabled] .select-group-label {
+  color: var(--color-text-disabled);
+}

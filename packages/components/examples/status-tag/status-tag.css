@@ -1,0 +1,5 @@
+/* Only the looks of this sample. The tags bring their own. */
+.scroll { position: relative; overflow-x: auto; }
+table { border-collapse: collapse; }
+th, td { padding: var(--space-inset-small) var(--space-inset-medium); border-block-end: var(--border-width-divider) solid var(--color-border-subtle); text-align: start; white-space: nowrap; }
+.narrow { max-width: 9rem; }

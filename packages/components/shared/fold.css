@@ -1,0 +1,96 @@
+/*
+ * Fold: room opens for something, and closes again. What stands beside it moves along and does not jump.
+ * It can turn back at any moment, from where it is. Which motion to use: .claude/skills/motion-design/references/rules.md
+ * Needs the tokens of motion on the page.
+ *
+ * `fold`, down: it has one child, which holds the content. `data-open` opens it.
+ */
+.fold {
+  --fold-fade: var(--motion-duration-feedback);
+
+  display: grid;
+  grid-template: 0fr / minmax(0, 1fr);
+  opacity: 0;
+  /* Closed, screen readers and the Tab key pass it by. */
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--motion-duration-move) var(--motion-ease-enter),
+    opacity var(--motion-duration-feedback-exit) var(--motion-ease-exit),
+    visibility var(--motion-duration-move);
+}
+
+.fold[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  /* Not "visible": an open one inside a closed one must stay hidden. */
+  visibility: inherit;
+  transition:
+    grid-template-rows var(--motion-duration-move) var(--motion-ease-enter),
+    opacity var(--fold-fade) var(--motion-ease-enter),
+    visibility var(--motion-duration-move);
+}
+
+.fold > * {
+  min-width: 0;
+  min-height: 0;
+  overflow: clip;
+}
+
+/*
+ * `fold-item`: something in a list that is added or taken away, so nobody can turn it back.
+ * `data-state` is `arrives` or `leaves`. Take it out of the page after the animation `fold-close`.
+ */
+.fold-item {
+  display: grid;
+  grid-template: 1fr / minmax(0, 1fr);
+}
+
+.fold-item > * {
+  min-height: 0;
+}
+
+.fold-item:is([data-state="arrives"], [data-state="leaves"]) > * {
+  overflow: clip;
+}
+
+.fold-item[data-state="arrives"] {
+  animation:
+    fold-open var(--motion-duration-move) var(--motion-ease-enter),
+    fold-appear var(--motion-duration-popup) var(--motion-ease-enter);
+}
+
+.fold-item[data-state="leaves"] {
+  animation:
+    fold-close var(--motion-duration-move) var(--motion-ease-enter) forwards,
+    fold-vanish var(--motion-duration-feedback-exit) var(--motion-ease-exit) forwards;
+}
+
+@keyframes fold-open {
+  from { grid-template-rows: 0fr; }
+}
+
+@keyframes fold-close {
+  to { grid-template-rows: 0fr; }
+}
+
+@keyframes fold-appear {
+  from { opacity: 0; }
+}
+
+@keyframes fold-vanish {
+  to { opacity: 0; }
+}
+
+/*
+ * `fold-side`, sideways: for one small sign beside words. While it is open, the component sets its `width`, its margin,
+ * `opacity: 1` and `--fold-side-motion: var(--fold-side-open)`.
+ */
+.fold-side {
+  --fold-side-room: width var(--motion-duration-move) var(--motion-ease-enter), margin var(--motion-duration-move) var(--motion-ease-enter);
+  --fold-side-open: var(--fold-side-room), opacity var(--motion-duration-feedback) var(--motion-ease-enter);
+  --fold-side-motion: var(--fold-side-room), opacity var(--motion-duration-feedback-exit) var(--motion-ease-exit);
+
+  width: 0;
+  opacity: 0;
+  transition: var(--fold-side-motion);
+}

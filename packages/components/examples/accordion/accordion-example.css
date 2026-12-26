@@ -1,0 +1,4 @@
+/* Only the looks of this sample. The accordion brings its own. */
+.narrow { max-width: 36rem; }
+.slow { --motion-duration-move: 1200ms; --motion-duration-popup: 900ms; --motion-duration-feedback-exit: 500ms; }
+h1, h2 { overflow-wrap: anywhere; }

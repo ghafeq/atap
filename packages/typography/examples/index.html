@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typography sample</title>
+<link rel="stylesheet" href="../../color/tokens.css">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* Layout for this page only. Spacing and Borders will own these values. */
+  body { margin: 0; background: var(--color-surface-page); color: var(--color-text-primary); }
+  main { display: grid; gap: 48px; max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+  section, form { display: grid; gap: 16px; min-width: 0; }
+  h1, h2, h3, p, dl, dd, pre { margin: 0; }
+  .style, .field { display: grid; gap: 4px; }
+  .quiet { color: var(--color-text-secondary); }
+  .problem { color: var(--color-text-danger); }
+  input { box-sizing: border-box; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--color-border-danger); background: var(--color-input); color: inherit; }
+  button { justify-self: start; min-height: 44px; padding: 8px 20px; border: 0; background: var(--color-action-primary); color: var(--color-text-on-brand); }
+  dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; }
+  .total { align-items: baseline; }
+  .prose { display: block; }
+  .prose h2 { margin-bottom: 16px; }
+  .prose p + p { margin-top: var(--font-body-large-paragraph); }
+  pre { overflow-x: auto; padding: 16px; background: var(--color-code-surface); }
+  a { color: var(--color-link); }
+</style>
+</head>
+<body class="font-body">
+<main>
+  <section>
+    <h1 class="font-heading-xlarge">Typography sample</h1>
+    <p class="font-body-large">Resize the window to see the page title, large value and default text change.</p>
+    <p id="fonts" class="quiet" role="status"></p>
+  </section>
+
+  <section id="styles"><h2 class="font-heading-large">Text styles</h2></section>
+
+  <form onsubmit="return false">
+    <h2 class="font-heading-large">A form</h2>
+    <div class="field">
+      <label class="font-body fw-medium" for="name">Full name</label>
+      <span id="hint" class="quiet">As it is written on your passport</span>
+      <input id="name" class="font-body" value="Sam Tan" aria-invalid="true" aria-describedby="hint problem">
+      <span id="problem" class="problem">Error: enter your last name as well</span>
+    </div>
+    <button class="font-body fw-medium">Continue</button>
+  </form>
+
+  <section>
+    <h2 class="font-heading-large">A summary</h2>
+    <dl>
+      <div><dt class="quiet">Monthly price</dt><dd><span class="quiet font-numeric">Previous price <span class="font-previous">£128.11</span></span> <span class="font-numeric">£114.90</span></dd></div>
+      <div><dt class="quiet">Set-up fee</dt><dd class="font-numeric">£38.05 <a class="fw-medium font-link" href="#name">Change<span hidden> set-up fee</span></a></dd></div>
+      <div class="total"><dt class="fw-medium">Total today</dt><dd class="font-value-large">£152.95</dd></div>
+    </dl>
+    <p>Reference number <span class="font-value">HDJ2123F</span></p>
+  </section>
+
+  <section class="prose font-body-large">
+    <h2 class="font-heading-large">Long text and languages</h2>
+    <p>Long text uses the large body style. Lines stay under about 75 characters, and paragraphs have a gap between them.</p>
+    <p lang="cy">Mae’r gwasanaeth hwn ar gael yn Gymraeg hefyd: tŷ, dŵr, ŵyn.</p>
+  </section>
+
+  <section>
+    <h2 class="font-heading-large">Code</h2>
+    <p>Run <code class="font-code-inline">npm test</code> before you share a change.</p>
+    <pre class="font-code" tabindex="0" aria-label="Code sample"><code>if (total !== 0 &amp;&amp; id === "0O1lI") {
+  save(total);
+}</code></pre>
+  </section>
+</main>
+<script>
+  const names = ["font-heading-xlarge", "font-heading-large", "font-heading-medium", "font-heading-small", "font-body-large", "font-body", "font-body-small", "font-value-large", "font-value", "font-code", "font-code-small"];
+  const list = document.querySelector("#styles");
+  const labels = names.map((name) => {
+    const box = list.appendChild(Object.assign(document.createElement("div"), { className: "style" }));
+    const sample = box.appendChild(Object.assign(document.createElement("p"), { className: name, textContent: name.includes("value") ? "£1,250.00" : "Choose your cover 0O 1lI" }));
+    const label = box.appendChild(Object.assign(document.createElement("p"), { className: "font-body-small quiet" }));
+    return () => {
+      const { fontSize, lineHeight, fontWeight } = getComputedStyle(sample);
+      label.textContent = `${name}: ${parseFloat(fontSize)} / ${parseFloat(lineHeight)}, weight ${fontWeight}`;
+    };
+  });
+  const update = () => labels.forEach((write) => write());
+  update();
+  addEventListener("resize", update);
+  document.fonts.ready.then(() => {
+    /* A font that is missing gives the same width as the one after it. */
+    const pen = document.createElement("canvas").getContext("2d");
+    const width = (font) => ((pen.font = `40px ${font}`), pen.measureText("Agw0O1lI").width);
+    const has = (font) => ["serif", "monospace"].some((next) => width(`"${font}", ${next}`) !== width(next));
+    const missing = ["Inter", "JetBrains Mono"].filter((font) => !has(font));
+    document.querySelector("#fonts").textContent = missing.length
+      ? `Not on this device: ${missing.join(" and ")}. You see the backup font instead.`
+      : "Shown in Inter and JetBrains Mono.";
+  });
+</script>
+</body>
+</html>

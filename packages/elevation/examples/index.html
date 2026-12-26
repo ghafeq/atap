@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevation sample</title>
+<link rel="stylesheet" href="../../color/tokens.css">
+<link rel="stylesheet" href="../../typography/styles.css">
+<link rel="stylesheet" href="../../spacing/tokens.css">
+<link rel="stylesheet" href="../../sizing/tokens.css">
+<link rel="stylesheet" href="../../layout/tokens.css">
+<link rel="stylesheet" href="../../shape/tokens.css">
+<link rel="stylesheet" href="../../border/tokens.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" id="brand">
+<style id="small">/* What the brand build writes for "shadow-overlay": 1 */ :root, [data-theme="light"], [data-theme="dark"] { --shadow-overlay: var(--sh-1) var(--color-shadow); }</style>
+<style>
+  /* A sample, not finished components. */
+  :root { scroll-padding:5rem 0 }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--color-surface-page); color:var(--color-text-primary) }
+  h1,h2,h3,p,fieldset,ol { margin:0 }
+  fieldset { border:0; padding:0; min-width:0 }
+  legend { padding:0 }
+  main:focus { outline:none }
+  button { font:inherit }
+  .in,.page { max-width:60rem; margin:auto; padding-inline:var(--space-page-margin) }
+  .page { padding-block:var(--space-section); display:grid; gap:var(--space-section) }
+  .g { display:grid; gap:var(--space-gap-medium); min-width:0 }
+  .s { display:grid; gap:var(--space-gap-medium); align-content:start }
+  .r { display:flex; flex-wrap:wrap; gap:var(--space-gap-medium); align-items:center }
+  .q { color:var(--color-text-secondary) }
+  .list { padding-inline-start:1.5rem; display:grid; gap:var(--space-gap-small); max-width:var(--layout-reading-max) }
+  :focus-visible { outline:var(--focus-ring-width) solid var(--color-focus); outline-offset:var(--focus-ring-gap) }
+  .menu button:focus-visible { position:relative; z-index:var(--layer-focus) }
+  .b { min-height:var(--size-control-medium); padding:var(--space-inset-control) var(--space-inset-medium); border:var(--border-width-default) solid transparent; border-radius:var(--radius-button); background:none; color:inherit; font-weight:500 }
+  .p { background:var(--color-action-primary); color:var(--color-text-on-brand) }
+  .te { border-color:var(--color-border-brand); color:var(--color-text-brand) }
+  .ch { display:flex; gap:var(--space-gap-small); align-items:center; min-height:var(--size-control-medium) }
+  .ch input { margin:0; width:var(--size-mark); height:var(--size-mark); accent-color:var(--color-control-checked) }
+  .skip { position:absolute; top:-6rem; left:var(--space-page-margin); z-index:var(--layer-skip-link); padding:var(--space-inset-medium); background:var(--color-overlay-surface); color:var(--color-link) }
+  .skip:focus { position:fixed; top:8px; z-index:var(--layer-skip-link) }
+  .top,.bot { position:sticky; z-index:var(--layer-sticky); background:var(--color-surface-page) }
+  .top { top:0; border-bottom:var(--border-width-divider) solid var(--color-border-subtle) }
+  .bot { bottom:0; border-top:var(--border-width-divider) solid var(--color-border-subtle) }
+  .in { display:flex; justify-content:space-between; align-items:center; min-height:4rem }
+  .ov { border:var(--border-width-default) solid var(--color-border-subtle); border-radius:var(--radius-container); background:var(--color-overlay-surface); color:inherit; box-shadow:var(--shadow-overlay) }
+  .still { padding:var(--space-inset-large) }
+  .lv { display:grid; gap:var(--space-gap-xlarge); grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)) }
+  .part { padding:var(--space-inset-large); background:var(--color-surface-page); color:var(--color-text-primary) }
+  .card { padding:var(--space-inset-large); border:var(--border-width-default) solid var(--color-border-subtle); border-radius:var(--radius-container); background:var(--color-surface-1) }
+  .stk { padding:var(--space-inset-large); border-bottom:var(--border-width-divider) solid var(--color-border-subtle) }
+  .tip { border:var(--border-width-default) solid transparent; border-radius:var(--radius-detail); background:var(--color-inverse-surface); color:var(--color-inverse-text); padding:var(--space-inset-small) }
+  .tip.still { padding:var(--space-inset-large) }
+  [popover] { margin:0 }
+  .menu { padding:var(--space-inset-xsmall); width:12rem; overflow:visible }
+  .menu button { display:block; width:100%; min-height:var(--size-control-medium); padding:var(--space-inset-control) var(--space-inset-medium); border:0; border-radius:var(--radius-detail); background:none; color:inherit; text-align:start }
+  .menu button:hover { background:var(--color-surface-hover) }
+  .dlg { inset:0; margin:auto; height:fit-content; width:min(var(--size-box-max),calc(100% - 2rem)); padding:var(--space-inset-xlarge); border-radius:var(--radius-dialog); overflow:visible }
+  .dlg:popover-open,.sheet:popover-open { display:grid; gap:var(--space-gap-large) }
+  .dlg::backdrop,.sheet::backdrop { background:var(--color-overlay-backdrop) }
+  .dlg:focus,.sheet:focus { outline:none }
+  .sheet { inset:auto 0 0; margin-inline:auto; width:min(100%,36rem); padding:var(--space-inset-xlarge); border-radius:var(--radius-dialog) var(--radius-dialog) 0 0; box-shadow:none }
+  .toast { inset:auto 1rem 5.5rem auto; padding:var(--space-inset-small) var(--space-inset-large); width:min(var(--size-box-max),calc(100% - 2rem)) }
+  .toast:popover-open { display:flex; justify-content:space-between; align-items:center; gap:var(--space-gap-medium) }
+</style>
+</head>
+<body class="font-body">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><b class="font-body-large fw-medium">Elevation</b><div class="r"><button class="b te" id="theme">Dark</button></div></div></header>
+<main class="page" id="main" tabindex="-1">
+<div class="g"><h1 class="font-heading-xlarge">Elevation sample</h1><p class="q">A sample, not finished components.</p><div class="r"><button class="b te" data-brand="berry">Berry</button><button class="b te" data-brand="lime">Lime</button><button class="b te" data-brand="">Our brand</button></div></div>
+
+<section class="g"><h2 class="font-heading-large">Try it</h2>
+<p>The header and the bar at the bottom are sticky.</p>
+<fieldset class="r"><legend class="fw-medium">Shadow</legend>
+<label class="ch"><input type="radio" name="sh" value="2" checked> Ours</label><label class="ch"><input type="radio" name="sh" value="1"> Smaller, for a brand</label></fieldset>
+<div class="r"><button class="b te" data-menu="m1" aria-haspopup="menu" aria-expanded="false">Open menu</button><button class="b te" id="toastb">Show toast</button><button class="b te" id="tipb" aria-describedby="tip">Tooltip</button><button class="b te" id="sheetb">Open sheet</button><button class="b p" id="dlgb">Open dialog</button></div>
+<div class="ov menu" id="m1" popover="manual" role="menu" aria-label="Actions"><button role="menuitem">Rename</button><button role="menuitem">Copy</button><button role="menuitem">Delete</button></div>
+<div class="tip" id="tip" popover="manual" role="tooltip">No shadow. The dark colour is enough.</div>
+<ol class="q list"><li>Open the dialog, then its menu. Press Escape: only the menu closes. Press it again: the dialog closes.</li><li>In the dialog, press "Save and close". The toast waits until the dialog is gone.</li><li>Show a toast, then open the dialog. The toast hides, and comes back after.</li></ol></section>
+
+<section class="g"><h2 class="font-heading-large">Levels</h2><div class="lv">
+<div class="s"><div class="card">Flat</div><p class="q">Cards, alerts, fields. An edge, no shadow.</p></div>
+<div class="s"><div class="stk">Sticky</div><p class="q">Header, bottom bar. A line, no shadow.</p></div>
+<div class="s"><div class="ov still">Overlay</div><p class="q">Menu, open list, Toast, Dialog. An edge and a shadow.</p></div>
+<div class="s"><div class="tip still">Tooltip</div><p class="q">On top, with no shadow. A Bottom Sheet has none too.</p></div></div></section>
+
+<section class="g"><h2 class="font-heading-large">A part with its own theme</h2><p class="q">Each part gets the shadow of its own theme.</p><div class="lv">
+<div class="part" data-theme="light"><div class="ov still" id="on-light">Light part</div></div>
+<div class="part" data-theme="dark"><div class="ov still" id="on-dark">Dark part</div></div></div></section>
+</main>
+<div class="bot"><div class="in"><span>Total</span><b class="font-value">$120.00</b></div></div>
+
+<div class="ov dlg" id="dlg" popover="manual" role="dialog" aria-modal="true" aria-labelledby="dt" tabindex="-1"><h2 class="font-heading-medium" id="dt">Change your plan</h2><p>The page behind cannot be used while this is open.</p>
+<div class="r"><button class="b te" data-menu="m2" aria-haspopup="menu" aria-expanded="false">Choose a plan</button></div>
+<div class="r"><button class="b p" id="save">Save and close</button><button class="b te" data-close>Cancel</button></div>
+<div class="ov menu" id="m2" popover="manual" role="menu" aria-label="Plans"><button role="menuitem">Home</button><button role="menuitem">Family</button><button role="menuitem">Travel</button></div></div>
+<div class="ov sheet" id="sheet" popover="manual" role="dialog" aria-modal="true" aria-labelledby="st" tabindex="-1"><h2 class="font-heading-medium" id="st">Bottom Sheet</h2><p>No shadow. The backdrop separates it from the page.</p><div class="r"><button class="b p" data-close>Close</button></div></div>
+<div class="ov toast" id="toast" popover="manual"><span id="tt" role="status">Plan saved</span><button class="b te" id="undo">Undo</button></div>
+<script>
+const $=(s)=>document.querySelector(s),h=document.documentElement;h.dataset.theme="light";$("#small").disabled=true;
+$("#theme").onclick=()=>{const d=h.dataset.theme==="light";h.dataset.theme=d?"dark":"light";$("#theme").textContent=d?"Light":"Dark"};
+document.querySelectorAll("[name=sh]").forEach(r=>r.onchange=()=>$("#small").disabled=r.value==="2");
+document.querySelectorAll("[data-brand]").forEach(b=>b.onclick=()=>{$("#brand").href=b.dataset.brand?`../../color/examples/brands/${b.dataset.brand}.css`:"data:text/css,"});
+const isOpen=(e)=>e.matches(":popover-open");
+/* Menus: one Escape closes one thing, because the menu uses the key first. */
+let menu=null,opener=null;
+const closeMenu=(back)=>{if(!menu)return;menu.hidePopover();opener.setAttribute("aria-expanded","false");if(back)opener.focus({preventScroll:true});menu=null};
+document.querySelectorAll("[data-menu]").forEach(b=>b.onclick=(e)=>{e.stopPropagation();const m=$("#"+b.dataset.menu),was=menu===m;closeMenu();if(was)return;menu=m;opener=b;m.showPopover();b.setAttribute("aria-expanded","true");const r=b.getBoundingClientRect();m.style.inset=`${r.bottom+4}px auto auto ${Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))}px`;m.firstElementChild.focus({preventScroll:true})});
+document.querySelectorAll(".menu").forEach(m=>{m.onclick=()=>closeMenu(true);m.onkeydown=(e)=>{const a=[...m.children],i=a.indexOf(document.activeElement);if(e.key==="Escape"){e.preventDefault();closeMenu(true)}else if(e.key==="Tab")closeMenu(true);else if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();a[(i+(e.key==="ArrowDown"?1:a.length-1))%a.length].focus()}}});
+document.addEventListener("click",()=>closeMenu());addEventListener("scroll",()=>closeMenu(),{passive:true});
+/* Toast: waits while a dialog is open. */
+let waiting=false,modal=null,back=null,timer;const toast=$("#toast");
+const showToast=()=>{if(modal){waiting=true;return}clearTimeout(timer);if(!isOpen(toast))toast.showPopover();timer=setTimeout(()=>{if(!toast.contains(document.activeElement))toast.hidePopover()},10000)};
+$("#toastb").onclick=showToast;$("#undo").onclick=()=>{toast.hidePopover();$("#toastb").focus()};
+/* Dialog and sheet. A short copy of useModal. */
+const others=()=>[...document.body.children].filter(e=>e!==modal&&!["SCRIPT","STYLE"].includes(e.tagName));
+const openModal=(m,b)=>{closeMenu();if(isOpen(toast)){toast.hidePopover();clearTimeout(timer);waiting=true}modal=m;back=b;m.showPopover();others().forEach(e=>e.inert=true);h.style.overflow="hidden";m.focus({preventScroll:true})};
+const closeModal=()=>{const m=modal;closeMenu();others().forEach(e=>e.inert=false);modal=null;m.hidePopover();h.style.overflow="";back.focus({preventScroll:true});if(waiting){waiting=false;showToast()}};
+$("#dlgb").onclick=(e)=>openModal($("#dlg"),e.currentTarget);$("#sheetb").onclick=(e)=>openModal($("#sheet"),e.currentTarget);
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModal);$("#save").onclick=()=>{showToast();closeModal()};
+addEventListener("keydown",(e)=>{if(e.key!=="Escape"||e.defaultPrevented)return;if(isOpen(tip)){tip.hidePopover();return}if(modal)closeModal()});
+/* Tooltip */
+const tip=$("#tip"),tb=$("#tipb"),st=()=>{tip.showPopover();const r=tb.getBoundingClientRect();tip.style.inset=`${r.bottom+8}px auto auto ${Math.max(8,Math.min(r.left,innerWidth-tip.offsetWidth-8))}px`};
+let hide;const later=()=>{hide=setTimeout(()=>tip.hidePopover(),150)};tb.onmouseenter=tb.onfocus=()=>{clearTimeout(hide);st()};tb.onblur=tb.onmouseleave=later;tip.onmouseenter=()=>clearTimeout(hide);tip.onmouseleave=later;
+</script>
+</body>
+</html>

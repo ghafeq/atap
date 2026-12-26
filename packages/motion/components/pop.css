@@ -1,0 +1,82 @@
+/*
+ * Pop: a small group of items arrives.
+ * Spec: .claude/skills/motion-design/references/specs/pop.md
+ * Needs tokens.css on the page. Pop sets the --pop-* values.
+ */
+.motion-pop {
+  --pop-travel: 1;
+
+  display: flex;
+}
+
+/*
+ * In right-to-left text the row is mirrored, so the travel is too.
+ * Not :dir(rtl): Next.js rewrites it into a list of languages.
+ */
+.motion-pop:is([dir="rtl"], [dir="rtl"] *) {
+  --pop-travel: -1;
+}
+
+.motion-pop-item {
+  --pop-delay: 0ms;
+
+  opacity: 1;
+  scale: 1;
+  translate: 0;
+  transition-property: opacity, scale, translate;
+  transition-duration: var(--motion-duration-popup);
+  transition-timing-function: var(--motion-ease-enter);
+  transition-delay: var(--pop-delay);
+}
+
+/* Midway, all items continue together. A delay would freeze half-faded items. */
+.motion-pop[data-transition="stagger"]:not([data-interrupted]) .motion-pop-item {
+  --pop-delay: min(
+    var(--pop-index) * var(--motion-stagger-step),
+    var(--motion-stagger-max)
+  );
+}
+
+/*
+ * Leaving: only the fade is seen. Scale and position hold where they are
+ * until the fade ends. Then they reset, unseen, for the next entrance.
+ */
+.motion-pop[data-shown="false"] .motion-pop-item {
+  opacity: 0;
+  scale: var(--motion-scale-pop);
+  translate: calc(var(--pop-from) * var(--pop-travel));
+  visibility: hidden;
+  pointer-events: none;
+  transition-property: opacity, scale, translate, visibility;
+  transition-duration: var(--motion-duration-popup-exit), 0s, 0s, 0s;
+  transition-timing-function: var(--motion-ease-exit);
+  transition-delay: 0s, var(--motion-duration-popup-exit),
+    var(--motion-duration-popup-exit), var(--motion-duration-popup-exit);
+}
+
+/* Only at rest. Midway, this would cut the motion off, so the item would jump. */
+.motion-pop[data-transition="none"]:not([data-interrupted]) .motion-pop-item {
+  transition: none;
+}
+
+/* A group that is already shown when it mounts still arrives. */
+@starting-style {
+  .motion-pop[data-shown="true"]:not([data-transition="none"]) .motion-pop-item {
+    opacity: 0;
+    scale: var(--motion-scale-pop);
+    translate: calc(var(--pop-from) * var(--pop-travel));
+  }
+}
+
+/* The tokens switch off scale and stagger. The travel has no token. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-pop,
+  .motion-pop:is([dir="rtl"], [dir="rtl"] *) {
+    --pop-travel: 0;
+  }
+}
+
+/* The same for an in-app setting. Same strength as the right-to-left rule, so it must stay last. */
+[data-reduced-motion="true"] .motion-pop {
+  --pop-travel: 0;
+}

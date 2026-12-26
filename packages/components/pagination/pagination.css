@@ -1,0 +1,137 @@
+/*
+ * Pagination.
+ * Guide: pagination.md
+ * Needs what Button and Select need. It uses the private names of the button, because its numbers are buttons.
+ */
+.pagination {
+  width: 100%;
+  min-width: 0;
+  color: var(--color-text-primary);
+  container: pagination / inline-size;
+}
+
+.pagination[hidden] {
+  display: none;
+}
+
+.pagination-bar,
+.pagination-about,
+.pagination-pages,
+.pagination-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Alone, the pages stand in the middle. With something beside them, both go to the ends. */
+.pagination-bar {
+  position: relative;
+  justify-content: center;
+  gap: var(--space-gap-medium);
+}
+
+.pagination[data-ends] .pagination-bar {
+  justify-content: space-between;
+}
+
+.pagination:not([data-ends]) .pagination-about {
+  position: absolute;
+}
+
+.pagination-about {
+  gap: var(--space-gap-small) var(--space-gap-medium);
+}
+
+.pagination-range {
+  color: var(--color-text-secondary);
+}
+
+/* The label stands before the field, because the bar is one line. */
+.pagination-size.text-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* No row gap: its empty message would push the field up. */
+  gap: 0 var(--space-gap-small);
+  width: fit-content;
+}
+
+.pagination-size > .field-label {
+  margin: 0;
+}
+
+.pagination-size > .text-input-box {
+  width: auto;
+}
+
+.pagination-pages {
+  gap: var(--space-gap-xsmall);
+}
+
+.pagination-numbers {
+  gap: var(--space-gap-xsmall);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* As wide as high, so the numbers do not move while people go on. */
+.pagination-numbers .button {
+  min-width: var(--size-control-medium);
+  padding-inline: var(--space-inset-control);
+}
+
+.pagination-gap {
+  display: grid;
+  place-items: center;
+  min-width: var(--size-control-medium);
+}
+
+/* The place instead of the numbers. */
+
+.pagination-place {
+  padding-inline: var(--space-inset-small);
+}
+
+.pagination[data-variant="numbers"] .pagination-place {
+  display: none;
+}
+
+@container pagination (max-width: 36rem) {
+  .pagination-numbers {
+    display: none;
+  }
+
+  .pagination[data-variant="numbers"] .pagination-place {
+    display: inline;
+  }
+
+  .pagination-about,
+  .pagination-pages {
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+/* A small phone: the place stands above, so that both buttons share a line. */
+@container pagination (max-width: 22rem) {
+  .pagination-place {
+    order: -1;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Windows high contrast replaces our colours. These are the person's own. */
+@media (forced-colors: active) {
+  .pagination .button[aria-current="page"] {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .pagination .button[aria-disabled="true"] {
+    color: GrayText;
+  }
+}

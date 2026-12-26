@@ -1,0 +1,333 @@
+/*
+ * Calendar. Guide: calendar.md
+ * Needs the tokens of color, typography, spacing, sizing, shape, border, elevation and motion on the page.
+ */
+
+.calendar {
+  display: grid;
+  gap: var(--space-gap-small);
+  box-sizing: border-box;
+  width: 100%;
+  /* Seven days as wide as a large control. On a small phone they get narrower. */
+  max-width: calc(7 * var(--size-control-large));
+  container-type: inline-size;
+  color: var(--color-text-primary);
+}
+
+.calendar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.calendar-title {
+  /* With large text on a small phone, the arrows go below it. */
+  flex: 1 0 max-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-inline-start: var(--space-inset-small);
+}
+
+/* The months lie on each other while one makes room for the next. */
+
+.calendar-months {
+  display: grid;
+}
+
+.calendar-month {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.calendar-months {
+  --calendar-way: 1;
+}
+
+.calendar-months[data-way="-1"] {
+  --calendar-way: -1;
+}
+
+.calendar-months:dir(rtl) {
+  --calendar-way: -1;
+}
+
+.calendar-months[data-way="-1"]:dir(rtl) {
+  --calendar-way: 1;
+}
+
+/* It comes and goes as in ../shared/arrive.css. */
+.calendar-month {
+  --arrive-x: calc(var(--calendar-way) * var(--motion-distance-enter));
+}
+
+/* The days */
+
+.calendar-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-weekday {
+  padding-block: var(--space-inset-xsmall);
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.calendar-weekday > :last-child {
+  display: none;
+}
+
+/* Large text on a small phone: smaller numbers and one letter for a weekday, so that seven days still fit. */
+@container (max-width: 12rem) {
+  .calendar-weekday > :first-child {
+    display: none;
+  }
+
+  .calendar-weekday > :last-child {
+    display: inline;
+  }
+
+  .calendar-number {
+    font: var(--font-body-small);
+  }
+}
+
+.calendar-weeks {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: var(--space-gap-xsmall);
+}
+
+.calendar-day {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  width: 100%;
+  min-height: var(--size-control-medium);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  appearance: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.calendar-number {
+  box-sizing: border-box;
+  display: grid;
+  place-content: center;
+  border: var(--border-width-default) solid transparent;
+  border-radius: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-number[data-quiet] {
+  color: var(--color-text-secondary);
+}
+
+.calendar-number[data-today] {
+  border-color: var(--color-border-brand);
+}
+
+/* Every day bounces when it is pressed, and so does its copy in the other colour. The bounce is in ../shared/press.css. */
+.calendar-day.press {
+  --press-size: var(--motion-scale-press-small);
+}
+
+.calendar-day[data-pressed] {
+  --press-motion: scale var(--motion-duration-feedback) var(--motion-ease-enter);
+
+  scale: var(--press-size);
+}
+
+/* What is dragged follows the pointer. It is not a button at that moment. */
+.calendar[data-dragging] .calendar-day.press:active {
+  scale: none;
+}
+
+/* The highlight changes at once, as in a list. */
+@media (hover: hover) {
+  .calendar-day:hover:not([aria-disabled]) {
+    background: var(--color-surface-hover);
+  }
+
+  .calendar[data-range] .calendar-day[data-in]:hover:not([aria-disabled]) {
+    background: var(--color-selection-hover);
+  }
+}
+
+.calendar-day:active:not([aria-disabled]) {
+  background: var(--color-surface-active);
+}
+
+.calendar[data-range] .calendar-day[data-in]:active:not([aria-disabled]) {
+  background: var(--color-selection-active);
+}
+
+.calendar-day[aria-disabled] {
+  cursor: default;
+}
+
+.calendar-day[aria-disabled] > .calendar-number {
+  color: var(--color-text-disabled);
+}
+
+/* The ring lies above the shapes. The day itself stays below them. */
+.calendar-day:focus-visible {
+  outline: none;
+}
+
+.calendar-day:focus-visible::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: var(--layer-focus);
+  border-radius: inherit;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-gap);
+  pointer-events: none;
+}
+
+/* A range can be picked up and moved. Only there, a finger does not scroll the page. */
+.calendar[data-range] .calendar-day[data-in] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.calendar[data-dragging] .calendar-day {
+  cursor: grabbing;
+}
+
+/* The shapes. region.ts cuts these layers to the chosen days. */
+
+.calendar-layer {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+/* region.ts counts from the left. From right to left, the layer is mirrored, and the numbers in it back again. */
+.calendar-layer:dir(rtl),
+.calendar-layer:dir(rtl) > .calendar-weeks {
+  scale: -1 1;
+}
+
+.calendar-free {
+  /* The dots stay clear on this grey. It cannot be seen on a card that has the same colour. */
+  background: var(--color-surface-1);
+}
+
+.calendar-between {
+  background: var(--color-selection);
+}
+
+.calendar-chosen {
+  background: var(--color-control-checked);
+  color: var(--color-control-mark);
+}
+
+.calendar-chosen .calendar-number {
+  border-color: transparent;
+  color: inherit;
+}
+
+.calendar-chosen .calendar-number[data-today] {
+  border-color: currentColor;
+}
+
+@media (forced-colors: active) {
+  .calendar-chosen {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  /* A line, because the pale colours would be gone. */
+  .calendar[data-range] .calendar-day[data-in] > .calendar-number {
+    border-block-color: Highlight;
+  }
+}
+
+/* Dots for special days, and the legend that explains them. */
+
+.calendar-dots {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: calc(var(--size-mark) / 4);
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--size-mark) / 8);
+}
+
+.calendar-dot {
+  /* A quarter of a checkbox: 4px with a mouse, 5px on touch. */
+  --calendar-dot: calc(var(--size-mark) / 4);
+
+  flex: none;
+  width: var(--calendar-dot);
+  height: var(--calendar-dot);
+  border-radius: var(--radius-round);
+  background: var(--calendar-kind, currentColor);
+}
+
+/* The chart colours in their order. Neighbours are checked for colour blindness. The first one is teal, as a chosen day, so it is left out. */
+.calendar-dot[data-kind="1"] { --calendar-kind: var(--color-chart-2); }
+.calendar-dot[data-kind="2"] { --calendar-kind: var(--color-chart-3); }
+.calendar-dot[data-kind="3"] { --calendar-kind: var(--color-chart-4); }
+.calendar-dot[data-kind="4"] { --calendar-kind: var(--color-chart-5); }
+.calendar-dot[data-kind="5"] { --calendar-kind: var(--color-chart-6); }
+.calendar-dot[data-kind="6"] { --calendar-kind: var(--color-chart-7); }
+.calendar-dot[data-kind="7"] { --calendar-kind: var(--color-chart-8); }
+
+/* A day with two names shows them under each other. */
+.calendar-month .tooltip-words {
+  white-space: pre-line;
+}
+
+/* On the solid colour, none of them can be seen well. The tooltip still says which kind it is. */
+.calendar-chosen .calendar-dot {
+  background: currentColor;
+}
+
+/* The range in words. It is always there, so nothing jumps after the first day. */
+.calendar-summary {
+  margin: 0;
+  padding-inline: var(--space-inset-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-gap-xsmall) var(--space-gap-medium);
+  margin: 0;
+  padding: 0;
+  padding-inline-start: var(--space-inset-small);
+  color: var(--color-text-secondary);
+  list-style: none;
+}
+
+.calendar-legend > li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-xsmall);
+}
+
+.calendar-legend .calendar-dot {
+  --calendar-dot: calc(var(--size-mark) / 2);
+}
+
+@media (forced-colors: active) {
+  .calendar-dot {
+    forced-color-adjust: none;
+  }
+}

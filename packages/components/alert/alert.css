@@ -1,0 +1,218 @@
+/*
+ * Alert and AlertSlot.
+ * Guide: alert.md
+ * Needs the tokens of color, typography, spacing, sizing, shape, border, icon and motion on the page.
+ * The looks follow https://shadcnstudio.com/docs/components/alert, with our own colours and corners.
+ */
+.alert {
+  --alert-words: var(--status-text);
+  --alert-message: var(--color-text-secondary);
+  /* What a variant uses of it. This is `soft`. */
+  --alert-fill: var(--status-soft);
+  --alert-edge: transparent;
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-gap-small);
+  width: 100%;
+  container-type: inline-size;
+  padding: var(--space-inset-medium) var(--space-inset-large);
+  border: var(--border-width-default) solid var(--alert-edge);
+  border-radius: var(--radius-container);
+  background: var(--alert-fill);
+  color: var(--alert-words);
+}
+
+.alert[hidden] {
+  display: none;
+}
+
+/* With a status, the message has its colour too. The status itself is in ../shared/status.css. */
+.alert:where(:not([data-status="neutral"])) {
+  --alert-message: var(--status-text);
+}
+
+/* Variants */
+
+.alert[data-variant="outline"] {
+  --alert-fill: transparent;
+  --alert-edge: var(--status-line);
+}
+
+.alert[data-variant="solid"] {
+  --alert-fill: var(--status-solid);
+  --alert-words: var(--status-on-solid);
+  --alert-message: var(--status-on-solid);
+}
+
+/* A thick line at the start. */
+.alert[data-variant="accent"] {
+  --alert-edge: var(--status-line);
+  border-inline-start-width: var(--border-width-accent);
+}
+
+.alert:is([data-variant="boxed"], [data-variant="badge"], [data-variant="panel"]) {
+  --alert-fill: transparent;
+  --alert-edge: var(--color-border-subtle);
+  --alert-message: var(--color-text-secondary);
+}
+
+.alert[data-variant="gradient"] {
+  --alert-fill: linear-gradient(var(--status-soft), transparent 60%);
+  --alert-edge: var(--status-line-soft);
+}
+
+/* Here the icon alone has the colour of the status. */
+.alert:is([data-variant="badge"], [data-variant="panel"]) {
+  color: var(--color-text-primary);
+}
+
+/* The icon, or a picture */
+
+.alert-mark {
+  flex: none;
+  display: grid;
+}
+
+.alert-mark[data-picture] {
+  overflow: hidden;
+  width: var(--size-control-small);
+  height: var(--size-control-small);
+  border-radius: var(--radius-detail);
+}
+
+.alert-mark[data-picture] > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.alert[data-variant="badge"] > .alert-mark:not([data-picture]) {
+  --alert-badge: calc(var(--size-icon-medium) + 2 * var(--space-inset-xsmall));
+
+  place-content: center;
+  width: var(--alert-badge);
+  height: var(--alert-badge);
+  /* Its middle is on the first line of words. */
+  margin-block: calc((1lh - var(--alert-badge)) / 2);
+  border-radius: var(--radius-detail);
+  background: var(--status-solid);
+  color: var(--status-on-solid);
+}
+
+/* The colour fills the start of the alert, from edge to edge. */
+.alert[data-variant="panel"] > .alert-mark:not([data-picture]) {
+  align-self: stretch;
+  margin-block: calc(-1 * var(--space-inset-medium));
+  margin-inline: calc(-1 * var(--space-inset-large)) var(--space-inset-xsmall);
+  padding: var(--space-inset-medium);
+  border-inline-end: var(--border-width-default) solid var(--status-line-soft);
+  border-start-start-radius: calc(var(--radius-container) - var(--border-width-default));
+  border-end-start-radius: calc(var(--radius-container) - var(--border-width-default));
+  background: var(--status-soft);
+  color: var(--alert-words);
+}
+
+/* Beside a title alone, the action stands at the end. With a message it goes below, as part of the text. */
+.alert-body {
+  flex: 1 1 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-gap-small) var(--space-gap-medium);
+  min-width: 0;
+}
+
+.alert-words {
+  flex: 1 1 8rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-inset-control);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.alert-words:has(> .alert-message) {
+  flex-basis: 100%;
+}
+
+.alert-title {
+  margin: 0;
+}
+
+.alert-message {
+  color: var(--alert-message);
+}
+
+.alert-message > :is(p, ul, ol) {
+  margin-block: 0;
+}
+
+.alert-message > :is(ul, ol) {
+  padding-inline-start: var(--space-inset-large);
+}
+
+.alert-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-gap-small);
+  max-width: 100%;
+}
+
+/* They do not make a short alert taller. Their middle is on the first line. */
+.alert-words:not(:has(> .alert-message)) + .alert-action,
+.alert .alert-dismiss {
+  margin-block: calc((1lh - var(--size-control-small)) / 2);
+}
+
+/* The line of the title, not of the button. Without its own space, the higher line does not make the button grow. */
+.alert .alert-dismiss {
+  padding-block: 0;
+  line-height: inherit;
+}
+
+/* The blue ring could not be seen on a strong blue. */
+.alert[data-variant="solid"] .button:focus-visible {
+  outline-color: currentcolor;
+}
+
+/* Very large text on a small screen: the words get a full line, below the icon and the close button. */
+@container (width < 11rem) {
+  .alert-body {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .alert .alert-dismiss {
+    margin-inline-start: auto;
+  }
+
+  /* There is no start column left to colour. */
+  .alert[data-variant="panel"] > .alert-mark:not([data-picture]) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}
+
+/* The slot. Empty, it takes no room and no gap, but its live regions stay on the page. */
+.alert-slot {
+  min-width: 0;
+}
+
+.alert-slot:focus {
+  outline: none;
+}
+
+.alert-slot[data-empty] {
+  position: absolute;
+}
+
+/* Only on the way. At rest nothing is cut off. */
+.alert-slot[data-moves] {
+  overflow: clip;
+}

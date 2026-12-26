@@ -1,0 +1,178 @@
+/*
+ * Reveal: one full scene gives way to another.
+ * Spec: .claude/skills/motion-design/references/specs/reveal.md
+ * Needs tokens.css on the page.
+ */
+
+.motion-reveal {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+}
+
+/* Both scenes share one place. */
+.motion-reveal > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+/* Wipe */
+
+/*
+ * How far the circle is open, from 0 to 1. Only this number moves. If the
+ * whole clip-path moved, a new origin would slide across the screen.
+ */
+@property --reveal-open {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+.motion-reveal-new {
+  --reveal-open: 1;
+  /* While the circle moves, it keeps the origin it started with. */
+  --from-x: var(--reveal-held-x, var(--reveal-x));
+  --from-y: var(--reveal-held-y, var(--reveal-y));
+
+  z-index: 1;
+  /*
+   * A percentage of a circle's radius counts from the diagonal / sqrt(2).
+   * So this reaches the farthest corner from any origin, or a little more.
+   */
+  clip-path: circle(
+    calc(
+        141.43% * var(--reveal-open) *
+          max(var(--from-x), 1 - var(--from-x), var(--from-y), 1 - var(--from-y))
+      )
+      at calc(var(--from-x) * 100%) calc(var(--from-y) * 100%)
+  );
+  transition: --reveal-open var(--motion-duration-panel) var(--motion-ease-enter);
+}
+
+/* It stays visible until the circle is closed. */
+.motion-reveal[data-revealed="false"] > .motion-reveal-new {
+  --reveal-open: 0;
+
+  visibility: hidden;
+  transition:
+    --reveal-open var(--motion-duration-panel-exit) var(--motion-ease-exit),
+    visibility 0s var(--motion-duration-panel-exit);
+}
+
+/* The old scene hides once the circle covers it. */
+.motion-reveal[data-revealed="true"] > .motion-reveal-old {
+  visibility: hidden;
+  transition: visibility 0s var(--motion-duration-panel);
+}
+
+/* Dust. The cover is also the CSS fallback: a fade with a slight blur. */
+
+.motion-reveal-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  transition:
+    opacity var(--motion-duration-panel) var(--motion-ease-enter),
+    filter var(--motion-duration-panel) var(--motion-ease-enter);
+}
+
+.motion-reveal[data-revealed="true"] > .motion-reveal-cover {
+  visibility: hidden;
+  opacity: 0;
+  filter: blur(var(--motion-blur-exit));
+  pointer-events: none;
+  transition:
+    opacity var(--motion-duration-panel-exit) var(--motion-ease-exit),
+    filter var(--motion-duration-panel-exit) var(--motion-ease-exit),
+    visibility 0s var(--motion-duration-panel-exit);
+}
+
+.motion-reveal-cover > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--reveal-fit, cover);
+}
+
+.motion-reveal-cover > canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.motion-reveal[data-revealed] > .motion-reveal-cover[data-dust="canvas"] {
+  visibility: visible;
+  opacity: 1;
+  filter: none;
+  transition: none;
+}
+
+.motion-reveal-cover[data-dust="canvas"] > img {
+  visibility: hidden;
+}
+
+.motion-reveal[data-revealed] > .motion-reveal-cover[data-dust="gone"] {
+  visibility: hidden;
+  opacity: 0;
+  transition: none;
+}
+
+/* Only at rest. Midway, this would cut the motion off, so the scene would jump. */
+.motion-reveal[data-revealed][data-transition="none"]:not([data-interrupted]) > * {
+  transition: none;
+}
+
+/* The old scene fades out in place, on top of the new one. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-reveal-old {
+    z-index: 2;
+    transition: opacity var(--motion-duration-panel) var(--motion-ease-enter);
+  }
+
+  .motion-reveal[data-revealed="true"] > .motion-reveal-old {
+    opacity: 0;
+    transition:
+      opacity var(--motion-duration-panel-exit) var(--motion-ease-exit),
+      visibility 0s var(--motion-duration-panel-exit);
+  }
+
+  .motion-reveal[data-revealed] > .motion-reveal-new {
+    clip-path: none;
+    transition: none;
+  }
+
+  .motion-reveal[data-revealed="false"] > .motion-reveal-new {
+    transition: visibility 0s var(--motion-duration-panel);
+  }
+
+  .motion-reveal[data-revealed][data-transition="none"]:not([data-interrupted]) > * {
+    transition: none;
+  }
+}
+
+/* The same for an in-app setting. */
+[data-reduced-motion="true"] .motion-reveal-old {
+  z-index: 2;
+  transition: opacity var(--motion-duration-panel) var(--motion-ease-enter);
+}
+
+[data-reduced-motion="true"] .motion-reveal[data-revealed="true"] > .motion-reveal-old {
+  opacity: 0;
+  transition:
+    opacity var(--motion-duration-panel-exit) var(--motion-ease-exit),
+    visibility 0s var(--motion-duration-panel-exit);
+}
+
+[data-reduced-motion="true"] .motion-reveal[data-revealed] > .motion-reveal-new {
+  clip-path: none;
+  transition: none;
+}
+
+[data-reduced-motion="true"] .motion-reveal[data-revealed="false"] > .motion-reveal-new {
+  transition: visibility 0s var(--motion-duration-panel);
+}
+
+[data-reduced-motion="true"] .motion-reveal[data-revealed][data-transition="none"]:not([data-interrupted]) > * {
+  transition: none;
+}

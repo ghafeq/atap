@@ -1,0 +1,91 @@
+/*
+ * Test brand Berry. Written by brand.mjs. Do not edit: change the .json and build again.
+ * Load it after tokens.css.
+ */
+:root,
+[data-theme="light"] {
+  --color-selection: var(--palette-magenta-default-10);
+  --color-selection-hover: var(--palette-magenta-hover-10);
+  --color-selection-active: var(--palette-magenta-default-20);
+  --color-border-brand: var(--palette-magenta-default-60);
+  --color-border-selected: var(--palette-magenta-default-60);
+  --color-action-primary: var(--palette-magenta-default-60);
+  --color-action-primary-hover: var(--palette-magenta-hover-60);
+  --color-action-primary-active: var(--palette-magenta-default-80);
+  --color-brand-solid: var(--palette-magenta-default-60);
+  --color-control-checked: var(--palette-magenta-default-60);
+  --color-control-checked-hover: var(--palette-magenta-hover-60);
+  --color-loading-bar: var(--palette-magenta-default-60);
+  --color-loading-1: var(--palette-magenta-default-20);
+  --color-loading-2: var(--palette-magenta-default-30);
+  --color-loading-3: var(--palette-magenta-default-40);
+  --color-text-brand: var(--palette-magenta-default-70);
+  --color-text-selected: var(--palette-magenta-default-70);
+  --color-link: var(--palette-magenta-default-70);
+  --color-link-hover: var(--palette-magenta-default-80);
+  --color-inverse-link: var(--palette-magenta-default-30);
+  --color-inverse-link-hover: var(--palette-magenta-default-20);
+  --color-gradient-brand-soft-start: var(--palette-magenta-default-20);
+  --color-gradient-brand-soft-end: var(--palette-magenta-default-10);
+  --color-gradient-brand-solid-start: var(--palette-magenta-default-60);
+  --color-gradient-brand-solid-end: var(--palette-magenta-default-80);
+}
+
+/* :where() keeps this as weak as :root, so a brand file loaded later still wins. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme])) {
+    --color-selection: var(--palette-magenta-default-90);
+    --color-selection-hover: var(--palette-magenta-hover-90);
+    --color-selection-active: var(--palette-magenta-default-80);
+    --color-border-brand: var(--palette-magenta-default-40);
+    --color-border-selected: var(--palette-magenta-default-40);
+    --color-action-primary: var(--palette-magenta-default-60);
+    --color-action-primary-hover: var(--palette-magenta-hover-60);
+    --color-action-primary-active: var(--palette-magenta-default-80);
+    --color-brand-solid: var(--palette-magenta-default-60);
+    --color-control-checked: var(--palette-magenta-default-40);
+    --color-control-checked-hover: var(--palette-magenta-default-30);
+    --color-loading-bar: var(--palette-magenta-default-40);
+    --color-loading-1: var(--palette-magenta-default-80);
+    --color-loading-2: var(--palette-magenta-default-70);
+    --color-loading-3: var(--palette-magenta-default-60);
+    --color-text-brand: var(--palette-magenta-default-30);
+    --color-text-selected: var(--palette-magenta-default-30);
+    --color-link: var(--palette-magenta-default-30);
+    --color-link-hover: var(--palette-magenta-default-20);
+    --color-inverse-link: var(--palette-magenta-default-70);
+    --color-inverse-link-hover: var(--palette-magenta-default-80);
+    --color-gradient-brand-soft-start: var(--palette-magenta-default-80);
+    --color-gradient-brand-soft-end: var(--palette-magenta-default-90);
+    --color-gradient-brand-solid-start: var(--palette-magenta-default-60);
+    --color-gradient-brand-solid-end: var(--palette-magenta-default-80);
+  }
+}
+
+[data-theme="dark"] {
+  --color-selection: var(--palette-magenta-default-90);
+  --color-selection-hover: var(--palette-magenta-hover-90);
+  --color-selection-active: var(--palette-magenta-default-80);
+  --color-border-brand: var(--palette-magenta-default-40);
+  --color-border-selected: var(--palette-magenta-default-40);
+  --color-action-primary: var(--palette-magenta-default-60);
+  --color-action-primary-hover: var(--palette-magenta-hover-60);
+  --color-action-primary-active: var(--palette-magenta-default-80);
+  --color-brand-solid: var(--palette-magenta-default-60);
+  --color-control-checked: var(--palette-magenta-default-40);
+  --color-control-checked-hover: var(--palette-magenta-default-30);
+  --color-loading-bar: var(--palette-magenta-default-40);
+  --color-loading-1: var(--palette-magenta-default-80);
+  --color-loading-2: var(--palette-magenta-default-70);
+  --color-loading-3: var(--palette-magenta-default-60);
+  --color-text-brand: var(--palette-magenta-default-30);
+  --color-text-selected: var(--palette-magenta-default-30);
+  --color-link: var(--palette-magenta-default-30);
+  --color-link-hover: var(--palette-magenta-default-20);
+  --color-inverse-link: var(--palette-magenta-default-70);
+  --color-inverse-link-hover: var(--palette-magenta-default-80);
+  --color-gradient-brand-soft-start: var(--palette-magenta-default-80);
+  --color-gradient-brand-soft-end: var(--palette-magenta-default-90);
+  --color-gradient-brand-solid-start: var(--palette-magenta-default-60);
+  --color-gradient-brand-solid-end: var(--palette-magenta-default-80);
+}

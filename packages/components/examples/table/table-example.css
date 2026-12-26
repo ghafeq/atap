@@ -1,0 +1,4 @@
+/* Only the looks of this sample. */
+.table-stage { place-items: start stretch; }
+.table-narrow { max-width: 18rem; }
+.table-half { max-width: 40rem; }

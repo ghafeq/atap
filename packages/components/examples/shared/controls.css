@@ -1,0 +1,22 @@
+/* Only the looks of the samples. The components bring their own. */
+body { margin: 0; background: var(--color-surface-page); color: var(--color-text-primary); }
+.page { padding-block: var(--space-section); }
+.quiet { margin: 0; color: var(--color-text-secondary); }
+.page-settings { align-items: end; }
+
+.playground { display: grid; border: var(--border-width-default) solid var(--color-border-subtle); border-radius: var(--radius-container); }
+.stage-side { display: grid; grid-template-rows: 1fr auto auto; gap: var(--space-gap-medium); min-width: 0; padding: var(--space-inset-large); }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: 10rem; }
+.code { margin: 0; padding: var(--space-inset-medium); overflow-x: auto; border-radius: var(--radius-detail); background: var(--color-code-surface); }
+.controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); align-content: start; gap: var(--space-gap-medium); padding: var(--space-inset-large); border-block-start: var(--border-width-divider) solid var(--color-border-subtle); }
+@media (min-width: 64rem) {
+  .playground { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .controls { border-block-start: 0; border-inline-start: var(--border-width-divider) solid var(--color-border-subtle); }
+}
+
+/* In a row, a field has one fixed width and a switch is as wide as its words. In the controls, all fill their column. */
+.control.text-input { width: 11rem; max-width: 100%; }
+.control.toggle-switch { width: fit-content; max-width: 100%; }
+.controls .control { width: 100%; }
+.switches { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+.scroll:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-ring-gap); }

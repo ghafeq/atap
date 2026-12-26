@@ -1,0 +1,18 @@
+/*
+ * DatePicker and DateInput.
+ * Guide: date-picker.md
+ * Needs what Select and Calendar need.
+ */
+
+/* As wide as the calendar in it. On a small phone the calendar gets narrower. */
+.date-popup {
+  --date-popup-inset: var(--space-inset-medium);
+
+  width: calc(7 * var(--size-control-large) + 2 * (var(--date-popup-inset) + var(--border-width-default)));
+  padding: var(--date-popup-inset);
+}
+
+/* Keeps "14 – 17 Dec 2026" in order from right to left. */
+.date-trigger .flow-word {
+  unicode-bidi: plaintext;
+}

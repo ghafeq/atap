@@ -1,0 +1,45 @@
+/*
+ * Track: a row that follows the finger and stops on one item.
+ * Spec: .claude/skills/motion-design/references/specs/track.md
+ * The spring runs in track-engine.ts.
+ */
+
+.motion-track-row {
+  /* Item places are measured from here. */
+  position: relative;
+  display: flex;
+  gap: var(--track-gap, 0);
+  /*
+   * The width comes from the page, never from the items. Without this, a grid or
+   * flex parent grows with the row, the row adds more space at its ends, and so on.
+   */
+  contain: inline-size;
+  overflow-x: auto;
+  /* At the end of the row, a swipe must not turn into "go back". */
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+/* Snapping would fight our spring. It comes back when the row is at rest. */
+.motion-track-row:is([data-leader="state"], [data-leader="caught"]) {
+  scroll-snap-type: none;
+}
+
+.motion-track-item {
+  flex: none;
+  scroll-snap-align: center;
+  scroll-snap-stop: normal;
+}
+
+/*
+ * Full size at the position, and `--track-unselected` from one item away.
+ * max(a - b, b - a) is the distance, whichever is larger.
+ */
+.motion-track[data-grows] .motion-track-item {
+  --track-distance: min(
+    max(var(--track-index) - var(--track-position), var(--track-position) - var(--track-index)),
+    1
+  );
+
+  scale: calc(1 - (1 - var(--track-unselected)) * var(--track-distance));
+}

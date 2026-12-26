@@ -1,0 +1,64 @@
+/*
+ * Typography tokens. Written by build.mjs from tokens.json. Do not edit.
+ * Rules: .claude/skills/typography-design/references/rules.md
+ */
+:root {
+  /* Raw values. Components do not use --fs-, --lh- or --ls-. The numbers in names are pixels. */
+  --ff-body: "Inter", system-ui, sans-serif;
+  --ff-heading: var(--ff-body);
+  --ff-code: "JetBrains Mono", ui-monospace, monospace;
+  --fs-12: 0.75rem;
+  --lh-16: 1rem;
+  --fs-14: 0.875rem;
+  --lh-20: 1.25rem;
+  --fs-16: 1rem;
+  --lh-24: 1.5rem;
+  --fs-18: 1.125rem;
+  --lh-26: 1.625rem;
+  --fs-20: 1.25rem;
+  --lh-28: 1.75rem;
+  --fs-24: 1.5rem;
+  --lh-32: 2rem;
+  --fs-28: 1.75rem;
+  --lh-36: 2.25rem;
+  --fs-32: 2rem;
+  --lh-40: 2.5rem;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 600;
+  --ls-normal: 0;
+  --ls-heading: 0;
+
+  /* Text styles */
+  --font-heading-xlarge: var(--fw-bold) var(--fs-28) / var(--lh-36) var(--ff-heading);
+  --font-heading-large: var(--fw-bold) var(--fs-24) / var(--lh-32) var(--ff-heading);
+  --font-heading-medium: var(--fw-bold) var(--fs-20) / var(--lh-28) var(--ff-heading);
+  --font-heading-small: var(--fw-bold) var(--fs-18) / var(--lh-26) var(--ff-heading);
+  --font-body-large: var(--fw-regular) var(--fs-18) / var(--lh-26) var(--ff-body);
+  --font-body-large-paragraph: 1rem;
+  --font-body: var(--fw-regular) var(--fs-16) / var(--lh-24) var(--ff-body);
+  --font-body-paragraph: 1rem;
+  --font-body-small: var(--fw-regular) var(--fs-12) / var(--lh-16) var(--ff-body);
+  --font-body-small-paragraph: 0.5rem;
+  --font-value-large: var(--fw-bold) var(--fs-28) / var(--lh-36) var(--ff-body);
+  --font-value: var(--fw-bold) var(--fs-20) / var(--lh-28) var(--ff-body);
+  --font-code: var(--fw-regular) var(--fs-14) / var(--lh-20) var(--ff-code);
+  --font-code-small: var(--fw-regular) var(--fs-12) / var(--lh-16) var(--ff-code);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --font-heading-xlarge: var(--fw-bold) var(--fs-32) / var(--lh-40) var(--ff-heading);
+    --font-value-large: var(--fw-bold) var(--fs-32) / var(--lh-40) var(--ff-body);
+  }
+}
+
+/* Only with a mouse or trackpad. A device used mainly by touch keeps the larger text. */
+@media (min-width: 64rem) and (pointer: fine) {
+  :root {
+    --font-heading-small: var(--fw-bold) var(--fs-16) / var(--lh-24) var(--ff-heading);
+    --font-body-large: var(--fw-regular) var(--fs-16) / var(--lh-24) var(--ff-body);
+    --font-body: var(--fw-regular) var(--fs-14) / var(--lh-20) var(--ff-body);
+    --font-body-paragraph: 0.75rem;
+  }
+}

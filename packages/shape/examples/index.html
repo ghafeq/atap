@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shape sample</title>
+<link rel="stylesheet" href="../../color/tokens.css">
+<link rel="stylesheet" href="../../typography/styles.css">
+<link rel="stylesheet" href="../../spacing/tokens.css">
+<link rel="stylesheet" href="../../sizing/tokens.css">
+<link rel="stylesheet" href="../../layout/tokens.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  /* A sample, not finished components. Corners, sizes and space come from tokens. Borders are placeholders. */
+  body { margin: 0; background: var(--color-surface-page); color: var(--color-text-primary); }
+  h1, h2, p, fieldset { margin: 0; }
+  fieldset { padding: 0; border: 0; min-width: 0; }
+  .page { box-sizing: border-box; max-width: var(--layout-page-max); margin-inline: auto; display: grid; gap: var(--space-section);
+    padding: var(--space-section) calc(var(--space-page-margin) + env(safe-area-inset-right, 0px)) var(--space-section) calc(var(--space-page-margin) + env(safe-area-inset-left, 0px)); }
+  .group { display: grid; gap: var(--space-gap-medium); min-width: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-gap-medium); align-items: center; }
+  .quiet { color: var(--color-text-secondary); }
+  .control { box-sizing: border-box; border: 1px solid var(--color-border-strong); background: var(--color-input); color: inherit;
+    min-height: var(--size-control-medium); padding: var(--space-inset-control) var(--space-inset-medium); }
+  button.control { border-radius: var(--radius-button); }
+  input.control, textarea.control { border-radius: var(--radius-field); }
+  input.control { flex: 1 1 8rem; min-width: 0; max-width: 16rem; }
+  textarea.control { width: 100%; max-width: var(--layout-reading-max); padding-block: var(--space-inset-small); }
+  .small { min-height: var(--size-control-small); padding-inline: var(--space-inset-small); }
+  .large { min-height: var(--size-control-large); padding-inline: var(--space-inset-large); }
+  .icon { min-width: var(--size-control-medium); padding: 0; }
+  .primary { border-color: transparent; background: var(--color-action-primary); color: var(--color-text-on-brand); }
+  .joined { display: flex; }
+  .joined > :first-child { border-start-end-radius: var(--radius-none); border-end-end-radius: var(--radius-none); }
+  .joined > :last-child { border-start-start-radius: var(--radius-none); border-end-start-radius: var(--radius-none); border-inline-start-color: var(--color-text-on-brand); }
+  .choice { display: flex; align-items: center; gap: var(--space-gap-small); min-height: var(--size-control-medium); }
+  .choice input { appearance: none; flex: none; margin: 0; width: var(--size-mark); height: var(--size-mark); border: 1px solid var(--color-border-strong); border-radius: var(--radius-detail); }
+  .choice input[type="radio"] { border-radius: var(--radius-round); }
+  .choice input:checked { background: var(--color-control-checked); border-color: transparent; }
+  .tag { box-sizing: border-box; min-height: var(--size-tag); padding: var(--space-inset-xsmall) var(--space-inset-small); border-radius: var(--radius-detail); background: var(--color-selection); }
+  .avatar { width: var(--size-control-medium); height: var(--size-control-medium); border-radius: var(--radius-round); background: var(--color-selection-active); display: grid; place-items: center; }
+  .surface { box-sizing: border-box; background: var(--color-surface-1); border: 1px solid var(--color-border-subtle); }
+  .card { border-radius: var(--radius-container); max-width: var(--size-box-max); }
+  .card .picture { height: 6rem; background: var(--color-selection-active); border-start-start-radius: calc(var(--radius-container) - 1px); border-start-end-radius: calc(var(--radius-container) - 1px); }
+  .card .group { padding: var(--space-inset-large); }
+  .list { list-style: none; margin: 0; padding: var(--space-inset-xsmall); border-radius: var(--radius-container); max-width: var(--size-tooltip-max); }
+  .list li { display: flex; align-items: center; min-height: var(--size-control-medium); padding: var(--space-inset-control) var(--space-inset-medium); border-radius: var(--radius-detail); }
+  .list li:first-child { background: var(--color-selection); }
+  .dialog, .sheet { max-width: var(--size-box-max); padding: var(--space-inset-xlarge); border-radius: var(--radius-dialog); }
+  .sheet { border-end-start-radius: var(--radius-none); border-end-end-radius: var(--radius-none); }
+</style>
+</head>
+<body class="font-body">
+<main class="page">
+  <div class="group">
+    <h1 class="font-heading-xlarge">Shape sample</h1>
+    <fieldset class="group">
+      <legend class="fw-medium">Corners</legend>
+      <div class="row" id="choices"></div>
+    </fieldset>
+    <p class="quiet" id="now" role="status"></p>
+  </div>
+
+  <section class="group">
+    <h2 class="font-heading-large">Buttons and fields</h2>
+    <div class="row">
+      <button class="control small primary font-body fw-medium">Small</button>
+      <button class="control primary font-body fw-medium">Medium</button>
+      <button class="control large primary font-body fw-medium">Large</button>
+      <button class="control icon font-body" aria-label="Add">+</button>
+      <div class="joined">
+        <button class="control primary font-body fw-medium">Save</button>
+        <button class="control primary icon font-body" aria-label="More ways to save">▾</button>
+      </div>
+    </div>
+    <div class="row">
+      <input class="control font-body" aria-label="Full name" value="Sam Tan">
+      <button class="control primary font-body fw-medium">Continue</button>
+    </div>
+    <textarea class="control font-body" rows="3" aria-label="Message">A longer answer, in a Text Area.</textarea>
+  </section>
+
+  <section class="group">
+    <h2 class="font-heading-large">Small parts</h2>
+    <div>
+      <label class="choice"><input type="checkbox" checked> Checkbox</label>
+      <label class="choice"><input type="radio" name="pay" checked> Radio</label>
+    </div>
+    <div class="row"><span class="tag font-body-small fw-medium">Pending</span><span class="avatar fw-medium">ST</span></div>
+  </section>
+
+  <section class="group">
+    <h2 class="font-heading-large">Containers</h2>
+    <div class="surface card">
+      <div class="picture"></div>
+      <div class="group"><p class="font-body-large fw-medium">Card</p><p>The picture follows the corners of the card.</p>
+        <div><button class="control font-body fw-medium">Change</button></div></div>
+    </div>
+    <ul class="surface list"><li>First option</li><li>Second option</li><li>Third option</li></ul>
+    <div class="surface dialog group"><p class="font-heading-medium">Dialog</p><p>The largest corners.</p>
+      <div class="row"><button class="control primary font-body fw-medium">Confirm</button><button class="control font-body fw-medium">Cancel</button></div></div>
+    <div class="surface sheet"><p class="font-heading-medium">Bottom Sheet</p><p>Square at the edge of the screen.</p></div>
+  </section>
+</main>
+<script>
+  // The two others are what a brand may choose. tokens.test.mjs and brand.mjs check the limits.
+  const NAMES = ["detail", "button", "field", "container", "dialog"];
+  const SETS = { "Ours": null, "Pill buttons": [4, "full", 8, 12, 16], "Square": [0, 0, 0, 0, 0] };
+  const choices = document.querySelector("#choices");
+  const show = (name) => {
+    NAMES.forEach((part, i) => SETS[name]
+      ? document.documentElement.style.setProperty(`--radius-${part}`, `var(--rd-${SETS[name][i]})`)
+      : document.documentElement.style.removeProperty(`--radius-${part}`));
+    const at = getComputedStyle(document.documentElement);
+    document.querySelector("#now").textContent = NAMES.map((part) => `${part}: ${at.getPropertyValue(`--radius-${part}`)}`).join(", ");
+  };
+  for (const name of Object.keys(SETS)) {
+    choices.insertAdjacentHTML("beforeend", `<label class="choice"><input type="radio" name="corners" value="${name}"> ${name}</label>`);
+  }
+  choices.addEventListener("change", (event) => show(event.target.value));
+  choices.querySelector("input").checked = true;
+  show("Ours");
+</script>
+</body>
+</html>

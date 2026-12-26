@@ -1,0 +1,313 @@
+/*
+ * Button, IconButton and LinkButton.
+ * Guide: button.md
+ * Needs the tokens of color, typography, spacing, sizing, shape, border and motion on the page.
+ *
+ * Names that start with --button- are private. A brand changes the shared tokens.
+ * Nothing moves on hover. The bounce on press is in ../shared/press.css.
+ */
+.button {
+  --button-fill: transparent;
+  --button-edge: transparent;
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-content: center;
+  place-items: center;
+  /* As wide as its words, also in a Stack, which stretches its children. */
+  width: fit-content;
+  max-width: 100%;
+  min-width: var(--size-button-min);
+  min-height: var(--button-height);
+  margin: 0;
+  padding: var(--space-inset-control) var(--button-inset);
+  border: var(--border-width-default) solid var(--button-edge);
+  border-radius: var(--radius-button);
+  background: var(--button-fill);
+  color: var(--button-text);
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button[hidden] {
+  display: none;
+}
+
+/* Size */
+
+.button[data-size="small"] {
+  --button-height: var(--size-control-small);
+  --button-inset: var(--space-inset-small);
+}
+
+.button[data-size="medium"] {
+  --button-height: var(--size-control-medium);
+  --button-inset: var(--space-inset-medium);
+}
+
+.button[data-size="large"] {
+  --button-height: var(--size-control-large);
+  --button-inset: var(--space-inset-large);
+}
+
+/* Square. The icon is centred, so it needs no space at the sides. */
+.button[data-icon-only] {
+  --button-inset: var(--space-inset-control);
+  --press-size: var(--motion-scale-press-small);
+  min-width: var(--button-height);
+}
+
+.button[data-full-width] {
+  --press-size: var(--motion-scale-press-wide);
+  width: 100%;
+}
+
+@media (min-width: 48rem) {
+  .button[data-full-width] {
+    --press-size: var(--motion-scale-press);
+    width: fit-content;
+  }
+}
+
+/* Shape. Half as round as one line is high, so the ends of a wrapped button do not cut into its words. */
+
+.button[data-shape="pill"] {
+  --button-line: calc(1lh + 2 * (var(--space-inset-control) + var(--border-width-default)));
+
+  border-radius: min(var(--radius-round), max(var(--button-height), var(--button-line)) / 2);
+}
+
+/* Variant */
+
+.button[data-variant="primary"] {
+  --button-fill: var(--color-action-primary);
+  --button-fill-hover: var(--color-action-primary-hover);
+  --button-fill-active: var(--color-action-primary-active);
+  --button-text: var(--color-text-on-brand);
+}
+
+.button[data-variant="secondary"] {
+  --button-fill: var(--color-action-secondary);
+  --button-fill-hover: var(--color-action-secondary-hover);
+  --button-fill-active: var(--color-action-secondary-active);
+  --button-text: var(--color-text-primary);
+}
+
+.button[data-variant="tertiary"] {
+  --button-fill-hover: var(--color-action-tertiary-hover);
+  --button-fill-active: var(--color-action-tertiary-active);
+  --button-edge: var(--color-border-brand);
+  --button-text: var(--color-text-brand);
+}
+
+.button[data-variant="ghost"] {
+  --button-fill-hover: var(--color-action-ghost-hover);
+  --button-fill-active: var(--color-action-ghost-active);
+  --button-text: var(--color-text-brand);
+}
+
+/* Not the main thing where it stands: words in the colour of the text, or a grey icon, such as the cross of a dialog. */
+.button[data-variant="subtle"] {
+  --button-fill-hover: var(--color-action-ghost-hover);
+  --button-fill-active: var(--color-action-ghost-active);
+  --button-text: var(--color-text-primary);
+}
+
+.button[data-variant="subtle"][data-icon-only] {
+  --button-text: var(--color-icon-secondary);
+}
+
+/* Also while what it opened is open. */
+.button[data-variant="subtle"][data-icon-only]:is(:active, [aria-expanded="true"]):not(:disabled) {
+  --button-text: var(--color-icon-primary);
+}
+
+@media (hover: hover) {
+  .button[data-variant="subtle"][data-icon-only]:hover:not(:disabled) {
+    --button-text: var(--color-icon-primary);
+  }
+}
+
+/* A grey edge and no fill. A part can ask this of the secondary buttons in it with `data-buttons`, as Alert does. */
+.button[data-variant="outline"],
+:where([data-buttons="outline"]) > .button[data-variant="secondary"] {
+  --button-fill: transparent;
+  --button-fill-hover: var(--color-action-ghost-hover);
+  --button-fill-active: var(--color-action-ghost-active);
+  --button-edge: var(--color-border-strong);
+  --button-text: var(--color-text-primary);
+}
+
+/* The colour of the text around it, for a coloured surface. */
+.button[data-variant="inherit"],
+:where([data-buttons="inherit"]) > .button[data-variant="secondary"] {
+  --button-fill: transparent;
+  --button-fill-hover: color-mix(in oklab, currentcolor 10%, transparent);
+  --button-fill-active: color-mix(in oklab, currentcolor 20%, transparent);
+  --button-edge: currentcolor;
+  --button-text: currentcolor;
+}
+
+.button[data-variant="inherit"][data-icon-only] {
+  --button-edge: transparent;
+}
+
+.button[data-variant="danger"] {
+  --button-fill: var(--color-action-danger);
+  --button-fill-hover: var(--color-action-danger-hover);
+  --button-fill-active: var(--color-action-danger-active);
+  --button-text: var(--color-text-on-color);
+}
+
+/* On. A heart, star or bookmark is filled instead. */
+.button[aria-pressed="true"]:not([data-fills]) {
+  --button-fill: var(--color-selection);
+  --button-fill-hover: var(--color-selection-hover);
+  --button-fill-active: var(--color-selection-active);
+  --button-edge: var(--color-border-selected);
+  --button-text: var(--color-text-selected);
+}
+
+/* How the work ended. The whole button changes, so the result is seen at once. It is soft, so it never looks like a danger button. */
+
+.button[data-status] {
+  --button-fill: var(--status-soft);
+  --button-fill-hover: var(--status-soft-hover);
+  --button-fill-active: var(--status-soft-active);
+  --button-edge: transparent;
+  --button-text: var(--status-text);
+}
+
+/* The colour flows in, and out again. Not under the pointer, where the button must answer at once. */
+.button:is([data-status], :has(.button-work[data-off])):not(:hover, :active, :disabled) {
+  transition:
+    background-color var(--motion-duration-popup) var(--motion-ease-enter),
+    border-color var(--motion-duration-popup) var(--motion-ease-enter),
+    color var(--motion-duration-popup) var(--motion-ease-enter),
+    var(--press-motion);
+}
+
+/* Off */
+
+/* `data-off` looks the same, but keeps the focus, such as "Next" on the last page. */
+.button[data-variant]:is(:disabled, [data-off]) {
+  --button-fill: var(--color-surface-disabled);
+  --button-text: var(--color-text-disabled);
+  cursor: default;
+}
+
+.button:is([data-variant="tertiary"], [data-variant="ghost"], [data-variant="subtle"], [data-variant="outline"], [data-variant="inherit"]):is(:disabled, [data-off]),
+:where([data-buttons]) > .button[data-variant="secondary"]:disabled {
+  --button-fill: transparent;
+}
+
+/* Our grey could not be read on every colour. */
+.button[data-variant="inherit"]:disabled,
+:where([data-buttons="inherit"]) > .button[data-variant="secondary"]:disabled {
+  --button-text: color-mix(in oklab, currentcolor 50%, transparent);
+}
+
+.button:is([data-variant="tertiary"], [data-variant="outline"]):disabled,
+:where([data-buttons="outline"]) > .button[data-variant="secondary"]:disabled,
+.button[aria-pressed="true"]:not([data-fills]):disabled {
+  --button-edge: var(--color-border-disabled);
+}
+
+/* Under the pointer, and pressed. A button that is off or loading does not react. */
+
+.button[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* The page people are on. It does nothing. */
+.button[aria-current="page"] {
+  --button-fill-hover: transparent;
+  --button-fill-active: transparent;
+  cursor: default;
+}
+
+/* Not after a tap, where the hover colour would stay on. */
+@media (hover: hover) {
+  .button:hover:not(:disabled, [aria-disabled="true"]) {
+    background: var(--button-fill-hover);
+  }
+}
+
+.button:active:not(:disabled, [aria-disabled="true"]) {
+  background: var(--button-fill-active);
+}
+
+.button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+/* Content. The layer that is on decides the width. The change is in ../shared/flow.css. */
+
+.button-content {
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-gap-small);
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* An icon that fades into another one, in the same place */
+
+.button-swap {
+  display: inline-grid;
+}
+
+.button-swap > span {
+  display: grid;
+  grid-area: 1 / 1;
+  transition: opacity var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.button-swap > [data-off] {
+  opacity: 0;
+}
+
+@starting-style {
+  .button-swap > [data-arrives]:not([data-off]) {
+    opacity: 0;
+  }
+}
+
+/* The mark answers at once. The words wait until the old ones are gone. */
+.button-work > .loader-mark {
+  transition: opacity var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.button-work > .flow-words {
+  transition: opacity var(--motion-duration-feedback) var(--motion-ease-enter) var(--motion-duration-feedback-exit);
+}
+
+@starting-style {
+  .button-work[data-arrives] > :is(.loader-mark, .flow-words) {
+    opacity: 0;
+  }
+}
+
+/* Long words wrap. Nothing is ever cut off. */
+.button-label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* Windows high contrast replaces our colours, so "on" would look like "off". These are the person's own colours. */
+@media (forced-colors: active) {
+  .button[aria-pressed="true"]:not([data-fills], :disabled) {
+    forced-color-adjust: none;
+    border-color: SelectedItem;
+    background: SelectedItem;
+    color: SelectedItemText;
+    outline-color: CanvasText;
+  }
+}

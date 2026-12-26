@@ -1,0 +1,129 @@
+{
+  "name": "Test brand Lime",
+  "palette": {
+    "Lime": {
+      "Default": {
+        "10": "#f6fcdc",
+        "20": "#e2f49a",
+        "30": "#c5ee3b",
+        "40": "#a3cc14",
+        "60": "#5a7500",
+        "70": "#445800",
+        "80": "#344400",
+        "90": "#1e2800"
+      },
+      "Hover": {
+        "10": "#edf8bf",
+        "30": "#b6e01f",
+        "60": "#4b6200",
+        "90": "#2a3800"
+      }
+    }
+  },
+  "tokens": {
+    "color-selection": {
+      "light": "Lime/Default/10",
+      "dark": "Lime/Default/90"
+    },
+    "color-selection-hover": {
+      "light": "Lime/Hover/10",
+      "dark": "Lime/Hover/90"
+    },
+    "color-selection-active": {
+      "light": "Lime/Default/20",
+      "dark": "Lime/Default/80"
+    },
+    "color-border-brand": {
+      "light": "Lime/Default/60",
+      "dark": "Lime/Default/40"
+    },
+    "color-border-selected": {
+      "light": "Lime/Default/60",
+      "dark": "Lime/Default/40"
+    },
+    "color-action-primary": {
+      "light": "Lime/Default/30",
+      "dark": "Lime/Default/30"
+    },
+    "color-action-primary-hover": {
+      "light": "Lime/Hover/30",
+      "dark": "Lime/Hover/30"
+    },
+    "color-action-primary-active": {
+      "light": "Lime/Default/40",
+      "dark": "Lime/Default/40"
+    },
+    "color-brand-solid": {
+      "light": "Lime/Default/30",
+      "dark": "Lime/Default/30"
+    },
+    "color-control-checked": {
+      "light": "Lime/Default/60",
+      "dark": "Lime/Default/40"
+    },
+    "color-control-checked-hover": {
+      "light": "Lime/Hover/60",
+      "dark": "Lime/Default/30"
+    },
+    "color-loading-bar": {
+      "light": "Lime/Default/60",
+      "dark": "Lime/Default/40"
+    },
+    "color-loading-1": {
+      "light": "Lime/Default/20",
+      "dark": "Lime/Default/80"
+    },
+    "color-loading-2": {
+      "light": "Lime/Default/30",
+      "dark": "Lime/Default/70"
+    },
+    "color-loading-3": {
+      "light": "Lime/Default/40",
+      "dark": "Lime/Default/60"
+    },
+    "color-text-brand": {
+      "light": "Lime/Default/70",
+      "dark": "Lime/Default/30"
+    },
+    "color-text-selected": {
+      "light": "Lime/Default/70",
+      "dark": "Lime/Default/30"
+    },
+    "color-link": {
+      "light": "Lime/Default/70",
+      "dark": "Lime/Default/30"
+    },
+    "color-link-hover": {
+      "light": "Lime/Default/80",
+      "dark": "Lime/Default/20"
+    },
+    "color-inverse-link": {
+      "light": "Lime/Default/30",
+      "dark": "Lime/Default/70"
+    },
+    "color-inverse-link-hover": {
+      "light": "Lime/Default/20",
+      "dark": "Lime/Default/80"
+    },
+    "color-text-on-brand": {
+      "light": "Gray/Default/100",
+      "dark": "Gray/Default/100"
+    },
+    "color-gradient-brand-soft-start": {
+      "light": "Lime/Default/20",
+      "dark": "Lime/Default/80"
+    },
+    "color-gradient-brand-soft-end": {
+      "light": "Lime/Default/10",
+      "dark": "Lime/Default/90"
+    },
+    "color-gradient-brand-solid-start": {
+      "light": "Lime/Default/30",
+      "dark": "Lime/Default/30"
+    },
+    "color-gradient-brand-solid-end": {
+      "light": "Lime/Default/40",
+      "dark": "Lime/Default/40"
+    }
+  }
+}

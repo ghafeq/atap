@@ -1,0 +1,103 @@
+/* The strength of a new password. Guide: text-input.md */
+.strength {
+  --strength-colour: var(--color-icon-danger);
+
+  display: grid;
+  gap: var(--space-gap-small);
+  width: 100%;
+  padding-block-start: var(--space-gap-small);
+}
+
+.strength[data-level="medium"] {
+  --strength-colour: var(--color-icon-warning);
+}
+
+.strength[data-level="strong"] {
+  --strength-colour: var(--color-icon-success);
+}
+
+.strength-bar {
+  display: flex;
+  gap: var(--space-gap-xsmall);
+}
+
+.strength-bar > span {
+  flex: 1;
+  height: var(--size-progress);
+  overflow: clip;
+  border-radius: var(--radius-round);
+  background: var(--color-loading-track);
+}
+
+/* Each part fills from its start. */
+.strength-bar > span::after {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--strength-colour);
+  translate: -101% 0;
+  transition:
+    translate var(--motion-duration-move) var(--motion-ease-enter),
+    background-color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.strength-bar > span:dir(rtl)::after {
+  translate: 101% 0;
+}
+
+.strength-bar > span[data-on]::after {
+  translate: 0 0;
+}
+
+.strength-words,
+.strength-rules {
+  margin: 0;
+  padding: 0;
+}
+
+.strength-rules {
+  display: grid;
+  gap: var(--space-gap-xsmall);
+  list-style: none;
+  color: var(--color-text-secondary);
+}
+
+.strength-rules > li {
+  display: flex;
+  gap: var(--space-gap-small);
+  transition: color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.strength-rules > li[data-met] {
+  color: var(--color-text-primary);
+}
+
+.strength-mark {
+  color: var(--color-icon-secondary);
+  transition: color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.strength-mark[data-met] {
+  color: var(--color-icon-success);
+}
+
+.strength-fill {
+  transform-origin: center;
+}
+
+[data-met] > .strength-fill {
+  --swap: 1;
+  --swap-motion: var(--swap-in);
+}
+
+@media (forced-colors: active) {
+  .strength-bar > span {
+    border: var(--border-width-default) solid CanvasText;
+  }
+
+  .strength-bar > span::after {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

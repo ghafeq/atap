@@ -1,0 +1,166 @@
+/*
+ * Accordion.
+ * Guide: accordion.md
+ * Needs the tokens of color, typography, spacing, sizing, icon, shape, border and motion on the page.
+ *
+ * The parts inside parts use the same rules, on a quiet fill and with less space.
+ */
+.accordion {
+  --accordion-side: var(--space-inset-small);
+  --accordion-high: var(--space-inset-medium);
+  --accordion-fill: var(--color-surface-1);
+
+  box-sizing: border-box;
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+
+.accordion[data-variant="boxed"] {
+  --accordion-side: var(--space-inset-large);
+  /* The corner inside the edge of the box. */
+  --accordion-corner: calc(var(--radius-container) - var(--border-width-default));
+
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-container);
+}
+
+/* A part of a card is one level deeper. */
+.card .accordion {
+  --accordion-fill: var(--color-surface-3);
+}
+
+/* The title of the card stays the strongest. */
+.card .accordion-title {
+  font: var(--font-body);
+  font-weight: var(--fw-medium);
+}
+
+/* Its words line up with the title of the card. */
+.card .accordion[data-variant="default"] {
+  margin-inline: calc(-1 * var(--accordion-side));
+}
+
+.accordion-item + .accordion-item {
+  border-block-start: var(--border-width-divider) solid var(--color-border-subtle);
+}
+
+.accordion-heading {
+  margin: 0;
+  font: inherit;
+}
+
+/* The title */
+
+.accordion-title {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-gap-small);
+  width: 100%;
+  min-height: var(--size-control-medium);
+  margin: 0;
+  padding: var(--accordion-high) var(--accordion-side);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+@media (hover: hover) {
+  .accordion-title:hover {
+    background: var(--color-surface-hover);
+  }
+}
+
+.accordion-title:active {
+  background: var(--color-surface-active);
+}
+
+/* Outside, the ring would be cut off. */
+.accordion-title:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-inside);
+}
+
+.accordion-words {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* As high as one line, so they stand next to the first line of a long title. */
+.accordion-arrow,
+.accordion-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 1lh;
+  color: var(--color-text-secondary);
+}
+
+[data-arrow="end"] > .accordion-item > .accordion-heading .accordion-arrow {
+  order: 1;
+}
+
+/* The arrow turns as in ../shared/turn.css, and the content opens as in ../shared/fold.css. */
+
+.accordion-panel {
+  --fold-fade: var(--motion-duration-popup);
+}
+
+.accordion-content {
+  padding-block: var(--space-inset-xsmall) var(--space-inset-large);
+  padding-inline: var(--accordion-side);
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* It starts under the words of its title. With very large text on a small screen, the words need the room more. */
+.accordion-content[data-icon],
+[data-arrow="start"] > .accordion-item > .accordion-panel > .accordion-clip > .accordion-content {
+  padding-inline-start: min(25%, calc(var(--accordion-side) + var(--size-icon-medium) + var(--space-gap-small)));
+}
+
+[data-arrow="start"] > .accordion-item > .accordion-panel > .accordion-clip > .accordion-content[data-icon] {
+  padding-inline-start: min(25%, calc(var(--accordion-side) + 2 * (var(--size-icon-medium) + var(--space-gap-small))));
+}
+
+.accordion-content > :first-child {
+  margin-block-start: 0;
+}
+
+.accordion-content > :last-child {
+  margin-block-end: 0;
+}
+
+/* Parts inside a part */
+
+.accordion-inside {
+  --accordion-high: var(--space-inset-small);
+
+  border-block-start: var(--border-width-divider) solid var(--color-border-subtle);
+  background: var(--accordion-fill);
+}
+
+.accordion-inside .accordion-title,
+.accordion-inside .accordion-content {
+  --accordion-side: var(--space-inset-xlarge);
+}
+
+/* In a box, the first and the last part follow its corners. */
+
+[data-variant="boxed"] > .accordion-item:first-child > .accordion-heading > .accordion-title {
+  border-start-start-radius: var(--accordion-corner);
+  border-start-end-radius: var(--accordion-corner);
+}
+
+[data-variant="boxed"] > .accordion-item:last-child:not([data-open]) > .accordion-heading > .accordion-title,
+[data-variant="boxed"] > .accordion-item:last-child .accordion-inside,
+[data-variant="boxed"] > .accordion-item:last-child .accordion-inside > .accordion-item:last-child:not([data-open]) .accordion-title {
+  border-end-start-radius: var(--accordion-corner);
+  border-end-end-radius: var(--accordion-corner);
+}

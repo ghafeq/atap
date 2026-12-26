@@ -1,0 +1,61 @@
+/*
+ * A control that is as wide as its words, and words that change.
+ * Needs the tokens of motion on the page. The width itself moves in flow.tsx.
+ */
+.flow,
+.flow-words {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Only on the way. At rest, nothing may ever cut off the words. */
+.flow[data-moves] {
+  overflow-x: clip;
+}
+
+:is(.flow, .flow-words)[data-at-end] {
+  justify-items: end;
+}
+
+.flow > *,
+.flow-word {
+  grid-area: 1 / 1;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.flow-word {
+  overflow-wrap: break-word;
+}
+
+/* What is off takes no room. It fades where it was, on one line. */
+:is(.flow > *, .flow-word)[data-off] {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: max-content;
+  max-width: 100%;
+  overflow: clip;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-duration-feedback-exit) var(--motion-ease-exit);
+}
+
+[data-at-end] > [data-off] {
+  inset-inline: auto 0;
+}
+
+/* The new one waits until the old one is gone. */
+:is(.flow > *, .flow-word):not([data-off]) {
+  transition: opacity var(--motion-duration-feedback) var(--motion-ease-enter) var(--motion-duration-feedback-exit);
+}
+
+@starting-style {
+  .flow-word[data-arrives] {
+    opacity: 0;
+  }
+}

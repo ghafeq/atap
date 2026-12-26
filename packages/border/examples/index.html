@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Border sample</title>
+<link rel="stylesheet" href="../../color/tokens.css">
+<link rel="stylesheet" href="../../typography/styles.css">
+<link rel="stylesheet" href="../../spacing/tokens.css">
+<link rel="stylesheet" href="../../sizing/tokens.css">
+<link rel="stylesheet" href="../../layout/tokens.css">
+<link rel="stylesheet" href="../../shape/tokens.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../../elevation/tokens.css">
+<link rel="stylesheet" id="brand">
+<style>
+  /* A sample, not finished components. */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--color-surface-page); color: var(--color-text-primary); }
+  h1, h2, p, fieldset, dl, dd, ul { margin: 0; }
+  fieldset { padding: 0; border: 0; min-width: 0; }
+  .page { max-width: var(--layout-page-max); margin-inline: auto; display: grid; gap: var(--space-section);
+    padding: var(--space-section) calc(var(--space-page-margin) + env(safe-area-inset-right, 0px)) var(--space-section) calc(var(--space-page-margin) + env(safe-area-inset-left, 0px)); }
+  .group { display: grid; gap: var(--space-gap-medium); min-width: 0; max-width: var(--layout-reading-max); }
+  .tight { display: grid; gap: var(--space-gap-xsmall); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-gap-medium); align-items: center; }
+  .quiet { color: var(--color-text-secondary); }
+
+  :focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-gap); }
+  .days :focus-visible, .list :focus-visible, .tabs :focus-visible { position: relative; z-index: var(--layer-focus); }
+
+  .button, .field { min-height: var(--size-control-medium); padding: var(--space-inset-control) var(--space-inset-medium);
+    border: var(--border-width-default) solid transparent; background: none; color: inherit; }
+  .button { border-radius: var(--radius-button); }
+  .primary { background: var(--color-action-primary); color: var(--color-text-on-brand); }
+  .secondary { background: var(--color-action-secondary); }
+  .tertiary { border-color: var(--color-border-brand); color: var(--color-text-brand); }
+  .field { width: 100%; border-color: var(--color-border-strong); border-radius: var(--radius-field); background: var(--color-input); }
+  .field[aria-invalid="true"], .card:has(:checked) { border-color: var(--edge); box-shadow: inset 0 0 0 calc(var(--border-width-emphasis) - var(--border-width-default)) var(--edge); }
+  .field[aria-invalid="true"] { --edge: var(--color-border-danger); }
+  .error { display: flex; align-items: center; gap: var(--space-gap-small); color: var(--color-text-danger); }
+  .error svg { flex: none; color: var(--color-icon-danger); }
+
+  .card { --edge: var(--color-border-selected); display: flex; align-items: center; gap: var(--space-gap-small); padding: var(--space-inset-large);
+    border: var(--border-width-default) solid var(--color-border-strong); border-radius: var(--radius-container); background: var(--color-surface-1); }
+  .card:has(:checked) { background: var(--color-selection); }
+  .card input { flex: none; margin: 0; width: var(--size-mark); height: var(--size-mark); accent-color: var(--color-control-checked); }
+  .card input:focus-visible { outline: none; }
+  .card:has(:focus-visible) { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-gap); }
+  .plain { padding: var(--space-inset-large); border: var(--border-width-default) solid var(--color-border-subtle); border-radius: var(--radius-container); background: var(--color-surface-1); }
+  .upload { padding: var(--space-inset-xlarge); border: var(--border-width-default) dashed var(--color-border-strong); border-radius: var(--radius-container); text-align: center; }
+
+  .tabs { display: flex; border-bottom: var(--border-width-divider) solid var(--color-border-subtle); }
+  .tabs button { border: 0; border-bottom: var(--border-width-emphasis) solid transparent; margin-bottom: calc(-1 * var(--border-width-divider)); border-start-start-radius: var(--radius-detail); border-start-end-radius: var(--radius-detail); border-end-start-radius: var(--radius-none); border-end-end-radius: var(--radius-none); }
+  .tabs [aria-selected="true"] { border-bottom-color: var(--color-border-selected); color: var(--color-text-selected); }
+
+  .list { max-width: var(--size-tooltip-max); max-height: 9rem; overflow-y: auto; scroll-padding: var(--space-inset-xsmall); padding: var(--space-inset-xsmall); list-style: none;
+    border: var(--border-width-default) solid var(--color-border-subtle); border-radius: var(--radius-container); background: var(--color-surface-1); }
+  .list button { width: 100%; min-height: var(--size-control-medium); padding: var(--space-inset-control) var(--space-inset-medium); border: 0; border-radius: var(--radius-detail); background: none; color: inherit; text-align: start; }
+  .list [aria-pressed="true"] { background: var(--color-selection); color: var(--color-text-selected); }
+
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: calc(7 * var(--size-control-medium)); }
+  .days button { min-height: var(--size-control-medium); padding: 0; border: var(--border-width-default) solid transparent; border-radius: var(--radius-field); background: none; color: inherit; }
+  .days [aria-current="date"] { border-color: var(--color-border-brand); }
+  .days [aria-pressed="true"] { background: var(--color-action-primary); color: var(--color-text-on-brand); }
+
+  .accordion { overflow: hidden; border: var(--border-width-default) solid var(--color-border-subtle); border-radius: var(--radius-container); }
+  .accordion details + details { border-top: var(--border-width-divider) solid var(--color-border-subtle); }
+  .accordion summary { min-height: var(--size-control-medium); padding: var(--space-inset-small) var(--space-inset-large); cursor: pointer; }
+  .accordion summary:focus-visible { outline-offset: var(--focus-ring-inside); }
+  /* The ring follows the corners of the box around it, so they do not crop it. */
+  .accordion { --inner: calc(var(--radius-container) - var(--border-width-default)); }
+  .accordion details:first-child summary { border-start-start-radius: var(--inner); border-start-end-radius: var(--inner); }
+  .accordion details:last-child:not([open]) summary { border-end-start-radius: var(--inner); border-end-end-radius: var(--inner); }
+  .accordion p { padding: 0 var(--space-inset-large) var(--space-inset-large); }
+</style>
+</head>
+<body class="font-body">
+<main class="page">
+  <div class="group">
+    <h1 class="font-heading-xlarge">Border sample</h1>
+    <p class="quiet">Press Tab to see the focus ring.</p>
+    <div class="row">
+      <button class="button secondary font-body fw-medium" data-theme-to="light">Light</button>
+      <button class="button secondary font-body fw-medium" data-theme-to="dark">Dark</button>
+      <button class="button secondary font-body fw-medium" data-brand="">Our brand</button>
+      <button class="button secondary font-body fw-medium" data-brand="berry">Berry</button>
+      <button class="button secondary font-body fw-medium" data-brand="lime">Lime</button>
+    </div>
+  </div>
+
+  <section class="group">
+    <h2 class="font-heading-large">Buttons and fields</h2>
+    <div class="row">
+      <button class="button primary font-body fw-medium">Continue</button>
+      <button class="button secondary font-body fw-medium">Save</button>
+      <button class="button tertiary font-body fw-medium">Edit</button>
+    </div>
+    <div class="tight"><label class="fw-medium" for="name">Full name</label><input class="field font-body" id="name" value="Sam Tan"></div>
+    <div class="tight"><label class="fw-medium" for="code">Postcode</label>
+      <input class="field font-body" id="code" value="1234" aria-invalid="true" aria-describedby="code-error">
+      <p class="error" id="code-error"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4M8 11v.5"/></svg>Enter all 6 digits.</p></div>
+  </section>
+
+  <fieldset class="group">
+    <legend class="font-heading-large">Cards</legend>
+    <label class="card"><input type="radio" name="pay" checked> Pay once a year</label>
+    <label class="card"><input type="radio" name="pay"> Pay each month</label>
+    <div class="plain">A plain card. Its edge is only decoration.</div>
+    <div class="upload">Drop a file here</div>
+  </fieldset>
+
+  <section class="group">
+    <h2 class="font-heading-large">Tabs, list and calendar</h2>
+    <div class="tabs" role="tablist" aria-label="Policy">
+      <button class="button font-body fw-medium" role="tab" aria-selected="true">Details</button>
+      <button class="button font-body fw-medium" role="tab" aria-selected="false">History</button>
+    </div>
+    <ul class="list" id="list"></ul>
+    <div class="days" id="days"></div>
+  </section>
+
+  <section class="group">
+    <h2 class="font-heading-large">Dividers and the inside ring</h2>
+    <div class="accordion">
+      <details open><summary class="font-body fw-medium">What is covered?</summary><p>The ring lies inside, because the corners crop everything outside.</p></details>
+      <details><summary class="font-body fw-medium">How do I cancel?</summary><p>At any time.</p></details>
+    </div>
+  </section>
+</main>
+<script>
+  const all = (selector, act) => document.querySelectorAll(selector).forEach(act);
+  document.querySelector("#list").innerHTML = ["One", "Two", "Three", "Four", "Five"].map((name, i) => `<li><button class="font-body" aria-pressed="${i === 1}">${name}</button></li>`).join("");
+  document.querySelector("#days").innerHTML = Array.from({ length: 14 }, (_, i) =>
+    `<button class="font-body font-numeric" aria-pressed="${i === 9}"${i === 11 ? ' aria-current="date"' : ""}>${i + 1}</button>`).join("");
+  all("[data-theme-to]", (b) => b.addEventListener("click", () => { document.documentElement.dataset.theme = b.dataset.themeTo; }));
+  all("[data-brand]", (b) => b.addEventListener("click", () => {
+    document.querySelector("#brand").href = b.dataset.brand ? `../../color/examples/brands/${b.dataset.brand}.css` : "data:text/css,";
+  }));
+  all("[role=tab]", (tab) => tab.addEventListener("click", () => all("[role=tab]", (t) => t.setAttribute("aria-selected", t === tab))));
+</script>
+</body>
+</html>

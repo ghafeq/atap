@@ -1,0 +1,238 @@
+/*
+ * Toaster and its toasts.
+ * Guide: toast.md
+ * Needs the tokens of color, typography, spacing, sizing, shape, border, elevation and motion on the page.
+ *
+ * The look follows https://bencho.dev/blocks/toast-stack, with our own corners, colours and steps of space.
+ *
+ * All movement is in transitions, so a toast can turn back halfway. Keyframes would start again.
+ * A page with a bottom bar sets --toaster-offset to the height of the bar.
+ */
+.toaster {
+  --toast-motion: var(--motion-duration-panel);
+
+  position: fixed;
+  inset: auto 0 calc(var(--space-page-margin) + env(safe-area-inset-bottom, 0px) + var(--toaster-offset, 0px));
+  box-sizing: border-box;
+  /* Read by toast.tsx: the space between toasts, and the edge that peeks out behind the front one. */
+  gap: var(--space-inset-small) var(--space-inset-medium);
+  width: min(var(--size-box-max), 100% - 2 * var(--space-page-margin));
+  height: var(--toaster-height);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: inherit;
+  list-style: none;
+  container-type: inline-size;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+/* Spread out, the space between them belongs to the pile too. */
+.toaster[data-open] {
+  pointer-events: auto;
+}
+
+.toast {
+  --toast-aside: 0px;
+
+  position: absolute;
+  inset: auto 0 0;
+  box-sizing: content-box;
+  margin-inline: auto;
+  /* Not seen. Windows high contrast removes shadows, and draws this edge instead. */
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--radius-container);
+  overflow: clip;
+  background: var(--color-overlay-surface);
+  box-shadow: var(--shadow-overlay);
+  color: var(--color-text-primary);
+  pointer-events: auto;
+  touch-action: pan-y;
+  /* The top edges stay a step apart, also when it gets smaller. */
+  transform-origin: top;
+  translate: var(--toast-aside) var(--toast-up);
+  scale: calc(1 - var(--toast-index) * (1 - var(--motion-scale-enter)));
+  /* One movement: the new one comes in while the others step back. */
+  transition-property: translate, scale, width, height, opacity, background-color, box-shadow;
+  transition-duration: var(--toast-motion), var(--toast-motion), var(--toast-motion), var(--toast-motion), var(--motion-duration-popup);
+  transition-timing-function: var(--motion-ease-enter);
+}
+
+/* It comes from the edge of the screen. */
+@starting-style {
+  .toast {
+    opacity: 0;
+    translate: 0 100%;
+  }
+}
+
+/* Behind another one it is a quiet card without words. There is no edge, so each
+   step back has its own grey, closer to the page. */
+.toast[data-behind] {
+  background: color-mix(in oklab, var(--color-inverse-surface) calc((2 - var(--toast-index)) * 6%), var(--color-surface-1));
+  box-shadow: none;
+}
+
+/* The finger leads. */
+.toast[data-held] {
+  transition-duration: 0s;
+}
+
+.toast[data-unseen] {
+  opacity: 0;
+}
+
+.toast[data-leaving] {
+  --toast-motion: var(--motion-duration-panel-exit);
+
+  opacity: 0;
+  scale: var(--motion-scale-enter);
+  pointer-events: none;
+  transition-duration: var(--toast-motion), var(--toast-motion), 0s, 0s, var(--motion-duration-popup-exit);
+}
+
+/* The front one goes back to the edge that it came from. */
+.toast[data-leaving][data-front]:not([data-swiped]) {
+  translate: 0 100%;
+  scale: 1;
+}
+
+.toast[data-swiped] {
+  scale: 1;
+}
+
+.toast-card {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-inset-medium);
+  /* As wide as its words, then as wide as the pile. A short one is never a small chip. */
+  width: max-content;
+  min-width: 100%;
+  max-width: calc(100cqi - 2 * var(--border-width-default));
+  min-height: calc(var(--size-toast) - 2 * var(--border-width-default));
+  /* Never taller than the screen. */
+  max-height: calc(100dvh - 3 * var(--space-page-margin) - var(--toaster-offset, 0px));
+  padding-block: var(--space-inset-medium);
+  padding-inline: var(--space-inset-large) var(--space-inset-medium);
+  overflow: auto;
+  opacity: 1;
+  transition: opacity var(--motion-duration-popup) var(--motion-ease-enter);
+}
+
+.toaster[data-measures] .toast-card {
+  min-width: min(var(--size-toast-min), 100cqi - 2 * var(--border-width-default));
+}
+
+.toast[data-behind] > .toast-card {
+  opacity: 0;
+}
+
+.toast-mark {
+  flex: none;
+  display: grid;
+  color: var(--color-icon-secondary);
+  transition: color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.toast-mark > * {
+  grid-area: 1 / 1;
+}
+
+.toast-mark[data-loading] {
+  color: var(--color-loading-bar);
+}
+
+.toast-mark[data-status] {
+  color: var(--status-icon);
+}
+
+.toast-icon {
+  display: grid;
+  transition: opacity var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+@starting-style {
+  .toast-icon[data-arrives] {
+    opacity: 0;
+  }
+}
+
+.toast-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-gap-small) var(--space-inset-medium);
+  min-width: 0;
+}
+
+/* The button stays beside the words. It goes below them only when there is hardly any room. */
+.toast-words {
+  flex: 1 1 5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-inset-control);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.toast-message {
+  color: var(--color-text-secondary);
+}
+
+.toast .toast-close {
+  flex: none;
+}
+
+/* Very large text on a small screen: the words get a full line, below the icon and the close button. */
+@container (width < 11rem) {
+  .toast-card {
+    flex-wrap: wrap;
+  }
+
+  .toast-body {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .toast .toast-close {
+    margin-inline-start: auto;
+  }
+}
+
+/* Only fades stay. The toast is then just there, or gone. */
+@media (prefers-reduced-motion: reduce) {
+  .toaster,
+  .toast[data-leaving] {
+    --toast-motion: 0s;
+  }
+
+  .toast[data-leaving][data-front]:not([data-swiped]) {
+    translate: 0 var(--toast-up);
+  }
+
+  @starting-style {
+    .toast {
+      translate: 0 0;
+    }
+  }
+}
+
+/* The same for an in-app setting. */
+[data-reduced-motion="true"] :is(.toaster, .toast[data-leaving]) {
+  --toast-motion: 0s;
+}
+
+[data-reduced-motion="true"] .toast[data-leaving][data-front]:not([data-swiped]) {
+  translate: 0 var(--toast-up);
+}
+
+@starting-style {
+  [data-reduced-motion="true"] .toast {
+    translate: 0 0;
+  }
+}

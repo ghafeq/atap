@@ -1,0 +1,233 @@
+/*
+ * Checkbox, CheckboxGroup and RadioGroup.
+ * Guides: checkbox.md and radio.md
+ * Needs the tokens of color, typography, spacing, sizing, icon, shape, border and motion on the page.
+ */
+.choice {
+  --choice-edge: var(--color-border-strong);
+
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+
+.choice[hidden] {
+  display: none;
+}
+
+.choice-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Between the label and the options. */
+.choice-group > .field-hint {
+  margin-block-end: var(--space-gap-xsmall);
+}
+
+.choice-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.choice-options[data-direction="row"] {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-gap-large);
+}
+
+/* The boxes stand under the words of the one above them. */
+.choice-options[data-nested] {
+  padding-inline-start: calc(var(--size-mark) + var(--space-gap-small));
+}
+
+/* One option. The whole row reacts. The first line of words is in its middle, and the mark is next to that line. */
+
+.choice-option {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--space-gap-small);
+  min-width: 0;
+  min-height: var(--size-control-medium);
+  padding-block: calc((var(--size-control-medium) - 1lh) / 2);
+  cursor: pointer;
+}
+
+/* Without words, it is a square that is just as easy to press. */
+.choice-option[data-alone] {
+  position: relative;
+  justify-content: center;
+  width: var(--size-control-medium);
+}
+
+.choice-words {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.choice-mark {
+  position: relative;
+  flex: none;
+  width: var(--size-mark);
+  height: var(--size-mark);
+  margin-block: calc((1lh - var(--size-mark)) / 2);
+  color: var(--color-control-mark);
+}
+
+.choice-mark > input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: var(--border-width-default) solid var(--choice-edge);
+  border-radius: var(--radius-detail);
+  background: var(--color-input);
+  appearance: none;
+  cursor: inherit;
+  transition:
+    background-color var(--motion-duration-feedback) var(--motion-ease-enter),
+    border-color var(--motion-duration-feedback) var(--motion-ease-enter),
+    box-shadow var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.choice-mark > input[type="radio"] {
+  border-radius: var(--radius-round);
+}
+
+.choice-mark > input:is(:checked, :indeterminate[type="checkbox"]) {
+  --choice-edge: var(--color-control-checked);
+
+  background: var(--color-control-checked);
+}
+
+/* The tick and the dash are one line. It draws itself (see ../shared/draw.css), bends into the other, and fades when it goes. */
+
+.choice-mark > .icon {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-duration-feedback-exit) var(--motion-ease-exit);
+}
+
+.choice-mark > .icon > .draw {
+  transition:
+    d var(--motion-duration-move) var(--motion-ease-enter),
+    var(--draw-motion);
+}
+
+.choice-mark > input:is(:checked, :indeterminate) ~ .icon {
+  opacity: 1;
+  transition: opacity var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.choice-mark > input:is(:checked, :indeterminate) ~ .icon > .draw {
+  --draw-left: 0;
+  --draw-motion: var(--draw-here);
+}
+
+.choice-dot {
+  position: absolute;
+  inset: 30%;
+  border-radius: var(--radius-round);
+  background: currentColor;
+  pointer-events: none;
+}
+
+.choice-mark > input:checked ~ .choice-dot {
+  --swap: 1;
+  --swap-motion: var(--swap-in);
+}
+
+/* States */
+
+@media (hover: hover) {
+  .choice-option:hover > .choice-mark > input:enabled {
+    --choice-edge: var(--color-border-strong-hover);
+
+    background: var(--color-input-hover);
+  }
+
+  .choice-option:hover > .choice-mark > input:enabled:is(:checked, :indeterminate[type="checkbox"]) {
+    --choice-edge: var(--color-control-checked-hover);
+
+    background: var(--color-control-checked-hover);
+  }
+}
+
+.choice-mark > input:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+/* A chosen one keeps its own colour, because the edge of an error is not a third kind of chosen. */
+.choice[data-status] .choice-mark > input:enabled:not(:checked, :indeterminate[type="checkbox"]) {
+  --choice-edge: var(--status-line);
+}
+
+/* 2px, and nothing moves: the second pixel lies inside. */
+.choice[data-status="danger"] .choice-mark > input:enabled:not(:checked, :indeterminate[type="checkbox"]) {
+  box-shadow: inset 0 0 0 calc(var(--border-width-emphasis) - var(--border-width-default)) var(--color-border-danger);
+}
+
+.choice-option:has(input:disabled) {
+  color: var(--color-text-disabled);
+  cursor: default;
+}
+
+.choice-option:has(input:disabled) .field-hint,
+.choice-group:disabled :is(.field-label, .field-hint, .field-required) {
+  color: var(--color-text-disabled);
+}
+
+.choice-mark > input:disabled {
+  --choice-edge: var(--color-border-disabled);
+
+  background: var(--color-surface-disabled);
+}
+
+.choice-mark > input:disabled:is(:checked, :indeterminate[type="checkbox"]) {
+  --choice-edge: var(--color-control-checked-disabled);
+
+  background: var(--color-control-checked-disabled);
+}
+
+/* The result under it: the sign, then the words of a text field. */
+
+.choice-result {
+  --text-input-gap: var(--space-gap-small);
+
+  display: flex;
+  gap: var(--text-input-gap);
+}
+
+/* Only the words set the height, so without them nothing is left over. */
+.choice-result > .text-input-mark {
+  height: 0;
+}
+
+.choice-result > .text-input-mark > * {
+  position: relative;
+  inset-block-start: var(--space-gap-xsmall);
+}
+
+.choice-result > .text-input-message {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Windows high contrast removes our fills, so there the browser draws the whole control. */
+@media (forced-colors: active) {
+  .choice-mark > input {
+    appearance: auto;
+  }
+
+  .choice-mark > :is(.icon, .choice-dot) {
+    display: none;
+  }
+}

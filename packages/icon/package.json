@@ -1,0 +1,19 @@
+{
+  "name": "@design-system/icon",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./tokens.json": "./tokens.json",
+    "./styles.css": "./styles.css",
+    "./icons.svg": "./icons.svg",
+    "./icons.json": "./icons.json",
+    "./brand": "./brand.mjs"
+  },
+  "scripts": {
+    "fetch": "node fetch.mjs",
+    "build": "node build.mjs",
+    "test": "node --test"
+  }
+}

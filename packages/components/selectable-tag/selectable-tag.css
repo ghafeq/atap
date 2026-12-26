@@ -1,0 +1,133 @@
+/*
+ * SelectableTag.
+ * Guide: selectable-tag.md
+ * Needs the tokens of color, typography, spacing, sizing, icon, shape, border and motion on the page.
+ *
+ * The label is what people press. The face inside it is what they see, and it is smaller.
+ */
+.selectable-tag {
+  --press-size: var(--motion-scale-press);
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-content: center;
+  width: fit-content;
+  min-width: var(--size-control-medium);
+  max-width: 100%;
+  min-height: var(--size-control-medium);
+  vertical-align: middle;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.selectable-tag[hidden] {
+  display: none;
+}
+
+/* It is there for the keyboard, for screen readers and for the form, but it is not drawn. */
+.selectable-tag > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* Its shape is in ../shared/tag-shape.css. */
+.selectable-tag-face {
+  --selectable-tag-edge: var(--color-border-strong);
+  --tag-edge: var(--border-width-default);
+
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  border: var(--tag-edge) solid var(--selectable-tag-edge);
+  background: var(--color-input);
+  transition:
+    background-color var(--motion-duration-feedback) var(--motion-ease-enter),
+    border-color var(--motion-duration-feedback) var(--motion-ease-enter),
+    color var(--motion-duration-feedback) var(--motion-ease-enter),
+    var(--press-motion);
+}
+
+.selectable-tag-words {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The tick opens its own room, so the width flows: see ../shared/fold.css. It draws itself: see ../shared/draw.css. */
+
+/* On */
+
+.selectable-tag > input:checked ~ .selectable-tag-face {
+  --selectable-tag-edge: var(--color-border-selected);
+
+  background: var(--color-selection);
+  color: var(--color-text-selected);
+}
+
+.selectable-tag > input:checked ~ .selectable-tag-face > .selectable-tag-tick {
+  --fold-side-motion: var(--fold-side-open);
+
+  width: var(--icon-size);
+  margin-inline-end: var(--space-gap-xsmall);
+  opacity: 1;
+}
+
+.selectable-tag > input:checked ~ .selectable-tag-face > .selectable-tag-tick > .draw {
+  --draw-left: 0;
+  --draw-motion: var(--draw-here);
+}
+
+/* Under the pointer, and pressed. Not after a tap, where the hover colour would stay on. */
+
+@media (hover: hover) {
+  .selectable-tag:hover > input:enabled ~ .selectable-tag-face {
+    --selectable-tag-edge: var(--color-border-strong-hover);
+
+    background: var(--color-input-hover);
+  }
+
+  .selectable-tag:hover > input:enabled:checked ~ .selectable-tag-face {
+    --selectable-tag-edge: var(--color-border-selected);
+
+    background: var(--color-selection-hover);
+  }
+}
+
+.selectable-tag:active > input:enabled:checked ~ .selectable-tag-face {
+  background: var(--color-selection-active);
+}
+
+.selectable-tag > input:focus-visible ~ .selectable-tag-face {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+/* Off. The tick still says if it was on. */
+
+.selectable-tag:has(> input:disabled) {
+  cursor: default;
+}
+
+.selectable-tag > input:disabled ~ .selectable-tag-face {
+  --selectable-tag-edge: var(--color-border-disabled);
+
+  background: var(--color-surface-disabled);
+  color: var(--color-text-disabled);
+}
+
+/* Windows high contrast replaces our colours. These are the person's own colours. */
+@media (forced-colors: active) {
+  .selectable-tag > input:checked:enabled ~ .selectable-tag-face {
+    forced-color-adjust: none;
+    border-color: SelectedItem;
+    background: SelectedItem;
+    color: SelectedItemText;
+    outline-color: CanvasText;
+  }
+}

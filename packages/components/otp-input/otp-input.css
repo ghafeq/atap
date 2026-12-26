@@ -1,0 +1,441 @@
+/*
+ * OtpInput. Guide: otp-input.md
+ * The label, the hint and the result are those of ../text-input/text-input.css. It needs the same tokens.
+ */
+
+.otp {
+  --otp-size: var(--size-control-large);
+}
+
+.otp[data-size="medium"] {
+  --otp-size: var(--size-control-medium);
+}
+
+.otp[data-size="small"] {
+  --otp-size: var(--size-control-small);
+}
+
+.otp-row {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* The real field lies behind the boxes. They let every press through. */
+.otp-field {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  cursor: text;
+  appearance: none;
+}
+
+.otp-field::selection {
+  background: transparent;
+}
+
+/* The browser gives it a colour of its own then, which would show between the boxes. */
+.otp-field:autofill {
+  opacity: 0;
+}
+
+.otp-field:disabled {
+  cursor: default;
+}
+
+/* As wide as they are high. On a small phone they get narrower. With very large text they go on in a second row. */
+.otp-cells {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-gap-small);
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.otp-cell {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  /* `width` sets how wide the whole field wants to be, and 1.35em is the least that a character needs. */
+  flex: 1 1 1.35em;
+  place-content: center;
+  width: var(--otp-size);
+  max-width: var(--otp-size);
+  min-width: 0;
+  min-height: var(--otp-size);
+  border: var(--border-width-default) solid var(--color-border-strong);
+  border-radius: var(--radius-field);
+  background: var(--color-input);
+  transition:
+    background-color var(--motion-duration-feedback) var(--motion-ease-enter),
+    border-color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.otp-line {
+  flex: none;
+  color: var(--color-icon-secondary);
+}
+
+@media (hover: hover) {
+  .otp-row[data-phase="apart"]:not([data-status], [data-off]) > .otp-field:hover + .otp-cells > .otp-cell:not([data-selected]) {
+    border-color: var(--color-border-strong-hover);
+    background: var(--color-input-hover);
+  }
+}
+
+/* What the next key changes: one place, or all that are selected */
+.otp-cell:is([data-on], [data-selected]) {
+  z-index: var(--layer-focus);
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+.otp-cells > .otp-cell[data-selected] {
+  border-color: var(--color-border-selected);
+  background: var(--color-selection);
+}
+
+/* Its place comes from caret.tsx. */
+.otp-caret {
+  position: absolute;
+  top: calc(var(--otp-caret-y) - 0.5lh);
+  left: calc(var(--otp-caret-x) - var(--border-width-emphasis) / 2);
+  right: calc(100% - var(--otp-caret-x) - var(--border-width-emphasis) / 2);
+  height: 1lh;
+  visibility: hidden;
+}
+
+.otp-caret[data-shown] {
+  visibility: visible;
+}
+
+/* It stretches on its way, because its front takes half the time of its back. */
+.otp-caret[data-glides] {
+  transition:
+    left var(--motion-duration-move) var(--motion-ease-enter),
+    right calc(var(--motion-duration-move) / 2) var(--motion-ease-enter);
+}
+
+.otp-caret[data-glides="back"] {
+  transition:
+    left calc(var(--motion-duration-move) / 2) var(--motion-ease-enter),
+    right var(--motion-duration-move) var(--motion-ease-enter);
+}
+
+.otp-caret > span {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  animation: otp-caret var(--motion-duration-wait) var(--motion-ease-steady) infinite;
+}
+
+@keyframes otp-caret {
+  0%, 45%, 100% { opacity: 1; }
+  55%, 90% { opacity: 0; }
+}
+
+/* A character that people put in rises: see ../shared/arrive.css. The field has it at once. */
+.otp-cell [data-arrives] {
+  --arrive-y: var(--motion-distance-enter);
+
+  display: block;
+}
+
+/* Its box gives way, as a pressed control does. Every animation of a box names the dip too, or the dip would start again after it. */
+.otp-cell[data-dips] {
+  --otp-dip: otp-dip-odd var(--motion-duration-bounce) var(--motion-ease-enter);
+
+  animation: var(--otp-dip);
+}
+
+.otp-cell[data-dips="even"] {
+  --otp-dip: otp-dip-even var(--motion-duration-bounce) var(--motion-ease-enter);
+}
+
+@keyframes otp-dip-odd {
+  20% { scale: var(--motion-scale-press); animation-timing-function: var(--motion-ease-bounce); }
+}
+
+@keyframes otp-dip-even {
+  20% { scale: var(--motion-scale-press); animation-timing-function: var(--motion-ease-bounce); }
+}
+
+/*
+ * A full code. The boxes run together like drops into a StatusTag, after Gōshi's Code input.
+ * On the way, drops stand in for the boxes, because only plain shapes can melt. Their places come from gather.tsx.
+ */
+
+.otp-drops {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  /* They stay until the real boxes have faded in on top. */
+  transition: visibility 0s var(--motion-duration-feedback);
+}
+
+.otp-row:not([data-phase="apart"]) .otp-drops {
+  visibility: visible;
+  transition: none;
+}
+
+/* The tag is there now. */
+.otp-row[data-phase="together"] .otp-drops {
+  opacity: 0;
+  transition: opacity var(--motion-duration-feedback) var(--motion-ease-steady) var(--motion-duration-feedback);
+}
+
+.otp-row:not([data-phase="apart"]) .otp-cell {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  transition: none;
+}
+
+.otp-drop,
+.otp-drop-tag {
+  position: absolute;
+  background: currentColor;
+}
+
+.otp-drop {
+  border-radius: var(--radius-field);
+}
+
+.otp-drop-tag {
+  inset: 0;
+  width: var(--otp-tag-height);
+  height: var(--otp-tag-height);
+  margin: auto;
+  border-radius: var(--radius-detail);
+  scale: 0;
+}
+
+.otp-row:is([data-phase="gathering"], [data-phase="together"]) :is(.otp-drop, .otp-cell > span) {
+  translate: var(--otp-x) var(--otp-y);
+}
+
+.otp-row:is([data-phase="gathering"], [data-phase="together"]) .otp-drop {
+  border-radius: var(--radius-round);
+}
+
+.otp-row:is([data-phase="gathering"], [data-phase="together"]) :is(.otp-cell > span, .otp-line) {
+  opacity: 0;
+}
+
+.otp-row[data-phase="parting"] .otp-line {
+  opacity: 0;
+}
+
+.otp-row[data-phase="together"] .otp-drop-tag {
+  width: var(--otp-tag-width);
+  scale: 1;
+}
+
+.otp-row[data-phase="together"] .otp-drop {
+  scale: var(--otp-small);
+}
+
+/* First a wave runs through the boxes, so people see their last digit and that the code is taken. */
+.otp-row[data-moves][data-phase="gathering"] :is(.otp-drop, .otp-cell) {
+  animation: var(--otp-dip, none), otp-wave var(--motion-duration-move) var(--motion-ease-move) calc(var(--otp-turn) * var(--motion-stagger-max));
+}
+
+@keyframes otp-wave {
+  50% { scale: var(--motion-scale-press); }
+}
+
+.otp-row[data-moves]:not([data-phase="apart"]) :is(.otp-drop, .otp-cell > span) {
+  transition:
+    translate var(--motion-duration-move) var(--motion-ease-move),
+    scale var(--motion-duration-move) var(--motion-ease-move),
+    border-radius var(--motion-duration-move) var(--motion-ease-move),
+    opacity var(--motion-duration-move) var(--motion-ease-move);
+}
+
+.otp-row[data-moves][data-phase="gathering"] :is(.otp-drop, .otp-cell > span) {
+  transition-delay: calc(var(--motion-duration-move) * 1.5);
+}
+
+/* The last digit appears in the same moment, so it also starts from its box. */
+@starting-style {
+  .otp-row[data-moves][data-phase="gathering"] .otp-cell > span {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.otp-row[data-moves] .otp-drop-tag {
+  transition:
+    width var(--motion-duration-move) var(--motion-ease-enter),
+    scale var(--motion-duration-move) var(--motion-ease-enter);
+}
+
+/* The tag lands: a little too wide, then right. The drop below it does the same, so they stay one. */
+.otp-row[data-moves][data-phase="together"] :is(.otp-drop-tag, .otp-tag) {
+  animation: otp-land var(--motion-duration-bounce) var(--motion-ease-move);
+}
+
+@keyframes otp-land {
+  45% { transform: scale(var(--motion-scale-near), var(--motion-scale-press)); }
+  75% { transform: scale(var(--motion-scale-press-wide), 1); }
+}
+
+.otp-line {
+  transition: opacity var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+/* The tag, in the place of the boxes */
+
+.otp-in-place {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* Nobody sees it now, so it must not make the page wider either. */
+.otp-row[data-phase="apart"] > .otp-in-place {
+  overflow: clip;
+}
+
+/* How large the tag wants to be. Cut off, so long words never make the page wider. */
+.otp-ruler {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  visibility: hidden;
+}
+
+.otp-ruler > .status-tag {
+  position: absolute;
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
+}
+
+.otp-tag {
+  white-space: nowrap;
+  opacity: 0;
+}
+
+/* It adds to the motion of the tag itself. */
+.otp-row[data-moves] .otp-tag {
+  transition:
+    opacity var(--motion-duration-feedback-exit) var(--motion-ease-exit),
+    background-color var(--motion-duration-popup) var(--motion-ease-enter),
+    color var(--motion-duration-popup) var(--motion-ease-enter);
+}
+
+.otp-row[data-phase="together"] .otp-tag {
+  opacity: 1;
+}
+
+.otp-row[data-moves][data-phase="together"] .otp-tag {
+  transition:
+    opacity var(--motion-duration-feedback) var(--motion-ease-enter) var(--motion-duration-feedback),
+    background-color var(--motion-duration-popup) var(--motion-ease-enter),
+    color var(--motion-duration-popup) var(--motion-ease-enter);
+}
+
+/* A wrong code: the same tag goes to its place below while the boxes come back. There, its twin takes over. */
+.otp-row[data-goes-down] .otp-tag {
+  z-index: var(--layer-focus);
+  translate: var(--otp-down-x) var(--otp-down-y);
+  opacity: 1;
+  transition: translate var(--motion-duration-move) var(--motion-ease-move);
+}
+
+.otp-row[data-moves][data-phase="apart"] .otp-tag {
+  transition: none;
+}
+
+.otp-below {
+  padding-block-start: var(--space-gap-small);
+}
+
+.otp-below[data-waits] {
+  visibility: hidden;
+}
+
+/* Only when it stays. A ring around "Checking" would make the neutral tag look like a button. */
+.otp-row[data-phase="together"]:has(> .otp-field:focus-visible) .otp-tag[data-status="success"] {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+.otp-goo {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.otp-goo-edge {
+  flood-color: var(--color-border-strong);
+}
+
+.otp-goo-edge[data-wrong] {
+  flood-color: var(--color-border-danger);
+}
+
+.otp-goo-fill {
+  flood-color: var(--color-input);
+}
+
+/* 2px, and nothing moves: the second pixel lies inside. */
+.otp-row[data-status="danger"][data-phase="apart"] .otp-cell {
+  border-color: var(--color-border-danger);
+  box-shadow: inset 0 0 0 calc(var(--border-width-emphasis) - var(--border-width-default)) var(--color-border-danger);
+}
+
+.otp-row[data-status="danger"][data-phase="apart"] .otp-cell > span {
+  color: var(--color-text-danger);
+}
+
+/* A wrong code that comes back shakes its head. Each box is a little later than the one before. */
+.otp-row[data-shakes] .otp-cell {
+  animation: var(--otp-dip, none), otp-shake var(--motion-duration-bounce) var(--motion-ease-steady) calc(var(--otp-turn) * var(--motion-stagger-step));
+}
+
+@keyframes otp-shake {
+  12% { translate: var(--motion-distance-exit); }
+  32% { translate: calc(var(--motion-distance-exit) * -0.8); }
+  52% { translate: calc(var(--motion-distance-exit) * 0.5); }
+  72% { translate: calc(var(--motion-distance-exit) * -0.25); }
+}
+
+.otp-row[data-off] .otp-cell {
+  border-color: var(--color-border-disabled);
+  background: var(--color-surface-disabled);
+  color: var(--color-text-disabled);
+}
+
+.otp-row[data-off] .otp-line {
+  color: var(--color-text-disabled);
+}
+
+@media (forced-colors: active) {
+  .otp-cell[data-selected] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .otp-caret > span {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

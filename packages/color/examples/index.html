@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand test</title>
+<!-- Runs before the page is drawn, so a saved choice never flashes the wrong theme. -->
+<script>
+  try {
+    const saved = localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+  } catch {}
+</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../../accessibility/tokens.css">
+<link rel="stylesheet" id="brand">
+<style>
+  /* Colours only come from tokens, and nothing here names a brand. Sizes and shapes are placeholders. */
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font: 16px/1.5 system-ui, sans-serif; background: var(--color-surface-page); color: var(--color-text-primary); }
+  main { max-width: 960px; margin: auto; }
+  h1, h2 { line-height: 1.25; margin: 0 0 8px; }
+  p { margin: 0 0 16px; }
+  .note { color: var(--color-text-secondary); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+  .card { padding: 20px; border-radius: 12px; background: var(--color-surface-1); color: var(--color-text-primary); border: 1px solid var(--color-border-subtle); }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+  button, select, input[type="text"] { font: inherit; min-height: var(--size-target-default); padding: 8px 16px; border-radius: 8px; border: 1px solid transparent; }
+  button { font-weight: 600; cursor: pointer; background: none; color: var(--color-text-brand); }
+  .primary { background: var(--color-action-primary); color: var(--color-text-on-brand); }
+  .primary:hover { background: var(--color-action-primary-hover); }
+  .primary:active { background: var(--color-action-primary-active); }
+  .secondary { background: var(--color-action-secondary); color: var(--color-text-primary); }
+  .secondary:hover { background: var(--color-action-secondary-hover); }
+  .tertiary { border-color: var(--color-border-brand); }
+  .tertiary:hover { background: var(--color-action-tertiary-hover); }
+  .ghost:hover { background: var(--color-action-ghost-hover); }
+  .danger { background: var(--color-action-danger); color: var(--color-text-on-color); }
+  .danger:hover { background: var(--color-action-danger-hover); }
+  label { font-weight: 600; }
+  select, input[type="text"] { display: block; width: 100%; margin-top: 4px; background: var(--color-input); color: var(--color-text-primary); border-color: var(--color-border-strong); }
+  a { color: var(--color-link); }
+  a:hover { color: var(--color-link-hover); }
+  .choice { display: flex; align-items: center; gap: 12px; min-height: var(--size-target-default); padding: 8px 12px; border: 1px solid var(--color-border-strong); border-radius: 8px; margin-bottom: 8px; }
+  .choice:has(:checked) { background: var(--color-selection); color: var(--color-text-selected); border-color: var(--color-border-selected); }
+  .choice input { appearance: none; width: 20px; height: 20px; margin: 0; border: 1px solid var(--color-border-strong); border-radius: 50%; display: grid; place-items: center; }
+  .choice input:checked { background: var(--color-control-checked); border-color: var(--color-control-checked); }
+  .choice input:checked::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-control-mark); }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-weight: 600; margin-bottom: 8px; }
+  progress { appearance: none; width: 100%; height: 8px; border: 0; background: var(--color-loading-track); }
+  progress::-webkit-progress-bar { background: var(--color-loading-track); }
+  progress::-webkit-progress-value { background: var(--color-loading-bar); }
+  progress::-moz-progress-bar { background: var(--color-loading-bar); }
+  .hero { padding: 20px; border-radius: 12px; background: var(--color-brand-solid); color: var(--color-text-on-brand); margin-bottom: 16px; }
+  .hero p { margin: 0; }
+  .gradients { margin-bottom: 16px; }
+  .gradients p { margin: 0; padding: 20px; border-radius: 12px; }
+  .tag { padding: 2px 10px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Brand test</h1>
+  <p class="note">The brands are only tests. The parts below are samples, not finished components.</p>
+  <div class="grid" style="margin-bottom:24px">
+    <label>Brand
+      <select id="brand-choice">
+        <option value="">Default (Teal)</option>
+        <option value="berry">Test brand Berry</option>
+        <option value="lime">Test brand Lime</option>
+      </select>
+    </label>
+    <label>Theme
+      <select id="theme-choice">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+  </div>
+  <div class="hero"><h2>A brand area</h2><p>Text on the brand colour.</p></div>
+  <div class="grid gradients">
+    <p style="background:linear-gradient(135deg,var(--color-gradient-brand-soft-start),var(--color-gradient-brand-soft-end))"><strong style="color:var(--color-text-brand)">Brand, soft</strong><br>Main text, <span class="note">and supporting text</span></p>
+    <p style="background:linear-gradient(135deg,var(--color-gradient-brand-solid-start),var(--color-gradient-brand-solid-end));color:var(--color-text-on-brand)"><strong>Brand, solid</strong><br>Text on the gradient</p>
+    <p style="background:linear-gradient(135deg,var(--color-gradient-ai-soft-start),var(--color-gradient-ai-soft-end))"><strong style="color:var(--color-text-ai)">AI, soft</strong><br>Main text, <span class="note">and supporting text</span></p>
+    <p style="background:linear-gradient(135deg,var(--color-gradient-ai-solid-start),var(--color-gradient-ai-solid-end));color:var(--color-text-on-color)"><strong>AI, solid</strong><br>Text on the gradient</p>
+  </div>
+  <div id="samples" class="grid"></div>
+</main>
+<template id="sample">
+  <section class="card">
+    <h2></h2>
+    <p>Some text with <a href="#samples">a link</a> in it.</p>
+    <div class="row">
+      <button class="primary" type="button">Primary</button>
+      <button class="secondary" type="button">Secondary</button>
+      <button class="tertiary" type="button">Tertiary</button>
+      <button class="ghost" type="button">Ghost</button>
+      <button class="danger" type="button">Delete</button>
+    </div>
+    <fieldset>
+      <legend>Plan</legend>
+      <label class="choice"><input type="radio" checked> Monthly</label>
+      <label class="choice"><input type="radio"> Yearly</label>
+    </fieldset>
+    <p><label>Name<input type="text" value="Sample"></label></p>
+    <p><progress max="100" value="60" aria-label="Sample progress"></progress></p>
+    <div class="row" style="margin:0">
+      <span class="tag" style="background:var(--color-status-success-soft);color:var(--color-text-success)">Success</span>
+      <span class="tag" style="background:var(--color-status-warning-soft);color:var(--color-text-warning)">Warning</span>
+      <span class="tag" style="background:var(--color-status-danger-soft);color:var(--color-text-danger)">Error</span>
+    </div>
+  </section>
+</template>
+<script>
+  const root = document.documentElement;
+  // The second and third cards have their own theme, to show that the brand reaches them too.
+  for (const [title, theme] of [["Follows the page", ""], ["Always light", "light"], ["Always dark", "dark"]]) {
+    const card = document.getElementById("sample").content.cloneNode(true);
+    card.querySelector("h2").textContent = title;
+    if (theme) card.querySelector("section").dataset.theme = theme;
+    for (const radio of card.querySelectorAll("[type=radio]")) radio.name = `plan-${theme}`;
+    document.getElementById("samples").append(card);
+  }
+
+  const brand = document.getElementById("brand-choice");
+  const showBrand = () => {
+    const link = document.getElementById("brand");
+    if (brand.value) link.href = `brands/${brand.value}.css`;
+    else link.removeAttribute("href");
+  };
+  brand.addEventListener("change", showBrand);
+  brand.value = new URLSearchParams(location.search).get("brand") ?? "";
+  if (brand.selectedIndex < 0) brand.value = "";
+  showBrand();
+
+  const theme = document.getElementById("theme-choice");
+  theme.value = root.dataset.theme ?? "system";
+  theme.addEventListener("change", () => {
+    if (theme.value === "system") delete root.dataset.theme;
+    else root.dataset.theme = theme.value;
+    try { localStorage.setItem("theme", theme.value); } catch {}
+  });
+</script>
+</body>
+</html>

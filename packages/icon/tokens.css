@@ -1,0 +1,24 @@
+/*
+ * Icon tokens. Written by build.mjs from tokens.json. Do not edit.
+ * Load packages/sizing/tokens.css first. The sizes come from its raw scale.
+ * Rules: .claude/skills/iconography-design/references/rules.md
+ *
+ * The line tokens are numbers on Lucide's grid of 24, not pixels. Each one gives a line of 1.5px.
+ */
+:root {
+  --size-icon-small: var(--sz-16);
+  --size-icon-medium: var(--sz-20);
+  --size-icon-large: var(--sz-24);
+  --size-step-marker: var(--sz-28);
+  --icon-stroke-small: 2.25;
+  --icon-stroke-medium: 1.8;
+  --icon-stroke-large: 1.5;
+}
+
+/* Only on a large screen with a mouse or trackpad. The same moment as the text in Typography. */
+@media (min-width: 64rem) and (pointer: fine) {
+  :root {
+    --size-icon-medium: var(--sz-16);
+    --icon-stroke-medium: 2.25;
+  }
+}
