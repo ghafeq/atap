@@ -2,8 +2,8 @@
 
 import { Alert } from "@kit/alert/alert.tsx";
 import { AlertSlot } from "@kit/alert/alert-slot.tsx";
+import { Link } from "@kit/link/link.tsx";
 import { focusField } from "./focus-field.ts";
-import "./error-summary.css";
 
 export interface SummaryError {
   /** The id of the field. */
@@ -26,8 +26,9 @@ export function ErrorSummary({ errors, title = `Check ${errors.length} answers` 
           <ul>
             {errors.map(({ field, message }) => (
               <li key={field}>
-                <a
-                  className="error-summary-link"
+                <Link
+                  tone="inherit"
+                  standalone
                   href={`#${field}`}
                   onClick={(event) => {
                     event.preventDefault();
@@ -35,7 +36,7 @@ export function ErrorSummary({ errors, title = `Check ${errors.length} answers` 
                   }}
                 >
                   {message}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

@@ -100,7 +100,7 @@ It opens when the pointer lets go, as [Interaction](../../../docs/design-languag
 
 - **The list** lies on top with `shadow-overlay`, opens under the field, and goes above it if there is more room. It stops at `size-list-max` and scrolls.
 - **Under the pointer:** `color-surface-hover`, at once. With the keys there is a focus ring too.
-- **Chosen:** `color-surface-3`, a quiet grey, with a tick, so it does not depend on colour alone. The owner chose grey on 2026-12-25. [Colour](../../../docs/design-language/color/rules.md#states) uses teal for what is chosen elsewhere.
+- **Chosen:** `color-selection`, a quiet grey, with a tick, so it does not depend on colour alone. The owner chose grey on 2026-12-25. [Everything that is chosen](../../../docs/design-language/color/rules.md#states) has this grey.
 
 | What | Token |
 | --- | --- |
@@ -118,7 +118,7 @@ These are the values that [Motion](../../../docs/design-language/motion/rules.md
 | --- | --- | --- |
 | Native and custom | Both | One, so that it looks and works the same everywhere |
 | Looks | Ghost, coloured, with a fill | One, because every control needs a strong edge |
-| A chosen option | Grey, and a tick | The same: `color-surface-3`, and a tick |
+| A chosen option | Grey, and a tick | The same: `color-selection`, and a tick |
 | Inside a field | InputGroup, made of loose parts | A prop of the field |
 | In the select | Icons, flags, avatars, coloured dots | Icons, only in the list |
 

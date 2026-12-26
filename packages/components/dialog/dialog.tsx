@@ -1,5 +1,6 @@
 "use client";
 
+import "../shared/overlay.css";
 import "../shared/status.css";
 import { type ReactNode, type RefObject, useId } from "react";
 import { Icon, type IconName } from "../icon/icon.tsx";
@@ -65,7 +66,7 @@ export function Dialog({
         aria-describedby={shown.description ? `${id}-description` : undefined}
         tabIndex={-1}
         inert={!open}
-        className="dialog font-body"
+        className="overlay dialog font-body"
       >
         <Header
           id={id}

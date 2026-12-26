@@ -1,6 +1,6 @@
 # Semantic colours
 
-172 tokens. Written by `build.mjs` from [tokens.json](tokens.json). Do not edit.
+176 tokens. Written by `build.mjs` from [tokens.json](tokens.json). Do not edit.
 
 In CSS, add two dashes: `var(--color-text-primary)`.
 
@@ -26,28 +26,22 @@ In CSS, add two dashes: `var(--color-text-primary)`.
 | `color-code-added` | Lines added in a comparison | `Green/Default/10` | `Green/Default/90` |  |
 | `color-code-removed` | Lines removed in a comparison | `Red/Default/10` | `Red/Default/90` |  |
 
-## Interactive components (31)
+## Interactive components (25)
 
 | Token | Used for | Light | Dark | Brand can change |
 | --- | --- | --- | --- | --- |
-| `color-surface-hover` | A row, item or control under the pointer | `Gray/Alpha/20` | `Gray/Alpha/12` |  |
+| `color-surface-hover` | Anything without a fill of its own, under the pointer: a row, an item, or a tertiary, ghost, subtle or outline button | `Gray/Alpha/20` | `Gray/Alpha/12` |  |
 | `color-surface-active` | The same, while pressed | `Gray/Alpha/28` | `Gray/Alpha/16` |  |
 | `color-surface-disabled` | The fill of any control that is off | `Gray/Default/20` | `Gray/Alpha/16` |  |
 | `color-action-secondary` | Secondary button | `Gray/Alpha/12` | `Gray/Alpha/20` |  |
 | `color-action-secondary-hover` | Secondary button under the pointer | `Gray/Alpha/20` | `Gray/Alpha/28` |  |
 | `color-action-secondary-active` | Secondary button while pressed | `Gray/Alpha/28` | `Gray/Alpha/40` |  |
-| `color-action-tertiary-hover` | Tertiary button under the pointer. At rest it has no fill. | `Gray/Alpha/20` | `Gray/Alpha/12` | Yes |
-| `color-action-tertiary-active` | Tertiary button while pressed | `Gray/Alpha/28` | `Gray/Alpha/16` | Yes |
-| `color-action-ghost-hover` | Ghost button under the pointer. At rest it has no fill. | `Gray/Alpha/20` | `Gray/Alpha/12` | Yes |
-| `color-action-ghost-active` | Ghost button while pressed | `Gray/Alpha/28` | `Gray/Alpha/16` | Yes |
-| `color-selection` | A chosen row, card or menu item. Also a file drop area while dragging. | `Teal/Default/10` | `Teal/Default/90` | Yes |
-| `color-selection-hover` | A chosen item under the pointer | `Teal/Hover/10` | `Teal/Hover/90` | Yes |
-| `color-selection-active` | A chosen item while pressed | `Teal/Default/20` | `Teal/Default/80` | Yes |
+| `color-selection` | The fill of whatever is chosen: a list option, a card, a tag, a button that is on, the days of a range. Also a file drop area while dragging. | `Gray/Default/10` | `Gray/Hover/80` |  |
 | `color-status-neutral-soft` | Neutral tags, and pending when it is not urgent | `Gray/Alpha/12` | `Gray/Default/70` |  |
 | `color-status-info-soft` | Info alerts and tags, and values that changed | `Blue/Default/10` | `Blue/Default/90` |  |
 | `color-status-info-soft-hover` | The same, under the pointer | `Blue/Hover/10` | `Blue/Hover/90` |  |
 | `color-status-info-soft-active` | The same, while pressed | `Blue/Default/20` | `Blue/Default/80` |  |
-| `color-status-success-soft` | Success alerts and tags, and completed steps | `Green/Default/10` | `Green/Default/90` |  |
+| `color-status-success-soft` | Success alerts and tags | `Green/Default/10` | `Green/Default/90` |  |
 | `color-status-success-soft-hover` | The same, under the pointer | `Green/Hover/10` | `Green/Hover/90` |  |
 | `color-status-success-soft-active` | The same, while pressed | `Green/Default/20` | `Green/Default/80` |  |
 | `color-status-warning-soft` | Warning alerts and tags, and out-of-date values | `Yellow/Default/10` | `Yellow/Default/90` |  |
@@ -71,7 +65,7 @@ In CSS, add two dashes: `var(--color-text-primary)`.
 | `color-border-strong-hover` | The same, under the pointer | `Gray/Default/60` | `Gray/Default/30` |  |
 | `color-border-disabled` | Edges of anything that is off | `Gray/Default/30` | `Gray/Default/70` |  |
 | `color-border-brand` | Tertiary buttons, the current step, and today in a calendar | `Teal/Default/60` | `Teal/Default/40` | Yes |
-| `color-border-selected` | A chosen card, or the active tab | `Teal/Default/60` | `Teal/Default/40` | Yes |
+| `color-border-selected` | The edge of a chosen card, tag or button | `Teal/Default/60` | `Teal/Default/40` | Yes |
 | `color-border-info` | A strong info edge | `Blue/Default/60` | `Blue/Default/40` |  |
 | `color-border-info-subtle` | The edge of an info alert. Decoration only. | `Blue/Default/30` | `Blue/Default/70` |  |
 | `color-border-success` | A valid checkbox or radio, and a success alert. Not a field. | `Green/Default/60` | `Green/Default/40` |  |
@@ -85,7 +79,7 @@ In CSS, add two dashes: `var(--color-text-primary)`.
 | `color-focus` | The focus ring. Leave a gap between the ring and the control. | `Blue/Default/60` | `Base/White` |  |
 | `color-focus-inverse` | The focus ring on an inverse surface | `Base/White` | `Blue/Default/60` |  |
 
-## Solid colours (22)
+## Solid colours (23)
 
 | Token | Used for | Light | Dark | Brand can change |
 | --- | --- | --- | --- | --- |
@@ -95,6 +89,7 @@ In CSS, add two dashes: `var(--color-text-primary)`.
 | `color-action-danger` | Delete or remove button | `Red/Default/60` | `Red/Default/60` |  |
 | `color-action-danger-hover` | The same, under the pointer | `Red/Hover/60` | `Red/Hover/60` |  |
 | `color-action-danger-active` | The same, while pressed | `Red/Default/80` | `Red/Default/80` |  |
+| `color-brand-soft` | A quiet brand area, such as a completed step. Text on it: `color-text-brand`. | `Teal/Default/10` | `Teal/Default/90` | Yes |
 | `color-brand-solid` | Brand areas with text on them | `Teal/Default/60` | `Teal/Default/60` | Yes |
 | `color-control-checked` | A checked checkbox or radio, and the chosen day in a calendar | `Teal/Default/60` | `Teal/Default/40` | Yes |
 | `color-control-checked-hover` | The same, under the pointer | `Teal/Hover/60` | `Teal/Default/30` | Yes |
@@ -121,7 +116,7 @@ In CSS, add two dashes: `var(--color-text-primary)`.
 | `color-text-tertiary` | Short captions and the placeholder of a field. Only on the page, a field and surfaces 1 and 2 | `Gray/Default/60` | `Gray/Default/40` |  |
 | `color-text-disabled` | Text and icons that are off | `Gray/Default/40` | `Gray/Default/60` |  |
 | `color-text-brand` | Tertiary and ghost buttons | `Teal/Default/70` | `Teal/Default/30` | Yes |
-| `color-text-selected` | A chosen item, or the active tab | `Teal/Default/70` | `Teal/Default/30` | Yes |
+| `color-text-selected` | The active tab | `Teal/Default/70` | `Teal/Default/30` | Yes |
 | `color-text-info` | Info text | `Blue/Default/70` | `Blue/Default/30` |  |
 | `color-text-info-strong` | Info text that needs more contrast | `Blue/Default/90` | `Blue/Default/10` |  |
 | `color-text-success` | Success text | `Green/Default/70` | `Green/Default/30` |  |
@@ -214,9 +209,18 @@ In CSS, add two dashes: `var(--color-text-primary)`.
 | `color-gradient-ai-solid-start` | A small AI accent, or an AI hero | `Purple/Default/60` | `Purple/Default/60` |  |
 | `color-gradient-ai-solid-end` | The other end of the same gradient | `Blue/Default/60` | `Blue/Default/60` |  |
 
-## Washes (2)
+## Washes (11)
 
 | Token | Used for | Light | Dark | Brand can change |
 | --- | --- | --- | --- | --- |
 | `color-wash-1` | A soft wash of colour over the brand-soft gradient | `Teal/Default/10` | `Teal/Default/90` |  |
 | `color-wash-2` | The second colour of the same wash | `Cyan/Default/20` | `Cyan/Default/90` |  |
+| `color-glow-1` | The glow while a payment is on its way. It fades into the page. | `Teal/Default/30` | `Teal/Default/60` |  |
+| `color-glow-2` | The second colour of the same glow | `Cyan/Default/30` | `Cyan/Default/70` |  |
+| `color-glow-3` | The third colour of the same glow | `Blue/Default/30` | `Teal/Default/70` |  |
+| `color-shimmer-1` | The first colour of the rainbow that crosses a shimmer Button | `Magenta/Default/30` | `Magenta/Default/60` |  |
+| `color-shimmer-2` | The second colour of the same rainbow | `Orange/Default/30` | `Orange/Default/60` |  |
+| `color-shimmer-3` | The third colour of the same rainbow | `Yellow/Default/30` | `Yellow/Default/60` |  |
+| `color-shimmer-4` | The fourth colour of the same rainbow | `Green/Default/30` | `Green/Default/60` |  |
+| `color-shimmer-5` | The fifth colour of the same rainbow | `Cyan/Default/30` | `Cyan/Default/60` |  |
+| `color-shimmer-6` | The last colour of the same rainbow | `Purple/Default/30` | `Purple/Default/60` |  |

@@ -51,7 +51,7 @@ export function Alert({
   title, children, status = "info", variant = "soft", picture, action, statusLabel = WORDS[status], onDismiss, dismissLabel = "Dismiss", className, ...rest
 }: AlertProps) {
   return (
-    <div {...rest} className={`alert status-colors font-heading-small${className ? ` ${className}` : ""}`} data-status={status} data-variant={variant}>
+    <div {...rest} className={`alert status-colors font-body fw-medium${className ? ` ${className}` : ""}`} data-status={status} data-variant={variant}>
       <span className="alert-mark" data-picture={picture ? "" : undefined}>{picture ?? <Icon name={ICONS[status]} />}</span>
       <div className="alert-body">
         <div className="alert-words">

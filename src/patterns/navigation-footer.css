@@ -1,3 +1,10 @@
+/* How high the footer is, with some air above it. The panel of a Journey reads it too. */
+:root {
+  --navigation-footer-room: calc(
+    var(--size-control-large) + 2 * var(--space-inset-medium) + var(--space-gap-large) + env(safe-area-inset-bottom, 0px)
+  );
+}
+
 /* At the end of the panel, also when the page is short: `.journey-panel` in journey-page.css is as high as its place. */
 .navigation-footer {
   margin-block-start: auto;
@@ -39,9 +46,7 @@
 
   /* The part with the focus never hides under the footer. */
   html:has(.navigation-footer) {
-    scroll-padding-block-end: calc(
-      var(--size-control-large) + 2 * var(--space-inset-medium) + var(--space-gap-large) + env(safe-area-inset-bottom, 0px)
-    );
+    scroll-padding-block-end: var(--navigation-footer-room);
   }
 }
 

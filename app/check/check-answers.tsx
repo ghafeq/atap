@@ -40,7 +40,7 @@ export function CheckAnswers({ title }: { title: string }) {
       description={hasQuote
         ? "You already have a quote. Change your answers there."
         : "Make sure everything is right. Your price depends on it."}
-      onBack={() => router.push("/details")}
+      onBack={() => router.push("/cover")}
       action={{
         label: hasQuote ? "Go to my quote" : request === "failed" ? "Try again" : "Get my quote",
         loading: waits,

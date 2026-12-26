@@ -1,0 +1,111 @@
+.policy-timeline {
+  --timeline-inset: var(--space-inset-small);
+  --timeline-mark: var(--size-step-marker);
+  --timeline-rail: var(--space-inset-small);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: var(--space-gap-xsmall);
+  /* The rail stands on the same line as the title of the card. Only the grey of today reaches further. */
+  margin: 0 calc(-1 * var(--timeline-inset));
+  padding: 0;
+  list-style: none;
+}
+
+.policy-timeline > li {
+  position: relative;
+  padding: var(--timeline-inset);
+  padding-inline-start: calc(var(--timeline-inset) + var(--timeline-mark) + var(--space-gap-medium));
+  border-radius: var(--radius-container);
+}
+
+.policy-timeline p {
+  margin: 0;
+}
+
+/* Also above the rail while it fades in. */
+.policy-timeline > :not([aria-current]) {
+  z-index: var(--layer-focus);
+}
+
+.policy-timeline > [aria-current] {
+  background: var(--color-surface-3);
+}
+
+/* The rail: the whole time that the policy covers. */
+.policy-timeline::before {
+  content: "";
+  position: absolute;
+  /* It starts and ends behind an icon, also when a row is higher. */
+  inset-block: calc(var(--timeline-inset) + var(--timeline-mark));
+  inset-inline-start: calc(var(--timeline-inset) + (var(--timeline-mark) - var(--timeline-rail)) / 2);
+  width: var(--timeline-rail);
+  border-radius: var(--radius-round);
+  background: linear-gradient(var(--color-control-checked), var(--color-gradient-brand-soft-start) 60%, var(--color-gradient-brand-soft-end));
+  /* Over the grey of today. The icons come later, so they lie on top. */
+  z-index: var(--layer-focus);
+  print-color-adjust: exact;
+}
+
+/* The icon on the rail, in the same colours as the steps: solid for now, soft for later. */
+.policy-timeline-mark {
+  position: absolute;
+  z-index: var(--layer-focus);
+  inset-block: 0;
+  inset-inline-start: var(--timeline-inset);
+  display: grid;
+  place-items: center;
+  width: var(--timeline-mark);
+  height: var(--timeline-mark);
+  margin-block: auto;
+  border-radius: var(--radius-round);
+  background: var(--color-brand-soft);
+  color: var(--color-text-brand);
+  print-color-adjust: exact;
+}
+
+[aria-current] > .policy-timeline-mark {
+  background: var(--color-action-primary);
+  color: var(--color-text-on-brand);
+}
+
+/* Right after the payment, the rail runs down the year once and the later moments follow. After that it stands still. */
+.policy-timeline {
+  --timeline-start: var(--motion-duration-panel);
+}
+
+/* Beside the page, the steps fold first: see ProgressSteps. */
+@media (min-width: 64rem) {
+  .policy-timeline {
+    --timeline-start: calc(var(--motion-duration-move) + var(--motion-duration-bounce));
+  }
+}
+
+.payment-veil[data-phase="leaves"] ~ .journey-page .policy-timeline::before {
+  animation: policy-rail-runs var(--motion-duration-bounce) var(--motion-ease-move) var(--timeline-start) backwards;
+}
+
+.payment-veil[data-phase="leaves"] ~ .journey-page .policy-timeline > :not(:first-child) {
+  animation: policy-moment-arrives var(--motion-duration-panel) var(--motion-ease-enter) var(--timeline-start) backwards;
+}
+
+.payment-veil[data-phase="leaves"] ~ .journey-page .policy-timeline > :nth-child(2) {
+  animation-delay: calc(var(--timeline-start) + var(--motion-duration-bounce) / 2);
+}
+
+.payment-veil[data-phase="leaves"] ~ .journey-page .policy-timeline > :nth-child(3) {
+  animation-delay: calc(var(--timeline-start) + var(--motion-duration-bounce));
+}
+
+@keyframes policy-rail-runs {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+}
+
+@keyframes policy-moment-arrives {
+  from {
+    opacity: 0;
+  }
+}

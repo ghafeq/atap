@@ -17,6 +17,7 @@ import { JourneyShell } from "@/patterns/journey-shell.tsx";
 import { AtapProvider } from "@/state/provider.tsx";
 import { DemoControls } from "./demo-controls.tsx";
 import { JourneySteps } from "./journey-steps.tsx";
+import { PaymentVeil } from "./payment/payment-veil.tsx";
 import { RouteGuard } from "./route-guard.tsx";
 import { Splash } from "./splash.tsx";
 
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <AtapProvider>
           <Splash />
           <JourneyShell action={<DemoControls />} steps={<JourneySteps />}>
+            <PaymentVeil />
             <RouteGuard>{children}</RouteGuard>
           </JourneyShell>
         </AtapProvider>

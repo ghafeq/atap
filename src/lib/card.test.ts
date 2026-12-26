@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
-import { type CardDraft, cardFormOf, emptyCard, testCardDraft, validateCard } from "./card.ts";
+import { type CardDraft, cardFormOf, emptyCard, validateCard } from "./card.ts";
 
-const card = testCardDraft("Alex Morgan");
+const card: CardDraft = { cardNumber: "4242424242424242", expiry: "1230", securityCode: "123", cardName: "Alex Morgan" };
 
 const numberError = "Enter the test card number 4242 4242 4242 4242";
 const formatError = "Enter a month and year, such as 12/30";
@@ -10,7 +10,6 @@ const codeError = "Enter the 3 digits of the security code";
 const nameError = "Enter the name on the card";
 
 test("the test card passes", () => {
-  expect(card).toEqual({ cardNumber: "4242424242424242", expiry: "1230", securityCode: "123", cardName: "Alex Morgan" });
   expect(validateCard(card)).toEqual([]);
 });
 

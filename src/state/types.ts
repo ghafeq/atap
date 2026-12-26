@@ -1,9 +1,10 @@
 /** Every type of the state and the service. Money is in pence. Dates are text, such as "2026-12-07". */
 
-export type PageId = "activity" | "business" | "cover" | "details";
+/** A group of answers that is saved together. Activity and details stand on one page, /. */
+export type PageId = "activity" | "details" | "business" | "cover";
 
 export type Path =
-  | "/" | "/business" | "/cover" | "/details" | "/check"
+  | "/" | "/business" | "/cover" | "/check"
   | "/quote" | "/payment" | "/confirmation";
 
 export type CoverId = "public-liability" | "business-equipment";
@@ -29,6 +30,7 @@ export interface CoverAnswers {
   covers: readonly CoverId[];
   /** `null` when equipment cover is not chosen. */
   equipmentCover: number | null;
+  coverStart: string;
 }
 
 export interface DetailsAnswers {
@@ -36,7 +38,6 @@ export interface DetailsAnswers {
   annualTurnover: number;
   employees: number;
   previousClaims: PreviousClaims;
-  coverStart: string;
 }
 
 export interface PageAnswers {
@@ -60,6 +61,7 @@ export type BusinessDraft = BusinessAnswers;
 export interface CoverDraft {
   covers: readonly CoverId[];
   equipmentCover: string;
+  coverStart: string | null;
 }
 
 export interface DetailsDraft {
@@ -67,7 +69,6 @@ export interface DetailsDraft {
   annualTurnover: string;
   employees: number | null;
   previousClaims: PreviousClaims | null;
-  coverStart: string | null;
 }
 
 export interface PageDrafts {

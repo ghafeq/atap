@@ -24,7 +24,7 @@ Most of these components are not built yet. This list is what to use when you bu
 | Date Picker | As Text Input. Month | `font-heading-small` |
 | | Weekdays | `font-body-small` |
 | | Days | `font-body` + numeric |
-| Alert | Title | `font-heading-small` |
+| Alert | Title | `font-body` with `fw-medium` |
 | | Message | `font-body` |
 | | Action | `font-body` + medium |
 | Card | Title | `font-heading-small` |
@@ -37,14 +37,15 @@ Most of these components are not built yet. This list is what to use when you bu
 | | Number | `font-body` + medium + numeric |
 | | "Skipped", error | `font-body-small` |
 | Skeleton | No text | The line height of the style it replaces, so nothing jumps |
+| Link | Words | As the words around it + link |
 | Loader | Message | `font-body` |
 | | Percentage | `font-body` + numeric |
 | Price Display | Main price | `font-value-large` |
 | | Smaller price | `font-value` |
 | | Previous price | `font-body` + numeric + previous |
 | | "Updating", "Out of date", error | `font-body` |
-| Summary Row | Label, value | `font-body` |
-| | Change action | `font-body` + medium + link |
+| Fact List | Name | `font-body` |
+| | Value | `font-body` + medium + numeric. An amount that matters most: `font-value` |
 | Status Tag, Selectable Tag, Tag Select | Text | `font-body-small` + medium. The large size: `font-body` + medium |
 | Tooltip | Text | `font-body` |
 | | Shortcut | `font-body-small` + medium |

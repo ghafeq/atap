@@ -158,18 +158,10 @@
   .calendar-day:hover:not([aria-disabled]) {
     background: var(--color-surface-hover);
   }
-
-  .calendar[data-range] .calendar-day[data-in]:hover:not([aria-disabled]) {
-    background: var(--color-selection-hover);
-  }
 }
 
 .calendar-day:active:not([aria-disabled]) {
   background: var(--color-surface-active);
-}
-
-.calendar[data-range] .calendar-day[data-in]:active:not([aria-disabled]) {
-  background: var(--color-selection-active);
 }
 
 .calendar-day[aria-disabled] {

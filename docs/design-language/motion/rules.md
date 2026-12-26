@@ -64,7 +64,7 @@ Look here first. A component sets only what differs, such as when it starts, or 
 | The arrow of something that opens turns | `turn` | Accordion, Select, MultiSelect, DatePicker, TagSelect |
 | A tick draws itself | `draw` | Checkbox, SelectableTag, Loader, ProgressSteps |
 | One small sign gives way to another | `swap` | Loader, Radio, the rules of a password, FileUpload |
-| Something new comes a small way into its place | `arrive` | Calendar, OtpInput |
+| Something new comes a small way into its place | `arrive` | Calendar, OtpInput, the paper of a journey |
 | A menu, list or calendar opens beside its button | `popup` | Select, MultiSelect, TagSelect, DatePicker |
 | The words in a control change, and its width | `Flow`, `FlowWords`: [Width of a control](#width-of-a-control) | Button and others |
 | A value changes where it stands | [Roll](specs/roll.md) | NumberInput |
@@ -139,7 +139,7 @@ Values are stiffness / damping / mass. "At rest" means within 1%.
 1. **Entering content moves 8px, not across the screen (source: Details).** It needs to show direction only.
 2. **Exits move less than entrances (source: Details).** Leaving things need less attention.
 3. **Shared objects travel their real distance (ours).** The path is the message.
-4. **A toast is the exception to 8px (ours).** It slides in from the edge by its own height, and leaves the same way. People see where it came from and where it goes.
+4. **A toast and the [paper](#paper) are the exceptions to 8px (ours).** The paper is as large as a panel, so 8px would hardly show. A toast slides in from the edge by its own height, and leaves the same way. People see where it came from and where it goes.
 
 ## Scale
 
@@ -204,6 +204,17 @@ Values are stiffness / damping / mass. "At rest" means within 1%.
 5. **A Loader turns the same way in every language.** A progress bar fills from the right in right-to-left languages.
 6. **Grow the bar with `transform`, not with `width`.** It stays smooth on slow devices.
 
+## Paper
+
+The quote and the receipt beside the panel. The owner chose it on 2026-12-26, after [Panel reveal](https://transitions.dev/detail.html?t=panel-reveal). The numbers are ours: the original takes 400ms.
+
+| Part | Motion | Tokens | With reduced motion |
+| --- | --- | --- | --- |
+| A new document | Rises by a fifth of its height, fades in and gets sharp | `arrive` with `panel`, `enter` | Keeps the fade |
+
+1. **Only a new document moves.** The quote rises on Your quote and stays still on Payment. After the payment the receipt rises.
+2. **A new price does not move it.** The numbers on the price card already roll.
+
 ## Splash screen
 
 `app/splash.tsx` shows a walking dog when the site opens. The owner chose it on 2026-12-26. The rest is ours.
@@ -257,6 +268,26 @@ The owner chose this on 2026-12-26, after the [avatar join card](https://x.com/b
 2. **Only a price that arrives while people look moves the numbers.** After a reload they stand still.
 3. **No icons for the employees (the owner, 2026-12-26).** They only repeated the number.
 
+## Payment
+
+What people see after they press Pay. The owner chose it on 2026-12-26, after the [money transfer](https://x.com/benchodev/status/2120131864522268894). The colours and times are ours. The code is `app/payment/payment-veil.tsx`.
+
+| Part | Motion | Tokens | With reduced motion |
+| --- | --- | --- | --- |
+| The page | Gets soft and pale | `panel`, `enter`, 2 x `blur-exit` | Fades out, so no words stand behind the message |
+| A glow | Rises from the bottom, where the button is | `spin`, `enter` | Fades in, stands still |
+| The colours of the glow | Drift three times, then rest | `wait`, `move` | Stand still |
+| "Processing your payment" | Fades in, with a Loader | `panel`, `enter` | The same |
+| Paid: the glow | Goes on, up and away | `wait`, `enter` | Fades out |
+| Paid: the policy and the receipt | Get sharp | `panel`, `enter` | Fade in |
+| Paid: the [steps](../../../packages/components/progress-steps/progress-steps.md#beside-the-page) beside the page | Fold into one line, "All done" | `move`, `bounce`, `feedback`, `panel` | Only fade |
+| Paid: the [timeline](../layout/page-layouts.md) of the policy | The rail runs down once and each later moment fades in as it passes. On a large screen it waits until the steps have folded. After a reload it stands still. | `bounce`, `move`, `panel` | Only fades |
+| Failed | The glow fades and the form comes back, with its message | `panel-exit`, `exit` | The same |
+
+1. **It never makes the payment longer.** It follows the real state. The policy can be used while the glow still leaves.
+2. **It blurs more than 4px, and blurs words.** Nobody can use the form during a payment, so nobody reads it.
+3. **Only a payment looks like this.** It happens once in a journey. Other waits use a Loader.
+
 ## Reduced motion
 
 Triggered by `prefers-reduced-motion: reduce`, or by `data-reduced-motion="true"` on any parent (ours). The attribute lets a product offer its own setting. It can only turn motion down, so it never overrides the system setting.
@@ -285,7 +316,7 @@ Turning reduced motion on or off must not start a motion by itself (ours). In CS
 | Shortcuts, arrow keys, command menus | ours, narrower than Great | Repeated often, so motion feels slow |
 | Right-click menus opening | source: Guidelines | Frequent, with low novelty |
 | Adding or deleting list items often | source: Guidelines | Same |
-| Hover on trivial buttons. Tabs are the exception: see [Scale](#scale) | source: Guidelines | Same |
+| Hover on trivial buttons. Tabs are an exception: see [Scale](#scale). So is a [shimmer Button](../../../packages/components/button/button.md#shimmer) (the owner, 2026-12-27) | source: Guidelines | Same |
 | The next tooltip, when one is already open | source: Tips | The user is scanning |
 | Switching theme | source: Guidelines | Every element would animate at once |
 | Loops that are off screen | source: Guidelines | They use power and nobody sees them |

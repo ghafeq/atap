@@ -1,44 +1,53 @@
 "use client";
 
 import { type ReactNode, useId } from "react";
-import { type TableDetail, VerticalTable } from "@kit/table/vertical-table.tsx";
+import { type Fact, FactList } from "./fact-list.tsx";
 import "./paper.css";
 
 export interface PaperProps {
-  /** What it is: "Quote" or "Receipt". */
+  /** What it is: "Quote from Atap" or "Receipt from Atap". */
   title: string;
+  /** The quiet line below the title, such as the reference. */
+  subtitle: string;
   /** A StatusTag, only when something is wrong with it, such as "Out of date". */
   tag?: ReactNode;
-  /** The one amount that matters most. */
-  amountLabel: string;
-  amount: ReactNode;
-  /** Groups of facts. Each is a VerticalTable with its own small heading. Put the total last. */
-  groups: readonly { title: string; details: readonly TableDetail[] }[];
-  /** One sentence at the end. */
-  note?: ReactNode;
+  /** Two short blocks side by side, such as who it is for and when. */
+  blocks: readonly [Fact, Fact];
+  /** Groups of facts, with a line between them. */
+  groups: readonly (readonly Fact[])[];
+  /** The one amount that matters most. It ends the last group. */
+  total: Fact;
+  /** One sentence at the end, beside the logo. */
+  note: ReactNode;
 }
 
-/** A document that looks like paper: square corners, and nothing on it to press. */
-export function Paper({ title, tag, amountLabel, amount, groups, note }: PaperProps) {
+/**
+ * A document that looks like paper: square corners, thin lines from edge to edge, and nothing on it to press.
+ * Every fact starts on one line down the middle.
+ */
+export function Paper({ title, subtitle, tag, blocks, groups, total, note }: PaperProps) {
   const id = useId();
   return (
-    <section className="paper" aria-labelledby={id}>
-      <div className="paper-head">
-        <span className="font-heading-small" aria-hidden="true">Atap</span>
+    <section className="paper font-body" aria-labelledby={id}>
+      <div className="paper-part paper-head">
+        <div>
+          <h2 id={id} className="font-body fw-medium">{title}</h2>
+          <p className="text-secondary">{subtitle}</p>
+        </div>
         {tag}
-        <h2 id={id} className="font-heading-small paper-title">{title}</h2>
       </div>
-      <div>
-        <p className="paper-quiet">{amountLabel}</p>
-        <p className="font-value-large">{amount}</p>
+      <div className="paper-part">
+        <FactList layout="columns" facts={blocks} />
       </div>
-      {groups.map((group) => (
-        <div key={group.title}>
-          <h3 className="paper-group font-body fw-medium">{group.title}</h3>
-          <VerticalTable caption={group.title} captionHidden details={group.details} />
+      {groups.map((facts, index) => (
+        <div key={index} className="paper-part">
+          <FactList layout="split" facts={index === groups.length - 1 ? [...facts, { ...total, strong: true }] : facts} />
         </div>
       ))}
-      {note && <p className="paper-quiet font-body-small">{note}</p>}
+      <div className="paper-part paper-foot">
+        <img className="paper-logo" src="/icon.svg" alt="" />
+        <p className="font-body-small text-secondary">{note}</p>
+      </div>
     </section>
   );
 }

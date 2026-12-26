@@ -32,7 +32,7 @@ News that belongs to a page or a part of it. It stays until it is no longer true
 | `status` | info, success, warning, danger, neutral |
 | `variant` | soft, outline, solid, accent, boxed, gradient, badge, panel |
 | `picture` | A small picture in the place of the icon, such as the photo of a person |
-| `action` | One or two Buttons: small in a tight place, or large, as in Atap |
+| `action` | One or two Buttons: small in a tight place, or medium, as in Atap |
 | `onDismiss` | Shows a close button. Leave it out while the news is still true and important. |
 | `statusLabel`, `dismissLabel` | The hidden words for the icon and the close button, for other languages |
 
@@ -72,7 +72,7 @@ It copies shadcn/studio, with our own colours, corners and type.
 | --- | --- | --- |
 | Space inside | 12 and 16px | The same |
 | Icon | 16px | `size-icon-medium`: 16px with a mouse, 20px on touch |
-| Title, message | 14px medium, 14px | `font-heading-small`, `font-body`. The title must not look like the message. |
+| Title, message | 14px medium, 14px | `font-body` with `fw-medium`, `font-body` (the owner, 2026-12-27). Only the weight and the colour set them apart, so a note never looks like a heading of the page. |
 | Corners | 10px | `radius-container` (8px) |
 | Message | The status colour at 80% | The status colour in full, because 80% is too pale to read |
 | `solid` warning | White on orange | Dark on yellow, for the same reason |

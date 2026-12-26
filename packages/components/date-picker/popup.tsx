@@ -6,6 +6,7 @@ import type { DateRange, DateValue } from "../calendar/calendar.types.ts";
 import { todayHere } from "../calendar/dates.ts";
 import { placeList } from "../select/place-list.ts";
 import type { CalendarOptions } from "./date-picker.types.ts";
+import "../shared/overlay.css";
 import "../shared/popup.css";
 import "./date-picker.css";
 
@@ -127,7 +128,7 @@ export function CalendarPopup({ popup, id, label, range, value, onChoose, defaul
   const shared = { ...options, label, defaultMonth: first };
   const one = (day: DateValue) => onChoose({ from: day, to: day }, byKeyboard.current);
   return (
-    <div ref={box} id={id} popover="manual" role="dialog" aria-label={label} className="popup date-popup font-body" data-still={!point || undefined}>
+    <div ref={box} id={id} popover="manual" role="dialog" aria-label={label} className="overlay popup date-popup font-body" data-still={!point || undefined}>
       {run > 0 && (range
         ? <Calendar key={run} {...shared} range value={value} onValueChange={(next) => onChoose(next, byKeyboard.current)} />
         : <Calendar key={run} {...shared} value={value?.from ?? null} onValueChange={one} />)}

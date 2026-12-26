@@ -4,9 +4,7 @@
  */
 :root,
 [data-theme="light"] {
-  --color-selection: var(--palette-magenta-default-10);
-  --color-selection-hover: var(--palette-magenta-hover-10);
-  --color-selection-active: var(--palette-magenta-default-20);
+  --color-brand-soft: var(--palette-magenta-default-10);
   --color-border-brand: var(--palette-magenta-default-60);
   --color-border-selected: var(--palette-magenta-default-60);
   --color-action-primary: var(--palette-magenta-default-60);
@@ -34,9 +32,7 @@
 /* :where() keeps this as weak as :root, so a brand file loaded later still wins. */
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme])) {
-    --color-selection: var(--palette-magenta-default-90);
-    --color-selection-hover: var(--palette-magenta-hover-90);
-    --color-selection-active: var(--palette-magenta-default-80);
+    --color-brand-soft: var(--palette-magenta-default-90);
     --color-border-brand: var(--palette-magenta-default-40);
     --color-border-selected: var(--palette-magenta-default-40);
     --color-action-primary: var(--palette-magenta-default-60);
@@ -63,9 +59,7 @@
 }
 
 [data-theme="dark"] {
-  --color-selection: var(--palette-magenta-default-90);
-  --color-selection-hover: var(--palette-magenta-hover-90);
-  --color-selection-active: var(--palette-magenta-default-80);
+  --color-brand-soft: var(--palette-magenta-default-90);
   --color-border-brand: var(--palette-magenta-default-40);
   --color-border-selected: var(--palette-magenta-default-40);
   --color-action-primary: var(--palette-magenta-default-60);

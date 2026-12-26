@@ -7,10 +7,9 @@ import type { Path } from "@/state/types.ts";
 
 /** Each step opens its first address. The other ones belong to it. */
 const steps: readonly { name: string; description: string; paths: readonly [Path, ...Path[]] }[] = [
-  { name: "Activity", description: "Choose business activity", paths: ["/"] },
-  { name: "Business", description: "Add business details", paths: ["/business"] },
+  { name: "Activity", description: "Add activity and size", paths: ["/"] },
+  { name: "Business", description: "Add name and address", paths: ["/business"] },
   { name: "Cover", description: "Choose your cover", paths: ["/cover"] },
-  { name: "Details", description: "Add trading details", paths: ["/details"] },
   { name: "Quote", description: "Check and accept", paths: ["/quote", "/check"] },
   { name: "Payment", description: "Pay the first month", paths: ["/payment"] },
 ];
@@ -40,6 +39,8 @@ export function JourneySteps() {
         disabled: state.purchase !== null || (current >= isOn("/quote") && state.quote !== null && paths[0] !== "/quote"),
       }))}
       current={current}
+      finishedLabel="All done"
+      finishedDescription={`${steps.length} of ${steps.length} steps`}
       onSelect={(index) => {
         const step = steps[index];
         if (step) router.push(step.paths[0]);

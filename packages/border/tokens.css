@@ -18,6 +18,11 @@
   --focus-ring-inside: calc(-1 * var(--bw-2));
 }
 
+/* Makes an edge of `default` look like `emphasis`, and nothing moves. Write the colour of the edge behind it, in `box-shadow`. */
+:root {
+  --edge-inside: inset 0 0 0 calc(var(--border-width-emphasis) - var(--border-width-default));
+}
+
 /* The whole ring: `outline: var(--focus-ring)`. On every element, so that it takes the colour of the theme it stands in. */
 * {
   --focus-ring: var(--focus-ring-width) solid var(--color-focus);

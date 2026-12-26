@@ -1,16 +1,32 @@
+.confirmation-paid {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-xsmall);
+  color: var(--color-text-success);
+}
+
+.confirmation-paid > .icon {
+  flex: none;
+}
+
 /* The printed copy. The colours come from `useLightPrint`. */
 @media print {
   .confirmation .confirmation-print {
     display: none;
   }
 
-  /* The gap of the Stack. */
+  /* One sheet: the policy and its receipt stand side by side. */
   .confirmation {
-    --space-section: var(--space-gap-large);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: dense;
   }
 
-  .confirmation > *,
-  .confirmation tr {
+  .confirmation > * {
+    grid-column: 1 / -1;
     break-inside: avoid;
+  }
+
+  .confirmation > .confirmation-half {
+    grid-column: auto;
   }
 }

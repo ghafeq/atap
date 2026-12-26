@@ -5,12 +5,11 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Alert } from "@kit/alert/alert.tsx";
 import { AlertSlot } from "@kit/alert/alert-slot.tsx";
 import { Button } from "@kit/button/button.tsx";
-import { Icon } from "@kit/icon/icon.tsx";
-import "@kit/shared/visually-hidden.css";
+import { Link } from "@kit/link/link.tsx";
 import { Stack } from "@layout/stack.tsx";
 import { pounds } from "@/lib/format.ts";
 import { AnswerSummary } from "@/patterns/answer-summary.tsx";
-import { CoverTable } from "@/patterns/cover-table.tsx";
+import { CoverCard } from "@/patterns/cover-card.tsx";
 import { JourneyPage } from "@/patterns/journey-page.tsx";
 import { QuotePaper } from "@/patterns/quote-paper.tsx";
 import { useAtap } from "@/state/provider.tsx";
@@ -18,7 +17,6 @@ import { pagesWithChanges } from "@/state/rules.ts";
 import type { PageId } from "@/state/types.ts";
 import { EditDrawer } from "./edit-drawer.tsx";
 import { PriceCard } from "./price-card.tsx";
-import "./quote-review.css";
 
 interface Edit {
   /** New each time, so the drawer starts without old errors. */
@@ -73,6 +71,7 @@ export function QuoteReview({ title }: { title: string }) {
             router.push("/payment");
           },
         } : undefined}
+        paperKind="quote"
         paper={
           <QuotePaper
             businessName={answers.business.businessName}
@@ -92,12 +91,12 @@ export function QuoteReview({ title }: { title: string }) {
                   action={
                     <>
                       {!isPaymentWorking && (
-                        <Button size="large" onClick={() => openEdit(firstUnsaved, { fromNotice: true })}>
+                        <Button size="medium" onClick={() => openEdit(firstUnsaved, { fromNotice: true })}>
                           Continue editing
                         </Button>
                       )}
                       <Button
-                        size="large"
+                        size="medium"
                         onClick={() => {
                           // The notice speaks about all changes, so none stays behind.
                           for (const page of unsavedPages) actions.cancelEdit(page);
@@ -127,21 +126,17 @@ export function QuoteReview({ title }: { title: string }) {
 
           {/* The note stands close to the cover, because it says what the cover leaves out. */}
           <Stack gap="large">
-            <Stack as="section" aria-labelledby={`${id}-cover`} gap="small" className="journey-narrow">
+            <Stack as="section" aria-labelledby={`${id}-cover`} gap="medium" className="journey-narrow">
               <h2 id={`${id}-cover`} className="font-heading-medium">Your cover</h2>
               {!isPriceCurrent && <p className="text-secondary">This is the cover in your old quote.</p>}
-              <CoverTable ratedAnswers={quote.ratedAnswers} />
+              <CoverCard ratedAnswers={quote.ratedAnswers} />
             </Stack>
             {/* Grey: it only informs. Colour is for what needs an action. */}
             <Alert status="neutral" title="Claims from your staff">
               <p>
                 This quote does not cover claims from your staff. That needs employers' liability insurance, which most UK employers must have by law.
               </p>
-              <a className="quote-staff-link" href="https://www.gov.uk/employers-liability-insurance" target="_blank" rel="noopener">
-                Read more on GOV.UK
-                <Icon name="external" size="small" />
-                <span className="visually-hidden">(opens in a new tab)</span>
-              </a>
+              <Link href="https://www.gov.uk/employers-liability-insurance" newTab standalone>Read more on GOV.UK</Link>
             </Alert>
           </Stack>
 

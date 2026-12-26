@@ -48,6 +48,8 @@
 }
 
 .journey-workspace {
+  /* The veil of a payment lies over it. */
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -89,7 +91,9 @@
 
   .journey-steps {
     width: 100%;
-    margin-block: auto;
+    /* The first step stands on the line of the first field or card: below a title and one line of description.
+       The list has a little room of its own around the ring. */
+    margin-block: calc(var(--space-gap-xlarge) - var(--space-gap-xsmall) + var(--border-width-default)) auto;
   }
 
   .journey-action {
@@ -114,7 +118,8 @@
   }
 }
 
-.skip-link {
+/* Until Tab reaches it, visually-hidden-until-focus hides it. */
+.skip-link:focus {
   position: absolute;
   inset-block-start: var(--space-inset-small);
   inset-inline-start: var(--space-page-margin);
@@ -126,22 +131,17 @@
   padding-inline: var(--space-inset-large);
   border-radius: var(--radius-button);
   background: var(--color-surface-page);
-  color: var(--color-text-brand);
-}
-
-/* Out of sight, but Tab still finds it. */
-.skip-link:not(:focus) {
-  overflow: hidden;
-  width: 1px;
-  min-height: 0;
-  height: 1px;
-  padding: 0;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  color: var(--color-link);
 }
 
 /* On paper there is nothing to skip, and no step to go to. */
 @media print {
+  /* Browsers do not break a flex box over sheets. They would leave the first one empty. */
+  .journey-shell,
+  .journey-workspace {
+    display: block;
+  }
+
   .skip-link,
   .journey-steps {
     display: none;

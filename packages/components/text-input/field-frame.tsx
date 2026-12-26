@@ -33,8 +33,8 @@ export interface FrameProps extends Pick<FieldBase, "label" | "hint" | "size" | 
   below?: ReactNode;
   /** The id of words elsewhere that describe the field. */
   describedBy?: string;
-  /** `number`: the text stands in the middle, between two buttons. `mask`: always from left to right, as dates and phone numbers are. `area`: several lines. */
-  look?: "number" | "mask" | "area";
+  /** `number`: the text stands in the middle, between two buttons. `number-end`: a number with both buttons after it. `mask`: always from left to right, as dates and phone numbers are. `area`: several lines. */
+  look?: "number" | "number-end" | "mask" | "area";
   /** It is wrong, and other words than `statusLabel` say so, such as a count. */
   wrong?: boolean;
   /** The box holds more than one control, so it has the name of the field too. */

@@ -218,7 +218,7 @@
 .text-input-box[data-status="danger"] {
   --text-input-edge: var(--color-border-danger);
 
-  box-shadow: inset 0 0 0 calc(var(--border-width-emphasis) - var(--border-width-default)) var(--color-border-danger);
+  box-shadow: var(--edge-inside) var(--color-border-danger);
 }
 
 .text-input-box:has(.text-input-value > :is(input, textarea):read-only:enabled) {
@@ -325,8 +325,16 @@
   padding-inline: 0;
 }
 
-.text-input-box[data-look="number"] input {
+/* Or both after it, next to each other. The number then starts where the text of every other field starts. */
+.text-input-box[data-look="number-end"] {
+  padding-inline-end: 0;
+}
+
+.text-input-box:is([data-look="number"], [data-look="number-end"]) input {
   font-variant-numeric: tabular-nums;
+}
+
+.text-input-box[data-look="number"] input {
   text-align: center;
 }
 
@@ -334,9 +342,12 @@
  * While a button changes the number, a copy of it lies on top and its digits move. It is Roll, but slower and with less
  * travel, as "Number subtle change" of transitions.dev. The input itself keeps its cursor.
  */
-.text-input-box[data-look="number"] .text-input-ghost {
+.text-input-box:is([data-look="number"], [data-look="number-end"]) .text-input-ghost {
   color: inherit;
   font-variant-numeric: tabular-nums;
+}
+
+.text-input-box[data-look="number"] .text-input-ghost {
   text-align: center;
 }
 
@@ -396,14 +407,31 @@
   border-end-end-radius: calc(var(--radius-field) - var(--border-width-default));
 }
 
+.text-input-steps {
+  display: flex;
+  flex: none;
+  align-self: stretch;
+}
+
+/* Each has a line before it, and only the last one has the corners of the field. */
+.text-input-steps .text-input-step {
+  border-inline-width: var(--border-width-divider) 0;
+  border-radius: 0;
+}
+
+:is(.text-input-steps > .text-input-step:last-child, .text-input-steps > :last-child > .text-input-step) {
+  border-start-end-radius: calc(var(--radius-field) - var(--border-width-default));
+  border-end-end-radius: calc(var(--radius-field) - var(--border-width-default));
+}
+
 @media (hover: hover) {
   .text-input-step:hover:not([aria-disabled]) {
-    background: var(--color-action-ghost-hover);
+    background: var(--color-surface-hover);
   }
 }
 
 .text-input-step:active:not([aria-disabled]) {
-  background: var(--color-action-ghost-active);
+  background: var(--color-surface-active);
 }
 
 .text-input-step[aria-disabled] {
@@ -420,7 +448,7 @@
 [data-label="overlap"] > .field-label {
   --text-input-label-start: var(--space-inset-small);
 
-  z-index: 1;
+  z-index: var(--layer-focus);
   overflow: hidden;
   max-width: calc(100% - 2 * var(--text-input-label-start));
   /* The middle of its line lies on the edge. */

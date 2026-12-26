@@ -3,6 +3,7 @@
 import { type PointerEvent, type ReactNode, type RefObject, useEffect, useId, useRef } from "react";
 import { Body, Header, isShown } from "../dialog/parts.tsx";
 import { useLayer } from "../dialog/use-layer.ts";
+import "../shared/overlay.css";
 import "../dialog/dialog.css";
 import { Drag } from "./drag.ts";
 import "./drawer.css";
@@ -89,7 +90,7 @@ export function Drawer({
         aria-describedby={shown.description ? `${id}-description` : undefined}
         tabIndex={-1}
         inert={!open}
-        className="drawer font-body"
+        className="overlay drawer font-body"
       >
         <div
           className="drawer-top"

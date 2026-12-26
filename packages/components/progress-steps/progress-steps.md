@@ -35,13 +35,14 @@ Shows where people are in a task with a fixed order. "Source" is Stepper 3 of [s
 | `current` | The step people are at. The first is 0. As many as there are steps: all are done. |
 | `layout` | `row`, the default. Or `side`: under each other from 64rem wide, in a narrow column beside the page. Below that, a row. |
 | `onSelect` | Makes the steps before this one buttons. It gives the number of the step. |
+| `finishedDescription` | Under `finishedLabel` when a journey beside the page is over, such as "6 of 6 steps" |
 | `doneLabel`, `countLabel`, `finishedLabel` | "Done", "Step 2 of 4" and "All steps are done", for other languages |
 
 ## States
 
 | State | Circle | Words |
 | --- | --- | --- |
-| Done | Soft green, with a green tick | Quiet |
+| Done | A soft fill in the brand colour, with a tick in the brand colour | Quiet |
 | Current | Brand colour, its number, and a ring | Name in the main colour |
 | Upcoming | An empty circle with a thin edge and its number | Quiet |
 | `danger` | Red, with "!" | `statusLabel` in red, in the place of the description |
@@ -71,6 +72,8 @@ Below 32rem of its own width, or 48rem with five steps or more, the circles stay
 - It follows the width of the screen, not its own width, because the page decides when there is a column. All names stay in view.
 - Below 64rem it is the same row as always, also with its rules for little room.
 - The movement is the same. The line fills from the top.
+- **When all is done, the steps fold into one line (the owner, 2026-12-27):** a solid circle with a tick, `finishedLabel` and `finishedDescription`. People need the steps no more, and a long finished list takes attention from the page. The last tick draws, the words go, the circles meet at the first step, so the line stands where the list began (2026-12-27), and the solid one takes their place: 980ms in all. A page that opens finished just shows the line. With reduced motion it only fades.
+- Screen readers still get the whole list, and no step is a button any more. With a `danger` step, the list stays.
 
 ## Motion
 
@@ -78,7 +81,7 @@ Forward, one thing leads to the next. Everything has its place after 360ms, and 
 
 | Starts | Ends | What happens |
 | --- | --- | --- |
-| 0ms | 460ms | The circle turns green and pops: 6% larger, 2% smaller, then still |
+| 0ms | 460ms | The circle gets its soft fill and pops: 6% larger, 2% smaller, then still |
 | 120ms | 300ms | The tick draws |
 | 120ms | 360ms | The line fills |
 | 240ms | 360ms | The next step lights up |
@@ -92,12 +95,12 @@ Forward, one thing leads to the next. Everything has its place after 360ms, and 
 ## Changed from the sources
 
 - **Circles, not squares,** as [Iconography](../../../docs/design-language/iconography/rules.md#size-and-line) says.
-- **Done is green.** In the source, done and current have one colour.
+- **Done and current have one colour, the brand (the owner, 2026-12-26).** Done is soft and current is solid. The line between them is in the same colour. Green beside teal looked like two systems.
 - **A stronger ring** around the current step: 2px in the brand colour, as [Borders](../../../docs/design-language/border/rules.md) says.
 
 ## Checked
 
-- 9 tests. In one desktop browser: light, dark with the Lime brand, right to left, focus ring, reduced motion, 320px, and text at 200%.
+- 10 tests. In one desktop browser: light, dark with the Lime brand, right to left, focus ring, reduced motion, 320px, and text at 200%.
 - **Not checked:** a screen reader, a real phone, Safari, Firefox, Windows high contrast.
 
 ## To change it

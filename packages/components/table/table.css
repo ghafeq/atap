@@ -43,7 +43,7 @@
 /* The ring lies above the cells, because they have a fill. */
 .table-box:has(> .table-scroller:focus-visible)::after {
   position: absolute;
-  z-index: 2;
+  z-index: var(--layer-focus);
   inset: 0;
   border-radius: inherit;
   outline: var(--focus-ring);
@@ -171,7 +171,7 @@
 @container table (min-width: 14rem) {
   .table-scroller tr > :first-child:not(.table-empty) {
     position: sticky;
-    z-index: 1;
+    z-index: var(--layer-focus);
     inset-inline-start: 0;
   }
 

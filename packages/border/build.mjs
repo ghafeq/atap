@@ -27,6 +27,11 @@ ${scale.map((step) => `  --bw-${step}: ${step}px;`).join("\n")}
 ${Object.entries(tokens).map(([name, token]) => `  ${declare(name, token.value)}`).join("\n")}
 }
 
+/* Makes an edge of \`default\` look like \`emphasis\`, and nothing moves. Write the colour of the edge behind it, in \`box-shadow\`. */
+:root {
+  --edge-inside: inset 0 0 0 calc(var(--border-width-emphasis) - var(--border-width-default));
+}
+
 /* The whole ring: \`outline: var(--focus-ring)\`. On every element, so that it takes the colour of the theme it stands in. */
 * {
   --focus-ring: var(--focus-ring-width) solid var(--color-focus);
@@ -41,6 +46,7 @@ const md = [
   "| --- | --- | --- |",
   ...Object.entries(tokens).map(([name, t]) => `| \`${name}\` | ${t.use} | ${String(t.value).replace("-", "−")} |`), "",
   "`focus-ring` is the whole ring: its width and its colour. Use it as `outline: var(--focus-ring)`, with `focus-ring-gap` or `focus-ring-inside` as the `outline-offset`.", "",
+  "`edge-inside` makes an edge of `border-width-default` look like `border-width-emphasis`, and nothing moves: the second pixel lies inside. Use it with the colour of the edge, as in `box-shadow: var(--edge-inside) var(--color-border-danger)`.", "",
   "The colours are in [Colour](../color/tokens.md): `color-border-…` and `color-focus`.", "",
   "## Raw scale", "",
   `Components do not use these: ${scale.map((step) => `\`bw-${step}\``).join(", ")}.`, "",

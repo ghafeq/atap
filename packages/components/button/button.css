@@ -91,6 +91,7 @@
   --button-text: var(--color-text-on-brand);
 }
 
+.button[data-variant="shimmer"],
 .button[data-variant="secondary"] {
   --button-fill: var(--color-action-secondary);
   --button-fill-hover: var(--color-action-secondary-hover);
@@ -99,22 +100,22 @@
 }
 
 .button[data-variant="tertiary"] {
-  --button-fill-hover: var(--color-action-tertiary-hover);
-  --button-fill-active: var(--color-action-tertiary-active);
+  --button-fill-hover: var(--color-surface-hover);
+  --button-fill-active: var(--color-surface-active);
   --button-edge: var(--color-border-brand);
   --button-text: var(--color-text-brand);
 }
 
 .button[data-variant="ghost"] {
-  --button-fill-hover: var(--color-action-ghost-hover);
-  --button-fill-active: var(--color-action-ghost-active);
+  --button-fill-hover: var(--color-surface-hover);
+  --button-fill-active: var(--color-surface-active);
   --button-text: var(--color-text-brand);
 }
 
 /* Not the main thing where it stands: words in the colour of the text, or a grey icon, such as the cross of a dialog. */
 .button[data-variant="subtle"] {
-  --button-fill-hover: var(--color-action-ghost-hover);
-  --button-fill-active: var(--color-action-ghost-active);
+  --button-fill-hover: var(--color-surface-hover);
+  --button-fill-active: var(--color-surface-active);
   --button-text: var(--color-text-primary);
 }
 
@@ -137,8 +138,8 @@
 .button[data-variant="outline"],
 :where([data-buttons="outline"]) > .button[data-variant="secondary"] {
   --button-fill: transparent;
-  --button-fill-hover: var(--color-action-ghost-hover);
-  --button-fill-active: var(--color-action-ghost-active);
+  --button-fill-hover: var(--color-surface-hover);
+  --button-fill-active: var(--color-surface-active);
   --button-edge: var(--color-border-strong);
   --button-text: var(--color-text-primary);
 }
@@ -164,13 +165,58 @@
   --button-text: var(--color-text-on-color);
 }
 
+/*
+ * A soft rainbow crosses the button. Three rounds, then it rests.
+ * Its colours go up and down on their way, so it looks like a wave.
+ */
+
+.button[data-variant="shimmer"] {
+  isolation: isolate;
+}
+
+.button[data-variant="shimmer"]:not(:disabled, [aria-disabled="true"], [data-status])::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--border-width-default));
+  border-radius: inherit;
+  background-image:
+    radial-gradient(ellipse 7% 45% at 60% 50%, var(--color-shimmer-1), transparent),
+    radial-gradient(ellipse 7% 45% at 56% 50%, var(--color-shimmer-2), transparent),
+    radial-gradient(ellipse 7% 45% at 52% 50%, var(--color-shimmer-3), transparent),
+    radial-gradient(ellipse 7% 45% at 48% 50%, var(--color-shimmer-4), transparent),
+    radial-gradient(ellipse 7% 45% at 44% 50%, var(--color-shimmer-5), transparent),
+    radial-gradient(ellipse 7% 45% at 40% 50%, var(--color-shimmer-6), transparent);
+  /* Before and after a round, the rainbow stands outside the button. */
+  background-position: 100% 0%, 100% 100%, 100% 0%, 100% 100%, 100% 0%, 100% 100%;
+  background-repeat: no-repeat;
+  background-size: 400% 200%;
+  animation-name: button-shimmer;
+  animation-duration: var(--motion-duration-wait);
+  animation-timing-function: var(--motion-ease-steady);
+  animation-iteration-count: 3;
+  /* It starts part of the way, where the rainbow reaches the button, so the pointer gets an answer at once. */
+  transition: background-position var(--motion-duration-wait) var(--motion-ease-steady) calc(-0.2 * var(--motion-duration-wait));
+}
+
+@keyframes button-shimmer {
+  to {
+    background-position: 0% 100%, 0% 0%, 0% 100%, 0% 0%, 0% 100%, 0% 0%;
+  }
+}
+
+/* Under the pointer it crosses once more, and goes back when the pointer leaves. */
+@media (hover: hover) {
+  .button[data-variant="shimmer"]:hover:not(:disabled, [aria-disabled="true"], [data-status])::before {
+    background-position: 0% 100%, 0% 0%, 0% 100%, 0% 0%, 0% 100%, 0% 0%;
+  }
+}
+
 /* On. A heart, star or bookmark is filled instead. */
 .button[aria-pressed="true"]:not([data-fills]) {
   --button-fill: var(--color-selection);
-  --button-fill-hover: var(--color-selection-hover);
-  --button-fill-active: var(--color-selection-active);
   --button-edge: var(--color-border-selected);
-  --button-text: var(--color-text-selected);
+  --button-text: var(--color-text-primary);
 }
 
 /* How the work ended. The whole button changes, so the result is seen at once. It is soft, so it never looks like a danger button. */
@@ -303,6 +349,10 @@
 
 /* Windows high contrast replaces our colours, so "on" would look like "off". These are the person's own colours. */
 @media (forced-colors: active) {
+  .button[data-variant="shimmer"]:not(:disabled, [aria-disabled="true"], [data-status])::before {
+    background-image: none;
+  }
+
   .button[aria-pressed="true"]:not([data-fills], :disabled) {
     forced-color-adjust: none;
     border-color: SelectedItem;

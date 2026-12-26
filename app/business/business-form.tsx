@@ -5,7 +5,7 @@ import { QuestionPage } from "@/patterns/question-page.tsx";
 import { useQuestion } from "../use-question.ts";
 
 export function BusinessForm({ title }: { title: string }) {
-  const { fields, pageProps } = useQuestion("business");
+  const { fields, pageProps } = useQuestion("business", "/business");
   return (
     <QuestionPage
       {...pageProps}

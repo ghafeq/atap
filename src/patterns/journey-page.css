@@ -49,6 +49,8 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, min(50%, var(--layout-reading-max)));
     gap: var(--space-column-gap);
+    /* The paper comes from below, and never makes the page longer. */
+    overflow: clip;
   }
 
   .journey-paper {
@@ -61,8 +63,25 @@
     padding: var(--space-inset-xlarge);
   }
 
+  /* As large as a panel, so it comes further than 8px and takes a little longer. */
+  .journey-page > .journey-paper[data-arrives] {
+    --arrive-y: 20%;
+
+    animation-duration: var(--motion-duration-panel);
+  }
+
+  [data-reduced-motion="true"] .journey-page > .journey-paper[data-arrives] {
+    --arrive-y: 0%;
+  }
+
   .journey-page:has(> .journey-paper) .journey-narrow {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-page > .journey-paper[data-arrives] {
+    --arrive-y: 0%;
   }
 }
 
@@ -80,7 +99,7 @@
     min-height: 0;
     overflow: hidden auto;
     overscroll-behavior: contain;
-    scroll-padding-block-end: calc(var(--size-control-large) + 2 * var(--space-inset-medium) + var(--space-gap-large));
+    scroll-padding-block-end: var(--navigation-footer-room);
   }
 
   .journey-paper {
@@ -89,5 +108,23 @@
     align-self: safe center;
     max-height: 100%;
     overflow: hidden auto;
+  }
+}
+
+/* Plain blocks, so the first sheet is not left empty: see journey-shell.css. */
+@media print {
+  .journey-page,
+  .journey-panel,
+  .journey-panel > .layout-container,
+  .journey-panel .page-main {
+    display: block;
+  }
+
+  .journey-panel .page-main {
+    padding-block-end: 0;
+  }
+
+  .page-main > * + * {
+    margin-block-start: var(--space-gap-medium);
   }
 }

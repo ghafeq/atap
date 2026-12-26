@@ -7,8 +7,9 @@ export type ButtonShape = "default" | "pill";
 /**
  * `subtle` is for a button that is not the main thing where it stands, such as the cross of a dialog. `outline` has a grey edge.
  * `inherit` takes the colour of the text around it, for a coloured surface.
+ * `shimmer` is `secondary` with a soft rainbow that crosses it. For one button on a page that people should notice.
  */
-export type ButtonVariant = "primary" | "secondary" | "tertiary" | "ghost" | "subtle" | "outline" | "inherit" | "danger";
+export type ButtonVariant = "primary" | "secondary" | "tertiary" | "ghost" | "subtle" | "outline" | "inherit" | "shimmer" | "danger";
 export type IconButtonVariant = Exclude<ButtonVariant, "danger">;
 
 /** No `style`, because raw values would come in that way. The states have their own props. */

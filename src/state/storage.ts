@@ -6,7 +6,8 @@ import type {
 } from "./types.ts";
 
 export const stateKey = "atap:state";
-const formatVersion = 1;
+/** 2: the start date moved from details to cover. */
+const formatVersion = 2;
 
 const isPageId: Check<PageId> = oneOf("activity", "business", "cover", "details");
 const isCovers: Check<readonly CoverId[]> = listOf(oneOf("public-liability", "business-equipment"));
@@ -23,19 +24,19 @@ const isStoredState = shape<StoredState>({
   answers: shape<SavedAnswers>({
     activity: orNull(isActivity),
     business: orNull(isBusiness),
-    cover: orNull(shape<CoverAnswers>({ covers: isCovers, equipmentCover: orNull(isNumber) })),
+    cover: orNull(shape<CoverAnswers>({ covers: isCovers, equipmentCover: orNull(isNumber), coverStart: isText })),
     details: orNull(shape<DetailsAnswers>({
       tradingSince: isNumber, annualTurnover: isNumber, employees: isNumber,
-      previousClaims: isClaims, coverStart: isText,
+      previousClaims: isClaims,
     })),
   }),
   draft: shape<SavedDrafts>({
     activity: orNull(isActivity),
     business: orNull(isBusiness),
-    cover: orNull(shape<CoverDraft>({ covers: isCovers, equipmentCover: isText })),
+    cover: orNull(shape<CoverDraft>({ covers: isCovers, equipmentCover: isText, coverStart: orNull(isText) })),
     details: orNull(shape<DetailsDraft>({
       tradingSince: isText, annualTurnover: isText, employees: orNull(isNumber),
-      previousClaims: orNull(isClaims), coverStart: orNull(isText),
+      previousClaims: orNull(isClaims),
     })),
   }),
   completedPages: listOf(isPageId),

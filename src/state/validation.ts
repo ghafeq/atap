@@ -7,15 +7,16 @@ import type { CoverId, FieldError, PageAnswers, PageDrafts, PageId, StoredState,
 export const emptyDrafts: PageDrafts = {
   activity: { activity: "" },
   business: { businessName: "", premises: "", addressLine: "", town: "", postcode: "", contactName: "", email: "" },
-  cover: { covers: [], equipmentCover: "" },
-  details: { tradingSince: "", annualTurnover: "", employees: null, previousClaims: null, coverStart: null },
+  cover: { covers: [], equipmentCover: "", coverStart: null },
+  details: { tradingSince: "", annualTurnover: "", employees: null, previousClaims: null },
 };
 
 const toDraft: { [P in PageId]: (answers: PageAnswers[P]) => PageDrafts[P] } = {
   activity: (answers) => answers,
   business: (answers) => answers,
-  cover: ({ covers, equipmentCover }) => ({
+  cover: ({ covers, equipmentCover, coverStart }) => ({
     covers,
+    coverStart,
     equipmentCover: equipmentCover === null ? "" : poundsForField(equipmentCover),
   }),
   details: (answers) => ({
@@ -94,6 +95,7 @@ const validators: { [P in PageId]: (draft: PageDrafts[P]) => Validation<P> } = {
   },
 
   cover(draft) {
+    const { coverStart } = draft;
     const errors: FieldError<"cover">[] = [];
     const covers = coverOrder.filter((cover) => draft.covers.includes(cover));
     const equipmentCover = covers.includes("business-equipment") ? parsePounds(draft.equipmentCover) : null;
@@ -102,10 +104,14 @@ const validators: { [P in PageId]: (draft: PageDrafts[P]) => Validation<P> } = {
     if (covers.includes("business-equipment") && !equipmentCover) {
       errors.push({ field: "equipmentCover", message: "Enter an amount in pounds, such as 15,000" });
     }
-    return errors.length > 0 ? { ok: false, errors } : { ok: true, answers: { covers, equipmentCover } };
+    if (!coverStart || !isRealDate(coverStart) || coverStart < today) {
+      errors.push({ field: "coverStart", message: `Choose a start date from ${formatDate(today)}` });
+    }
+    if (errors.length > 0 || !coverStart) return { ok: false, errors };
+    return { ok: true, answers: { covers, equipmentCover, coverStart } };
   },
 
-  details({ employees, previousClaims, coverStart, ...typed }) {
+  details({ employees, previousClaims, ...typed }) {
     const errors: FieldError<"details">[] = [];
     const year = typed.tradingSince.trim();
     const annualTurnover = parsePounds(typed.annualTurnover);
@@ -113,18 +119,15 @@ const validators: { [P in PageId]: (draft: PageDrafts[P]) => Validation<P> } = {
     if (!/^\d{4}$/.test(year) || year > today.slice(0, 4)) {
       errors.push({ field: "tradingSince", message: "Enter a year, such as 2023" });
     }
+    if (employeesMessage) errors.push({ field: "employees", message: employeesMessage });
     if (annualTurnover === null) {
       errors.push({ field: "annualTurnover", message: "Enter your annual turnover in pounds" });
     }
-    if (employeesMessage) errors.push({ field: "employees", message: employeesMessage });
     if (!previousClaims) errors.push({ field: "previousClaims", message: "Choose if you have made a claim" });
-    if (!coverStart || !isRealDate(coverStart) || coverStart < today) {
-      errors.push({ field: "coverStart", message: `Choose a start date from ${formatDate(today)}` });
-    }
-    if (errors.length > 0 || annualTurnover === null || employees === null || !previousClaims || !coverStart) {
+    if (errors.length > 0 || annualTurnover === null || employees === null || !previousClaims) {
       return { ok: false, errors };
     }
-    return { ok: true, answers: { tradingSince: Number(year), annualTurnover, employees, previousClaims, coverStart } };
+    return { ok: true, answers: { tradingSince: Number(year), annualTurnover, employees, previousClaims } };
   },
 };
 

@@ -186,6 +186,8 @@ if (root) createRoot(root).render(
           <Cell id="F4"><NumberInput label="Small" size="small" defaultValue={0} min={0} /></Cell>
           <Cell id="F5"><NumberInput label="Large" size="large" defaultValue={3} /></Cell>
           <Cell id="F6"><NumberInput label="Disabled" disabled defaultValue={3} /></Cell>
+          <Cell id="F7"><NumberInput label="Buttons together" buttons="end" defaultValue={2} min={0} /></Cell>
+          <Cell id="F8"><NumberInput label="Buttons together, large" buttons="end" size="large" defaultValue={1250} step={50} min={0} /></Cell>
         </div>
       </Section>
       <Section title="G. Masked" note="The fixed signs come by themselves. What is still open stays visible.">

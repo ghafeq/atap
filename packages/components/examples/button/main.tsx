@@ -13,7 +13,7 @@ import type { Status } from "../../shared/status.ts";
 import "./button-example.css";
 
 /** For all three. Only a Button can be `danger`. */
-const QUIET = ["primary", "secondary", "tertiary", "ghost", "subtle", "outline", "inherit"] as const satisfies readonly ButtonVariant[];
+const QUIET = ["primary", "secondary", "tertiary", "ghost", "subtle", "outline", "inherit", "shimmer"] as const satisfies readonly ButtonVariant[];
 const VARIANTS = [...QUIET, "danger"] as const satisfies readonly ButtonVariant[];
 const SIZES = ["small", "medium", "large"] as const satisfies readonly ButtonSize[];
 const SHAPES = ["default", "pill"] as const satisfies readonly ButtonShape[];

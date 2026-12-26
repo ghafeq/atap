@@ -55,7 +55,7 @@ As the [Checkbox](checkbox.md#how-it-looks-and-moves), with a circle. The dot gr
 - **Split long answers.** The `label` is short, such as "One leased shop". What explains it is the `hint`, such as "With equipment kept on site". In one group, all options have a hint or none.
 - `picture` is decorative. The words must say the same.
 - `detail` on an option is the one fact that people compare, such as "Up to £1,000,000". It is as strong as the label and stands at the bottom, so the details of a row line up.
-- Chosen: grey, `color-surface-3`, and a 2px edge in `color-border-selected`. With an error, the other cards get a red edge.
+- Chosen: grey, `color-selection`, and a 2px edge in `color-border-selected`. With an error, the other cards get a red edge, also 2px. Pressed: `color-surface-active`.
 
 ## Where the examples differ, or we do
 

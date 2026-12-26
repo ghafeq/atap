@@ -1,17 +1,9 @@
 {
   "name": "Test brand Berry",
   "tokens": {
-    "color-selection": {
+    "color-brand-soft": {
       "light": "Magenta/Default/10",
       "dark": "Magenta/Default/90"
-    },
-    "color-selection-hover": {
-      "light": "Magenta/Hover/10",
-      "dark": "Magenta/Hover/90"
-    },
-    "color-selection-active": {
-      "light": "Magenta/Default/20",
-      "dark": "Magenta/Default/80"
     },
     "color-border-brand": {
       "light": "Magenta/Default/60",

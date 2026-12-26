@@ -20,7 +20,7 @@ The page needs `styles.css` from `packages/typography`, and `tokens.css` from `c
 
 | Prop | Values (default first) | Button | IconButton | LinkButton |
 | --- | --- | --- | --- | --- |
-| `variant` | secondary, primary, tertiary, ghost, subtle, outline, inherit, danger | Yes | No danger | No danger |
+| `variant` | secondary, primary, tertiary, ghost, subtle, outline, inherit, shimmer, danger | Yes | No danger | No danger |
 | `size` | medium, small, large | Yes | Yes | Yes |
 | `shape` | default, pill | Yes | Yes | Yes |
 | `leadingIcon`, `trailingIcon` | One of our icon names | Yes | | Yes |
@@ -44,8 +44,9 @@ Everything else that the element accepts works too, such as `type`, `form` and `
 5. **`subtle` is for a button that is not the main thing where it stands (source: Atlassian).** Its icon is grey: the cross of a dialog, or a button in a field. Its words have the colour of the text: "Next" in a Pagination. Every cross that closes or removes something uses it, except in an Alert.
 6. **`outline` has a grey edge and no fill (ours).** It is quieter than `tertiary`, which has the colour of the brand. A Pagination uses it for the current page.
 7. **`inherit` takes the colour of the text around it (ours).** Use it only on a coloured surface, where our other colours would compete or be hard to read. An Alert uses it for its cross. An IconButton gets no edge.
-8. **In an Alert, write a normal Button.** The alert makes it `inherit` or `outline` by itself. Another part can do the same with `data-buttons="inherit"` or `"outline"` on the element right around the buttons. It changes only secondary ones.
-9. **Try not to disable a button (source: Primer, Atlassian).** Tab skips it, and it does not say why. For a form, let people press it, then show the errors.
+8. **`shimmer` is `secondary` with a soft rainbow that crosses it (the owner, 2026-12-27).** Use it for one button on a page that people should notice but that is not the next step, such as Demo controls in Atap. Never beside another moving part. See [Shimmer](#shimmer).
+9. **In an Alert, write a normal Button.** The alert makes it `inherit` or `outline` by itself. Another part can do the same with `data-buttons="inherit"` or `"outline"` on the element right around the buttons. It changes only secondary ones.
+10. **Try not to disable a button (source: Primer, Atlassian).** Tab skips it, and it does not say why. For a form, let people press it, then show the errors.
 
 ## Shape
 
@@ -53,6 +54,15 @@ Everything else that the element accepts works too, such as `type`, `form` and `
 2. **`pill` has round ends (ours).** An IconButton becomes a circle.
 3. **Use one shape for the same kind of button (ours).** Never mix the two in one row, because people would look for a difference in meaning.
 4. **If the words wrap,** the corners stay as round as those of one line, so they never cut into the words.
+
+## Shimmer
+
+After the [organic shimmer](https://transitions.dev/detail.html?t=organic-shimmer), with our own code, colours and times.
+
+1. **It crosses three times when the button arrives, then rests (ours).** That is 4.8 seconds. Motion of more than five needs a Pause button.
+2. **Under a mouse it crosses once more, and goes back when the pointer leaves.**
+3. **Six colours, and no edge (the owner, 2026-12-27).** They are `color-shimmer-1` to `-6`: pink, orange, yellow, green, blue and purple. The time is `wait`, with `steady`.
+4. **It rests while the button is off, loading or shows a status.** With reduced motion, and in Windows high contrast, it looks like `secondary`.
 
 ## Loading
 

@@ -2,9 +2,10 @@
 
 import { CheckboxGroup } from "@kit/choice/checkbox-group.tsx";
 import type { ChoiceOption } from "@kit/choice/choice.types.ts";
+import { DatePicker } from "@kit/date-picker/date-picker.tsx";
 import { coverLabels } from "@/data/labels.ts";
-import { coverFacts } from "@/data/policy.ts";
-import { pounds } from "@/lib/format.ts";
+import { coverFacts, today } from "@/data/policy.ts";
+import { formatDate, pounds } from "@/lib/format.ts";
 import type { CoverId } from "@/state/types.ts";
 import { AmountInput } from "./amount-input.tsx";
 import type { AnswerFields } from "./answer-fields.ts";
@@ -48,12 +49,24 @@ export function CoverFields({ draft, edit, resultOf }: AnswerFields<"cover">) {
           name="equipmentCover"
           label="Value of your equipment"
           hint="What it costs to replace all of it."
-          characters={12}
           value={draft.equipmentCover}
           onValueChange={(equipmentCover) => edit({ equipmentCover })}
           {...resultOf("equipmentCover")}
         />
       )}
+      <DatePicker
+        size="large"
+        id="coverStart"
+        name="coverStart"
+        label="Start of your cover"
+        placeholder={`e.g. ${formatDate(today)}`}
+        min={today}
+        today={today}
+        locale="en-GB"
+        value={draft.coverStart}
+        onValueChange={(coverStart) => edit({ coverStart })}
+        {...resultOf("coverStart")}
+      />
     </>
   );
 }

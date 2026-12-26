@@ -12,11 +12,11 @@ Atap is a fictional brand and Willow Bakery is fictional data. The prototype has
 
 [Run the app](#run-it) and press **Demo controls** at the top of any page.
 
-1. Press **Fill in sample answers**, then **Continue** on each of the four pages.
+1. Beside "Sample answers", press **Fill in**. Then press **Continue** on each of the three pages.
 2. Press **Get my quote**. The price is £65 a month for 2 employees.
 3. Press **Edit employees**, type 4 and save. The price changes to £82, with the reason.
 4. Press **Accept £82 a month**.
-5. Press **Fill in the test card**, then **Pay £82**.
+5. Type the test card below, then press **Pay £82**.
 
 **Test card:** 4242 4242 4242 4242, expiry 12/30, security code 123. Any name works. No other card number is accepted, but the page recognises Visa, Mastercard and American Express as you type. PayPal and Apple Pay are simulated too: they pay without a sign-in.
 
@@ -41,7 +41,7 @@ Each forced failure happens once. **Try again** then works.
 
 | Part | What happens |
 | --- | --- |
-| 1. Get the quote | Alex answers four short pages and gets £65 a month for 2 employees |
+| 1. Get the quote | Alex answers three short pages and gets £65 a month for 2 employees |
 | 2. Correct the quote | Alex changes the count to 4 and sees £82 beside £65, with the reason |
 | 3. Accept and pay | Alex accepts the new quote, pays with a test card and gets a policy and receipt |
 
@@ -164,15 +164,14 @@ Two more packages hold components:
 
 | Page | Components |
 | --- | --- |
-| Activity | ProgressSteps, Select, Alert, AlertSlot, Button |
+| Activity | ProgressSteps, Select, TextInput, NumberInput, RadioGroup, Alert, AlertSlot, Button |
 | Business | ProgressSteps, TextInput, RadioGroup, Alert, AlertSlot, Button |
-| Cover | ProgressSteps, CheckboxGroup, TextInput, Alert, AlertSlot, Button |
-| Details | ProgressSteps, TextInput, NumberInput, RadioGroup, DatePicker, Alert, AlertSlot, Button |
+| Cover | ProgressSteps, CheckboxGroup, TextInput, DatePicker, Alert, AlertSlot, Button |
 | Check answers | ProgressSteps, Icon, Alert, AlertSlot, Button |
-| Quote | ProgressSteps, Card, StatusTag, VerticalTable, Icon, Alert, AlertSlot, Button, Drawer |
+| Quote | ProgressSteps, Card, StatusTag, Icon, Alert, AlertSlot, Button, Drawer |
 | Quote, in the edit drawer | Select, TextInput, NumberInput, RadioGroup, CheckboxGroup, DatePicker, Alert, AlertSlot, Button |
 | Payment | Tabs, Card, MaskedInput, TextInput, Alert, AlertSlot, Button |
-| Confirmation | Card, StatusTag, VerticalTable, Alert, Button |
+| Confirmation | Card, StatusTag, Alert, Button |
 
 The table includes components that a page uses through a pattern. Every page also has **Demo controls**, made with Button and Drawer. While the saved answers load, pages show SkeletonBox, SkeletonGroup and SkeletonText.
 
@@ -195,7 +194,7 @@ npm run build
 
 ## Checks
 
-`npm test` runs 207 automatic tests. They cover the state and quote rules, validation, storage, the simulated service, the test card, the number and date formats, and the lists of activities and premises. They do not cover the pages.
+`npm test` runs 209 automatic tests. They cover the state and quote rules, validation, storage, the simulated service, the test card, the number and date formats, and the lists of activities and premises. Three more check that the pages reuse the design system: no raw values, no hand-made buttons, links or fact lists. They do not cover how the pages behave.
 
 These checks were done on a production build, in one Chromium browser on a Mac, mostly with a script that pressed the buttons:
 

@@ -33,7 +33,7 @@ The page needs `tokens.css` from color, spacing, sizing, shape, border, elevatio
 
 ## Free days
 
-From the video. With `range` and `freeDays`, a grey shape grows from the choice to the free days that touch it. Grey, because teal means chosen. `stretch(range, freeDays)` gives the numbers for your own sentence:
+From the video. With `range` and `freeDays`, a grey shape grows from the choice to the free days that touch it. In light it has the same grey as the chosen days. The solid ends show where the choice stops, and the line below says it in words. `stretch(range, freeDays)` gives the numbers for your own sentence:
 
 ```ts
 stretch({ from: "2026-12-28", to: "2026-12-31" }, freeDays);

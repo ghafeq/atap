@@ -5,15 +5,15 @@ import { useId, useState } from "react";
 import { flushSync } from "react-dom";
 import { Alert } from "@kit/alert/alert.tsx";
 import { AlertSlot } from "@kit/alert/alert-slot.tsx";
-import { Button } from "@kit/button/button.tsx";
 import { Card } from "@kit/card/card.tsx";
 import "@kit/shared/visually-hidden.css";
 import { Tabs } from "@kit/tabs/tabs.tsx";
 import { MaskedInput } from "@kit/text-input/masked-input.tsx";
 import { TextInput } from "@kit/text-input/text-input.tsx";
+import { Grid } from "@layout/grid.tsx";
 import { Stack } from "@layout/stack.tsx";
 import { payments, testCard } from "@/data/policy.ts";
-import { type CardDraft, type CardError, cardFormOf, emptyCard, testCardDraft, validateCard } from "@/lib/card.ts";
+import { type CardDraft, type CardError, cardFormOf, emptyCard, validateCard } from "@/lib/card.ts";
 import { employeeCount, pounds } from "@/lib/format.ts";
 import { ErrorSummary } from "@/patterns/error-summary.tsx";
 import { focusField } from "@/patterns/focus-field.ts";
@@ -89,23 +89,6 @@ export function PaymentForm({ title }: { title: string }) {
 
   const cardFields = (
     <Stack gap="large">
-      <Alert
-        // Grey, as the note about staff: it only informs.
-        status="neutral"
-        title="Demo payment"
-        action={
-          <Button
-            size="large"
-            disabled={isPaymentWorking}
-            onClick={() => edit(testCardDraft(answers.business?.contactName ?? ""))}
-          >
-            Fill in the test card
-          </Button>
-        }
-      >
-        <p>No real money is taken. Use only the test card below.</p>
-        <p>Card {testCard.number}, expiry {testCard.expiry}, security code {testCard.securityCode}</p>
-      </Alert>
       <ErrorSummary errors={errors} title={`Check ${errors.length} card details`} />
       <div>
         <MaskedInput
@@ -125,7 +108,7 @@ export function PaymentForm({ title }: { title: string }) {
         {/* The logo in words. */}
         <p role="status" className="visually-hidden">{brandName}</p>
       </div>
-      <div className="payment-card-row">
+      <Grid type="fields">
         <MaskedInput
           {...fieldProps("expiry")}
           label="Expiry date"
@@ -144,7 +127,7 @@ export function PaymentForm({ title }: { title: string }) {
           inputMode="numeric"
           onValueChange={(securityCode) => edit({ securityCode })}
         />
-      </div>
+      </Grid>
       <TextInput
         {...fieldProps("cardName")}
         label="Name on card"
@@ -165,10 +148,11 @@ export function PaymentForm({ title }: { title: string }) {
         loading: isPaymentWorking,
         loadingLabel: "Processing your payment",
       }}
+      paperKind="quote"
       paper={<QuotePaper businessName={answers.business.businessName} quote={quote} total={totalPrice} isCurrent dueToday />}
     >
-      <Card as="section" className="journey-narrow" title="Due today" headingLevel={2}>
-        <Stack gap="small">
+      <Card as="section" compact className="journey-narrow" title="Due today" headingLevel={2}>
+        <Stack gap="xsmall">
           <p className="font-value-large">{price}</p>
           <p className="text-secondary">
             For {employeeCount(quote.ratedAnswers.employees)}. Then {payments.count - 1} monthly payments of {price}. {pounds(totalPrice)} in total.

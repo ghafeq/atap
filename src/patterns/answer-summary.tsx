@@ -1,20 +1,15 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { Button } from "@kit/button/button.tsx";
 import { Card } from "@kit/card/card.tsx";
 import { Icon } from "@kit/icon/icon.tsx";
+import { Stack } from "@layout/stack.tsx";
 import { claimsLabels, coverLabels } from "@/data/labels.ts";
 import { country } from "@/data/policy.ts";
 import { formatDate, pounds } from "@/lib/format.ts";
 import type { PageId, SavedAnswers } from "@/state/types.ts";
+import { type Fact, FactList } from "./fact-list.tsx";
 import "./answer-summary.css";
-
-interface Fact {
-  id: string;
-  label: string;
-  value: ReactNode;
-}
 
 interface Group {
   page: PageId;
@@ -24,13 +19,24 @@ interface Group {
   facts: readonly Fact[];
 }
 
-function groupsOf({ activity, business, cover, details }: SavedAnswers): readonly Group[] {
+function groupsOf({ activity, details, business, cover }: SavedAnswers): readonly Group[] {
   return [
     {
       page: "activity",
       title: "Activity",
       editLabel: "Edit activity",
       facts: activity ? [{ id: "activity", label: "Business activity", value: activity.activity }] : [],
+    },
+    {
+      page: "details",
+      title: "Details",
+      editLabel: "Edit details",
+      facts: details ? [
+        { id: "tradingSince", label: "Year you started trading", value: String(details.tradingSince) },
+        { id: "employees", label: "Number of employees", value: details.employees.toLocaleString("en-GB") },
+        { id: "annualTurnover", label: "Annual turnover", value: pounds(details.annualTurnover) },
+        { id: "previousClaims", label: "Insurance claims before", value: claimsLabels[details.previousClaims] },
+      ] : [],
     },
     {
       page: "business",
@@ -65,18 +71,7 @@ function groupsOf({ activity, business, cover, details }: SavedAnswers): readonl
         ...(cover.equipmentCover === null ? [] : [
           { id: "equipmentCover", label: "Value of your equipment", value: pounds(cover.equipmentCover) },
         ]),
-      ] : [],
-    },
-    {
-      page: "details",
-      title: "Details",
-      editLabel: "Edit details",
-      facts: details ? [
-        { id: "tradingSince", label: "Year you started trading", value: String(details.tradingSince) },
-        { id: "annualTurnover", label: "Annual turnover", value: pounds(details.annualTurnover) },
-        { id: "employees", label: "Number of employees", value: details.employees.toLocaleString("en-GB") },
-        { id: "previousClaims", label: "Insurance claims before", value: claimsLabels[details.previousClaims] },
-        { id: "coverStart", label: "Start of your cover", value: formatDate(details.coverStart) },
+        { id: "coverStart", label: "Start of your cover", value: formatDate(cover.coverStart) },
       ] : [],
     },
   ];
@@ -93,7 +88,7 @@ export interface AnswerSummaryProps {
 /** The saved answers, with one Card for each question page. */
 export function AnswerSummary({ answers, onEdit, headingLevel = 2 }: AnswerSummaryProps) {
   return (
-    <div className="answer-summary">
+    <Stack gap="small">
       {groupsOf(answers).map(({ page, title, editLabel, facts }) => (
         <Card
           key={page}
@@ -107,16 +102,9 @@ export function AnswerSummary({ answers, onEdit, headingLevel = 2 }: AnswerSumma
             </Button>
           )}
         >
-          <dl className="answer-facts">
-            {facts.map(({ id, label, value }) => (
-              <div key={id}>
-                <dt className="font-body text-secondary">{label}</dt>
-                <dd className="font-body fw-medium">{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <FactList facts={facts} />
         </Card>
       ))}
-    </div>
+    </Stack>
   );
 }

@@ -8,6 +8,7 @@ import { filter, flatten, search, step } from "./options.ts";
 import { placeList } from "./place-list.ts";
 import { Rows } from "./rows.tsx";
 import type { SearchWords, SelectOption, SelectOptions } from "./select.types.ts";
+import "../shared/overlay.css";
 import "../shared/popup.css";
 import "../shared/turn.css";
 import "../shared/visually-hidden.css";
@@ -266,7 +267,7 @@ export function ListPicker<V extends string>({
       </button>
       {children}
       {searches ? (
-        <div {...surface} id={`${id}-popup`} role="dialog" className="popup select-list font-body" data-searches="">
+        <div {...surface} id={`${id}-popup`} role="dialog" className="overlay popup select-list font-body" data-searches="">
           <div className="select-search">
             <Icon name="search" className="select-icon" />
             <input
@@ -300,7 +301,7 @@ export function ListPicker<V extends string>({
           <Announce words={open && query ? (all.length > 0 ? foundLabel(all.length) : emptyLabel) : ""} />
         </div>
       ) : (
-        <div {...surface} id={listId} role="listbox" className="popup select-list font-body" aria-multiselectable={multiple || undefined}>{rows}</div>
+        <div {...surface} id={listId} role="listbox" className="overlay popup select-list font-body" aria-multiselectable={multiple || undefined}>{rows}</div>
       )}
     </>
   );

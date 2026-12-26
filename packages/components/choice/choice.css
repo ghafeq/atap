@@ -173,7 +173,7 @@
 
 /* 2px, and nothing moves: the second pixel lies inside. */
 .choice[data-status="danger"] .choice-mark > input:enabled:not(:checked, :indeterminate[type="checkbox"]) {
-  box-shadow: inset 0 0 0 calc(var(--border-width-emphasis) - var(--border-width-default)) var(--color-border-danger);
+  box-shadow: var(--edge-inside) var(--color-border-danger);
 }
 
 .choice-option:has(input:disabled) {

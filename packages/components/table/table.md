@@ -17,7 +17,7 @@ Things of one kind, such as invoices, to compare and to look up. For things that
 />
 ```
 
-The page needs `styles.css` from `packages/typography`, and `tokens.css` from `color`, `spacing`, `shape` and `border`.
+The page needs `styles.css` from `packages/typography`, and `tokens.css` from `color`, `spacing`, `shape`, `border` and `elevation`.
 
 ## Props
 

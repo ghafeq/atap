@@ -89,8 +89,8 @@ Ignore a reply if its attemptId or answersVersion is no longer current.
 | Page | Opens when |
 | --- | --- |
 | / | Always, before purchase |
-| /business, /cover, /details | The pages before it are complete |
-| /check | All four question pages are complete |
+| /business, /cover | The pages before it are complete |
+| /check | All four groups of answers are complete: activity, details, business and cover. The first two share /, and /details leads there. |
 | /quote | A quote exists |
 | /payment | Payment is open |
 | /confirmation | A purchase exists |
@@ -129,14 +129,13 @@ The two prices apply only when the other rated answers equal this table. Never i
 
 | Page | Components |
 | --- | --- |
-| Activity | Select with search, Button, ProgressSteps |
+| Activity | Select with search, TextInput, NumberInput, RadioGroup, Button, ProgressSteps |
 | Business | TextInput, RadioGroup |
-| Cover | CheckboxGroup, TextInput with a £ prefix |
-| Details | TextInput, NumberInput, RadioGroup, DatePicker |
+| Cover | CheckboxGroup, TextInput with a £ prefix, DatePicker |
 | Check answers | AnswerSummary, Button, Alert |
-| Quote | Card, VerticalTable, StatusTag, Drawer, NumberInput, Alert, Button |
+| Quote | Card, StatusTag, Drawer, NumberInput, Alert, Button |
 | Payment | Tabs, MaskedInput, TextInput, Alert, Card, Button |
-| Confirmation | Card, VerticalTable, StatusTag, Button |
+| Confirmation | Card, StatusTag, Alert, Button |
 
 - The activity must be one from src/data/activities.ts. Free text is not valid. The list is dummy data, not the official SIC codes.
 - The premises must be one from src/data/premises.ts. Free text is not valid.

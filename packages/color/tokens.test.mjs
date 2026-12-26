@@ -6,10 +6,10 @@ import { weakPairs } from "./contrast.mjs";
 
 const THEMES = ["light", "dark"];
 
-test("the palette has 255 colours and there are 172 tokens", () => {
+test("the palette has 255 colours and there are 176 tokens", () => {
   assert.equal(palettePaths.length, 255);
-  assert.equal(Object.values(groups).reduce((sum, list) => sum + Object.keys(list).length, 0), 172);
-  assert.equal(Object.keys(tokens).length, 172, "a token is in two groups");
+  assert.equal(Object.values(groups).reduce((sum, list) => sum + Object.keys(list).length, 0), 176);
+  assert.equal(Object.keys(tokens).length, 176, "a token is in two groups");
 });
 
 test("every token points to the palette in both themes, and holds no value of its own", () => {
@@ -82,3 +82,21 @@ for (const theme of THEMES) {
     assert.deepEqual(weakPairs(tokens, palette, theme), []);
   });
 }
+
+/** The same colours today, but not the same job, so a brand or a theme can change one without the other. */
+const SAME_ON_PURPOSE = [
+  "surface-1, code-surface", "surface-2, overlay-surface", "surface-hover, loading-skeleton", "border-brand, border-selected",
+  "action-primary, brand-solid", "action-danger, status-danger-solid", "control-checked, loading-bar",
+  "text-primary, icon-primary", "text-tertiary, icon-secondary", "text-brand, text-selected, link, code-type",
+  "text-info, code-number", "text-success, code-string", "text-ai, link-visited, code-keyword", "text-on-color, text-on-brand",
+  "inverse-text, control-mark", "chart-1, chart-scale-2", "chart-diverge-3, chart-grid",
+];
+
+test("no two tokens of one group are the same colour under another name", () => {
+  const groups = Object.values(JSON.parse(readFileSync(new URL("tokens.json", import.meta.url), "utf8")));
+  const same = groups.flatMap((group) => {
+    const names = Map.groupBy(Object.keys(group), (name) => `${group[name].light} ${group[name].dark}`);
+    return [...names.values()].filter((list) => list.length > 1).map((list) => list.map((name) => name.replace("color-", "")).join(", "));
+  });
+  assert.deepEqual(same.sort(), [...SAME_ON_PURPOSE].sort());
+});

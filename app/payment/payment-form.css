@@ -1,11 +1,3 @@
-/* Both are short, so they share a row when they have enough room. */
-.payment-card-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
-  gap: var(--space-gap-large) var(--space-gap-medium);
-  align-items: start;
-}
-
 .payment-other-logo {
   width: auto;
   height: var(--size-control-medium);

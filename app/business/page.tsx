@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BusinessForm } from "./business-form.tsx";
 
-const title = "Tell us about your business";
+const title = "Where is your business?";
 
 export const metadata: Metadata = { title };
 

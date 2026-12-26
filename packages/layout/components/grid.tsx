@@ -15,8 +15,9 @@ export interface GridOptions {
   /**
    * - `columns`: the columns of the page. The default. Not for use inside a narrow part, because it follows the screen.
    * - `cards`: as many as fit. The children need no Grid.Item.
+   * - `fields`: short fields that share a row when they have the room, such as an expiry date and a security code.
    */
-  type?: "columns" | "cards";
+  type?: "columns" | "cards" | "fields";
 }
 export type GridProps<E extends Tag = "div"> = PartProps<E, GridOptions>;
 

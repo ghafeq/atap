@@ -6,8 +6,6 @@ import type { FieldBase, FieldStates } from "@kit/text-input/text-input.types.ts
 import { groupPounds, parsePounds } from "@/lib/format.ts";
 
 export type AmountInputProps = Pick<FieldBase, "id" | "name" | "label" | "hint" | "size"> & FieldStates & {
-  /** About how long the amount is, as in TextInput. */
-  characters?: number;
   value: string;
   onValueChange: (value: string) => void;
 };

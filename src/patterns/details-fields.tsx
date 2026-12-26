@@ -2,12 +2,9 @@
 
 import type { RefObject } from "react";
 import { RadioGroup } from "@kit/choice/radio-group.tsx";
-import { DatePicker } from "@kit/date-picker/date-picker.tsx";
 import { NumberInput } from "@kit/text-input/number-input.tsx";
 import { TextInput } from "@kit/text-input/text-input.tsx";
 import { claimsLabels } from "@/data/labels.ts";
-import { today } from "@/data/policy.ts";
-import { formatDate } from "@/lib/format.ts";
 import type { PreviousClaims } from "@/state/types.ts";
 import { AmountInput } from "./amount-input.tsx";
 import type { AnswerFields } from "./answer-fields.ts";
@@ -34,21 +31,9 @@ export function DetailsFields({ draft, edit, resultOf, employeesRef }: DetailsFi
         inputMode="numeric"
         autoComplete="off"
         maxLength={4}
-        characters={10}
         value={draft.tradingSince}
         onChange={(event) => edit({ tradingSince: event.target.value })}
         {...resultOf("tradingSince")}
-      />
-      <AmountInput
-        size="large"
-        id="annualTurnover"
-        name="annualTurnover"
-        label="Annual turnover"
-        hint="Your total sales in a year, before costs and tax."
-        characters={12}
-        value={draft.annualTurnover}
-        onValueChange={(annualTurnover) => edit({ annualTurnover })}
-        {...resultOf("annualTurnover")}
       />
       <NumberInput
         size="large"
@@ -58,6 +43,7 @@ export function DetailsFields({ draft, edit, resultOf, employeesRef }: DetailsFi
         label="Number of employees"
         hint="Count everyone who works for you, also part-time."
         min={1}
+        buttons="end"
         // Without decimals, 2.5 becomes 3 and Alex never sees the error.
         decimals={2}
         locale="en-GB"
@@ -66,6 +52,16 @@ export function DetailsFields({ draft, edit, resultOf, employeesRef }: DetailsFi
         value={draft.employees}
         onValueChange={(employees) => edit({ employees })}
         {...resultOf("employees")}
+      />
+      <AmountInput
+        size="large"
+        id="annualTurnover"
+        name="annualTurnover"
+        label="Annual turnover"
+        hint="Your total sales in a year, before costs and tax."
+        value={draft.annualTurnover}
+        onValueChange={(annualTurnover) => edit({ annualTurnover })}
+        {...resultOf("annualTurnover")}
       />
       <RadioGroup
         id="previousClaims"
@@ -76,19 +72,6 @@ export function DetailsFields({ draft, edit, resultOf, employeesRef }: DetailsFi
         value={draft.previousClaims}
         onChange={(previousClaims) => edit({ previousClaims })}
         {...resultOf("previousClaims")}
-      />
-      <DatePicker
-        size="large"
-        id="coverStart"
-        name="coverStart"
-        label="Start of your cover"
-        placeholder={`e.g. ${formatDate(today)}`}
-        min={today}
-        today={today}
-        locale="en-GB"
-        value={draft.coverStart}
-        onValueChange={(coverStart) => edit({ coverStart })}
-        {...resultOf("coverStart")}
       />
     </>
   );

@@ -52,13 +52,13 @@ Everything else that a checkbox accepts works too, such as `name`, `value` and `
 | | Fill | Edge | Words |
 | --- | --- | --- | --- |
 | Off | `color-input` | `color-border-strong` | `color-text-primary` |
-| On | `color-selection` | `color-border-selected` | `color-text-selected` |
+| On | `color-selection` | `color-border-selected` | `color-text-primary` |
 
 It always has an edge and a StatusTag never has one, so people can see which one reacts.
 
 ## Checked
 
-- 5 tests. In one desktop browser: light and dark with our brand, Berry and Lime (words 6.9 or higher, edge 4.9 or higher), the Space key and focus ring, right to left, reduced motion, 320px, and text at 200%.
+- 5 tests. In one desktop browser: light and dark, the Space key and focus ring, right to left, reduced motion, 320px, and text at 200%.
 - **Not checked:** a screen reader, a real phone, Safari, Firefox, Windows high contrast.
 
 ## To change it

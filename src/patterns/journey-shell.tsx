@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import "@kit/shared/visually-hidden.css";
 import { focusField } from "./focus-field.ts";
 import "./journey-shell.css";
 
@@ -21,7 +22,7 @@ export function JourneyShell({ action, steps, children }: JourneyShellProps) {
   return (
     <div className="journey-shell">
       <a
-        className="skip-link"
+        className="skip-link visually-hidden-until-focus font-link"
         href="#content"
         onClick={(event) => {
           // A new "#content" address would break the browser Back button, because the router does not know it.

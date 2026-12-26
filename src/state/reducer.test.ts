@@ -123,7 +123,7 @@ test("saving the same answers changes nothing", () => {
 });
 
 test("choosing the same covers in another order changes nothing", () => {
-  const cover = { covers: ["business-equipment", "public-liability"] as const, equipmentCover: "15000" };
+  const cover = { covers: ["business-equipment", "public-liability"] as const, equipmentCover: "15000", coverStart: "2026-12-07" };
   expect(run(accepted, { type: "edit-draft", drafts: { cover } }, { type: "save-page", page: "cover" })).toEqual(accepted);
 });
 

@@ -30,7 +30,6 @@ All values are in `packages/border/tokens.md`. All colours are in `packages/colo
 | Inherit button with words | `default` | The colour of its text |
 | Ghost button that stays on | `default` | `color-border-selected` |
 | All other buttons | `default` | See-through |
-| Active tab, a line at the bottom. In a column, at the start | `emphasis` | `color-border-selected` |
 | Current step | `emphasis` | `color-border-brand` |
 | Plain card, open list, dialog, sheet | `default` | `color-border-subtle` |
 | Alert | `default` | By its `variant`: see-through, `color-border-subtle`, or the edge of its status. `accent` has a line of `border-width-accent` at the start. |
@@ -66,7 +65,7 @@ All values are in `packages/border/tokens.md`. All colours are in `packages/colo
 1. **Every control has the same ring (ours),** also fields and parts with an error. People learn one sign.
 2. **It lies outside, with a gap of 2px (source: Atlassian).** In light mode it is as bright as a primary button, so without the gap it cannot be seen. The gap also keeps an error edge in view.
 3. **`focus-ring-inside` is only for full-width table rows, tables that move sideways, and Accordion headers (ours).** There, a ring outside would be cut off. Use it only on pale or see-through fills, never on a primary colour. In a box with round corners, the first and last header follow those corners, or the ring gets cropped.
-4. **Tabs use the normal ring (ours).** An inside ring covers the line of the active tab.
+4. **Tabs use the normal ring (ours).** The space around the tabs has room for it.
 5. **Options in a list use the normal ring (ours).** The space around them, `space-inset-xsmall`, is just large enough.
 6. **The ring lies above the parts next to it (ours),** for example in a calendar. Give these parts `position: relative` and `z-index: var(--layer-focus)`. [Elevation](../elevation/rules.md#layers) says where not to.
 7. **Leave room for the ring where a part scrolls or crops (ours).** It needs 4px on each side.

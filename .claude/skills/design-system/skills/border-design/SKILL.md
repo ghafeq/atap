@@ -16,7 +16,7 @@ Components use the border tokens, never the raw scale and never a number. No bra
 | --- | --- | --- |
 | `border-width-default` | 1px | Edges of fields, tertiary buttons, checkboxes, cards, alerts, open lists |
 | `border-width-divider` | 1px | Lines between rows |
-| `border-width-emphasis` | 2px | Chosen card, active tab, current step, field with an error |
+| `border-width-emphasis` | 2px | Chosen card, current step, field with an error |
 | `border-width-accent` | 6px | The thick line at the start of an accent Alert |
 | `focus-ring-width` | 2px | The focus ring |
 | `focus-ring-gap` | 2px | Space between a control and its ring |
@@ -42,7 +42,7 @@ Keep the normal edge, and add the rest inside.
 ```css
 .field[aria-invalid="true"] {
   border-color: var(--color-border-danger);
-  box-shadow: inset 0 0 0 calc(var(--border-width-emphasis) - var(--border-width-default)) var(--color-border-danger);
+  box-shadow: var(--edge-inside) var(--color-border-danger);
 }
 ```
 

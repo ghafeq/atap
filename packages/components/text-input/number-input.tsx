@@ -23,6 +23,8 @@ export type NumberInputProps = Omit<FieldBase, "value" | "defaultValue" | "onCha
   decimals?: number;
   /** Such as "de-DE", for "1.250". Default: the language of the browser. */
   locale?: string;
+  /** Where minus and plus stand. `around`: one on each side, for a short field. `end`: next to each other after the number, for a wide one. Default: `around`. */
+  buttons?: "around" | "end";
   /** Default: "Decrease". */
   decreaseLabel?: string;
   /** Default: "Increase". */
@@ -50,7 +52,7 @@ const decimalsOf = (step: number) => (String(step).split(".")[1] ?? "").length;
 /** A number that people change by one step or type. Guide: text-input.md */
 export function NumberInput({
   value, defaultValue, onValueChange, min = -Infinity, max = Infinity, step = 1, decimals = decimalsOf(step), locale,
-  decreaseLabel = "Decrease", increaseLabel = "Increase", name, onBlur, onKeyDown, ...rest
+  buttons = "around", decreaseLabel = "Decrease", increaseLabel = "Increase", name, onBlur, onKeyDown, ...rest
 }: NumberInputProps) {
   const { read, write, allows, point } = useMemo(() => numbers(locale, decimals), [locale, decimals]);
   const [own, setOwn] = useState<number | null>(defaultValue ?? null);
@@ -105,13 +107,16 @@ export function NumberInput({
     );
   };
   const text = draft ?? write(now);
+  const minus = !rest.readOnly && button("minus", -1, decreaseLabel);
+  const plus = !rest.readOnly && button("plus", 1, increaseLabel);
+  const together = buttons === "end";
   return (
     <Field
       inputMode={decimals > 0 ? "decimal" : min < 0 ? undefined : "numeric"}
       autoComplete="off"
       {...rest}
       type="text"
-      look="number"
+      look={together ? "number-end" : "number"}
       role="spinbutton"
       aria-valuenow={now ?? undefined}
       aria-valuetext={now === null ? undefined : write(now)}
@@ -126,10 +131,10 @@ export function NumberInput({
       onChange={(event) => { setGoing(undefined); setDraft(event.target.value); change(read(event.target.value)); }}
       onBlur={(event) => { setDraft(undefined); onBlur?.(event); }}
       onKeyDown={keys}
-      start={rest.readOnly ? undefined : button("minus", -1, decreaseLabel)}
+      start={!together && minus}
       end={
         <>
-          {!rest.readOnly && button("plus", 1, increaseLabel)}
+          {together && !rest.readOnly ? <span className="text-input-steps">{minus}{plus}</span> : plus}
           {name && <input type="hidden" name={name} value={now ?? ""} disabled={rest.disabled} />}
           <Announce words={pressed} />
         </>

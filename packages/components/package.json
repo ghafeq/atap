@@ -7,6 +7,7 @@
     "./button": "./button/button.tsx",
     "./icon-button": "./button/icon-button.tsx",
     "./link-button": "./button/link-button.tsx",
+    "./link": "./link/link.tsx",
     "./icon": "./icon/icon.tsx",
     "./loader": "./loader/loader.tsx",
     "./skeleton-box": "./skeleton/skeleton-box.tsx",

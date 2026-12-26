@@ -8,7 +8,7 @@ import { LoadingPage } from "./loading-page.tsx";
 
 /** A record, so the type check fails when an address is missing. */
 const paths: Record<Path, true> = {
-  "/": true, "/business": true, "/cover": true, "/details": true, "/check": true,
+  "/": true, "/business": true, "/cover": true, "/check": true,
   "/quote": true, "/payment": true, "/confirmation": true,
 };
 const isPath = (address: string): address is Path => Object.hasOwn(paths, address);

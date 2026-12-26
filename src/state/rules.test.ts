@@ -8,7 +8,7 @@ import {
 import type { AtapState, PageId, Path, Quote } from "./types.ts";
 import { draftFromAnswers } from "./validation.ts";
 
-const paths: Path[] = ["/", "/business", "/cover", "/details", "/check", "/quote", "/payment", "/confirmation"];
+const paths: Path[] = ["/", "/business", "/cover", "/check", "/quote", "/payment", "/confirmation"];
 const quoteOf = (id: string, monthlyPrice: number, employees: number): Quote => ({
   id,
   monthlyPrice,
@@ -20,7 +20,7 @@ const quote82 = quoteOf("q82", 8200, 4);
 const empty: AtapState = { ...initialState, status: "ready" };
 const upTo = (...pages: PageId[]): AtapState => ({ ...empty, completedPages: pages });
 const complete: AtapState = {
-  ...upTo("activity", "business", "cover", "details"),
+  ...upTo("activity", "details", "business", "cover"),
   answers: sampleAnswers,
   answersVersion: 4,
 };
@@ -39,12 +39,12 @@ const bought: AtapState = {
   },
 };
 
-const questions: Path[] = ["/", "/business", "/cover", "/details"];
+const questions: Path[] = ["/", "/business", "/cover"];
 test.each<[string, AtapState, Path[], Path]>([
   ["at the start", empty, ["/"], "/"],
-  ["after activity", upTo("activity"), ["/", "/business"], "/business"],
-  ["after business", upTo("activity", "business"), ["/", "/business", "/cover"], "/cover"],
-  ["after cover", upTo("activity", "business", "cover"), questions, "/details"],
+  ["after activity, with details missing on the same page", upTo("activity"), ["/"], "/"],
+  ["after details", upTo("activity", "details"), ["/", "/business"], "/business"],
+  ["after business", upTo("activity", "details", "business"), questions, "/cover"],
   ["with all answers", complete, [...questions, "/check"], "/check"],
   ["with a current quote", quoted, [...questions, "/check", "/quote"], "/quote"],
   ["with an out of date quote", outOfDate, [...questions, "/check", "/quote"], "/quote"],
@@ -78,7 +78,7 @@ test("a draft that says the same as the saved answers is not a change", () => {
     draft: {
       activity: sampleAnswers.activity,
       business: { ...sampleAnswers.business, town: " Bristol " },
-      cover: { covers: ["business-equipment", "public-liability"], equipmentCover: "15000" },
+      cover: { covers: ["business-equipment", "public-liability"], equipmentCover: "15000", coverStart: "2026-12-07" },
       details,
     },
   };
@@ -91,22 +91,20 @@ test("a draft that says the same as the saved answers is not a change", () => {
   }
 });
 
-test.each<[string, AtapState, PageId, Path]>([
-  ["activity, at the start", empty, "activity", "/business"],
-  ["business", upTo("activity"), "business", "/cover"],
-  ["cover", upTo("activity", "business"), "cover", "/details"],
-  ["details, the last page", upTo("activity", "business", "cover"), "details", "/check"],
-  ["activity again, with later pages open", upTo("activity", "business"), "activity", "/business"],
-  ["an edit before the first quote", complete, "business", "/check"],
-  ["an edit after a quote", quoted, "activity", "/quote"],
-  ["an edit with an out of date quote", outOfDate, "details", "/quote"],
-])("Continue after %s", (_, state, page, next) => {
-  expect(pageAfter(state, page)).toBe(next);
+test.each<[string, AtapState, Path, Path]>([
+  ["activity and details, at the start", empty, "/", "/business"],
+  ["business", upTo("activity", "details"), "/business", "/cover"],
+  ["cover, the last page", upTo("activity", "details", "business"), "/cover", "/check"],
+  ["activity again, with later pages open", upTo("activity", "details", "business"), "/", "/business"],
+  ["an edit before the first quote", complete, "/business", "/check"],
+  ["an edit after a quote", quoted, "/", "/quote"],
+  ["an edit with an out of date quote", outOfDate, "/cover", "/quote"],
+])("Continue after %s", (_, state, path, next) => {
+  expect(pageAfter(state, path)).toBe(next);
 });
 
 test("Back goes to the question page before, and activity has none", () => {
-  const pages: PageId[] = ["activity", "business", "cover", "details"];
-  expect(pages.map(pageBefore)).toEqual([null, "/", "/business", "/cover"]);
+  expect(questions.map(pageBefore)).toEqual([null, "/", "/business"]);
 });
 
 test("an acceptance of another quote or older answers does not open payment", () => {

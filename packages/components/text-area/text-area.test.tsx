@@ -100,7 +100,7 @@ test("a result is announced, and its sign has a place from the start", () => {
 test("the styles use only our tokens", () => {
   const css = readFileSync(resolve(import.meta.dirname, "text-area.css"), "utf8");
   assert.doesNotMatch(css.replace("0px", ""), /#[\da-f]{3,8}\b|rgb|\d(px|rem|ms)\b/i);
-  const tokens = ["color", "spacing", "sizing", "shape", "border", "motion", "typography", "icon"]
+  const tokens = ["color", "spacing", "sizing", "shape", "border", "motion", "typography", "icon", "elevation"]
     .map((name) => readFileSync(resolve(import.meta.dirname, `../../${name}/tokens.css`), "utf8")).join("");
   for (const [, name] of css.matchAll(/var\((--[\w-]+)/g)) {
     assert.ok(tokens.includes(`${name}:`) || css.includes(`${name}:`) || /^--text-area-(max-)?rows$/.test(name ?? ""), name);

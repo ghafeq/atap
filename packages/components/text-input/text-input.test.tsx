@@ -114,7 +114,7 @@ test("a click on the prefix or the space around it goes to the field", () => {
 });
 
 test("the CSS only uses tokens that exist, and no raw colours or sizes", () => {
-  const tokens = ["color", "typography", "spacing", "sizing", "shape", "border", "icon", "motion"].map((name) => read(`../../${name}/tokens.css`)).join("") + read("../shared/status.css") + read("../shared/press.css") + read("../shared/fold.css") + read("../shared/swap.css");
+  const tokens = ["color", "typography", "spacing", "sizing", "shape", "border", "icon", "motion", "elevation"].map((name) => read(`../../${name}/tokens.css`)).join("") + read("../shared/status.css") + read("../shared/press.css") + read("../shared/fold.css") + read("../shared/swap.css");
   for (const [, name] of css.matchAll(/var\((--[a-z0-9-]+)/g)) {
     if (name === "--text-input-characters" || name === "--strength-colour") continue; // Set by the component.
     assert.ok(name && (name.startsWith("--text-input-") ? css : tokens).includes(`${name}:`), name);
@@ -203,6 +203,19 @@ test("a button moves only the digits that changed. Typing and the arrow keys do 
   } finally {
     Element.prototype.getAnimations = original;
   }
+});
+
+test("minus and plus can stand together after the number", () => {
+  show(<NumberInput label="Employees" buttons="end" defaultValue={2} min={1} />);
+  const [less, more] = [...page.querySelectorAll<HTMLButtonElement>(".text-input-value ~ .text-input-steps .text-input-step")];
+  assert.deepEqual([less?.getAttribute("aria-label"), more?.getAttribute("aria-label")], ["Decrease", "Increase"]);
+  act(() => more?.click());
+  assert.equal(input().value, "3");
+  act(() => less?.click());
+  act(() => less?.click());
+  assert.deepEqual([input().value, less?.getAttribute("aria-disabled")], ["1", "true"]);
+  show(<NumberInput label="Employees" buttons="end" value={3} readOnly />);
+  assert.equal(page.querySelector(".text-input-step"), null);
 });
 
 test("a typed number stays as typed, and is tidied when people leave", () => {

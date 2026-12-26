@@ -121,7 +121,7 @@
   position: absolute;
   inset-block-start: calc(var(--border-width-default) + var(--space-inset-small));
   inset-inline: calc(var(--border-width-default) + var(--space-inset-medium));
-  z-index: 1;
+  z-index: var(--layer-focus);
   margin: 0;
   max-width: none;
   overflow: hidden;

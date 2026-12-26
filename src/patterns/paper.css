@@ -1,34 +1,49 @@
 .paper {
   box-sizing: border-box;
-  display: grid;
-  gap: var(--space-gap-medium);
   min-width: 0;
-  padding: var(--space-inset-xlarge);
   border: var(--border-width-default) solid var(--color-border-subtle);
   border-radius: var(--radius-none);
   background: var(--color-surface-2);
   box-shadow: var(--shadow-card);
 }
 
-.paper :is(h2, h3, p) {
+.paper :is(h2, p) {
   margin: 0;
 }
 
-.paper-head {
+.paper dd {
+  overflow-wrap: anywhere;
+  /* A date never breaks after "December" when it can break after "to". */
+  text-wrap: balance;
+}
+
+/* The lines go from edge to edge. */
+.paper-part {
+  padding: var(--space-inset-large) var(--space-inset-xlarge);
+}
+
+.paper-part + .paper-part {
+  border-block-start: var(--border-width-divider) solid var(--color-border-subtle);
+}
+
+.paper-head,
+.paper-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-gap-small);
+  justify-content: space-between;
+  gap: var(--space-gap-medium);
 }
 
-.paper .paper-title {
-  margin-inline-start: auto;
+/* Quiet, like a mark printed on the paper. */
+.paper-logo {
+  width: var(--size-control-small);
+  height: var(--size-control-small);
+  filter: grayscale(1);
+  opacity: 0.4;
 }
 
-.paper-quiet {
-  color: var(--color-text-secondary);
-}
-
-.paper .paper-group {
-  margin-block-end: var(--space-gap-xsmall);
+.paper-foot > p {
+  flex: 1;
+  text-align: end;
 }

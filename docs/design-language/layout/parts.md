@@ -7,7 +7,7 @@ They are React components in `packages/layout/components/`. They only arrange wh
 | Part | Use it for | Options (default first) |
 | --- | --- | --- |
 | **Container** | The width and margins of a page or section | `width`: page, reading, full. `align`, only with reading: start, center |
-| **Grid** | Page columns, or a row of cards | `type`: columns, cards |
+| **Grid** | Page columns, a row of cards, or short fields that share a row | `type`: columns, cards, fields |
 | **Grid.Item** | A block in the page columns | `span`: a number from 1 to 4, or one per screen, such as `{ large: 8 }` |
 | **Stack** | Parts under each other | `gap`: medium, xsmall, small, large, xlarge, section |
 | **Row** | Parts next to each other | `gap`: small, xsmall, medium, large. `justify`: start, between, end. `align`: center, top, baseline |
@@ -43,7 +43,7 @@ All are ours.
 - **`align="center"` is only for Question pages.** Everywhere else, content starts at the page margin.
 - **Grid.Item without a `span` takes the full width.** A screen you leave out uses the smaller one's.
 - **Grid with columns is for the page, not for use inside a narrow part.** It follows the screen, not its own space. Use cards, Stack or Row there.
-- **Cards need no Grid.Item.** As many fit as there is room for.
+- **Cards and fields need no Grid.Item.** As many fit as there is room for. Cards are at least `layout-card-min` wide and fields `layout-field-min`.
 - **A list keeps its meaning.** With `as="ul"` or `as="ol"` the bullets go, and the part adds `role="list"`, because Safari would otherwise stop calling it a list.
 
 ## To change a part

@@ -1,7 +1,0 @@
-/* Town and postcode are short, so they share a row when both have enough room. */
-.business-address-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: var(--space-gap-large) var(--space-gap-medium);
-  align-items: start;
-}

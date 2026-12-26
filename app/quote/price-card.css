@@ -1,34 +1,26 @@
-/* The numbers behind the price. With little room, each is a row with its name on the left. */
-.price-facts-room {
-  container: price-facts / inline-size;
+/* One soft layer of colour. The white card with the price lies on it, and the numbers behind the price stand below, on the colour. */
+.price-offer {
+  --price-offer-space: var(--space-inset-xsmall);
+
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  border-radius: var(--radius-container);
+}
+
+.price-offer[data-offer] {
+  /* The corners of the card and of the layer run side by side. */
+  border-radius: calc(var(--radius-container) + var(--price-offer-space));
+  padding: var(--price-offer-space);
+  background: linear-gradient(to bottom right, var(--color-gradient-brand-soft-start), var(--color-gradient-brand-soft-end));
+}
+
+/* The colour is its edge. */
+.price-offer[data-offer] > .card {
+  --card-edge: transparent;
 }
 
 .price-facts {
-  display: grid;
-  gap: var(--space-gap-small) var(--space-gap-medium);
-  margin: 0;
-  padding-block-start: var(--space-gap-medium);
-  border-block-start: var(--border-width-divider) solid var(--color-border-subtle);
-}
-
-.price-facts > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  column-gap: var(--space-gap-medium);
-}
-
-.price-facts dd {
-  margin: 0;
-}
-
-@container price-facts (min-width: 22rem) {
-  .price-facts {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .price-facts > div {
-    display: block;
-  }
+  /* The words start on the same line as in the card, which has an edge. */
+  padding: var(--space-inset-medium) calc(var(--space-inset-medium) + var(--border-width-default));
 }

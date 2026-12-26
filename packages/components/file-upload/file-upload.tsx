@@ -123,7 +123,7 @@ export function FileUpload({
         <span className="file-upload-icon"><Icon name="upload" /></span>
         <span className="file-upload-instruction">
           <span id={`${id}-choose`} className="file-upload-choose">
-            <span className="file-upload-link fw-medium">{labels.choose}</span>
+            <span className="file-upload-link font-link fw-medium">{labels.choose}</span>
             <span className="file-upload-drop"> {labels.drop}</span>
           </span>
           <span className="file-upload-over fw-medium" aria-hidden="true">{labels.over}</span>

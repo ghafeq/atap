@@ -67,7 +67,6 @@
   --selectable-tag-edge: var(--color-border-selected);
 
   background: var(--color-selection);
-  color: var(--color-text-selected);
 }
 
 .selectable-tag > input:checked ~ .selectable-tag-face > .selectable-tag-tick {
@@ -95,12 +94,12 @@
   .selectable-tag:hover > input:enabled:checked ~ .selectable-tag-face {
     --selectable-tag-edge: var(--color-border-selected);
 
-    background: var(--color-selection-hover);
+    background: var(--color-surface-hover);
   }
 }
 
 .selectable-tag:active > input:enabled:checked ~ .selectable-tag-face {
-  background: var(--color-selection-active);
+  background: var(--color-surface-active);
 }
 
 .selectable-tag > input:focus-visible ~ .selectable-tag-face {

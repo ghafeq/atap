@@ -1,17 +1,19 @@
 "use client";
 
-import { useEffect, useId } from "react";
+import { useEffect } from "react";
 import { Alert } from "@kit/alert/alert.tsx";
 import { Button } from "@kit/button/button.tsx";
 import { Card } from "@kit/card/card.tsx";
+import { Icon } from "@kit/icon/icon.tsx";
 import { StatusTag } from "@kit/status-tag/status-tag.tsx";
-import { VerticalTable } from "@kit/table/vertical-table.tsx";
 import { Stack } from "@layout/stack.tsx";
-import { formatDate, pounds } from "@/lib/format.ts";
-import { CoverTable } from "@/patterns/cover-table.tsx";
+import { employeeCount, formatDate, pounds } from "@/lib/format.ts";
+import { CoverCard } from "@/patterns/cover-card.tsx";
+import { FactList } from "@/patterns/fact-list.tsx";
 import { JourneyPage } from "@/patterns/journey-page.tsx";
 import { Paper } from "@/patterns/paper.tsx";
 import { useAtap } from "@/state/provider.tsx";
+import { PolicyTimeline } from "./policy-timeline.tsx";
 import "./confirmation.css";
 
 /** Prints in light colours. The pale text of the dark theme would be hard to read on white paper. */
@@ -46,7 +48,6 @@ function useLightPrint() {
 export function Confirmation({ title }: { title: string }) {
   const { state, totalPrice } = useAtap();
   const { answers, quote, purchase } = state;
-  const id = useId();
   useLightPrint();
 
   // The route guard moves Alex. These four are there together.
@@ -57,86 +58,65 @@ export function Confirmation({ title }: { title: string }) {
   const price = pounds(purchase.monthlyPrice);
   const startsOn = formatDate(purchase.startsOn);
 
-  const paid = [
-    { id: "amountPaid", label: "Paid", kind: "number", value: pounds(receipt.amountPaid) },
-    { id: "paidOn", label: "Date", kind: "date", value: formatDate(receipt.paidOn) },
-    {
-      id: "paymentsLeft",
-      label: "Payments left",
-      kind: "number",
-      value: `${receipt.paymentsLeft.toLocaleString("en-GB")} of ${price}`,
-    },
-    { id: "total", label: "Total for the year", kind: "number", value: pounds(totalPrice) },
-  ] as const;
-  const [amountPaid, paidOn, paymentsLeft, total] = paid;
+  const payment = [
+    { id: "paidOn", label: "Date", value: formatDate(receipt.paidOn) },
+    { id: "paymentsLeft", label: "Payments left", value: `${receipt.paymentsLeft.toLocaleString("en-GB")} of ${price}` },
+    { id: "total", label: "Total for the year", value: pounds(totalPrice) },
+  ];
+  const amountPaid = { id: "amountPaid", label: "Paid", value: pounds(receipt.amountPaid) };
 
   return (
     <JourneyPage
       title={title}
       description={`${businessName} is covered from ${startsOn}.`}
+      paperKind="receipt"
       paper={
         <Paper
-          title="Receipt"
-          amountLabel={amountPaid.label}
-          amount={amountPaid.value}
-          groups={[
-            {
-              title: "Paid by",
-              details: [
-                { id: "business", label: "Business", value: businessName },
-                { id: "reference", label: "Policy reference", value: reference },
-              ],
-            },
-            { title: "Payments", details: [paidOn, paymentsLeft, total] },
+          title="Receipt from Atap"
+          subtitle={reference}
+          blocks={[
+            { id: "business", label: "Paid by", value: businessName },
+            { id: "status", label: "Status", value: <span className="confirmation-paid"><Icon name="success" size="small" />First payment received</span> },
           ]}
+          groups={[payment]}
+          total={amountPaid}
           note="This is a demo. No real money was taken."
         />
       }
     >
-      <Stack gap="section" className="confirmation">
+      <Stack gap="small" className="confirmation">
         <Card
           as="section"
+          compact
           title="Policy reference"
           headingLevel={2}
           action={<StatusTag size="large" status="success">Active</StatusTag>}
-          footer={<Button size="large" className="confirmation-print" onClick={() => window.print()}>Print or save a copy</Button>}
+          footer={<Button size="large" leadingIcon="download" className="confirmation-print" onClick={() => window.print()}>Print or save a copy</Button>}
         >
-          <Stack gap="small">
+          <Stack gap="xsmall">
             <p className="font-value-large">{reference}</p>
             <p className="text-secondary">Keep your policy reference {reference}. You need it to make a claim.</p>
           </Stack>
         </Card>
 
-        <Stack as="section" aria-labelledby={`${id}-policy`} gap="small">
-          <h2 id={`${id}-policy`} className="font-heading-medium">Your policy</h2>
-          <VerticalTable
-            caption="Your policy"
-            captionHidden
-            details={[
-              { id: "business", label: "Business", value: businessName },
-              { id: "employees", label: "Number of employees", kind: "number", value: employees.toLocaleString("en-GB") },
-              { id: "monthlyPrice", label: "Monthly price", kind: "number", value: price },
-              { id: "startsOn", label: "Starts", kind: "date", value: startsOn },
-              { id: "endsOn", label: "Ends", kind: "date", value: formatDate(purchase.endsOn) },
+        <Card as="section" compact title="Your policy" headingLevel={2} className="confirmation-half">
+          <PolicyTimeline
+            moments={[
+              { id: "covered", title: `Starts on ${startsOn}`, detail: `You are covered for ${employeeCount(employees)}.`, now: true },
+              { id: "payments", title: "Every month", detail: `${receipt.paymentsLeft.toLocaleString("en-GB")} more payments of ${price}.` },
+              { id: "end", title: `Ends on ${formatDate(purchase.endsOn)}`, detail: "The last day of your cover." },
             ]}
           />
-        </Stack>
+        </Card>
 
-        <Stack as="section" aria-labelledby={`${id}-receipt`} gap="small" className="journey-narrow">
-          <h2 id={`${id}-receipt`} className="font-heading-medium">Your receipt</h2>
-          <VerticalTable
-            caption="Your receipt"
-            captionHidden
-            details={paid}
-          />
-        </Stack>
+        <CoverCard title="Your cover" ratedAnswers={quote.ratedAnswers} showDates={false} />
 
-        <Stack as="section" aria-labelledby={`${id}-cover`} gap="small">
-          <h2 id={`${id}-cover`} className="font-heading-medium">Your cover</h2>
-          <CoverTable ratedAnswers={quote.ratedAnswers} />
-        </Stack>
+        <Card as="section" compact title="Your receipt" headingLevel={2} className="journey-narrow confirmation-half">
+          <FactList facts={[amountPaid, ...payment]} />
+        </Card>
 
-        <Alert status="info" title="This is a demo">
+        {/* Grey: it only informs. */}
+        <Alert status="neutral" title="This is a demo">
           No real insurance was bought and no real money was taken.
         </Alert>
       </Stack>

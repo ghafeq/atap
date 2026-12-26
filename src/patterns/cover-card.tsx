@@ -1,0 +1,50 @@
+"use client";
+
+import { Card } from "@kit/card/card.tsx";
+import { coverLabels } from "@/data/labels.ts";
+import { coverFacts, policy } from "@/data/policy.ts";
+import { formatDate, pounds } from "@/lib/format.ts";
+import type { RatedAnswers } from "@/state/types.ts";
+import { type Fact, FactList } from "./fact-list.tsx";
+
+/** The facts of the cover, for the card and for QuotePaper, so they never differ. */
+export function coverDetails({ covers, equipmentCover }: RatedAnswers): readonly Fact[] {
+  return [
+    ...(covers.includes("public-liability") ? [
+      {
+        id: "public-liability",
+        label: coverLabels["public-liability"],
+        value: `Up to ${pounds(coverFacts.publicLiabilityLimit)}`,
+      },
+    ] : []),
+    // `null` when equipment cover is not chosen.
+    ...(equipmentCover === null ? [] : [
+      { id: "business-equipment", label: coverLabels["business-equipment"], value: pounds(equipmentCover) },
+      {
+        id: "excess",
+        label: "Excess",
+        value: `You pay the first ${pounds(coverFacts.equipmentExcess)} of each equipment claim`,
+      },
+    ]),
+    { id: "exclusion", label: "Not covered", value: coverFacts.exclusion },
+    { id: "dates", label: "Dates", value: `${formatDate(policy.startsOn)} to ${formatDate(policy.endsOn)}` },
+  ];
+}
+
+export interface CoverCardProps {
+  /** The answers that the quote was priced on. */
+  ratedAnswers: RatedAnswers;
+  /** Leave it out when a heading "Your cover" already stands above. */
+  title?: string;
+  /** False when the page says the dates somewhere else. */
+  showDates?: boolean;
+}
+
+/** What the quote covers. */
+export function CoverCard({ ratedAnswers, title, showDates = true }: CoverCardProps) {
+  return (
+    <Card as={title ? "section" : "div"} compact title={title} headingLevel={2}>
+      <FactList facts={coverDetails(ratedAnswers).filter(({ id }) => showDates || id !== "dates")} />
+    </Card>
+  );
+}

@@ -12,13 +12,12 @@ export const sampleAnswers: PageAnswers = {
     contactName: "Alex Morgan",
     email: "alex@willowbakery.example",
   },
-  cover: { covers: ["public-liability", "business-equipment"], equipmentCover: 1500000 },
+  cover: { covers: ["public-liability", "business-equipment"], equipmentCover: 1500000, coverStart: "2026-12-07" },
   details: {
     tradingSince: 2023,
     annualTurnover: 18000000,
     employees: 2,
     previousClaims: "none",
-    coverStart: "2026-12-07",
   },
 };
 

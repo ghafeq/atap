@@ -44,6 +44,24 @@ test("when all is done, no step is current, and the short words say so", () => {
   assert.equal(page.querySelector(".steps-now")?.textContent, "All steps are done");
 });
 
+test("beside the page, a journey that is over folds into one line, and screen readers keep the list", () => {
+  const nav = () => page.querySelector("nav");
+  const at = (current: number, layout: "row" | "side", steps = STEPS) =>
+    show(<ProgressSteps aria-label="Buy" steps={steps} current={current} layout={layout} finishedLabel="All done" finishedDescription="3 of 3 steps" onSelect={() => {}} />);
+  at(2, "side");
+  assert.equal(nav()?.dataset.folds, undefined);
+  at(3, "side");
+  assert.deepEqual([nav()?.dataset.folds, nav()?.dataset.way], ["true", "forward"]);
+  assert.equal(page.querySelector(".steps-finished")?.textContent, "All done3 of 3 steps");
+  assert.equal(page.querySelector(".steps-finished")?.getAttribute("aria-hidden"), "true");
+  assert.deepEqual(spoken(), ["Trip, Done", "Travellers, Done, Who is going", "Cover, Done"]);
+  assert.equal(page.querySelectorAll("button").length, 0, "nothing that nobody can see takes the focus");
+  at(3, "row");
+  assert.equal(nav()?.dataset.folds, undefined);
+  at(3, "side", [{ name: "Trip", status: "danger", statusLabel: "Check the dates" }, ...STEPS.slice(1)]);
+  assert.equal(nav()?.dataset.folds, undefined);
+});
+
 test("a status stands in the place of the description, in words", () => {
   show(<ProgressSteps aria-label="Buy" current={2} steps={[
     { name: "Trip", description: "Where", status: "danger", statusLabel: "Check the dates" }, { name: "Extras", status: "skipped", statusLabel: "Skipped" }, { name: "Cover" },
@@ -92,7 +110,7 @@ test("the steps stand in a row, unless the page has a column for them", () => {
 
 test("the CSS only uses tokens that exist, and no raw colours", () => {
   const css = read("progress-steps.css").replace(/\/\*[^]*?\*\//g, "");
-  const tokens = ["color", "typography", "spacing", "sizing", "icon", "shape", "border", "motion"].map((name) => read(`../../${name}/tokens.css`)).join("") + read("../shared/draw.css") + read("../shared/status.css");
+  const tokens = ["color", "typography", "spacing", "sizing", "icon", "shape", "border", "motion"].map((name) => read(`../../${name}/tokens.css`)).join("") + read("../shared/draw.css");
   for (const [, name] of css.matchAll(/var\((--[a-z0-9-]+)/g)) {
     assert.ok(name && (name.startsWith("--steps-") ? css : tokens).includes(`${name}:`), name);
     assert.doesNotMatch(name, /^--(palette|sz|sp|rd|bw|fs|lh|ls|fw|du|ea|sc)-/);
@@ -101,5 +119,5 @@ test("the CSS only uses tokens that exist, and no raw colours", () => {
 });
 
 test("every name is a label, also the one that is shown with little room", () => {
-  assert.equal(read("progress-steps.tsx").match(/<span className="(steps-name )?fw-medium">/g)?.length, 3);
+  assert.equal(read("progress-steps.tsx").match(/<span className="(steps-name )?fw-medium">/g)?.length, 4);
 });

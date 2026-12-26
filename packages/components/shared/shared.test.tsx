@@ -33,12 +33,17 @@ test("no component builds again what is shared", () => {
     assert.doesNotMatch(css, /outline: var\(--focus-ring-width\)/, `${file}: use var(--focus-ring)`);
     assert.doesNotMatch(css, /color-status-(info|success|warning|danger)-soft/, `${file}: use shared/status.css`);
     assert.doesNotMatch(css, /\.[a-z-]+-(hint|required)\b(?<!\.field-(hint|required))/, `${file}: use shared/field-words.css`);
+    assert.doesNotMatch(css, /inset 0 0 0 calc\(var\(--border-width-emphasis/, `${file}: use var(--edge-inside)`);
+    assert.doesNotMatch(css, /z-index: [1-9]/, `${file}: use a layer token`);
+    assert.doesNotMatch(css, /background: var\(--color-overlay-surface\)/, `${file}: use shared/overlay.css`);
+    // ProgressSteps hides its words only when there is little room, so there it cannot use the class.
+    if (!file.startsWith("progress-steps")) assert.doesNotMatch(css, /width: 1px;/, `${file}: use shared/visually-hidden.css`);
     if (!file.startsWith("button")) assert.doesNotMatch(css, /--button-/, `${file}: these are private. Use a variant of Button`);
   }
 });
 
 /** Movements that only one component has, so there is nothing to share. Before you add one here, read "Which motion to use" in the motion rules. */
-const OWN = ["loader-spin", "otp-caret", "otp-dip-even", "otp-dip-odd", "otp-land", "otp-shake", "otp-wave", "progress-cross", "skeleton-breathe", "skeleton-sweep", "steps-pop"];
+const OWN = ["button-shimmer", "loader-spin", "otp-caret", "otp-dip-even", "otp-dip-odd", "otp-land", "otp-shake", "otp-wave", "progress-cross", "skeleton-breathe", "skeleton-sweep", "steps-fade", "steps-fold", "steps-pop"];
 
 test("no component builds a shared motion again under its own name", () => {
   const keyframes: string[] = [];

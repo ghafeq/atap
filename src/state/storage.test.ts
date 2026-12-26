@@ -26,7 +26,7 @@ const full: AtapState = {
   draft: {
     activity: { activity: "Half a sen" },
     business: null,
-    cover: { covers: [], equipmentCover: "15," },
+    cover: { covers: [], equipmentCover: "15,", coverStart: null },
     details: { ...draftFromAnswers("details", sampleAnswers.details), employees: null },
   },
   completedPages: ["activity", "business", "cover", "details"],
@@ -43,7 +43,7 @@ test("a reload gives back everything, also half typed pages and a working reques
   save(store, full);
   const { status, savedDataUnreadable, ...stored } = full;
   expect(load(store)).toEqual(stored);
-  expect(store.getItem(stateKey)).toMatch(/^\{"version":1,/);
+  expect(store.getItem(stateKey)).toMatch(/^\{"version":2,/);
 });
 
 test.each(["working", "failed", "no-demo-price"] as const)("a %s quote request can be read again", (status) => {
@@ -64,7 +64,7 @@ test("an old version, broken text and a wrong shape are unreadable", () => {
   const store = memoryStore();
   save(store, full);
   const text = store.getItem(stateKey) ?? "";
-  expect(load(memoryStore(text.replace('"version":1', '"version":0')))).toBe("unreadable");
+  expect(load(memoryStore(text.replace('"version":2', '"version":1')))).toBe("unreadable");
   expect(load(memoryStore(text.slice(0, -5)))).toBe("unreadable");
   expect(load(memoryStore(text.replace('"employees":2', '"employees":"2"')))).toBe("unreadable");
   expect(load(memoryStore("null"))).toBe("unreadable");

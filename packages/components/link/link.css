@@ -1,0 +1,41 @@
+/*
+ * Link. Guide: link.md
+ * Needs the tokens of color, sizing, spacing, border and motion, and styles.css of typography, on the page.
+ * The line under it is `font-link` of typography.
+ */
+.link {
+  color: var(--color-link);
+  transition: color var(--motion-duration-feedback) var(--motion-ease-enter);
+}
+
+.link[data-tone="inherit"] {
+  color: inherit;
+}
+
+/* Outside a sentence it needs the full target. */
+.link[data-standalone] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-xsmall);
+  min-height: var(--size-target-minimum);
+}
+
+/* The colour alone changes too little to see, so the line gets thicker too. */
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-thickness: var(--border-width-emphasis);
+  }
+
+  .link:hover:not([data-tone="inherit"]) {
+    color: var(--color-link-hover);
+  }
+}
+
+.link:active:not([data-tone="inherit"]) {
+  color: var(--color-link-hover);
+}
+
+.link:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}

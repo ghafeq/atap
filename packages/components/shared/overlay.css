@@ -1,0 +1,18 @@
+/*
+ * The surface of everything that lies on top of the page: Dialog, Drawer, Toast, and the popup of a Select and a DatePicker.
+ * Put the class `overlay` on it, and import this file before the CSS of the component. `:where` lets the component win,
+ * such as a Toast, whose edge cannot be seen, and a Drawer, which has no shadow.
+ * Rules: docs/design-language/elevation/rules.md. Needs the tokens of color, border and elevation on the page.
+ */
+:where(.overlay) {
+  box-sizing: border-box;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  outline: 0;
+  background: var(--color-overlay-surface);
+  box-shadow: var(--shadow-overlay);
+  color: var(--color-text-primary);
+  text-align: start;
+  overflow-wrap: break-word;
+}

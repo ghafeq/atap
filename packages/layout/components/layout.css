@@ -127,6 +127,13 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--layout-card-min)), 1fr));
 }
 
+/* Under each other they are as far apart as in a form. */
+.layout-grid[data-type="fields"] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--layout-field-min)), 1fr));
+  align-items: start;
+  gap: var(--space-gap-large) var(--space-gap-medium);
+}
+
 .layout-grid-item {
   grid-column: var(--layout-span-base);
 }

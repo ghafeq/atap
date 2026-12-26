@@ -77,21 +77,29 @@ The owner chose this layout on 2026-12-26. It has three layers. Only the panel a
 - **The panel fills the container (the owner, 2026-12-26).** There is no space around it and no line. So the grey of the container only shows beside a paper. The fields stand in the middle of the panel, up to `layout-reading-max`.
 - **During the questions the panel stands alone.** There is no price yet, so a document would be empty.
 - **From the quote on, the paper stands beside it.** First it is the quote. After the payment it is the receipt. Never call it an invoice: that asks for money.
+- **A new document rises into its place (the owner, 2026-12-26).** See [Paper](../motion/rules.md#paper). Give `JourneyPage` its `paperKind`.
 - **A quote that is out of date says so on the paper too,** with a tag, a line through the price, and a sentence.
 - **Nothing is lost below large.** The paper is not there, so the page itself shows the same facts, in parts with the class `journey-narrow`. Both read the same data.
-- **Its facts stand in our VerticalTable,** the same one as on the page.
+- **The paper has no boxes (the owner, 2026-12-26).** Thin lines go from edge to edge between its parts. Names are grey, facts are dark, and every fact starts on one line down the middle. The amount that matters most stands last and larger, and a grey logo ends the page. So the quote and the receipt do not use VerticalTable.
+- **Every fact uses `FactList` (the owner, 2026-12-26),** on the page, on the paper and below the price, so a name and its value always look the same. It has three layouts: `rows` in a compact Card, `split` on a Paper, and `columns` for two or three short facts.
+- **Every Card in the journey is `compact`,** so they all have the same space and no shadow.
+- **Two short fields share a row with `<Grid type="fields">`,** such as town and postcode, or expiry date and security code.
 - **Nothing on the paper can be pressed.**
 - **3D pictures are only for a few answers that decide a lot,** the types of premises and of cover. They all come from `art/render.py`, so they stay one family. They are not icons: see [Iconography](../iconography/rules.md).
 - **Saved answers are a summary, not tables:** `AnswerSummary`. Every group is a `compact` [Card](../../../packages/components/card/card.md) with its Edit button at the top. One answer on each line: the names stand in one column and the answers in the next, in every card, so people read straight down (the owner, 2026-12-26). On a phone the name stands above its answer. The names are quiet, the answers are not.
-- **On Your quote, the price is the only loud part (2026-12-26).** Coloured boxes are only for what needs an action, such as a price that failed. The reason for a new price is one short, small, grey line under the price, never in a popover, and the note about staff is grey. Under it stand three numbers with their names: Employees, Due when you buy and Total for the year (the owner, 2026-12-26). "12 monthly payments. No extra fees." stands there only on smaller screens, because the document says it on a large one.
-- **Our offer has a colour, the answers do not (the owner, 2026-12-26).** The price card is a `brand` Card, and the answers are white cards. When the price failed, the card is white too, because the offer no longer counts.
+- **On Your quote, the price is the only loud part (2026-12-26).** Coloured boxes are only for what needs an action, such as a price that failed. The reason for a new price is one short, small, grey line under the price, never in a popover, and the note about staff is grey. On the colour below it stand three numbers with their names: Employees, Due when you buy and Total for the year (the owner, 2026-12-26). "12 monthly payments. No extra fees." stands there only on smaller screens, because the document says it on a large one.
+- **The price stands on a white card, on one soft layer of colour (the owner, 2026-12-26).** The layer shows as a thin frame, and below the card it holds the three numbers. So white makes the price stand out, and no line is needed. The layer never gets dark or solid: that was heavier than the price. The numbers are there only while the price can be accepted.
+- **Our offer has a colour, the answers do not (the owner, 2026-12-26).** Only the price lies on a layer of `brand-soft`. When the price failed, the layer goes and the white card stays, because the offer no longer counts.
 - **Payment shows the brand of the card while people type (the owner, 2026-12-26).** Tabs choose between Card, PayPal and Apple Pay. The logo of the brand stands in the number field. There is no picture of the card: it only repeats the fields.
 - **The price card has moving colour washes and rolling numbers (the owner, 2026-12-26).** See [Price card](../motion/rules.md#price-card).
+- **After Pay, the page gets soft and a glow rises over it (the owner, 2026-12-26).** Then the policy and the receipt come out sharp. See [Payment](../motion/rules.md#payment).
 - **A new price is never a Toast.** A Toast goes away, and people need the reason while they decide.
 - **Every page of the journey has the same column (the owner, 2026-12-26).** Title, content and footer buttons stand on the same lines on every page, so nothing jumps between two steps. There is no wide page.
 - **The description stands right below the title,** without a gap, in `color-text-secondary`. So do other paragraphs that explain.
-- The steps cover the whole journey: Activity, Business, Cover, Details, Quote, Payment. Check answers belongs to Quote. When all is done, the steps stay only beside the page.
-- Printing gives one column, without the steps, the footer and the paper.
+- **Beside the page, the first step stands on the line of the first field or card (the owner, 2026-12-27),** not in the middle of the screen. So people read across from the step to its form, and the steps stand still from page to page.
+- The steps cover the whole journey: Activity, Business, Cover, Quote, Payment. Activity also asks for the details, under one title and with no heading between them (the owner, 2026-12-27): a heading in the middle looked like another page. Check answers belongs to Quote. When all is done, they fold into one line beside the page, "All done", and go away on smaller screens (the owner, 2026-12-27).
+- **Your policy is a timeline (the owner, 2026-12-26):** when it starts, the payments every month, and when it ends, on one teal rail. Where the policy is now lies on grey. Each moment has a title, one short line and a filled icon on the rail (the owner, 2026-12-27): a shield, a calendar and a flag. The colours are those of the steps: solid for now, soft for later.
+- **The printed policy fits one sheet,** A4 or US Letter, without the steps, the footer and the paper. Everything around the cards is a plain block there: a grid or flex box would move as a whole to the next sheet and leave the first one empty.
 
 ## Question
 
@@ -105,7 +113,7 @@ The owner chose this layout on 2026-12-26. It has three layers. Only the panel a
 | --- |
 | One column up to `layout-reading-max`, centred. The header lines up with it. |
 
-- The fields and the buttons are large. Buttons that edit an answer are medium.
+- The fields and the buttons are large. Buttons that edit an answer, and buttons in an Alert or in Demo controls, are medium.
 - One question, or one small group of questions, on each page.
 - Continue stands in the footer, so it is always in sight. The owner chose this on 2026-12-26. Before, it came straight after the answer. While people type on a phone, the keyboard can cover it. The Enter or Go key also submits.
 - The header sits further in than on other pages, so it shifts when people come from another layout. We accept that.

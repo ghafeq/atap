@@ -176,7 +176,7 @@ test("a link is a real link", () => {
 });
 
 test("the CSS has a rule for every option, and only uses tokens that exist", () => {
-  for (const variant of ["primary", "secondary", "tertiary", "ghost", "subtle", "danger"]) assert.ok(css.includes(`[data-variant="${variant}"] {`), variant);
+  for (const variant of ["primary", "secondary", "tertiary", "ghost", "subtle", "shimmer", "danger"]) assert.ok(css.includes(`[data-variant="${variant}"] {`), variant);
   for (const variant of ["outline", "inherit"]) assert.ok(css.includes(`[data-variant="${variant}"],\n:where([data-buttons="${variant}"])`), variant);
   for (const size of ["small", "medium", "large"]) assert.ok(css.includes(`[data-size="${size}"] {`), size);
   const tokens = ["color", "typography", "spacing", "sizing", "shape", "border", "motion"]

@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, type RefObject, useState } from "react";
+import { type RefObject, useState } from "react";
 import { Alert } from "@kit/alert/alert.tsx";
 import { AlertSlot } from "@kit/alert/alert-slot.tsx";
 import { Button } from "@kit/button/button.tsx";
@@ -11,6 +11,7 @@ import { Stack } from "@layout/stack.tsx";
 import { payments } from "@/data/policy.ts";
 import { correctedEmployees, sampleAnswers } from "@/data/sample.ts";
 import { employeeCount, pounds } from "@/lib/format.ts";
+import { FactList } from "@/patterns/fact-list.tsx";
 import { useAtap } from "@/state/provider.tsx";
 import { totalPrice as yearlyPrice } from "@/state/rules.ts";
 import type { PriceChange, Quote } from "@/state/types.ts";
@@ -44,6 +45,7 @@ export function PriceCard({ ref, onEditEmployees, onTryAgain }: PriceCardProps) 
 
   // An old price without a request counts as failed, so "Try again" is always there.
   const price = isPriceCurrent ? "current" : request?.kind === "quote" ? request.status : "failed";
+  const isOffer = price === "current" || price === "working";
   const change = isPriceCurrent ? priceChange : null;
   const quotedFor = quote.ratedAnswers.employees;
   const employees = answers.details.employees;
@@ -53,84 +55,82 @@ export function PriceCard({ ref, onEditEmployees, onTryAgain }: PriceCardProps) 
     : price !== "current" && <StatusTag size="large" loading={false} status="warning">Out of date</StatusTag>;
 
   return (
-    <Card
-      ref={ref}
-      as="section"
-      compact
-      // Colour means: this is our offer. A price that does not count any more loses it.
-      variant={price === "current" || price === "working" ? "brand" : "default"}
-      role="group"
-      tabIndex={-1}
-      title="Your price"
-      headingLevel={2}
-      action={onEditEmployees && <Button variant="ghost" leadingIcon="edit" onClick={onEditEmployees}>Edit employees</Button>}
-      footer={price === "failed" && <Button size="large" variant="primary" onClick={onTryAgain}>Try again</Button>}
-    >
-      {(price === "current" || price === "working") && <PriceWash key={price === "current" ? quote.id : "working"} isNew={price === "current" && from !== null} />}
-      <Stack gap="medium">
-        <Stack gap="xsmall">
-          <Row gap="small" align="center">
-            <p>
-              {price === "current"
-                ? <span className="font-value-large"><RollingValue key={quote.id} value={quote.monthlyPrice} from={from?.monthlyPrice ?? null} format={pounds} /></span>
-                : <s className="font-value-large font-previous">{pounds(quote.monthlyPrice)}</s>}
-              {" "}<span className="text-secondary">a month</span>
-            </p>
-            {tag}
-          </Row>
-          {/* Always on the page, so a screen reader hears the reason when it arrives. It stays, because people need it to decide. */}
-          <Stack role="status">{change && <p className="font-body-small text-secondary">{changeSentence(change)}</p>}</Stack>
-          {price !== "current" && (
-            <p className="text-secondary">
-              {employees === quotedFor
-                ? "You changed your answers, so this price no longer applies."
-                : `This price was for ${employeeCount(quotedFor)}. You now have ${employeeCount(employees)}.`}
-            </p>
-          )}
-        </Stack>
-        {price === "current" && (
-          <Stack gap="small">
-            <div className="price-facts-room">
-              <dl className="price-facts">
-                <Fact name="Employees">
-                  <RollingValue key={quote.id} value={quotedFor} from={from?.ratedAnswers.employees ?? null} format={(count) => count.toLocaleString("en-GB")} />
-                </Fact>
-                <Fact name="Due when you buy">
-                  <RollingValue key={quote.id} value={quote.monthlyPrice} from={from?.monthlyPrice ?? null} format={pounds} />
-                </Fact>
-                <Fact name="Total for the year">
-                  <RollingValue key={quote.id} value={totalPrice} from={from && yearlyPrice(from.monthlyPrice)} format={pounds} />
-                </Fact>
-              </dl>
-            </div>
-            {/* The document beside the panel says the same, so this line is only there without it. */}
-            <p className="journey-narrow font-body-small text-secondary">
-              {payments.count} monthly payments.{payments.extraFees === 0 && " No extra fees."}
-            </p>
+    // Colour means: this is our offer. A price that does not count any more loses it, and only the white card stays.
+    <div ref={ref} className="price-offer" data-offer={isOffer || undefined} role="group" aria-label="Your price" tabIndex={-1}>
+      {isOffer && <PriceWash key={price === "current" ? quote.id : "working"} isNew={price === "current" && from !== null} />}
+      <Card
+        compact
+        title="Your price"
+        headingLevel={2}
+        action={onEditEmployees && <Button variant="ghost" leadingIcon="edit" onClick={onEditEmployees}>Edit employees</Button>}
+        footer={price === "failed" && <Button size="large" variant="primary" onClick={onTryAgain}>Try again</Button>}
+      >
+        <Stack gap="medium">
+          <Stack gap="xsmall">
+            <Row gap="small" align="center">
+              <p>
+                {price === "current"
+                  ? <span className="font-value-large"><RollingValue key={quote.id} value={quote.monthlyPrice} from={from?.monthlyPrice ?? null} format={pounds} /></span>
+                  : <s className="font-value-large font-previous">{pounds(quote.monthlyPrice)}</s>}
+                {" "}<span className="text-secondary">a month</span>
+              </p>
+              {tag}
+            </Row>
+            {/* Always on the page, so a screen reader hears the reason when it arrives. It stays, because people need it to decide. */}
+            <Stack role="status">{change && <p className="font-body-small text-secondary">{changeSentence(change)}</p>}</Stack>
+            {price !== "current" && (
+              <p className="text-secondary">
+                {employees === quotedFor
+                  ? "You changed your answers, so this price no longer applies."
+                  : `This price was for ${employeeCount(quotedFor)}. You now have ${employeeCount(employees)}.`}
+              </p>
+            )}
           </Stack>
-        )}
-        <AlertSlot>
-          {price === "failed" ? (
-            <Alert status="danger" title="We could not update your price">
-              Your changes are saved. Please try again. You can buy when you have a new price.
-            </Alert>
-          ) : price === "no-demo-price" ? (
-            <Alert status="warning" title="We have no demo price for these answers">
-              Your changes are saved. This demo has prices only for the Willow Bakery example, with {sampleAnswers.details.employees} or {correctedEmployees} employees. Edit your answers to go on.
-            </Alert>
-          ) : null}
-        </AlertSlot>
-      </Stack>
-    </Card>
-  );
-}
-
-/** One number with its name above it. */
-function Fact({ name, children }: { name: string; children: ReactNode }) {
-  return (
-    <div>
-      <dt className="font-body-small text-secondary">{name}</dt>
-      <dd className="font-value">{children}</dd>
+          <AlertSlot>
+            {price === "failed" ? (
+              <Alert status="danger" title="We could not update your price">
+                Your changes are saved. Please try again. You can buy when you have a new price.
+              </Alert>
+            ) : price === "no-demo-price" ? (
+              <Alert status="warning" title="We have no demo price for these answers">
+                Your changes are saved. This demo has prices only for the Willow Bakery example, with {sampleAnswers.details.employees} or {correctedEmployees} employees. Edit your answers to go on.
+              </Alert>
+            ) : null}
+          </AlertSlot>
+        </Stack>
+      </Card>
+      {/* On the colour below the card. They are there only while there is a price to accept. */}
+      {price === "current" && (
+        <Stack gap="small" className="price-facts">
+          <FactList
+            layout="columns"
+            facts={[
+              {
+                id: "employees",
+                label: "Employees",
+                value: <RollingValue key={quote.id} value={quotedFor} from={from?.ratedAnswers.employees ?? null} format={(count) => count.toLocaleString("en-GB")} />,
+                strong: true,
+              },
+              {
+                id: "dueNow",
+                label: "Due when you buy",
+                value: <RollingValue key={quote.id} value={quote.monthlyPrice} from={from?.monthlyPrice ?? null} format={pounds} />,
+                strong: true,
+              },
+              {
+                id: "total",
+                label: "Total for the year",
+                value: <RollingValue key={quote.id} value={totalPrice} from={from && yearlyPrice(from.monthlyPrice)} format={pounds} />,
+                strong: true,
+              },
+            ]}
+          />
+          {/* The document beside the panel says the same, so this line is only there without it. */}
+          <p className="journey-narrow font-body-small text-secondary">
+            {payments.count} monthly payments.{payments.extraFees === 0 && " No extra fees."}
+          </p>
+        </Stack>
+      )}
     </div>
   );
 }

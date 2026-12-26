@@ -43,12 +43,9 @@
   box-sizing: content-box;
   margin-inline: auto;
   /* Not seen. Windows high contrast removes shadows, and draws this edge instead. */
-  border: var(--border-width-default) solid transparent;
+  border-color: transparent;
   border-radius: var(--radius-container);
   overflow: clip;
-  background: var(--color-overlay-surface);
-  box-shadow: var(--shadow-overlay);
-  color: var(--color-text-primary);
   pointer-events: auto;
   touch-action: pan-y;
   /* The top edges stay a step apart, also when it gets smaller. */
@@ -78,7 +75,7 @@
 
 /* The finger leads. */
 .toast[data-held] {
-  transition-duration: 0s;
+  transition-duration: var(--motion-duration-none);
 }
 
 .toast[data-unseen] {
@@ -91,7 +88,7 @@
   opacity: 0;
   scale: var(--motion-scale-enter);
   pointer-events: none;
-  transition-duration: var(--toast-motion), var(--toast-motion), 0s, 0s, var(--motion-duration-popup-exit);
+  transition-duration: var(--toast-motion), var(--toast-motion), var(--motion-duration-none), var(--motion-duration-none), var(--motion-duration-popup-exit);
 }
 
 /* The front one goes back to the edge that it came from. */
@@ -208,7 +205,7 @@
 @media (prefers-reduced-motion: reduce) {
   .toaster,
   .toast[data-leaving] {
-    --toast-motion: 0s;
+    --toast-motion: var(--motion-duration-none);
   }
 
   .toast[data-leaving][data-front]:not([data-swiped]) {
@@ -224,7 +221,7 @@
 
 /* The same for an in-app setting. */
 [data-reduced-motion="true"] :is(.toaster, .toast[data-leaving]) {
-  --toast-motion: 0s;
+  --toast-motion: var(--motion-duration-none);
 }
 
 [data-reduced-motion="true"] .toast[data-leaving][data-front]:not([data-swiped]) {

@@ -33,13 +33,7 @@
   --color-action-secondary: var(--palette-gray-alpha-12);
   --color-action-secondary-hover: var(--palette-gray-alpha-20);
   --color-action-secondary-active: var(--palette-gray-alpha-28);
-  --color-action-tertiary-hover: var(--palette-gray-alpha-20);
-  --color-action-tertiary-active: var(--palette-gray-alpha-28);
-  --color-action-ghost-hover: var(--palette-gray-alpha-20);
-  --color-action-ghost-active: var(--palette-gray-alpha-28);
-  --color-selection: var(--palette-teal-default-10);
-  --color-selection-hover: var(--palette-teal-hover-10);
-  --color-selection-active: var(--palette-teal-default-20);
+  --color-selection: var(--palette-gray-default-10);
   --color-status-neutral-soft: var(--palette-gray-alpha-12);
   --color-status-info-soft: var(--palette-blue-default-10);
   --color-status-info-soft-hover: var(--palette-blue-hover-10);
@@ -82,6 +76,7 @@
   --color-action-danger: var(--palette-red-default-60);
   --color-action-danger-hover: var(--palette-red-hover-60);
   --color-action-danger-active: var(--palette-red-default-80);
+  --color-brand-soft: var(--palette-teal-default-10);
   --color-brand-solid: var(--palette-teal-default-60);
   --color-control-checked: var(--palette-teal-default-60);
   --color-control-checked-hover: var(--palette-teal-hover-60);
@@ -182,6 +177,15 @@
   --color-gradient-ai-solid-end: var(--palette-blue-default-60);
   --color-wash-1: var(--palette-teal-default-10);
   --color-wash-2: var(--palette-cyan-default-20);
+  --color-glow-1: var(--palette-teal-default-30);
+  --color-glow-2: var(--palette-cyan-default-30);
+  --color-glow-3: var(--palette-blue-default-30);
+  --color-shimmer-1: var(--palette-magenta-default-30);
+  --color-shimmer-2: var(--palette-orange-default-30);
+  --color-shimmer-3: var(--palette-yellow-default-30);
+  --color-shimmer-4: var(--palette-green-default-30);
+  --color-shimmer-5: var(--palette-cyan-default-30);
+  --color-shimmer-6: var(--palette-purple-default-30);
 }
 
 /* :where() keeps this as weak as :root, so a brand file loaded later still wins. */
@@ -211,13 +215,7 @@
     --color-action-secondary: var(--palette-gray-alpha-20);
     --color-action-secondary-hover: var(--palette-gray-alpha-28);
     --color-action-secondary-active: var(--palette-gray-alpha-40);
-    --color-action-tertiary-hover: var(--palette-gray-alpha-12);
-    --color-action-tertiary-active: var(--palette-gray-alpha-16);
-    --color-action-ghost-hover: var(--palette-gray-alpha-12);
-    --color-action-ghost-active: var(--palette-gray-alpha-16);
-    --color-selection: var(--palette-teal-default-90);
-    --color-selection-hover: var(--palette-teal-hover-90);
-    --color-selection-active: var(--palette-teal-default-80);
+    --color-selection: var(--palette-gray-hover-80);
     --color-status-neutral-soft: var(--palette-gray-default-70);
     --color-status-info-soft: var(--palette-blue-default-90);
     --color-status-info-soft-hover: var(--palette-blue-hover-90);
@@ -260,6 +258,7 @@
     --color-action-danger: var(--palette-red-default-60);
     --color-action-danger-hover: var(--palette-red-hover-60);
     --color-action-danger-active: var(--palette-red-default-80);
+    --color-brand-soft: var(--palette-teal-default-90);
     --color-brand-solid: var(--palette-teal-default-60);
     --color-control-checked: var(--palette-teal-default-40);
     --color-control-checked-hover: var(--palette-teal-default-30);
@@ -360,6 +359,15 @@
     --color-gradient-ai-solid-end: var(--palette-blue-default-60);
     --color-wash-1: var(--palette-teal-default-90);
     --color-wash-2: var(--palette-cyan-default-90);
+    --color-glow-1: var(--palette-teal-default-60);
+    --color-glow-2: var(--palette-cyan-default-70);
+    --color-glow-3: var(--palette-teal-default-70);
+    --color-shimmer-1: var(--palette-magenta-default-60);
+    --color-shimmer-2: var(--palette-orange-default-60);
+    --color-shimmer-3: var(--palette-yellow-default-60);
+    --color-shimmer-4: var(--palette-green-default-60);
+    --color-shimmer-5: var(--palette-cyan-default-60);
+    --color-shimmer-6: var(--palette-purple-default-60);
   }
 }
 
@@ -388,13 +396,7 @@
   --color-action-secondary: var(--palette-gray-alpha-20);
   --color-action-secondary-hover: var(--palette-gray-alpha-28);
   --color-action-secondary-active: var(--palette-gray-alpha-40);
-  --color-action-tertiary-hover: var(--palette-gray-alpha-12);
-  --color-action-tertiary-active: var(--palette-gray-alpha-16);
-  --color-action-ghost-hover: var(--palette-gray-alpha-12);
-  --color-action-ghost-active: var(--palette-gray-alpha-16);
-  --color-selection: var(--palette-teal-default-90);
-  --color-selection-hover: var(--palette-teal-hover-90);
-  --color-selection-active: var(--palette-teal-default-80);
+  --color-selection: var(--palette-gray-hover-80);
   --color-status-neutral-soft: var(--palette-gray-default-70);
   --color-status-info-soft: var(--palette-blue-default-90);
   --color-status-info-soft-hover: var(--palette-blue-hover-90);
@@ -437,6 +439,7 @@
   --color-action-danger: var(--palette-red-default-60);
   --color-action-danger-hover: var(--palette-red-hover-60);
   --color-action-danger-active: var(--palette-red-default-80);
+  --color-brand-soft: var(--palette-teal-default-90);
   --color-brand-solid: var(--palette-teal-default-60);
   --color-control-checked: var(--palette-teal-default-40);
   --color-control-checked-hover: var(--palette-teal-default-30);
@@ -537,4 +540,13 @@
   --color-gradient-ai-solid-end: var(--palette-blue-default-60);
   --color-wash-1: var(--palette-teal-default-90);
   --color-wash-2: var(--palette-cyan-default-90);
+  --color-glow-1: var(--palette-teal-default-60);
+  --color-glow-2: var(--palette-cyan-default-70);
+  --color-glow-3: var(--palette-teal-default-70);
+  --color-shimmer-1: var(--palette-magenta-default-60);
+  --color-shimmer-2: var(--palette-orange-default-60);
+  --color-shimmer-3: var(--palette-yellow-default-60);
+  --color-shimmer-4: var(--palette-green-default-60);
+  --color-shimmer-5: var(--palette-cyan-default-60);
+  --color-shimmer-6: var(--palette-purple-default-60);
 }

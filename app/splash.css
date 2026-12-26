@@ -20,6 +20,12 @@
   transition: opacity var(--motion-duration-panel-exit) var(--motion-ease-exit);
 }
 
+/* What plays only a few times waits until people can see it, such as the shimmer of a Button. */
+.splash:not([data-leaves]) ~ * ::before,
+.splash:not([data-leaves]) ~ * ::after {
+  animation-play-state: paused;
+}
+
 @media print {
   .splash {
     display: none;

@@ -9,7 +9,7 @@ The colour of the shadow is `color-shadow`, and that of glass is `color-glass-su
 | `shadow-card` | Card. Not a card inside another card | `sh-1` |  |
 | `shadow-overlay` | Menus, open lists, calendar popup, Toast, Dialog | `sh-2` | `sh-1`, `sh-2` |
 | `blur-glass` | A sticky bar of glass. Only with `color-glass-surface` | `gl-16` |  |
-| `layer-focus` | A focused part, so its ring lies above the parts next to it | `z-1` |  |
+| `layer-focus` | A part that lies above its neighbours in the same component, such as one with the focus ring, or a label on an edge | `z-1` |  |
 | `layer-sticky` | Sticky header, bottom bar | `z-100` |  |
 | `layer-skip-link` | The "Skip to content" link | `z-200` |  |
 | `layer-splash` | The splash screen, over the whole page | `z-300` |  |

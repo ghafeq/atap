@@ -1,12 +1,15 @@
 "use client";
 
-import { type ReactNode, useId, useState } from "react";
+import { useState } from "react";
 import { Button } from "@kit/button/button.tsx";
+import { Card } from "@kit/card/card.tsx";
 import { Drawer } from "@kit/drawer/drawer.tsx";
+import { Row } from "@layout/row.tsx";
 import { Stack } from "@layout/stack.tsx";
 import { testCard } from "@/data/policy.ts";
 import { correctedEmployees, sampleAnswers } from "@/data/sample.ts";
 import { employeeCount } from "@/lib/format.ts";
+import { FactList } from "@/patterns/fact-list.tsx";
 import { useAtap } from "@/state/provider.tsx";
 import type { RequestKind } from "@/state/types.ts";
 import "./demo-controls.css";
@@ -14,17 +17,22 @@ import "./demo-controls.css";
 const { businessName } = sampleAnswers.business;
 const { employees } = sampleAnswers.details;
 
-const nothingPressed: Record<RequestKind, boolean> = { quote: false, payment: false };
+/** What to do, and what then happens. */
+const thingsToTry = [
+  { id: "correct", label: `Change ${employees} employees to ${correctedEmployees} on Your quote`, value: "The price goes up" },
+  { id: "no-price", label: "Save 3 employees", value: "There is no demo price" },
+  { id: "error", label: "Type -1 or 2.5 employees", value: "You see an error" },
+  { id: "return", label: "Close the tab and open the site again", value: "Your answers are still there" },
+];
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  const id = useId();
-  return (
-    <Stack as="section" aria-labelledby={id} gap="small">
-      <h3 id={id} className="font-heading-small">{title}</h3>
-      {children}
-    </Stack>
-  );
-}
+const testCardFacts = [
+  { id: "number", label: "Card number", value: testCard.number },
+  { id: "expiry", label: "Expiry date", value: testCard.expiry },
+  { id: "code", label: "Security code", value: testCard.securityCode },
+  { id: "name", label: "Name on card", value: "Any name" },
+];
+
+const nothingPressed: Record<RequestKind, boolean> = { quote: false, payment: false };
 
 /** Help for reviewers, on every page. It never skips a step, and never makes a quote or a purchase. */
 export function DemoControls() {
@@ -46,6 +54,7 @@ export function DemoControls() {
     <div className="demo-controls">
       <Button
         size="large"
+        variant="shimmer"
         disabled={state.status === "loading"}
         onClick={() => {
           setPressed(nothingPressed);
@@ -61,61 +70,60 @@ export function DemoControls() {
         title="Demo controls"
         description="For reviewers. A real product does not have this."
       >
-        <Stack gap="large">
+        <Stack gap="small">
           {!state.quote && (
-            <Section title="Sample answers">
-              <p className="text-secondary">
-                Fills the four question pages with the answers of {businessName}, with {employeeCount(employees)}. You still press Continue on each page.
-              </p>
-              <div>
+            <Card
+              as="section"
+              compact
+              title="Sample answers"
+              description={`${businessName}, with ${employeeCount(employees)}. You still press Continue on each page.`}
+              action={
                 <Button
-                  size="large"
+                  size="medium"
+                  aria-label="Fill in sample answers"
                   onClick={() => {
                     actions.fillSample();
                     setOpen(false);
                   }}
                 >
-                  Fill in sample answers
+                  Fill in
                 </Button>
-              </div>
-            </Section>
+              }
+            />
           )}
 
           {!state.purchase && (
             <>
-              <Section title="Failures">
-                <p className="text-secondary">Each one works once. After that, "Try again" works.</p>
+              <Card as="section" compact title="Failures" description={'Each one works once. After that, "Try again" works.'}>
                 {/* `loading={false}` puts the place for the announcement on the page before the press. */}
-                <div>
-                  <Button size="large" loading={false} {...resultOf("quote")} onClick={() => failNext("quote")}>
+                <Row>
+                  <Button size="medium" loading={false} {...resultOf("quote")} onClick={() => failNext("quote")}>
                     Fail the next quote
                   </Button>
-                </div>
-                <div>
-                  <Button size="large" loading={false} {...resultOf("payment")} onClick={() => failNext("payment")}>
+                  <Button size="medium" loading={false} {...resultOf("payment")} onClick={() => failNext("payment")}>
                     Fail the next payment
                   </Button>
-                </div>
-              </Section>
-
-              <Section title="Things to try">
-                <ul>
-                  <li>Correct the employees from {employees} to {correctedEmployees} on the Quote page.</li>
-                  <li>Type -1 or 2.5 employees to see an error.</li>
-                  <li>Save 3 employees to see that there is no demo price.</li>
-                  <li>Close the tab and open the site again to continue.</li>
-                  <li>Pay with the test card {testCard.number}.</li>
-                </ul>
-              </Section>
+                </Row>
+              </Card>
+              <Card as="section" compact title="Test card">
+                <FactList facts={testCardFacts} />
+              </Card>
+              <Card as="section" compact title="Things to try">
+                <FactList facts={thingsToTry} />
+              </Card>
             </>
           )}
 
-          <Section title="Start again">
-            <p className="text-secondary">Deletes the answers, the quote and the policy in this browser.</p>
-            <div>
+          <Card
+            as="section"
+            compact
+            title="Start again"
+            description="Deletes the answers, the quote and the policy in this browser."
+            action={
               <Button
-                size="large"
+                size="medium"
                 variant="danger"
+                aria-label="Start again and delete everything"
                 onClick={() => {
                   actions.startAgain();
                   // A full reload also removes what lives only in a page, such as typed card details and errors.
@@ -124,8 +132,8 @@ export function DemoControls() {
               >
                 Start again
               </Button>
-            </div>
-          </Section>
+            }
+          />
         </Stack>
       </Drawer>
     </div>

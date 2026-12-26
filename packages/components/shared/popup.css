@@ -1,24 +1,16 @@
 /*
  * The surface that opens from a field: the list of a Select, and the calendar of a DatePicker.
- * Use it with `popover="manual"`. The browser's top layer shows it, so nothing can cover or crop it.
+ * Use it with the class `overlay` from overlay.css, which is its surface, and with `popover="manual"`. The browser's top layer shows it, so nothing can cover or crop it.
  * `data-up`: it stands above its field. `data-still`: the keyboard did it, so it is just there, and just gone.
  */
 .popup {
   position: fixed;
   inset: auto;
-  box-sizing: border-box;
   max-width: calc(100vw - 2 * var(--space-gap-xsmall));
   margin: 0;
   /* The space to its field, and to the edge of the window. The code that places it reads this. */
   scroll-margin: var(--space-gap-xsmall);
-  overflow: hidden auto;
-  overscroll-behavior: contain;
-  border: var(--border-width-default) solid var(--color-border-subtle);
   border-radius: var(--radius-container);
-  background: var(--color-overlay-surface);
-  box-shadow: var(--shadow-overlay);
-  color: var(--color-text-primary);
-  text-align: start;
   opacity: 0;
   scale: var(--motion-scale-enter);
   transform-origin: 50% 0;

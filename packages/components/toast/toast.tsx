@@ -1,5 +1,6 @@
 "use client";
 
+import "../shared/overlay.css";
 import "../shared/status.css";
 import { type CSSProperties, type FocusEvent, type KeyboardEvent, type PointerEvent, type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "../button/button.tsx";
@@ -236,7 +237,7 @@ function Toast({ item, paused, closeLabel, place, width, height, behind, layer, 
   return (
     <li
       ref={box}
-      className="toast font-body"
+      className="overlay toast font-body"
       data-toast={key}
       data-front={at.index === 0 || undefined}
       data-behind={behind || undefined}

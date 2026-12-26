@@ -47,7 +47,7 @@ All values are in `packages/sizing/tokens.md`.
 
 1. **Use a maximum width, never a fixed one (ours).** Everything still has to fit a 320px screen, with the page margins.
 2. **A dialog with a form uses `layout-reading-max` (ours),** the same as a form on a page. A question uses `size-box-max`.
-3. **The width of a field hints at the answer (ours).** A postcode field is shorter than an address field. The full width is always fine on a phone.
+3. **The width of a field hints at the answer (ours).** A postcode field is shorter than an address field. The full width is always fine on a phone. In Atap, fields below each other all fill the column (the owner, 2026-12-27): one long list with four different widths looked untidy. Two short ones can share a row with Grid.
 
 ## Heights of lists and sheets
 

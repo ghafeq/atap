@@ -2,12 +2,12 @@ import { payments, sameRatedAnswers } from "../data/policy.ts";
 import type { PageAnswers, PageId, Path, PriceChange, Quote, RatedAnswers, SavedAnswers, StoredState } from "./types.ts";
 import { validatePage } from "./validation.ts";
 
-/** The question pages in order, with their addresses. */
+/** The groups of answers in order, with the address of their page. Activity and details share one. */
 export const questionPages: readonly { page: PageId; path: Path }[] = [
   { page: "activity", path: "/" },
+  { page: "details", path: "/" },
   { page: "business", path: "/business" },
   { page: "cover", path: "/cover" },
-  { page: "details", path: "/details" },
 ];
 
 /** The answers that decide the price, or `null` while some are missing. */
@@ -48,8 +48,7 @@ export function canOpen(state: StoredState, path: Path): boolean {
   switch (path) {
     case "/":
     case "/business":
-    case "/cover":
-    case "/details": {
+    case "/cover": {
       const before = questionPages.slice(0, questionPages.findIndex((question) => question.path === path));
       return before.every(({ page }) => state.completedPages.includes(page));
     }
@@ -95,19 +94,20 @@ export function nextStep(state: StoredState): Path {
 }
 
 /**
- * Where Continue goes. `page` counts as complete, because the page still holds the state from before the save.
+ * Where Continue on `path` goes. Its answers count as complete, because the page still holds the state from before the save.
  */
-export function pageAfter(state: StoredState, page: PageId): Path {
-  const saved: StoredState = { ...state, completedPages: [...state.completedPages, page] };
+export function pageAfter(state: StoredState, path: Path): Path {
+  const here = questionPages.filter((question) => question.path === path).map(({ page }) => page);
+  const saved: StoredState = { ...state, completedPages: [...state.completedPages, ...here] };
   if (areQuestionsComplete(saved)) return state.quote ? "/quote" : "/check";
-  const next = questionPages[questionPages.findIndex((question) => question.page === page) + 1];
-  // Details opens only when the pages before it are complete, so nothing can be missing after it.
+  const next = questionPages[questionPages.findIndex((question) => question.path === path) + here.length];
+  // The last page opens only when the pages before it are complete, so nothing can be missing after it.
   return next?.path ?? nextStep(saved);
 }
 
 /** Where Back goes, or `null` on the first question page. */
-export function pageBefore(page: PageId): Path | null {
-  return questionPages[questionPages.findIndex((question) => question.page === page) - 1]?.path ?? null;
+export function pageBefore(path: Path): Path | null {
+  return questionPages[questionPages.findIndex((question) => question.path === path) - 1]?.path ?? null;
 }
 
 export function totalPrice(monthly: number): number {

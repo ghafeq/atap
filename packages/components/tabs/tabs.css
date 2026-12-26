@@ -233,24 +233,6 @@
     height var(--motion-duration-move) var(--motion-ease-enter);
 }
 
-/* The line of the active tab. The fill alone is too faint to say which one is chosen. */
-.tabs-pill::after {
-  content: "";
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline: var(--space-inset-medium);
-  height: var(--border-width-emphasis);
-  border-radius: var(--radius-round);
-  background: var(--color-border-selected);
-}
-
-[data-orientation="vertical"] .tabs-pill::after {
-  inset-block: var(--space-inset-small);
-  inset-inline: 0 auto;
-  width: var(--border-width-emphasis);
-  height: auto;
-}
-
 /* What is under the pointer grows. Only the drawing does, so nothing beside it moves. */
 .tabs-face {
   transition: scale var(--motion-duration-move) var(--motion-ease-enter);
@@ -309,8 +291,9 @@
     outline: var(--border-width-default) solid CanvasText;
   }
 
-  .tabs-pill::after {
-    background: Highlight;
+  .tabs-pill {
+    outline: var(--border-width-emphasis) solid Highlight;
+    outline-offset: calc(-1 * var(--border-width-emphasis));
   }
 
   .tabs-thumb {

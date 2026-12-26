@@ -41,16 +41,6 @@ export function cardFormOf(cardNumber: string): CardForm {
 
 const digitsOf = (text: string) => text.replace(/\D/g, "");
 
-/** The only card that passes, as if someone typed it. */
-export function testCardDraft(cardName: string): CardDraft {
-  return {
-    cardNumber: digitsOf(testCard.number),
-    expiry: digitsOf(testCard.expiry),
-    securityCode: testCard.securityCode,
-    cardName,
-  };
-}
-
 function expiryProblem(expiry: string): string | null {
   const typed = /^(0[1-9]|1[0-2])(\d{2})$/.exec(expiry);
   if (!typed) return `Enter a month and year, such as ${testCard.expiry}`;

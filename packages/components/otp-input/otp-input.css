@@ -398,7 +398,7 @@
 /* 2px, and nothing moves: the second pixel lies inside. */
 .otp-row[data-status="danger"][data-phase="apart"] .otp-cell {
   border-color: var(--color-border-danger);
-  box-shadow: inset 0 0 0 calc(var(--border-width-emphasis) - var(--border-width-default)) var(--color-border-danger);
+  box-shadow: var(--edge-inside) var(--color-border-danger);
 }
 
 .otp-row[data-status="danger"][data-phase="apart"] .otp-cell > span {

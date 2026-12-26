@@ -1,0 +1,46 @@
+.fact-list-room {
+  container: fact-list / inline-size;
+}
+
+.fact-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-gap-small) var(--space-gap-medium);
+  margin: 0;
+}
+
+.fact-list > div {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.fact-list dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.fact-list:is([data-layout="split"], [data-layout="columns"]) > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: baseline;
+  column-gap: var(--space-gap-medium);
+}
+
+/* One fact on each line. All names stand in one column and all facts in the next, in every card, so people read straight down. */
+@container fact-list (min-width: 24rem) {
+  .fact-list[data-layout="rows"] > div {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: var(--space-gap-medium);
+  }
+
+  .fact-list[data-layout="columns"] {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+  }
+
+  .fact-list[data-layout="columns"] > div {
+    display: block;
+  }
+}

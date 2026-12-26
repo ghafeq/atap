@@ -67,9 +67,9 @@ function along(start, end) {
 const SURFACES = ["surface-page", "surface-shell", "surface-1", "surface-2", "surface-3", "overlay-surface"];
 const SHALLOW = SURFACES.filter((s) => s !== "surface-3");
 /** See-through fills. Any text can be on the first group, but only main text on the second. */
-const ROWS = ["surface-hover", "surface-active", "action-tertiary-hover", "action-tertiary-active", "action-ghost-hover", "action-ghost-active"];
+const ROWS = ["surface-hover", "surface-active"];
 const FILLS = [...ROWS, "action-secondary", "action-secondary-hover", "action-secondary-active", "status-neutral-soft"];
-const SELECTED = ["selection", "selection-hover", "selection-active"];
+const SELECTED = ["selection"];
 const FIELD = ["input", "input-hover"];
 const soft = (role) => ["", "-hover", "-active"].map((s) => `${role}-soft${s}`);
 const ROLES = ["status-info", "status-success", "status-warning", "status-danger", "ai"];
@@ -80,12 +80,17 @@ const PAIRS = [
   [["text-primary"], SURFACES, 4.5, FILLS],
   [["text-primary", "text-secondary"], [...SURFACES, ...SELECTED, ...FIELD], 4.5, ROWS],
   [["text-primary"], ["highlight", ...ROLES.flatMap(soft)], 4.5],
+  // The words over the glow of a payment.
+  [["text-primary"], ["glow-1", "glow-2", "glow-3"], 4.5],
+  // The words of a shimmer Button.
+  [["text-primary"], [1, 2, 3, 4, 5, 6].map((n) => `shimmer-${n}`), 4.5],
   // A placeholder becomes text-secondary under the pointer, so not on input-hover.
   [["text-tertiary"], [...SHALLOW, "input"], 4.5],
   [["text-brand", "link", "link-hover", "link-visited"], SURFACES, 4.5, ROWS],
   // A link in a neutral Alert.
   [["link", "link-hover"], SURFACES, 4.5, ["status-neutral-soft"]],
-  [["text-selected"], [...SURFACES, ...SELECTED], 4.5, ROWS],
+  [["text-selected"], SURFACES, 4.5, ROWS],
+  [["text-brand"], ["brand-soft"], 4.5],
   ...ROLES.map((role) => [[`text-${word(role)}`], [...SURFACES, ...soft(role)], 4.5, ROWS]),
   ...ROLES.filter((r) => r !== "ai").map((role) => [[`text-${word(role)}-strong`], [...SURFACES, ...soft(role)], 4.5, ROWS]),
   [["text-on-brand"], ["action-primary", "action-primary-hover", "action-primary-active", "brand-solid"], 4.5],
@@ -123,7 +128,7 @@ const PAIRS = [
 const GRADIENTS = [
   ["brand-soft", ["text-primary", "text-secondary"], 4.5],
   // A ghost button in a brand Card.
-  ["brand-soft", ["text-brand"], 4.5, ["action-ghost-hover", "action-ghost-active"]],
+  ["brand-soft", ["text-brand"], 4.5, ["surface-hover", "surface-active"]],
   ["brand-solid", ["text-on-brand"], 4.5],
   ["ai-soft", ["text-primary", "text-secondary", "text-ai"], 4.5],
   ["ai-solid", ["text-on-color"], 4.5],
@@ -134,7 +139,7 @@ const GRADIENTS = [
 /** What can lie on the washes. They blend with each other and with both ends of `brand-soft`. */
 const WASH = [
   [["text-primary", "text-secondary"], 4.5],
-  [["text-brand"], 4.5, ["action-ghost-hover", "action-ghost-active"]],
+  [["text-brand"], 4.5, ["surface-hover", "surface-active"]],
   [["focus"], 3],
 ];
 

@@ -25,6 +25,8 @@ All values are in `packages/elevation/tokens.md`. All colours are in `packages/c
 | **Overlay, no shadow** | Drawer | `color-overlay-surface` | 1px, `color-border-subtle` | None. The backdrop separates it. |
 | **Overlay, no shadow** | Tooltip | `color-inverse-surface` | 1px, see-through | None. Its inverse colour separates it. |
 
+The three **Overlay** rows with `color-overlay-surface` get their surface, edge and shadow from the class `overlay` in `packages/components/shared/overlay.css`. Never write them again in a component.
+
 ## Shadows
 
 1. **There are two shadows, and each has one meaning (ours).** The subtle `shadow-card` says "these things belong together". The larger `shadow-overlay` says "this lies on top". Never swap them, and never use one as decoration.
@@ -47,7 +49,7 @@ Glass lets people see that the page goes on under a bar. The class `glass` in `p
 ## Layers
 
 1. **Overlays use the browser's top layer, with `popover="manual"` (ours).** No parent can then crop or cover them. They need no `z-index`.
-2. **`z-index` is only for parts of the page, and only with the layer tokens (ours).** Numbers that people invent always grow. The splash screen is one of them, because the server draws it before any script can open the top layer.
+2. **`z-index` is only for parts of the page, and only with the layer tokens (ours).** Inside one component that is `layer-focus`. Numbers that people invent always grow. The splash screen is one of them, because the server draws it before any script can open the top layer.
 3. **A component keeps its own layers inside itself (ours).** Put `isolation: isolate` on it. Inside, it may use small numbers of its own.
 4. **Use `layer-focus` only on parts that stand close together,** such as calendar days (ours). It needs `position: relative`, so never set it on everything with the focus. That would move a dialog, a sticky bar or the skip link out of place.
 5. **A sticky bar never covers the focused part (ours).** Leave room with `scroll-padding-top` and `scroll-padding-bottom`. [Accessibility](../accessibility/rules.md) holds the minimum.

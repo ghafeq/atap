@@ -3,11 +3,11 @@
 import { RadioGroup } from "@kit/choice/radio-group.tsx";
 import { Select } from "@kit/select/select.tsx";
 import { TextInput } from "@kit/text-input/text-input.tsx";
+import { Grid } from "@layout/grid.tsx";
 import { Stack } from "@layout/stack.tsx";
 import { country } from "@/data/policy.ts";
 import { isPremises, premisesTypes } from "@/data/premises.ts";
 import type { AnswerFields } from "./answer-fields.ts";
-import "./business-fields.css";
 
 export interface BusinessFieldsProps extends AnswerFields<"business"> {
   /** The level of the headings. Use 3 below an `h2`, such as the title of a drawer. Default: 2. */
@@ -57,7 +57,7 @@ export function BusinessFields({ draft, edit, resultOf, headingLevel = 2 }: Busi
             onChange={(event) => edit({ addressLine: event.target.value })}
             {...resultOf("addressLine")}
           />
-          <div className="business-address-row">
+          <Grid type="fields">
             <TextInput
               size="large"
               id="town"
@@ -81,7 +81,7 @@ export function BusinessFields({ draft, edit, resultOf, headingLevel = 2 }: Busi
               onChange={(event) => edit({ postcode: event.target.value })}
               {...resultOf("postcode")}
             />
-          </div>
+          </Grid>
           {/* Nothing to choose: Atap only insures businesses in one country. So it is not an answer, and we do not save it. */}
           <Select
             size="large"

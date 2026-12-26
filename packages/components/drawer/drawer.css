@@ -66,22 +66,15 @@
   position: absolute;
   inset-block: 0;
   inset-inline-end: calc(-1 * var(--drawer-strip));
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   /* Some of the page stays in view, wide enough to press. Large text does not make it wider. */
   width: calc(min(var(--size-box-max), 100% - min(var(--size-control-medium), 15%)) + var(--drawer-strip));
   padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
   padding-inline-end: calc(var(--drawer-strip) + env(safe-area-inset-right, 0px));
-  overflow: hidden auto;
-  overscroll-behavior: contain;
-  border: var(--border-width-default) solid var(--color-border-subtle);
+  /* The backdrop separates it, so it has no shadow. The rest of its surface is ../shared/overlay.css. */
   border-block-width: 0;
-  outline: 0;
-  background: var(--color-overlay-surface);
-  color: var(--color-text-primary);
-  text-align: start;
-  overflow-wrap: break-word;
+  box-shadow: none;
   translate: var(--drawer-x) var(--drawer-y);
   transition:
     translate var(--motion-duration-panel-exit) var(--motion-ease-exit),

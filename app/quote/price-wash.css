@@ -1,14 +1,14 @@
-/* Fills the card with its see-through edge. The card is the nearest positioned parent. Behind the words, on top of the gradient. */
+/* Fills the layer below the price card. Behind the card and the words, on top of the gradient. */
 .price-wash {
   position: absolute;
   z-index: -1;
-  inset: calc(-1 * var(--border-width-default));
+  inset: 0;
   overflow: hidden;
-  border-radius: var(--radius-container);
+  border-radius: inherit;
   pointer-events: none;
 }
 
-/* A square around the middle of the card, with one colour on each side. It is larger than the card, so its edge never shows. */
+/* A square around the middle of the layer, with one colour on each side. It is larger than the layer, so its edge never shows. */
 .price-wash-orbit {
   position: absolute;
   inset-block-start: 50%;

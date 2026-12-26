@@ -7,7 +7,9 @@
   /* Going back, and on the first look, nothing waits. */
   --steps-draw: var(--motion-duration-none);
   --steps-arrive: var(--motion-duration-none);
-  --steps-gap: calc(var(--border-width-emphasis) * 2 + var(--space-gap-small));
+  /* The ring around the current step, and the space inside it. */
+  --steps-ring-room: calc(var(--border-width-emphasis) * 2);
+  --steps-gap: calc(var(--steps-ring-room) + var(--space-gap-small));
   --steps-top: 0px;
 
   container-type: inline-size;
@@ -30,11 +32,14 @@
   display: flex;
   margin: 0;
   /* Room for the ring around the current step. */
-  padding: calc(var(--border-width-emphasis) * 2) 0 0;
+  padding: var(--steps-ring-room) 0 0;
   list-style: none;
 }
 
 .steps-item {
+  /* The component sets it. */
+  --steps-to-first: 0;
+
   position: relative;
   flex: 1 1 0;
   min-width: 0;
@@ -82,7 +87,7 @@ button.steps-words::after {
 
 .steps-step:has(> button:focus-visible) {
   outline: var(--focus-ring);
-  outline-offset: calc(var(--border-width-emphasis) * 2);
+  outline-offset: var(--steps-ring-room);
 }
 
 @media (hover: hover) {
@@ -165,10 +170,10 @@ button.steps-words::after {
 }
 
 .steps-item[data-state="done"] .steps-marker {
-  --steps-fill: var(--status-soft);
+  --steps-fill: var(--color-brand-soft);
   --steps-edge: transparent;
 
-  color: var(--status-icon);
+  color: var(--color-text-brand);
 }
 
 .steps-item[data-state="danger"] .steps-marker {
@@ -239,18 +244,18 @@ button.steps-words::after {
 }
 
 .steps-item[data-here] > .steps-line {
-  --steps-from: calc(var(--border-width-emphasis) * 2);
+  --steps-from: var(--steps-ring-room);
 }
 
 .steps-item:has(+ [data-here]) > .steps-line {
-  --steps-to: calc(var(--border-width-emphasis) * 2);
+  --steps-to: var(--steps-ring-room);
 }
 
 .steps-line::after {
   content: "";
   display: block;
   height: 100%;
-  background: var(--color-border-success-subtle);
+  background: var(--color-border-brand);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--motion-duration-move) var(--motion-ease-enter) var(--steps-draw);
@@ -262,6 +267,11 @@ button.steps-words::after {
 
 .steps-item[data-passed] > .steps-line::after {
   transform: none;
+}
+
+/* Only beside the page: see the end of the file. */
+.steps-finished {
+  display: none;
 }
 
 /* With little room: the circles stay, and only the current step has words, below them. */
@@ -343,7 +353,7 @@ button.steps-words::after {
     grid-auto-rows: 1fr;
     row-gap: var(--space-gap-large);
     /* Room for the ring, on all sides. */
-    padding: calc(var(--border-width-emphasis) * 2);
+    padding: var(--steps-ring-room);
   }
 
   [data-layout="side"] .steps-item {
@@ -376,14 +386,99 @@ button.steps-words::after {
   [data-layout="side"] [data-passed] > .steps-line::after {
     transform: none;
   }
+
+  /*
+   * All done: the steps fold into one line where the first step stands. The list keeps its place, so nothing else moves.
+   * This is how it stands. Only a step forward makes it move there.
+   */
+  .steps[data-folds] {
+    --steps-fold-wait: var(--motion-duration-move);
+    --steps-fold: var(--motion-duration-bounce);
+
+    position: relative;
+  }
+
+  [data-folds] .steps-item {
+    opacity: 0;
+    pointer-events: none;
+    translate: 0 calc(var(--steps-to-first) * (100% + var(--space-gap-large)));
+  }
+
+  [data-folds] :is(.steps-words, .steps-line) {
+    opacity: 0;
+  }
+
+  .steps-finished {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    align-items: center;
+    column-gap: var(--space-gap-medium);
+    margin: 0;
+    padding: var(--steps-ring-room);
+  }
+
+  [data-folds] .steps-finished .steps-words {
+    opacity: 1;
+  }
+
+  .steps-finished > .steps-marker {
+    --steps-fill: var(--color-action-primary);
+    --steps-edge: transparent;
+
+    color: var(--color-text-on-brand);
+  }
+
+  .steps-finished > .steps-marker > .icon {
+    opacity: 1;
+  }
+
+  /* First the last tick draws. Then the words go, the circles meet, and the solid one takes their place. */
+  [data-folds][data-way="forward"] .steps-item {
+    animation: steps-fold var(--steps-fold) var(--motion-ease-move) var(--steps-fold-wait) backwards;
+  }
+
+  [data-folds][data-way="forward"] .steps-item :is(.steps-words, .steps-line) {
+    --steps-fade-from: 1;
+
+    animation: steps-fade var(--motion-duration-feedback) var(--motion-ease-exit) var(--steps-fold-wait) backwards;
+  }
+
+  [data-folds][data-way="forward"] .steps-finished > .steps-marker {
+    animation: steps-fade var(--motion-duration-feedback) var(--motion-ease-enter) calc(var(--steps-fold-wait) + var(--steps-fold) * 0.6) backwards;
+  }
+
+  [data-folds][data-way="forward"] .steps-finished > .steps-words {
+    animation: steps-fade var(--motion-duration-panel) var(--motion-ease-enter) calc(var(--steps-fold-wait) + var(--steps-fold)) backwards;
+  }
+}
+
+/* It stays whole until the solid circle covers it. */
+@keyframes steps-fold {
+  from {
+    opacity: 1;
+    translate: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes steps-fade {
+  from {
+    opacity: var(--steps-fade-from, 0);
+  }
 }
 
 /* Only fades stay. */
 @media (prefers-reduced-motion: reduce) {
-  .steps[data-way] { --steps-draw: 0s; --steps-arrive: 0s; }
+  .steps[data-way] { --steps-draw: var(--motion-duration-none); --steps-arrive: var(--motion-duration-none); }
 }
 
-[data-reduced-motion="true"] .steps[data-way] { --steps-draw: 0s; --steps-arrive: 0s; }
+[data-reduced-motion="true"] .steps[data-way] { --steps-draw: var(--motion-duration-none); --steps-arrive: var(--motion-duration-none); }
 
 /* Windows high contrast removes fills. These are the person's own colours. */
 @media (forced-colors: active) {

@@ -84,13 +84,13 @@ From the W3C. The row is one stop for the Tab key.
 
 | Topic | shadcn | Ours |
 | --- | --- | --- |
-| The chosen tab | A white pill | A pill, a line in the brand colour and coloured words. The white alone is too faint. |
+| The chosen tab | A white pill | A pill and words in the brand colour. No line under it (the owner, 2026-12-27). Windows high contrast removes the fills, so there the pill has an edge. |
 | Numbers | Black circles | A small [StatusTag](../status-tag/status-tag.md) |
 | Words in a column | Centred | At the start, so they are easier to scan |
 
 ## Checked
 
-- 10 tests. In one desktop browser: light and dark with our brand, Berry and Lime (words 6.7 or higher, line 4.9 or higher), the pointer, pressing and dragging the scroll bar, the keys, right to left, reduced motion, 320px, and text at 200%.
+- 10 tests. In one desktop browser: light and dark with our brand, Berry and Lime (words 6.7 or higher), the pointer, pressing and dragging the scroll bar, the keys, right to left, reduced motion, 320px, and text at 200%.
 - **Not checked:** a screen reader, a real phone, Safari, Firefox, Windows high contrast.
 
 ## To change it

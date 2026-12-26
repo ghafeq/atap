@@ -21,17 +21,9 @@
     }
   },
   "tokens": {
-    "color-selection": {
+    "color-brand-soft": {
       "light": "Lime/Default/10",
       "dark": "Lime/Default/90"
-    },
-    "color-selection-hover": {
-      "light": "Lime/Hover/10",
-      "dark": "Lime/Hover/90"
-    },
-    "color-selection-active": {
-      "light": "Lime/Default/20",
-      "dark": "Lime/Default/80"
     },
     "color-border-brand": {
       "light": "Lime/Default/60",

@@ -150,12 +150,12 @@
 
 @media (hover: hover) {
   .select-part:hover:enabled {
-    background: var(--color-action-ghost-hover);
+    background: var(--color-surface-hover);
   }
 }
 
 .select-part:is(:active, [aria-expanded="true"]):enabled {
-  background: var(--color-action-ghost-active);
+  background: var(--color-surface-active);
 }
 
 .select-part:focus-visible {
@@ -292,7 +292,7 @@
 
 /* Chosen: a quiet grey, and a tick. With checkboxes, the box says it. */
 .select-option[aria-selected="true"]:not([data-many]) {
-  background: var(--color-surface-3);
+  background: var(--color-selection);
 }
 
 /* The highlight changes at once. It happens often, and a fade would trail behind the pointer. */
@@ -302,6 +302,10 @@
 
 .select-option[data-active][aria-selected="true"]:not([data-many]) {
   background: var(--color-surface-hover);
+}
+
+.select-option:active:not([aria-disabled]) {
+  background: var(--color-surface-active);
 }
 
 .select-option[data-active="keys"] {

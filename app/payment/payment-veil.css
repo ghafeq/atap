@@ -1,0 +1,156 @@
+/* Over the page, and as large as the workspace. The page is its next sibling. */
+.payment-veil {
+  position: absolute;
+  z-index: var(--layer-sticky);
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: clip;
+  border-radius: inherit;
+}
+
+.payment-veil[data-phase="rest"] {
+  display: none;
+}
+
+/* The page can be used while the glow leaves. */
+.payment-veil[data-phase="leaves"] {
+  pointer-events: none;
+  animation: payment-veil-leaves var(--motion-duration-panel-exit) var(--motion-ease-exit) forwards;
+}
+
+.payment-veil[data-phase="leaves"][data-paid] {
+  /* With reduced motion `wait` is 0, and the fade stays. */
+  animation-duration: max(var(--motion-duration-wait), var(--motion-duration-panel));
+}
+
+@keyframes payment-veil-leaves {
+  to {
+    opacity: 0;
+  }
+}
+
+/* The part of it that is on the screen, also when the page is longer. */
+.payment-veil-view {
+  position: sticky;
+  inset-block-end: 0;
+  display: grid;
+  place-items: center;
+  height: min(100%, 100dvh);
+  padding: var(--space-page-margin);
+  box-sizing: border-box;
+}
+
+.payment-veil-words {
+  animation: payment-fades-in var(--motion-duration-panel) var(--motion-ease-enter) backwards;
+}
+
+[data-phase="leaves"] .payment-veil-words {
+  opacity: 0;
+  transition: opacity var(--motion-duration-feedback-exit) var(--motion-ease-exit);
+}
+
+@keyframes payment-fades-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The page behind it. */
+
+.payment-veil ~ .journey-page {
+  --payment-page: 0.3;
+}
+
+/* Without the blur, its words would stand behind the message. */
+@media (prefers-reduced-motion: reduce) {
+  .payment-veil ~ .journey-page {
+    --payment-page: 0;
+  }
+}
+
+[data-reduced-motion="true"] .payment-veil ~ .journey-page {
+  --payment-page: 0;
+}
+
+.payment-veil[data-phase="on"] ~ .journey-page {
+  filter: blur(calc(2 * var(--motion-blur-exit)));
+  opacity: var(--payment-page);
+  transition:
+    filter var(--motion-duration-panel) var(--motion-ease-enter),
+    opacity var(--motion-duration-panel) var(--motion-ease-enter);
+}
+
+.payment-veil[data-phase="leaves"] ~ .journey-page {
+  animation: payment-page-returns var(--motion-duration-panel) var(--motion-ease-enter);
+}
+
+@keyframes payment-page-returns {
+  from {
+    filter: blur(calc(2 * var(--motion-blur-exit)));
+    opacity: var(--payment-page);
+  }
+}
+
+/* The glow: three soft colours that rise from the bottom, where the button is, and drift. */
+
+.payment-glow {
+  position: absolute;
+  inset: 45% 0 0;
+  animation:
+    payment-fades-in var(--motion-duration-panel) var(--motion-ease-enter) backwards,
+    payment-glow-rises var(--motion-duration-spin) var(--motion-ease-enter) backwards;
+}
+
+@keyframes payment-glow-rises {
+  from {
+    translate: 0 60%;
+  }
+}
+
+/* After the payment it goes on, up and away. */
+[data-phase="leaves"][data-paid] .payment-glow {
+  translate: 0 -200%;
+  transition: translate var(--motion-duration-wait) var(--motion-ease-enter);
+}
+
+.payment-glow > span {
+  position: absolute;
+  inset-block: 30% -70%;
+  inset-inline-start: var(--glow-at);
+  width: 100%;
+  background: radial-gradient(closest-side, var(--glow-colour), transparent);
+  /* Three rounds, under five seconds. Then it rests, so nobody needs a Pause button. */
+  animation: payment-glow-drifts var(--motion-duration-wait) var(--motion-ease-move) 3 alternate;
+}
+
+.payment-glow > :nth-child(1) {
+  --glow-at: -40%;
+  --glow-colour: var(--color-glow-1);
+  --glow-way: 25%;
+}
+
+.payment-glow > :nth-child(2) {
+  --glow-at: 40%;
+  --glow-colour: var(--color-glow-2);
+  --glow-way: -25%;
+}
+
+.payment-glow > :nth-child(3) {
+  --glow-at: 0%;
+  --glow-colour: var(--color-glow-3);
+  --glow-way: 15%;
+}
+
+@keyframes payment-glow-drifts {
+  to {
+    translate: var(--glow-way) -15%;
+  }
+}
+
+@media print {
+  .payment-veil {
+    display: none;
+  }
+}

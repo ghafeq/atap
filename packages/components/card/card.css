@@ -267,7 +267,7 @@ li > .card {
 /* Other controls lie above it, so they work on their own. */
 .card[data-press] :where(.card-description, .card-body, .card-footer, .card-action) :where(a, button, input, select, textarea, label, summary) {
   position: relative;
-  z-index: 1;
+  z-index: var(--layer-focus);
 }
 
 @media (hover: hover) {

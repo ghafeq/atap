@@ -44,13 +44,16 @@ test.each<[string, Partial<CoverDraft>, string, string]>([
   ["blank amount", { equipmentCover: "" }, "equipmentCover", "Enter an amount in pounds, such as 15,000"],
   ["amount in words", { equipmentCover: "lots" }, "equipmentCover", "Enter an amount in pounds, such as 15,000"],
   ["amount of 0", { equipmentCover: "0" }, "equipmentCover", "Enter an amount in pounds, such as 15,000"],
+  ["start date missing", { coverStart: null }, "coverStart", "Choose a start date from 7 December 2026"],
+  ["start date too early", { coverStart: "2026-12-06" }, "coverStart", "Choose a start date from 7 December 2026"],
+  ["start date not real", { coverStart: "2027-02-30" }, "coverStart", "Choose a start date from 7 December 2026"],
 ])("cover %s", (_, change, field, message) => {
   expect(validatePage("cover", { ...cover, ...change })).toEqual(wrong(field, message));
 });
 
 test("the equipment amount is ignored without equipment cover", () => {
-  expect(validatePage("cover", { covers: ["public-liability"], equipmentCover: "lots" }))
-    .toEqual({ ok: true, answers: { covers: ["public-liability"], equipmentCover: null } });
+  expect(validatePage("cover", { ...cover, covers: ["public-liability"], equipmentCover: "lots" }))
+    .toEqual({ ok: true, answers: { ...sampleAnswers.cover, covers: ["public-liability"], equipmentCover: null } });
 });
 
 test.each<[string, Partial<DetailsDraft>, keyof DetailsDraft, string]>([
@@ -64,9 +67,6 @@ test.each<[string, Partial<DetailsDraft>, keyof DetailsDraft, string]>([
   ["employees negative", { employees: -1 }, "employees", "Enter 1 or more"],
   ["employees a fraction", { employees: 2.5 }, "employees", "Enter a whole number, such as 2"],
   ["claims not chosen", { previousClaims: null }, "previousClaims", "Choose if you have made a claim"],
-  ["start date missing", { coverStart: null }, "coverStart", "Choose a start date from 7 December 2026"],
-  ["start date too early", { coverStart: "2026-12-06" }, "coverStart", "Choose a start date from 7 December 2026"],
-  ["start date not real", { coverStart: "2027-02-30" }, "coverStart", "Choose a start date from 7 December 2026"],
 ])("details %s", (_, change, field, message) => {
   expect(validatePage("details", { ...details, ...change })).toEqual(wrong(field, message));
 });
@@ -80,7 +80,8 @@ test("an empty page gives every error in page order", () => {
   expect(fieldsOf(validatePage("business", emptyDrafts.business)))
     .toEqual(["businessName", "premises", "addressLine", "town", "postcode", "contactName", "email"]);
   expect(fieldsOf(validatePage("details", emptyDrafts.details)))
-    .toEqual(["tradingSince", "annualTurnover", "employees", "previousClaims", "coverStart"]);
+    .toEqual(["tradingSince", "employees", "annualTurnover", "previousClaims"]);
+  expect(fieldsOf(validatePage("cover", emptyDrafts.cover))).toEqual(["covers", "coverStart"]);
 });
 
 test("spaces go, and the postcode gets capitals and one space", () => {
@@ -100,6 +101,6 @@ test("a form shows typing first, then saved answers, then empty fields", () => {
   const saved = { ...initialState, answers: sampleAnswers };
   expect(draftOf(initialState, "cover")).toEqual(emptyDrafts.cover);
   expect(draftOf(saved, "cover")).toEqual({ ...sampleAnswers.cover, equipmentCover: "15,000" });
-  const typed = { covers: [], equipmentCover: "9" };
+  const typed = { covers: [], equipmentCover: "9", coverStart: null };
   expect(draftOf({ ...saved, draft: { ...saved.draft, cover: typed } }, "cover")).toEqual(typed);
 });
