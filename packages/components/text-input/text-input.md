@@ -62,12 +62,14 @@ They take the same props, except where the table says so.
 
 ### NumberInput
 
-`value` is a number or `null`. Also: `onValueChange`, `min`, `max`, `step`, `decimals`, `locale`, `buttons`, `decreaseLabel`, `increaseLabel`. No prefix, suffix or clear button.
+`value` is a number or `null`. Also: `onValueChange`, `min`, `max`, `step`, `decimals`, `locale`, `buttons`, `decreaseLabel`, `increaseLabel`, `decreaseTip`, `increaseTip`. No prefix, suffix or clear button.
 
 | `buttons` | Looks like | Use it for |
 | --- | --- | --- |
 | `around` (default) | Minus, the number in the middle, plus | A short field |
 | `end` | The number at the start, then minus and plus next to each other | A field that fills its column. The two buttons stay close, and the number starts on the same line as the fields above and below. Atap uses it for the number of employees (the owner, 2026-12-27). |
+
+**The tooltip only names the action,** such as "Remove" and "Add" (the owner, 2026-12-27). The field already says what it counts. Screen readers still get the whole label, "Remove one employee".
 
 1. **The buttons and the arrow keys stop at `min` and `max`. A typed number does not change (ours).** Show an error instead, so nobody sends a number they did not type.
 2. **Tab skips the two buttons.** The arrow keys do the same. Page Up and Page Down take 10 steps.

@@ -134,7 +134,8 @@ function Bubble({ text, shortcut, side = "top", children }: TooltipProps) {
   };
 
   // The name of an icon button is read already. The same words would then be read twice.
-  const isName = children.props["aria-label"] === text;
+  // Words that are already in the name are not read again.
+  const isName = children.props["aria-label"]?.includes(text) ?? false;
   const about = [children.props["aria-describedby"], !isName && id].filter(Boolean).join(" ") || undefined;
   return (
     <span

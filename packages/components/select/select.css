@@ -21,6 +21,13 @@
   cursor: pointer;
 }
 
+/* A long answer stays on one line, so the field keeps its height. The open list shows it in full. */
+.select-trigger .flow-word {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .text-input-box:has(.select-trigger) {
   position: relative;
 }

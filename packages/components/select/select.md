@@ -79,6 +79,7 @@ For more than about ten options.
 1. **Choose nothing at first if a wrong answer matters (ours).** If one answer is right for most people and harmless, choose that one.
 2. **There is no empty option that clears it (ours).** If "none" is an answer, add it with words.
 3. **Say near it why an option is off,** for example in its `hint`.
+4. **A long answer stays on one line and ends in "…" (the owner, 2026-12-27),** so the field keeps its height. The open list shows every option in full, and screen readers read all of it. Put the words that matter most first.
 
 ## Keys
 

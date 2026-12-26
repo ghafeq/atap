@@ -218,6 +218,14 @@ test("minus and plus can stand together after the number", () => {
   assert.equal(page.querySelector(".text-input-step"), null);
 });
 
+test("the tooltip can be shorter than the name of the button", () => {
+  show(<NumberInput label="Employees" decreaseLabel="Remove one employee" decreaseTip="Remove" defaultValue={2} />);
+  const less = page.querySelector<HTMLButtonElement>(".text-input-step");
+  assert.equal(less?.getAttribute("aria-label"), "Remove one employee");
+  assert.equal(less?.getAttribute("aria-describedby"), null);
+  assert.equal(page.querySelector(".tooltip")?.textContent, "Remove");
+});
+
 test("a typed number stays as typed, and is tidied when people leave", () => {
   const seen: (number | null)[] = [];
   show(<NumberInput label="Rate" locale="de-DE" decimals={2} max={100} onValueChange={(value) => seen.push(value)} />);

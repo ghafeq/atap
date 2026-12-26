@@ -49,6 +49,8 @@ export function DetailsFields({ draft, edit, resultOf, employeesRef }: DetailsFi
         locale="en-GB"
         decreaseLabel="Remove one employee"
         increaseLabel="Add one employee"
+        decreaseTip="Remove"
+        increaseTip="Add"
         value={draft.employees}
         onValueChange={(employees) => edit({ employees })}
         {...resultOf("employees")}

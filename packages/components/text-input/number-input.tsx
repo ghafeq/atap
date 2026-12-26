@@ -29,6 +29,9 @@ export type NumberInputProps = Omit<FieldBase, "value" | "defaultValue" | "onCha
   decreaseLabel?: string;
   /** Default: "Increase". */
   increaseLabel?: string;
+  /** Shorter words for the tooltip, such as "Remove". Use words from the label. Default: the label. */
+  decreaseTip?: string;
+  increaseTip?: string;
 };
 
 /** Reads and writes numbers as people in a language do. */
@@ -52,7 +55,7 @@ const decimalsOf = (step: number) => (String(step).split(".")[1] ?? "").length;
 /** A number that people change by one step or type. Guide: text-input.md */
 export function NumberInput({
   value, defaultValue, onValueChange, min = -Infinity, max = Infinity, step = 1, decimals = decimalsOf(step), locale,
-  buttons = "around", decreaseLabel = "Decrease", increaseLabel = "Increase", name, onBlur, onKeyDown, ...rest
+  buttons = "around", decreaseLabel = "Decrease", increaseLabel = "Increase", decreaseTip, increaseTip, name, onBlur, onKeyDown, ...rest
 }: NumberInputProps) {
   const { read, write, allows, point } = useMemo(() => numbers(locale, decimals), [locale, decimals]);
   const [own, setOwn] = useState<number | null>(defaultValue ?? null);
@@ -84,12 +87,13 @@ export function NumberInput({
     setGoing(undefined);
     move(steps);
   };
-  const button = (icon: "minus" | "plus", steps: number, label: string) => {
+  const button = (icon: "minus" | "plus", steps: number, label: string, tip?: string) => {
     const off = rest.disabled || (now !== null && (steps < 0 ? now <= min : now >= max));
     return (
       <NamedButton
         className="text-input-step press-row"
         label={label}
+        tip={tip}
         off={rest.disabled}
         // The arrow keys do the same, so Tab goes straight to the next field.
         tabIndex={-1}
@@ -107,8 +111,8 @@ export function NumberInput({
     );
   };
   const text = draft ?? write(now);
-  const minus = !rest.readOnly && button("minus", -1, decreaseLabel);
-  const plus = !rest.readOnly && button("plus", 1, increaseLabel);
+  const minus = !rest.readOnly && button("minus", -1, decreaseLabel, decreaseTip);
+  const plus = !rest.readOnly && button("plus", 1, increaseLabel, increaseTip);
   const together = buttons === "end";
   return (
     <Field
