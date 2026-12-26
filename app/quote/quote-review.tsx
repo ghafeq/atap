@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Alert } from "@kit/alert/alert.tsx";
+import { AlertSlot } from "@kit/alert/alert-slot.tsx";
 import { Button } from "@kit/button/button.tsx";
 import { Container } from "@layout/container.tsx";
 import { Stack } from "@layout/stack.tsx";
@@ -10,6 +11,7 @@ import { AnswerTables } from "@/patterns/answer-tables.tsx";
 import { CoverTable } from "@/patterns/cover-table.tsx";
 import { PageMain } from "@/patterns/page-main.tsx";
 import { useAtap } from "@/state/provider.tsx";
+import { pagesWithDraft } from "@/state/rules.ts";
 import type { PageId } from "@/state/types.ts";
 import { EditDrawer } from "./edit-drawer.tsx";
 import { PriceCard } from "./price-card.tsx";
@@ -20,6 +22,8 @@ interface Edit {
   id: number;
   page: PageId;
   startAtEmployees: boolean;
+  /** Opened with "Continue editing". That button goes away, so it cannot get the focus back. */
+  fromNotice: boolean;
   /** False while the drawer leaves. */
   open: boolean;
 }
@@ -35,8 +39,11 @@ export function QuoteReview({ title }: { title: string }) {
   const priceTakesFocus = useRef(false);
   const isEditing = edit?.open ?? false;
 
-  const openEdit = (page: PageId, startAtEmployees = false) =>
-    setEdit((last) => ({ id: (last?.id ?? 0) + 1, page, startAtEmployees, open: true }));
+  const unsavedPages = pagesWithDraft(state);
+  const firstUnsaved = unsavedPages[0];
+
+  const openEdit = (page: PageId, { startAtEmployees = false, fromNotice = false } = {}) =>
+    setEdit((last) => ({ id: (last?.id ?? 0) + 1, page, startAtEmployees, fromNotice, open: true }));
   const closeEdit = () => setEdit((last) => last && { ...last, open: false });
 
   // The drawer gives the focus back to the Edit button when it closes. This effect runs after that.
@@ -56,15 +63,47 @@ export function QuoteReview({ title }: { title: string }) {
         description={`For ${answers.business.businessName}. Check the price, the cover and your answers.`}
       >
         <Stack gap="section">
-          <PriceCard
-            ref={priceCard}
-            onEditEmployees={isPaymentWorking ? undefined : () => openEdit("details", true)}
-            onTryAgain={() => {
-              actions.askForQuote();
-              // The pressed button goes away.
-              priceCard.current?.focus();
-            }}
-          />
+          <Stack gap="medium">
+            <AlertSlot>
+              {firstUnsaved && !isEditing && (
+                <Alert
+                  status="warning"
+                  title="You have changes that are not saved"
+                  action={
+                    <>
+                      {!isPaymentWorking && (
+                        <Button size="small" onClick={() => openEdit(firstUnsaved, { fromNotice: true })}>
+                          Continue editing
+                        </Button>
+                      )}
+                      <Button
+                        size="small"
+                        onClick={() => {
+                          // The notice speaks about all changes, so none stays behind.
+                          for (const page of unsavedPages) actions.cancelEdit(page);
+                          // The pressed button goes away.
+                          priceCard.current?.focus();
+                        }}
+                      >
+                        Discard changes
+                      </Button>
+                    </>
+                  }
+                >
+                  Your price does not include them yet.
+                </Alert>
+              )}
+            </AlertSlot>
+            <PriceCard
+              ref={priceCard}
+              onEditEmployees={isPaymentWorking ? undefined : () => openEdit("details", { startAtEmployees: true })}
+              onTryAgain={() => {
+                actions.askForQuote();
+                // The pressed button goes away.
+                priceCard.current?.focus();
+              }}
+            />
+          </Stack>
 
           {/* The note stands close to the cover, because it says what the cover leaves out. */}
           <Stack gap="large">
@@ -106,10 +145,13 @@ export function QuoteReview({ title }: { title: string }) {
           page={edit.page}
           open={edit.open}
           startAtEmployees={edit.startAtEmployees}
-          onCancel={closeEdit}
+          onCancel={() => {
+            priceTakesFocus.current = edit.fromNotice;
+            closeEdit();
+          }}
           onSaved={() => {
             // Only these answers can change the price. Alex can start far down the page and must see the new one.
-            priceTakesFocus.current = edit.page === "cover" || edit.page === "details";
+            priceTakesFocus.current = edit.fromNotice || edit.page === "cover" || edit.page === "details";
             closeEdit();
           }}
         />

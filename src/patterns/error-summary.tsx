@@ -11,12 +11,18 @@ export interface SummaryError {
   message: string;
 }
 
+export interface ErrorSummaryProps {
+  errors: readonly SummaryError[];
+  /** Default: "Check 2 answers", with the right number. */
+  title?: string;
+}
+
 /** Lists the errors of a form from 2 errors on. The field itself already shows a single one. */
-export function ErrorSummary({ errors }: { errors: readonly SummaryError[] }) {
+export function ErrorSummary({ errors, title = `Check ${errors.length} answers` }: ErrorSummaryProps) {
   return (
     <AlertSlot>
       {errors.length > 1 && (
-        <Alert status="danger" title={`Check ${errors.length} answers`}>
+        <Alert status="danger" title={title}>
           <ul>
             {errors.map(({ field, message }) => (
               <li key={field}>

@@ -65,13 +65,21 @@ export function canOpen(state: StoredState, path: Path): boolean {
   }
 }
 
-/** The next unfinished step. A quote that is not accepted leads to /quote, so Alex always sees the price first. */
+/** The pages with typing that is not saved, in order. */
+export function pagesWithDraft({ draft }: StoredState): PageId[] {
+  return questionPages.map(({ page }) => page).filter((page) => draft[page] !== null);
+}
+
+/**
+ * The next unfinished step. A quote that is not accepted leads to /quote, so Alex always sees the price first.
+ * Changes that are not saved lead there too, because /quote shows them.
+ */
 export function nextStep(state: StoredState): Path {
   if (state.purchase) return "/confirmation";
   const open = questionPages.find(({ page }) => !state.completedPages.includes(page));
   if (open) return open.path;
   if (!state.quote) return "/check";
-  return isPaymentOpen(state) ? "/payment" : "/quote";
+  return isPaymentOpen(state) && pagesWithDraft(state).length === 0 ? "/payment" : "/quote";
 }
 
 /**

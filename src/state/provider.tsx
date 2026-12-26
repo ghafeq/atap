@@ -7,7 +7,7 @@ import { initialState, reducer } from "./reducer.ts";
 import {
   canOpen, isPaymentOpen, isPaymentWorking, isPriceCurrent, needsNewQuote, nextStep, priceChange, ratedAnswers, totalPrice,
 } from "./rules.ts";
-import { clear, load, safeStore, save } from "./storage.ts";
+import { clear, load, safeStore, save, stateKey } from "./storage.ts";
 import type {
   AtapAction, AtapState, FieldError, PageDrafts, PageId, Path, PriceChange, RequestKind,
 } from "./types.ts";
@@ -66,14 +66,15 @@ export function AtapProvider({ children }: { children: ReactNode }) {
   /** The newest state at once, so a second press in the same moment already sees the first. */
   const latest = useRef(initialState);
 
-  const { start, actions } = useMemo(() => {
+  const { start, takeOver, actions } = useMemo(() => {
     const send = (action: AtapAction): AtapState => {
       const next = reducer(latest.current, action);
       if (next !== latest.current) {
         latest.current = next;
         setState(next);
         if (action.type === "start-again") clear(store);
-        else save(store, next);
+        // What came from another tab is saved already. Saving it again would make the tabs answer each other.
+        else if (action.type !== "other-tab-saved") save(store, next);
       }
       return next;
     };
@@ -140,11 +141,23 @@ export function AtapProvider({ children }: { children: ReactNode }) {
       send({ type: "loaded", saved: load(store) });
       void followRequest();
     };
-    return { start, actions };
+
+    /** Another tab saved, or cleared the storage. The browser tells only the other tabs, never the one that wrote. */
+    const takeOver = ({ key }: StorageEvent) => {
+      if (key !== stateKey && key !== null) return;
+      send({ type: "other-tab-saved", saved: load(store) });
+      void followRequest();
+    };
+    return { start, takeOver, actions };
   }, []);
 
   // Strict Mode runs this twice. The second "loaded" is ignored, and the same attempt id gives the same promise.
   useEffect(start, [start]);
+
+  useEffect(() => {
+    window.addEventListener("storage", takeOver);
+    return () => window.removeEventListener("storage", takeOver);
+  }, [takeOver]);
 
   const value = useMemo<Atap>(
     () => ({

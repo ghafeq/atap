@@ -67,6 +67,29 @@ test("a second load is ignored", () => {
   expect(run(complete, { type: "loaded", saved: "empty" })).toBe(complete);
 });
 
+test("another tab: a new quote replaces the whole state", () => {
+  const at82 = quoted(run(at65, typeEmployees(4), saveDetails), quote82);
+  const typing = run(accepted, ...changeEmail.slice(0, 1));
+  expect(run(typing, { type: "other-tab-saved", saved: at82 })).toEqual(at82);
+});
+
+test("another tab: a purchase is taken over", () => {
+  const paid: AtapState = { ...accepted, purchase };
+  expect(run(accepted, { type: "other-tab-saved", saved: paid })).toEqual(paid);
+});
+
+test("another tab: empty and unreadable data give the empty state, also after a purchase", () => {
+  const paid: AtapState = { ...accepted, purchase };
+  for (const saved of ["empty", "unreadable"] as const) {
+    expect(run(paid, { type: "other-tab-saved", saved })).toEqual(ready);
+  }
+});
+
+test("another tab: nothing is taken over while loading", () => {
+  expect(run(initialState, { type: "other-tab-saved", saved: at65 })).toBe(initialState);
+  expect(run(initialState, { type: "other-tab-saved", saved: "empty" })).toBe(initialState);
+});
+
 test("unreadable data gives a fresh start and a flag", () => {
   expect(run(initialState, { type: "loaded", saved: "unreadable" })).toEqual({ ...ready, savedDataUnreadable: true });
   expect(ready.savedDataUnreadable).toBe(false);

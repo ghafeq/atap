@@ -2,7 +2,8 @@ import { expect, test } from "vitest";
 import { sampleAnswers } from "../data/sample.ts";
 import { initialState } from "./reducer.ts";
 import {
-  canOpen, isPriceCurrent, needsNewQuote, nextStep, pageAfter, pageBefore, priceChange, ratedAnswers, totalPrice,
+  canOpen, isPriceCurrent, needsNewQuote, nextStep, pageAfter, pageBefore, pagesWithDraft, priceChange, ratedAnswers,
+  totalPrice,
 } from "./rules.ts";
 import type { AtapState, PageId, Path, Quote } from "./types.ts";
 
@@ -52,6 +53,21 @@ test.each<[string, AtapState, Path[], Path]>([
   expect(paths.filter((path) => canOpen(state, path))).toEqual(open);
   expect(nextStep(state)).toBe(next);
   expect(canOpen(state, nextStep(state))).toBe(true);
+});
+
+test("changes that are not saved lead to /quote, and payment stays open", () => {
+  const email = { ...sampleAnswers.business, email: "new@willowbakery.example" };
+  const typed: AtapState = { ...accepted, draft: { ...accepted.draft, business: email } };
+  expect(nextStep(typed)).toBe("/quote");
+  expect(canOpen(typed, "/payment")).toBe(true);
+  expect(nextStep({ ...typed, purchase: bought.purchase })).toBe("/confirmation");
+  expect(nextStep({ ...typed, quote: null, acceptance: null })).toBe("/check");
+});
+
+test("the pages with a draft come in page order", () => {
+  const draft = { ...empty.draft, business: sampleAnswers.business, activity: { activity: "Bak" } };
+  expect(pagesWithDraft({ ...empty, draft })).toEqual(["activity", "business"]);
+  expect(pagesWithDraft(empty)).toEqual([]);
 });
 
 test.each<[string, AtapState, PageId, Path]>([

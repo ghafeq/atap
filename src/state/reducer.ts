@@ -60,8 +60,12 @@ export function reducer(state: AtapState, action: AtapAction): AtapState {
     return { ...saved, status: "ready", savedDataUnreadable: action.saved === "unreadable" };
   }
   if (state.status === "loading") return state;
+  if (action.type === "other-tab-saved") {
+    const saved = typeof action.saved === "string" ? emptyState : action.saved;
+    return { ...saved, status: "ready", savedDataUnreadable: false };
+  }
   if (action.type === "start-again") return { ...initialState, status: "ready" };
-  // After the purchase only "Start again" works.
+  // After the purchase only "Start again" works, here or in another tab.
   if (state.purchase) return state;
 
   const { answersVersion } = state;

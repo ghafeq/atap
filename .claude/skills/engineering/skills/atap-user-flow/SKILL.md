@@ -66,6 +66,7 @@ Alex Morgan owns Willow Bakery and buys insurance for the business as a visitor.
 8. Do not warn about 2 employees. It is a valid count.
 9. The staff claims note only informs. It never changes the price, blocks payment or sells cover.
 10. No demo price is our addition. All other recovery states come from the assignment.
+11. On /quote, Alex sees when he has changes that are not saved. He can continue editing or discard them. This never blocks Continue.
 
 ## Copy that must stay exact
 

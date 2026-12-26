@@ -110,7 +110,7 @@ export function PaymentForm({ title }: { title: string }) {
           }}
         >
           <Stack gap="large">
-            <ErrorSummary errors={errors} />
+            <ErrorSummary errors={errors} title={`Check ${errors.length} card details`} />
             <MaskedInput
               {...fieldProps("cardNumber")}
               label="Card number"

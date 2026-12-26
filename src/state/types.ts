@@ -181,6 +181,12 @@ export interface LoadedAction {
   saved: StoredState | "empty" | "unreadable";
 }
 
+/** Another tab saved. This tab takes over what is in the storage now. */
+export interface OtherTabSavedAction {
+  type: "other-tab-saved";
+  saved: StoredState | "empty" | "unreadable";
+}
+
 export interface EditDraftAction {
   type: "edit-draft";
   /** The whole draft of each page that changed. */
@@ -238,7 +244,7 @@ export interface StartAgainAction {
 }
 
 export type AtapAction =
-  | LoadedAction | EditDraftAction | SavePageAction | CancelEditAction
+  | LoadedAction | OtherTabSavedAction | EditDraftAction | SavePageAction | CancelEditAction
   | AskForQuoteAction | QuoteArrivedAction | QuoteFailedAction | NoDemoPriceAction
   | AcceptAction | PayAction | PaymentSucceededAction | PaymentFailedAction
   | StartAgainAction;

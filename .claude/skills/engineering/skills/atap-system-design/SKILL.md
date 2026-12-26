@@ -61,6 +61,7 @@ Rated answers: covers, equipmentCover, tradingSince, annualTurnover, employees, 
 | Payment succeeds | Stores the purchase once |
 | Payment fails | Keeps the acceptance |
 | Start again | Clears everything, also the service records |
+| Another tab saves | Replaces the whole state, also after a purchase. Ignored while loading. |
 
 Ignore a reply if its attemptId or answersVersion is no longer current.
 
@@ -77,6 +78,7 @@ Ignore a reply if its attemptId or answersVersion is no longer current.
 
 - The server cannot read localStorage. Read it after the page loads, and show Skeletons while status is loading.
 - Save with a format version. Unreadable or old data gives a fresh start and a short message.
+- Open tabs share one state through the "storage" event. A tab never saves what it took over, or the tabs would keep answering each other.
 - Never store card number, expiry, security code or name on card.
 - After a reload with a request working, continue with the same attemptId.
 
@@ -92,7 +94,7 @@ Ignore a reply if its attemptId or answersVersion is no longer current.
 | /payment | Payment is open |
 | /confirmation | A purchase exists |
 
-If a page is closed, go to the next unfinished step. Move from / to that step only when the site first opens, so Back to / still works.
+If a page is closed, go to the next unfinished step. With a quote and changes that are not saved, that step is /quote. Move from / to that step only when the site first opens, so Back to / still works.
 
 ## Dummy data
 
