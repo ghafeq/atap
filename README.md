@@ -6,7 +6,36 @@ Atap is a Next.js prototype for buying small business insurance online. It follo
 
 Atap is a fictional brand and Willow Bakery is fictional data. The prototype has no backend, takes no real payments and sells no real insurance.
 
-**Contents:** [User flow](#user-flow) · [Front-end system design](#front-end-system-design) · [Design system](#design-system) · [Run it](#run-it) · [Skills for AI coding agents](#skills-for-ai-coding-agents)
+**Contents:** [Try it](#try-it) · [User flow](#user-flow) · [Front-end system design](#front-end-system-design) · [Design system](#design-system) · [Run it](#run-it) · [Checks](#checks) · [Skills for AI coding agents](#skills-for-ai-coding-agents)
+
+## Try it
+
+[Run the app](#run-it) and press **Demo controls** at the top of any page.
+
+1. Press **Fill in sample answers**, then **Continue** on each of the four pages.
+2. Press **Get my quote**. The price is £65 a month for 2 employees.
+3. Press **Edit employees**, type 4 and save. The price changes to £82, with the reason.
+4. Press **Continue**, tick the box and go to payment.
+5. Press **Fill in the test card**, then **Pay £82**.
+
+**Test card:** 4242 4242 4242 4242, expiry 12/30, security code 123. Any name works. No other card number is accepted.
+
+**Start again:** Demo controls, then **Start again**. It deletes everything that the demo saved in your browser.
+
+### See each recovery state
+
+| State | How to see it |
+| --- | --- |
+| Validation | Press Continue on an empty question page |
+| Leave and resume | Fill in a page, close the tab and open the link again in the same browser |
+| Generation failure | Demo controls, **Fail the next quote**, then **Get my quote** |
+| Invalid count | On the Quote page, edit employees and save a blank field, -1 or 2.5 |
+| Cancelled edit | Edit employees, type 4, then press **Cancel** |
+| No demo price | Edit employees and save 3 |
+| Recalculation failure | Demo controls, **Fail the next quote**, then save 4 employees |
+| Payment failure | Demo controls, **Fail the next payment**, then pay |
+
+Each forced failure happens once. **Try again** then works.
 
 ## User flow
 
@@ -66,6 +95,8 @@ flowchart TD
 - One quote creates one policy, however many times the payment is tried.
 - A late reply to old answers is ignored.
 - Card details are never saved.
+- Open tabs share one state, so an old tab cannot buy an old quote.
+- Changes that are not saved are shown on the Quote page.
 
 ### Dummy data
 
@@ -133,15 +164,18 @@ Two more packages hold components:
 
 | Page | Components |
 | --- | --- |
-| Activity | Select, Button, ProgressSteps |
-| Business | TextInput, RadioGroup |
-| Cover | CheckboxGroup, TextInput |
-| Details | TextInput, NumberInput, RadioGroup, DatePicker |
-| Check answers | VerticalTable, Button, Alert |
-| Quote | Card, VerticalTable, StatusTag, Drawer, NumberInput, Alert |
+| Activity | ProgressSteps, Select, Alert, AlertSlot, Button |
+| Business | ProgressSteps, TextInput, RadioGroup, Alert, AlertSlot, Button |
+| Cover | ProgressSteps, CheckboxGroup, TextInput, Alert, AlertSlot, Button |
+| Details | ProgressSteps, TextInput, NumberInput, RadioGroup, DatePicker, Alert, AlertSlot, Button |
+| Check answers | ProgressSteps, VerticalTable, Alert, AlertSlot, Button |
+| Quote | Card, StatusTag, VerticalTable, Alert, AlertSlot, Button, Drawer |
+| Quote, in the edit drawer | Select, TextInput, NumberInput, RadioGroup, CheckboxGroup, DatePicker, Alert, AlertSlot, Button |
 | Accept | VerticalTable, Checkbox, Button |
-| Payment | MaskedInput, TextInput, Alert, Button |
-| Confirmation | Card, VerticalTable, StatusTag, Button |
+| Payment | Card, MaskedInput, TextInput, Alert, AlertSlot, Button |
+| Confirmation | Card, StatusTag, VerticalTable, Alert, Button |
+
+The table includes components that a page uses through a pattern. Every page also has **Demo controls**, made with Button and Drawer. While the saved answers load, pages show SkeletonBox, SkeletonGroup and SkeletonText.
 
 ## Run it
 
@@ -159,6 +193,19 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+## Checks
+
+`npm test` runs 182 automatic tests. They cover the state and quote rules, validation, storage, the simulated service, the test card, the number and date formats, and the lists of activities and premises. They do not cover the pages.
+
+These checks were done on a production build, in one Chromium browser on a Mac, mostly with a script that pressed the buttons:
+
+- Every step of "Try it", from the first question to the policy
+- Every row of "See each recovery state"
+- A different card number is refused, and card details are not in the browser storage
+- The preview image and the page information for shared links
+
+No phones, other browsers or screen readers have been tested yet.
 
 ## Skills for AI coding agents
 

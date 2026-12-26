@@ -1,3 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="oklch(53.24% 0.0917 190.84)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M4 20 16 9l12 11"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560">
+  <linearGradient id="wall" x2="0" y2="560" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#007e7a"/>
+    <stop offset="1" stop-color="#006b68"/>
+  </linearGradient>
+  <linearGradient id="roof" x2="0" y1="200" y2="560" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#f0f0f0"/>
+    <stop offset="1" stop-color="#fff"/>
+  </linearGradient>
+  <path fill="url(#wall)" d="M0 0h560v560H0z"/>
+  <path fill="url(#roof)" d="M0 453 108 312h151l86-112h169l46 60v224L386.5 258 312 355.5 467.5 560H295L150 371 4 560H0z"/>
 </svg>

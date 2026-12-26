@@ -2,8 +2,11 @@
   padding-block: var(--space-inset-large);
 }
 
-.site-name {
-  color: var(--color-text-brand);
+/* As tall as the button beside it, with square corners. */
+.site-logo {
+  display: block;
+  width: var(--size-control-small);
+  height: var(--size-control-small);
 }
 
 .skip-link {

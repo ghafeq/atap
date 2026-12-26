@@ -11,7 +11,7 @@ export interface SiteHeaderProps {
   action?: ReactNode;
 }
 
-/** The "Skip to content" link and the name of the site. Every page has an element with the id `content`. */
+/** The "Skip to content" link and the logo, which is also the browser tab icon. Every page has an element with the id `content`. */
 export function SiteHeader({ action }: SiteHeaderProps) {
   return (
     <>
@@ -29,7 +29,7 @@ export function SiteHeader({ action }: SiteHeaderProps) {
       <header className="site-header">
         <Container width="reading" align="center">
           <Row justify="between">
-            <span className="site-name font-heading-medium">Atap</span>
+            <img className="site-logo" src="/icon.svg" alt="Atap" />
             {action}
           </Row>
         </Container>

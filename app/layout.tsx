@@ -18,7 +18,16 @@ import { AtapProvider } from "@/state/provider.tsx";
 import { DemoControls } from "./demo-controls.tsx";
 import { RouteGuard } from "./route-guard.tsx";
 
-export const metadata: Metadata = { title: { default: "Atap", template: "%s | Atap" } };
+const description =
+  "A demo for buying small business insurance online, from the first question to an active policy. Fictional data only.";
+
+export const metadata: Metadata = {
+  title: { default: "Atap", template: "%s | Atap" },
+  description,
+  openGraph: { title: "Atap", description },
+  // Search engines must not show a demo as a real insurer.
+  robots: { index: false, follow: false },
+};
 export const viewport: Viewport = { viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
