@@ -12,14 +12,23 @@ import "../packages/elevation/tokens.css";
 import "../packages/layout/tokens.css";
 import "../packages/motion/tokens.css";
 import "../packages/accessibility/tokens.css";
+import "./globals.css";
+import { SiteHeader } from "@/patterns/site-header.tsx";
+import { AtapProvider } from "@/state/provider.tsx";
+import { RouteGuard } from "./route-guard.tsx";
 
-export const metadata: Metadata = { title: "Atap" };
+export const metadata: Metadata = { title: { default: "Atap", template: "%s | Atap" } };
 export const viewport: Viewport = { viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-GB">
-      <body className="font-body">{children}</body>
+      <body className="font-body">
+        <AtapProvider>
+          <SiteHeader />
+          <RouteGuard>{children}</RouteGuard>
+        </AtapProvider>
+      </body>
     </html>
   );
 }

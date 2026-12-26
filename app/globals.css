@@ -1,0 +1,16 @@
+body {
+  margin: 0;
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+}
+
+/* The ring of the kit for what has none of its own, such as links. `:where` lets every component win. */
+:where(:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-gap);
+}
+
+/* The h1 only takes the focus so that a screen reader starts there. Nobody can use it. */
+h1:focus {
+  outline: none;
+}

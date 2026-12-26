@@ -1,0 +1,6 @@
+.error-summary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-target-minimum);
+  color: inherit;
+}

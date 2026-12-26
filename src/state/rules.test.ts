@@ -1,7 +1,9 @@
 import { expect, test } from "vitest";
 import { sampleAnswers } from "../data/sample.ts";
 import { initialState } from "./reducer.ts";
-import { canOpen, isPriceCurrent, needsNewQuote, nextStep, priceChange, ratedAnswers, totalPrice } from "./rules.ts";
+import {
+  canOpen, isPriceCurrent, needsNewQuote, nextStep, pageAfter, pageBefore, priceChange, ratedAnswers, totalPrice,
+} from "./rules.ts";
 import type { AtapState, PageId, Path, Quote } from "./types.ts";
 
 const paths: Path[] = ["/", "/business", "/cover", "/details", "/check", "/quote", "/accept", "/payment", "/confirmation"];
@@ -50,6 +52,24 @@ test.each<[string, AtapState, Path[], Path]>([
   expect(paths.filter((path) => canOpen(state, path))).toEqual(open);
   expect(nextStep(state)).toBe(next);
   expect(canOpen(state, nextStep(state))).toBe(true);
+});
+
+test.each<[string, AtapState, PageId, Path]>([
+  ["activity, at the start", empty, "activity", "/business"],
+  ["business", upTo("activity"), "business", "/cover"],
+  ["cover", upTo("activity", "business"), "cover", "/details"],
+  ["details, the last page", upTo("activity", "business", "cover"), "details", "/check"],
+  ["activity again, with later pages open", upTo("activity", "business"), "activity", "/business"],
+  ["an edit before the first quote", complete, "business", "/check"],
+  ["an edit after a quote", quoted, "activity", "/quote"],
+  ["an edit with an out of date quote", outOfDate, "details", "/quote"],
+])("Continue after %s", (_, state, page, next) => {
+  expect(pageAfter(state, page)).toBe(next);
+});
+
+test("Back goes to the question page before, and activity has none", () => {
+  const pages: PageId[] = ["activity", "business", "cover", "details"];
+  expect(pages.map(pageBefore)).toEqual([null, "/", "/business", "/cover"]);
 });
 
 test("an acceptance of another quote or older answers does not open payment", () => {

@@ -74,6 +74,22 @@ export function nextStep(state: StoredState): Path {
   return isPaymentOpen(state) ? "/payment" : "/quote";
 }
 
+/**
+ * Where Continue goes. `page` counts as complete, because the page still holds the state from before the save.
+ */
+export function pageAfter(state: StoredState, page: PageId): Path {
+  const saved: StoredState = { ...state, completedPages: [...state.completedPages, page] };
+  if (areQuestionsComplete(saved)) return state.quote ? "/quote" : "/check";
+  const next = questionPages[questionPages.findIndex((question) => question.page === page) + 1];
+  // Details opens only when the pages before it are complete, so nothing can be missing after it.
+  return next?.path ?? nextStep(saved);
+}
+
+/** Where Back goes, or `null` on the first question page. */
+export function pageBefore(page: PageId): Path | null {
+  return questionPages[questionPages.findIndex((question) => question.page === page) - 1]?.path ?? null;
+}
+
 export function totalPrice(monthly: number): number {
   return monthly * payments.count;
 }
