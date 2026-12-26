@@ -1,5 +1,6 @@
 import { isActivity } from "../data/activities.ts";
 import { today } from "../data/policy.ts";
+import { isPremises } from "../data/premises.ts";
 import { formatDate, parsePounds, poundsForField } from "../lib/format.ts";
 import type { CoverId, FieldError, PageAnswers, PageDrafts, PageId, StoredState, Validation } from "./types.ts";
 
@@ -80,7 +81,7 @@ const validators: { [P in PageId]: (draft: PageDrafts[P]) => Validation<P> } = {
       email: draft.email.trim(),
     };
     if (!answers.businessName) errors.push({ field: "businessName", message: "Enter your business name" });
-    if (!answers.premises) errors.push({ field: "premises", message: "Choose your type of premises" });
+    if (!isPremises(answers.premises)) errors.push({ field: "premises", message: "Choose your type of premises" });
     if (!answers.addressLine) errors.push({ field: "addressLine", message: "Enter the first line of your address" });
     if (!answers.town) errors.push({ field: "town", message: "Enter your town or city" });
     if (!postcode) errors.push({ field: "postcode", message: "Enter a UK postcode, such as BS1 4QA" });

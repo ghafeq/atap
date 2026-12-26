@@ -137,6 +137,7 @@ The two prices apply only when the other rated answers equal this table. Never i
 | Confirmation | Card, VerticalTable, StatusTag, Button |
 
 - The activity must be one from src/data/activities.ts. Free text is not valid. The list is dummy data, not the official SIC codes.
+- The premises must be one from src/data/premises.ts. Free text is not valid.
 - NumberInput rounds 2.5 to 3 by default. Set decimals={2} for employees, and locale="en-GB".
 - DatePicker needs today="2026-12-07".
 - Keep AlertSlot on the page before an Alert appears, so screen readers hear it.

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "../placeholder-page.tsx";
+import { BusinessForm } from "./business-form.tsx";
 
 const title = "Tell us about your business";
 
 export const metadata: Metadata = { title };
 
 export default function Page() {
-  return <PlaceholderPage title={title} />;
+  return <BusinessForm title={title} />;
 }
