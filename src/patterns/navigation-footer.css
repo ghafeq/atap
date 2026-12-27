@@ -23,7 +23,8 @@
 }
 
 @media (min-width: 48rem) {
-  .navigation-footer-action {
+  /* Stronger than the margin of the Button itself, because the build may load that one later. */
+  .navigation-footer .navigation-footer-action {
     flex: none;
     margin-inline-start: auto;
   }

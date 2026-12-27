@@ -81,3 +81,12 @@ test("Start again deletes the answers from the browser", async ({ page }) => {
   await heading(page, "Tell us about your business");
   expect(await saved()).not.toMatch(/willow|alex|bristol/i);
 });
+
+/** The build may load the CSS in another order than `next dev`, so this can only fail here. */
+test("the main button of the footer stands at the end", async ({ page }) => {
+  await fillSample(page);
+  const button = await page.locator(".navigation-footer-action").boundingBox();
+  const row = await page.locator(".navigation-footer .layout-row").boundingBox();
+  if (!button || !row) throw new Error("The footer is not on the page");
+  expect(Math.abs(button.x + button.width - (row.x + row.width))).toBeLessThanOrEqual(1);
+});
