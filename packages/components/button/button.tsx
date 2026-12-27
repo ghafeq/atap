@@ -14,6 +14,7 @@ export function Button({
   className,
   children,
   leadingIcon,
+  logo,
   trailingIcon,
   fullWidthOnPhone,
   loading,
@@ -48,7 +49,7 @@ export function Button({
           trailing={leadingIcon && trailingIcon && loadingLabel === undefined && <ButtonIcon name={trailingIcon} size={size} />}
           atEnd={!leadingIcon && trailingIcon !== undefined}
         >
-          <Content {...{ size, leadingIcon, trailingIcon }}>{children}</Content>
+          <Content {...{ size, leadingIcon, logo, trailingIcon }}>{children}</Content>
         </WorkContent>
       </button>
       <WorkStatus {...{ loading, status }} statusLabel={statusLabel ?? ""} label={loadingLabel} />

@@ -1,0 +1,15 @@
+/* Only where there is room for it all, the answers of a folded summary always show. */
+.answer-summary[data-folded] .answer-facts {
+  display: none;
+}
+
+@media screen and (min-width: 64rem) {
+  .answer-summary[data-folded] .answer-facts {
+    display: block;
+  }
+
+  .answer-short,
+  .answer-toggle {
+    display: none;
+  }
+}

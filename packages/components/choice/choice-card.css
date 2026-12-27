@@ -62,8 +62,34 @@
   overflow-wrap: break-word;
 }
 
+/* People decide by these words, so they are as large as the label. A hint under a field is smaller. */
+.choice-card-words > .field-hint {
+  font: var(--font-body);
+}
+
 .choice-card-detail {
   padding-block-start: var(--space-gap-small);
+}
+
+/* In one column the words need the width, so the picture is small. */
+@container choice (max-width: 25.99rem) {
+  .choice-card-picture {
+    width: var(--size-control-large);
+  }
+
+  /* Only two short lines, so it is a low row. */
+  .choice-option.choice-card:not(:has(.choice-card-detail)) {
+    padding-block: var(--space-inset-small);
+  }
+
+  /* A high card. Its mark and its picture stand at the top, next to the label, as in a list. */
+  .choice-option.choice-card:has(.choice-card-detail) {
+    align-items: start;
+  }
+
+  .choice-card-words:has(> .choice-card-detail) {
+    justify-content: flex-start;
+  }
 }
 
 /* In two columns: the picture and the mark at the top, and the words below. The labels of a row line up, and so do the details. */

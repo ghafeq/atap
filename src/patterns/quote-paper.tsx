@@ -4,7 +4,7 @@ import { StatusTag } from "@kit/status-tag/status-tag.tsx";
 import { payments } from "@/data/policy.ts";
 import { pounds } from "@/lib/format.ts";
 import type { Quote } from "@/state/types.ts";
-import { coverDetails } from "./cover-card.tsx";
+import { coverDates, coverDetails } from "./cover-card.tsx";
 import { Paper } from "./paper.tsx";
 import { paymentDetails } from "./payment-details.ts";
 
@@ -22,19 +22,13 @@ export interface QuotePaperProps {
 /** The quote as a document. PriceCard and CoverCard say the same on the page. */
 export function QuotePaper({ businessName, quote, total, isCurrent, dueToday = false }: QuotePaperProps) {
   const price = pounds(quote.monthlyPrice);
-  const cover = coverDetails(quote.ratedAnswers);
-  const dates = cover.find(({ id }) => id === "dates");
   return (
     <Paper
       title="Quote from Atap"
       subtitle="Business insurance"
       tag={isCurrent ? undefined : <StatusTag size="large" status="warning">Out of date</StatusTag>}
-      blocks={[{ id: "business", label: "For", value: businessName }, { id: "dates", label: "Dates", value: dates?.value }]}
-      groups={[
-        cover.filter(({ id }) => id !== "dates"),
-        // The last line says the monthly price.
-        paymentDetails(quote, total).filter(({ id }) => id !== "monthlyPrice"),
-      ]}
+      blocks={[{ id: "business", label: "For", value: businessName }, coverDates]}
+      groups={[coverDetails(quote.ratedAnswers), paymentDetails(quote, total)]}
       total={{
         id: "amount",
         label: dueToday ? "Due today" : "Each month",

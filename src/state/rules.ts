@@ -1,5 +1,5 @@
 import { payments, sameRatedAnswers } from "../data/policy.ts";
-import type { PageAnswers, PageId, Path, PriceChange, Quote, RatedAnswers, SavedAnswers, StoredState } from "./types.ts";
+import type { AtapRequest, PageAnswers, PageId, Path, PriceChange, Quote, RatedAnswers, SavedAnswers, StoredState } from "./types.ts";
 import { validatePage } from "./validation.ts";
 
 /** The groups of answers in order, with the address of their page. Activity and details share one. */
@@ -18,6 +18,12 @@ export function ratedAnswers({ cover, details }: SavedAnswers): RatedAnswers | n
 export function isPriceCurrent({ quote, answers }: StoredState): boolean {
   const rated = ratedAnswers(answers);
   return quote !== null && rated !== null && sameRatedAnswers(quote.ratedAnswers, rated);
+}
+
+/** What the price of the quote is worth now. An old price without a request counts as failed, so there is always a way to try again. */
+export function priceStatus(state: StoredState): "current" | AtapRequest["status"] {
+  if (isPriceCurrent(state)) return "current";
+  return state.request?.kind === "quote" ? state.request.status : "failed";
 }
 
 /** True when the acceptance is for this quote and these answers. */

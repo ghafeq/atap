@@ -111,8 +111,8 @@ export function BusinessFields({ draft, edit, resultOf, headingLevel = 2 }: Busi
             name="email"
             type="email"
             label="Email"
+            hint="The contact for your policy. This demo sends no emails."
             placeholder="e.g. alex@willowbakery.example"
-            //hint="We use this as the contact on your policy. This demo sends no emails."
             autoComplete="email"
             value={draft.email}
             onChange={(event) => edit({ email: event.target.value })}

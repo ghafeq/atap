@@ -1,0 +1,12 @@
+.problem-words {
+  align-self: center;
+  padding-block-end: var(--space-inset-xlarge);
+  text-align: center;
+}
+
+.problem-logo {
+  display: block;
+  width: var(--size-control-large);
+  height: var(--size-control-large);
+  margin: 0 auto var(--space-gap-large);
+}

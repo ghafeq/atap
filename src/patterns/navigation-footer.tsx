@@ -1,6 +1,8 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Button } from "@kit/button/button.tsx";
+import type { LogoArt } from "@kit/icon/logo.tsx";
 import "@kit/shared/glass.css";
 import { Container } from "@layout/container.tsx";
 import { Row } from "@layout/row.tsx";
@@ -8,7 +10,9 @@ import "./navigation-footer.css";
 
 export type FooterAction = {
   /** What happens next, such as "Continue" or "Pay £65". */
-  label: string;
+  label: ReactNode;
+  /** A logo before the words, such as the card that pays. `null` while it is not known. */
+  logo?: LogoArt | null;
   /** An arrow after the words, for a button that says more than "Continue" and still leads to the next page. */
   trailingIcon?: "next";
   /** Shows progress and ignores presses. */
@@ -52,6 +56,7 @@ export function NavigationFooter({ onBack, action }: NavigationFooterProps) {
               variant="primary"
               type={action.form === undefined ? "button" : "submit"}
               form={action.form}
+              logo={action.logo}
               trailingIcon={action.trailingIcon}
               loading={action.loading}
               loadingLabel={action.loadingLabel}

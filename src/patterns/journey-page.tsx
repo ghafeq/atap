@@ -42,14 +42,16 @@ export interface JourneyPanelProps {
   footer?: ReactNode;
   /** What stands beside the panel. */
   beside?: ReactNode;
+  /** The content takes all the width and height of the panel, such as on the 404 page. */
+  fills?: boolean;
 }
 
 /** The white panel alone. A page uses JourneyPage. */
-export function JourneyPanel({ children, footer, beside }: JourneyPanelProps) {
+export function JourneyPanel({ children, footer, beside, fills = false }: JourneyPanelProps) {
   return (
     <div className="journey-page">
-      <div className="journey-panel">
-        <Container width="reading" align="center">{children}</Container>
+      <div className="journey-panel" data-fills={fills || undefined}>
+        <Container width={fills ? "full" : "reading"} align="center">{children}</Container>
         {footer}
       </div>
       {beside}

@@ -69,8 +69,7 @@ Components inside a pattern keep the styles above. These are the extra parts.
 | --- | --- | --- |
 | Question Step | Question | `font-heading-xlarge` |
 | | Explanation | `font-body-large` |
-| Error Summary | Title | `font-heading-medium` |
-| | Each error | `font-body` + link |
+| Error Summary | Title | `font-body` + medium, as in an Alert |
 | Review Answers | Page title | `font-heading-xlarge` |
 | | Groups | `font-heading-large` |
 | | "Changed", "Unsaved" | Status Tag |

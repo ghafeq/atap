@@ -1,7 +1,7 @@
 /*
  * Button, IconButton and LinkButton.
  * Guide: button.md
- * Needs the tokens of color, typography, spacing, sizing, shape, border and motion on the page.
+ * Needs the tokens of color, typography, spacing, sizing, shape, border, icon and motion on the page.
  *
  * Names that start with --button- are private. A brand changes the shared tokens.
  * Nothing moves on hover. The bounce on press is in ../shared/press.css.
@@ -302,6 +302,19 @@
   gap: var(--space-gap-small);
   min-width: 0;
   max-width: 100%;
+}
+
+/* Its middle is on the first line of words, and it never makes the button higher. */
+.button-content > .logo-place {
+  --logo-gap: var(--space-gap-small);
+
+  margin-block: calc((1lh - var(--size-icon-large)) / 2);
+}
+
+/* The colours of a brand cannot be seen on every fill, so there the logo has the colour of the words. */
+.button:is([data-variant="primary"], [data-variant="danger"], [data-variant="inherit"]) {
+  --logo-ink: currentcolor;
+  --logo-ink-soft: color-mix(in oklab, currentcolor 60%, transparent);
 }
 
 /* An icon that fades into another one, in the same place */

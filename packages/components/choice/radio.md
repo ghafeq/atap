@@ -52,6 +52,8 @@ As the [Checkbox](checkbox.md#how-it-looks-and-moves), with a circle. The dot gr
 - With 26rem of room the cards stand in two columns, otherwise in one. All are equally high. `direction` does nothing here.
 - **One part draws every card:** `choice-card.tsx`, for both groups. A page gives only words and the address of a picture, and never its own layout.
 - **Always the same order:** `picture`, `label`, `hint`, `detail`. In two columns the picture stands above the words, in one column before them.
+- **In one column, a card without a `detail` is a low row,** so four answers do not fill a phone. A card with a `detail` is high, so its picture and its mark stand at the top, next to the label (the owner, 2026-12-27).
+- **The `hint` uses `font-body`, not `font-body-small`** (the owner, 2026-12-27). People decide by it, and it can be a whole sentence.
 - **Split long answers.** The `label` is short, such as "One leased shop". What explains it is the `hint`, such as "With equipment kept on site". In one group, all options have a hint or none.
 - `picture` is decorative. The words must say the same.
 - `detail` on an option is the one fact that people compare, such as "Up to £1,000,000". It is as strong as the label and stands at the bottom, so the details of a row line up.

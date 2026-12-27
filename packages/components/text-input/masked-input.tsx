@@ -1,5 +1,6 @@
 "use client";
 
+import type { LogoArt } from "../icon/logo.tsx";
 import { MaskedField } from "./masked-field.tsx";
 import type { FieldBase, FieldStates, TextProps } from "./text-input.types.ts";
 
@@ -11,8 +12,8 @@ export type MaskedInputProps = Omit<FieldBase, "value" | "defaultValue" | "maxLe
      * No fixed letters or digits in it: "+1" belongs in `prefix`.
      */
     mask: string;
-    /** The address of a small, decorative logo before the text, such as the brand of a card. Say in words what it shows. */
-    picture?: string;
+    /** A small, decorative logo before the text, such as the brand of a card. Say in words what it shows. `null`: not known yet. */
+    logo?: LogoArt | null;
     /** What people typed, without the fixed signs. */
     value?: string;
     defaultValue?: string;

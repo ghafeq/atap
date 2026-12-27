@@ -1,7 +1,8 @@
+import { isPurchase, isQuote } from "../data/checks.ts";
 import { monthlyPriceFor, payments, policy, today } from "../data/policy.ts";
-import { type Check, either, isNumber, isText, listOf, oneOf, orNull, parseAs, recordOf, shape } from "../lib/shape.ts";
+import { either, oneOf, parseAs, recordOf, shape } from "../lib/shape.ts";
 import type {
-  PaymentResult, Purchase, Quote, QuoteResult, RatedAnswers, Receipt, RequestKind, Service, Store,
+  PaymentResult, Purchase, Quote, QuoteResult, RatedAnswers, RequestKind, Service, Store,
 } from "../state/types.ts";
 
 export const serviceKey = "atap:service";
@@ -16,35 +17,12 @@ interface Records {
   failNext: Record<RequestKind, boolean>;
 }
 
-export const isQuote: Check<Quote> = shape<Quote>({
-  id: isText,
-  monthlyPrice: isNumber,
-  ratedAnswers: shape<RatedAnswers>({
-    covers: listOf(oneOf("public-liability", "business-equipment")),
-    equipmentCover: orNull(isNumber),
-    tradingSince: isNumber,
-    annualTurnover: isNumber,
-    employees: isNumber,
-    previousClaims: oneOf("none", "some"),
-    coverStart: isText,
-  }),
-});
-
-export const isPurchase: Check<Purchase> = shape<Purchase>({
-  reference: isText,
-  receipt: shape<Receipt>({ amountPaid: isNumber, paidOn: isText, paymentsLeft: isNumber }),
-  startsOn: isText,
-  endsOn: isText,
-  employees: isNumber,
-  monthlyPrice: isNumber,
-});
-
 const isFlag = oneOf(true, false);
 
 const isRecords = shape<Records>({
   quoteResults: recordOf<QuoteResult>(either(
     shape({ status: oneOf("quoted"), quote: isQuote }),
-    either(shape({ status: oneOf("failed") }), shape({ status: oneOf("no-demo-price") })),
+    shape({ status: oneOf("failed", "no-demo-price") }),
   )),
   paymentResults: recordOf<PaymentResult>(either(
     shape({ status: oneOf("paid"), purchase: isPurchase }),

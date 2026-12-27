@@ -1,6 +1,7 @@
 "use client";
 
 import { type ChangeEvent, type ReactNode, useState } from "react";
+import { LogoPlace } from "../shared/logo-place.tsx";
 import { Field } from "./field.tsx";
 import { applyMask, slotCount, unmask } from "./mask.ts";
 import type { MaskedInputProps } from "./masked-input.tsx";
@@ -13,7 +14,7 @@ interface Inside {
 }
 
 /** The part that MaskedInput and DateInput share. */
-export function MaskedField({ mask, value, defaultValue, onValueChange, onChange, placeholder, picture, ...rest }: MaskedInputProps & Inside) {
+export function MaskedField({ mask, value, defaultValue, onValueChange, onChange, placeholder, logo, ...rest }: MaskedInputProps & Inside) {
   const [own, setOwn] = useState(defaultValue ?? "");
   const text = applyMask(unmask(value ?? own, mask), mask);
   const change = (event: ChangeEvent<HTMLInputElement>) => {
@@ -35,7 +36,7 @@ export function MaskedField({ mask, value, defaultValue, onValueChange, onChange
       {...rest}
       type="text"
       look="mask"
-      start={picture && <img className="text-input-picture" src={picture} alt="" />}
+      start={logo !== undefined && <LogoPlace logo={logo} />}
       value={text}
       onChange={change}
       placeholder={placeholder}

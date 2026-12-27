@@ -42,6 +42,8 @@
   },
   "include": [
     "next-env.d.ts",
+    "playwright.config.ts",
+    "e2e/**/*.ts",
     "app/**/*.ts",
     "app/**/*.tsx",
     "src/**/*.ts",

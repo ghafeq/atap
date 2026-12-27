@@ -1,13 +1,20 @@
 "use client";
 
 import { Card } from "@kit/card/card.tsx";
+import { type Fact, FactList } from "@kit/fact-list/fact-list.tsx";
 import { coverLabels } from "@/data/labels.ts";
 import { coverFacts, policy } from "@/data/policy.ts";
 import { formatDate, pounds } from "@/lib/format.ts";
 import type { RatedAnswers } from "@/state/types.ts";
-import { type Fact, FactList } from "@kit/fact-list/fact-list.tsx";
 
-/** The facts of the cover, for the card and for QuotePaper, so they never differ. */
+/** For the card and for QuotePaper, so they never differ. */
+export const coverDates: Fact = {
+  id: "dates",
+  label: "Dates",
+  value: `${formatDate(policy.startsOn)} to ${formatDate(policy.endsOn)}`,
+};
+
+/** The facts of the cover without its dates, for the card and for QuotePaper. */
 export function coverDetails({ covers, equipmentCover }: RatedAnswers): readonly Fact[] {
   return [
     ...(covers.includes("public-liability") ? [
@@ -27,7 +34,6 @@ export function coverDetails({ covers, equipmentCover }: RatedAnswers): readonly
       },
     ]),
     { id: "exclusion", label: "Not covered", value: coverFacts.exclusion },
-    { id: "dates", label: "Dates", value: `${formatDate(policy.startsOn)} to ${formatDate(policy.endsOn)}` },
   ];
 }
 
@@ -42,9 +48,10 @@ export interface CoverCardProps {
 
 /** What the quote covers. */
 export function CoverCard({ ratedAnswers, title, showDates = true }: CoverCardProps) {
+  const facts = coverDetails(ratedAnswers);
   return (
     <Card as={title ? "section" : "div"} compact title={title} headingLevel={2}>
-      <FactList facts={coverDetails(ratedAnswers).filter(({ id }) => showDates || id !== "dates")} />
+      <FactList facts={showDates ? [...facts, coverDates] : facts} />
     </Card>
   );
 }

@@ -18,7 +18,7 @@ export function ActivityForm({ title }: { title: string }) {
     <QuestionPage
       {...useQuestionPage("/", [activity, details])}
       title={title}
-      description="Three short pages, then your price. You do not need an account."
+      description="Three pages of questions, then your price. You do not need an account."
       notice={state.savedDataUnreadable && (
         <Alert status="warning" title="We could not read your saved answers">Please start again from here.</Alert>
       )}

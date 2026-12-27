@@ -19,12 +19,13 @@ export function JourneySteps() {
   const { state, canOpen, nextStep } = useAtap();
   const address = usePathname();
   const router = useRouter();
-  if (state.status === "loading") return null;
+  // The steps are there from the first paint, or they would push the page down when the answers arrive.
+  const isLoading = state.status === "loading";
 
   const isOn = (path: string) => steps.findIndex(({ paths }) => (paths as readonly string[]).includes(path));
   if (address !== "/confirmation" && isOn(address) < 0) return null; // The 404 page.
   // The route guard is about to move Alex to the next step.
-  const path = canOpen(address as Path) ? address : nextStep;
+  const path = isLoading || canOpen(address as Path) ? address : nextStep;
   const current = path === "/confirmation" ? steps.length : isOn(path);
 
   return (
@@ -36,7 +37,7 @@ export function JourneySteps() {
       steps={steps.map(({ name, description, paths }) => ({
         name,
         description,
-        disabled: state.purchase !== null || (current >= isOn("/quote") && state.quote !== null && paths[0] !== "/quote"),
+        disabled: isLoading || state.purchase !== null || (current >= isOn("/quote") && state.quote !== null && paths[0] !== "/quote"),
       }))}
       current={current}
       finishedLabel="All done"

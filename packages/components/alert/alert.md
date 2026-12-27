@@ -38,7 +38,7 @@ News that belongs to a page or a part of it. It stays until it is no longer true
 
 ## Rules
 
-1. **Use one variant in a product.** Two looks for the same status look like two meanings.
+1. **Use one variant in a product.** Two looks for the same status look like two meanings. In Atap that is `soft`.
 
    | Variant | Good for |
    | --- | --- |

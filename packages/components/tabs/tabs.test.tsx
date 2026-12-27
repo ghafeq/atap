@@ -91,8 +91,8 @@ test("the product can keep the value, and a tab that is gone gives way to the fi
 });
 
 test("a logo is decorative, because the label says the same", () => {
-  show(<Tabs label="Pay with" tabs={[{ value: "a", label: "PayPal", picture: "/paypal.svg", content: "A" }]} />);
-  assert.equal(page.querySelector(".tabs-picture")?.getAttribute("alt"), "");
+  show(<Tabs label="Pay with" tabs={[{ value: "a", label: "PayPal", logo: { href: "/logos.svg#paypal", ratio: 0.75 }, content: "A" }]} />);
+  assert.equal(page.querySelector(".logo")?.getAttribute("aria-hidden"), "true");
   assert.equal(page.querySelector("[role=tab]")?.textContent, "PayPal");
 });
 

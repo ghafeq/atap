@@ -2,14 +2,15 @@
 
 import { type ReactNode, useId } from "react";
 import { Stack } from "@layout/stack.tsx";
-import { ErrorSummary, type SummaryError } from "./error-summary.tsx";
+import { ErrorSummary } from "./error-summary.tsx";
 import { JourneyPage } from "./journey-page.tsx";
 
 export interface QuestionPageProps {
   /** The question. It is the `h1`. */
   title: string;
   description: string;
-  errors: readonly SummaryError[];
+  /** How many answers are wrong. */
+  errorCount: number;
   /** Leave it out on the first page. */
   onBack?: () => void;
   onContinue: () => void;
@@ -20,11 +21,11 @@ export interface QuestionPageProps {
 }
 
 /** One question, or one small group of questions. Guide: docs/design-language/layout/page-layouts.md#question */
-export function QuestionPage({ errors, onContinue, notice, children, ...page }: QuestionPageProps) {
+export function QuestionPage({ errorCount, onContinue, notice, children, ...page }: QuestionPageProps) {
   const form = useId();
   return (
     <JourneyPage {...page} action={{ label: "Continue", form }}>
-      <ErrorSummary errors={errors} />
+      <ErrorSummary count={errorCount} />
       {notice}
       <form
         id={form}

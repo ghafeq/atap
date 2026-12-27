@@ -4,12 +4,12 @@ import { useState } from "react";
 import { Button } from "@kit/button/button.tsx";
 import { Card } from "@kit/card/card.tsx";
 import { Drawer } from "@kit/drawer/drawer.tsx";
+import { FactList } from "@kit/fact-list/fact-list.tsx";
 import { Row } from "@layout/row.tsx";
 import { Stack } from "@layout/stack.tsx";
 import { testCard } from "@/data/policy.ts";
 import { correctedEmployees, sampleAnswers } from "@/data/sample.ts";
 import { employeeCount } from "@/lib/format.ts";
-import { FactList } from "@kit/fact-list/fact-list.tsx";
 import { useAtap } from "@/state/provider.tsx";
 import type { RequestKind } from "@/state/types.ts";
 

@@ -2,9 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Alert } from "@kit/alert/alert.tsx";
 import { AlertSlot } from "@kit/alert/alert-slot.tsx";
-import { Button } from "@kit/button/button.tsx";
 import { Stack } from "@layout/stack.tsx";
 import { pounds } from "@/lib/format.ts";
 import { AnswerSummary } from "@/patterns/answer-summary.tsx";
@@ -18,12 +16,13 @@ import { pagesWithChanges } from "@/state/rules.ts";
 import type { PageId } from "@/state/types.ts";
 import { EditDrawer } from "./edit-drawer.tsx";
 import { PriceCard } from "./price-card.tsx";
+import { UnsavedChanges } from "./unsaved-changes.tsx";
 
 interface Edit {
   /** New each time, so the drawer starts without old errors. */
   id: number;
   page: PageId;
-  startAtEmployees: boolean;
+  onlyEmployees: boolean;
   /** Opened with "Continue editing". That button goes away, so it cannot get the focus back. */
   fromNotice: boolean;
   /** False while the drawer leaves. */
@@ -43,8 +42,8 @@ export function QuoteReview({ title }: { title: string }) {
   const unsavedPages = pagesWithChanges(state);
   const firstUnsaved = unsavedPages[0];
 
-  const openEdit = (page: PageId, { startAtEmployees = false, fromNotice = false } = {}) =>
-    setEdit((last) => ({ id: (last?.id ?? 0) + 1, page, startAtEmployees, fromNotice, open: true }));
+  const openEdit = (page: PageId, { onlyEmployees = false, fromNotice = false } = {}) =>
+    setEdit((last) => ({ id: (last?.id ?? 0) + 1, page, onlyEmployees, fromNotice, open: true }));
   const closeEdit = () => setEdit((last) => last && { ...last, open: false });
 
   // The drawer gives the focus back to the Edit button when it closes. This effect runs after that.
@@ -85,37 +84,24 @@ export function QuoteReview({ title }: { title: string }) {
           <Stack gap="medium">
             <AlertSlot>
               {firstUnsaved && !isEditing && (
-                <Alert
-                  status="warning"
-                  title="You have changes that are not saved"
-                  action={
-                    <>
-                      {!isPaymentWorking && (
-                        <Button size="medium" onClick={() => openEdit(firstUnsaved, { fromNotice: true })}>
-                          Continue editing
-                        </Button>
-                      )}
-                      <Button
-                        size="medium"
-                        onClick={() => {
-                          // The notice speaks about all changes, so none stays behind.
-                          for (const page of unsavedPages) actions.cancelEdit(page);
-                          // The pressed button goes away.
-                          priceCard.current?.focus();
-                        }}
-                      >
-                        Discard changes
-                      </Button>
-                    </>
-                  }
-                >
-                  Your price does not include them yet.
-                </Alert>
+                <UnsavedChanges
+                  // Saving waits for a payment, so editing does too.
+                  onContinue={isPaymentWorking ? undefined : () => openEdit(firstUnsaved, { fromNotice: true })}
+                  onDiscard={() => {
+                    // The notice speaks about all changes, so none stays behind.
+                    for (const page of unsavedPages) actions.cancelEdit(page);
+                    // The pressed button goes away.
+                    priceCard.current?.focus();
+                  }}
+                />
               )}
             </AlertSlot>
             <PriceCard
               ref={priceCard}
-              onEditEmployees={isPaymentWorking ? undefined : () => openEdit("details", { startAtEmployees: true })}
+              onEditEmployees={isPaymentWorking ? undefined : () => openEdit("details", {
+                // Unsaved typing can have an error in another field, and Alex must see that field.
+                onlyEmployees: !unsavedPages.includes("details"),
+              })}
               onTryAgain={() => {
                 actions.askForQuote();
                 // The pressed button goes away.
@@ -137,6 +123,7 @@ export function QuoteReview({ title }: { title: string }) {
             <AnswerSummary
               answers={answers}
               headingLevel={3}
+              folds
               onEdit={isPaymentWorking ? undefined : (page) => openEdit(page)}
             />
           </Section>
@@ -149,7 +136,7 @@ export function QuoteReview({ title }: { title: string }) {
           key={edit.id}
           page={edit.page}
           open={edit.open}
-          startAtEmployees={edit.startAtEmployees}
+          onlyEmployees={edit.onlyEmployees}
           onCancel={() => {
             priceTakesFocus.current = edit.fromNotice;
             closeEdit();

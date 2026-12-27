@@ -1,6 +1,7 @@
 import type { Status } from "../shared/status.ts";
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import type { IconName } from "../icon/icon.tsx";
+import type { LogoArt } from "../icon/logo.tsx";
 
 export type ButtonSize = "small" | "medium" | "large";
 export type ButtonShape = "default" | "pill";
@@ -32,6 +33,8 @@ interface Label {
   children: ReactNode;
   /** Before the words: what the button does, such as `upload`. */
   leadingIcon?: IconName;
+  /** A small, decorative logo before the words, such as the card that pays. `null`: not known yet. Its place opens when it comes. */
+  logo?: LogoArt | null;
   /** After the words: where it leads, such as `next` or `expand`. */
   trailingIcon?: IconName;
   /**
@@ -108,7 +111,7 @@ export type IconButtonProps = Omit<ElementProps<"button">, "aria-label" | "aria-
 
 export type LinkButtonProps = ElementProps<"a"> &
   Shared &
-  Label & {
+  Omit<Label, "logo"> & {
     href: string;
     /** Default: `secondary`. A link goes somewhere, so it never deletes. */
     variant?: Exclude<ButtonVariant, "danger">;

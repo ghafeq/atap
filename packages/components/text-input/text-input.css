@@ -116,10 +116,8 @@
   color: var(--color-text-secondary);
 }
 
-.text-input-picture {
-  flex: none;
-  width: auto;
-  height: var(--size-icon-large);
+.text-input-box > .logo-place {
+  --logo-gap: var(--text-input-gap);
 }
 
 .text-input-icon {

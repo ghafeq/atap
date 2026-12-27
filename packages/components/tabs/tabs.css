@@ -180,20 +180,19 @@
   gap: var(--space-gap-small);
 }
 
-.tabs-picture {
-  flex: none;
-  width: auto;
-  height: var(--size-icon-medium);
+/* As high as the words. */
+.tabs-face {
+  --logo-height: 1lh;
 }
 
 /* On a phone, three tabs with a logo still fit. */
-@media (max-width: 30rem) {
-  .tabs-picture {
-    height: var(--size-icon-small);
-  }
+.tabs-face:has(> .logo) {
+  gap: var(--space-gap-xsmall);
+}
 
-  .tabs-face:has(> .tabs-picture) {
-    gap: var(--space-gap-xsmall);
+@media (min-width: 48rem) {
+  .tabs-face:has(> .logo) {
+    gap: var(--space-gap-small);
   }
 }
 

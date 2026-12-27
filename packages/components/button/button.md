@@ -14,7 +14,7 @@ Status: approved on 2026-12-25, with `loadingLabel` optional. Built. **Added and
 <LinkButton href="/plans" trailingIcon="next">See plans</LinkButton>
 ```
 
-The page needs `styles.css` from `packages/typography`, and `tokens.css` from `color`, `spacing`, `sizing`, `shape`, `border` and `motion`. The project serves `packages/icon/icons.svg` as `/icons.svg`.
+The page needs `styles.css` from `packages/typography`, and `tokens.css` from `color`, `spacing`, `sizing`, `shape`, `border`, `icon` and `motion`. The project serves `packages/icon/icons.svg` as `/icons.svg`.
 
 ## Props
 
@@ -24,6 +24,7 @@ The page needs `styles.css` from `packages/typography`, and `tokens.css` from `c
 | `size` | medium, small, large | Yes | Yes | Yes |
 | `shape` | default, pill | Yes | Yes | Yes |
 | `leadingIcon`, `trailingIcon` | One of our icon names | Yes | | Yes |
+| `logo` | A [Logo](../icon/logo.tsx) before the words, or `null` while it is not known | Yes | | |
 | `icon`, `aria-label` | Both required | | Yes | |
 | `loading` | true or false | Yes | Yes | |
 | `loadingLabel` | Words such as "Saving" | Shown and announced | Announced | |
@@ -41,6 +42,7 @@ Everything else that the element accepts works too, such as `type`, `form` and `
 2. **Danger is for what cannot be undone (source: Atlassian).**
 3. **Words start with a verb, in sentence case (source: Atlassian).** "Save changes", not "Changes".
 4. **A leading icon says what the button does. A trailing one says where it leads.** See [Iconography](../../../docs/design-language/iconography/rules.md#next-to-text).
+   `logo` stands in the place of an icon: what the button uses, such as the card that pays (the owner, 2026-12-27). It is decorative, so the page must also say it in words. It has no box around it, and on a primary button it is white (the owner, 2026-12-27). It opens as in a [MaskedInput](../text-input/text-input.md#maskedinput).
 5. **`subtle` is for a button that is not the main thing where it stands (source: Atlassian).** Its icon is grey: the cross of a dialog, or a button in a field. Its words have the colour of the text: "Next" in a Pagination. Every cross that closes or removes something uses it, except in an Alert.
 6. **`outline` has a grey edge and no fill (ours).** It is quieter than `tertiary`, which has the colour of the brand. A Pagination uses it for the current page.
 7. **`inherit` takes the colour of the text around it (ours).** Use it only on a coloured surface, where our other colours would compete or be hard to read. An Alert uses it for its cross. An IconButton gets no edge.

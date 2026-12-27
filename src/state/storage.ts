@@ -1,8 +1,8 @@
+import { isClaims, isCoverAnswers, isCovers, isDetailsAnswers, isPurchase, isQuote } from "../data/checks.ts";
 import { type Check, either, isNumber, isText, listOf, oneOf, orNull, parseAs, shape } from "../lib/shape.ts";
-import { isPurchase, isQuote } from "../service/service.ts";
 import type {
-  Acceptance, ActivityAnswers, AtapRequest, AtapState, BusinessAnswers, CoverAnswers, CoverDraft, CoverId,
-  DetailsAnswers, DetailsDraft, PageId, PreviousClaims, RequestKind, SavedAnswers, SavedDrafts, Store, StoredState,
+  Acceptance, ActivityAnswers, AtapRequest, AtapState, BusinessAnswers, CoverDraft, DetailsDraft, PageId,
+  RequestKind, SavedAnswers, SavedData, SavedDrafts, Store, StoredState,
 } from "./types.ts";
 
 export const stateKey = "atap:state";
@@ -10,8 +10,6 @@ export const stateKey = "atap:state";
 const formatVersion = 2;
 
 const isPageId: Check<PageId> = oneOf("activity", "business", "cover", "details");
-const isCovers: Check<readonly CoverId[]> = listOf(oneOf("public-liability", "business-equipment"));
-const isClaims: Check<PreviousClaims> = oneOf("none", "some");
 const isKind: Check<RequestKind> = oneOf("quote", "payment");
 
 const isActivity = shape<ActivityAnswers>({ activity: isText });
@@ -24,11 +22,8 @@ const isStoredState = shape<StoredState>({
   answers: shape<SavedAnswers>({
     activity: orNull(isActivity),
     business: orNull(isBusiness),
-    cover: orNull(shape<CoverAnswers>({ covers: isCovers, equipmentCover: orNull(isNumber), coverStart: isText })),
-    details: orNull(shape<DetailsAnswers>({
-      tradingSince: isNumber, annualTurnover: isNumber, employees: isNumber,
-      previousClaims: isClaims,
-    })),
+    cover: orNull(isCoverAnswers),
+    details: orNull(isDetailsAnswers),
   }),
   draft: shape<SavedDrafts>({
     activity: orNull(isActivity),
@@ -45,10 +40,7 @@ const isStoredState = shape<StoredState>({
   previousQuote: orNull(isQuote),
   acceptance: orNull(shape<Acceptance>({ quoteId: isText, answersVersion: isNumber })),
   request: orNull<AtapRequest>(either(
-    either(
-      shape({ kind: isKind, status: oneOf("working"), attemptId: isText, answersVersion: isNumber }),
-      shape({ kind: isKind, status: oneOf("failed"), attemptId: isText, answersVersion: isNumber }),
-    ),
+    shape({ kind: isKind, status: oneOf("working", "failed"), attemptId: isText, answersVersion: isNumber }),
     shape({ kind: oneOf("quote"), status: oneOf("no-demo-price"), attemptId: isText, answersVersion: isNumber }),
   )),
   purchase: orNull(isPurchase),
@@ -62,7 +54,7 @@ interface SavedFile {
 const isSavedFile = shape<SavedFile>({ version: oneOf(formatVersion), state: isStoredState });
 
 /** Reads the saved state. Blocked storage counts as "empty". An old version or broken text is "unreadable". */
-export function load(store: Store): StoredState | "empty" | "unreadable" {
+export function load(store: Store): SavedData {
   let text: string | null;
   try {
     text = store.getItem(stateKey);

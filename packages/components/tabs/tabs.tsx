@@ -3,6 +3,7 @@
 import { type KeyboardEvent, type ReactNode, useId, useLayoutEffect, useRef, useState } from "react";
 import type { StandaloneIcon } from "../button/button.types.ts";
 import { Icon, type IconName } from "../icon/icon.tsx";
+import { Logo, type LogoArt } from "../icon/logo.tsx";
 import { StatusTag } from "../status-tag/status-tag.tsx";
 import { Tooltip } from "../tooltip/tooltip.tsx";
 import { ScrollBar, showPlace } from "./scroll-bar.tsx";
@@ -19,8 +20,8 @@ export interface Tab<V extends string = string> {
   /** What shows while this tab is chosen. */
   content: ReactNode;
   icon?: IconName;
-  /** The address of a small logo, in place of an icon, such as "/payment/paypal.svg". The label must say the same. */
-  picture?: string;
+  /** A small logo, in place of an icon. The label must say the same. */
+  logo?: LogoArt;
   /** How many things are in it. Above 99 it says "99+". */
   count?: number;
   /** What a screen reader says for the number, such as "3 new". Default: the number. */
@@ -29,7 +30,7 @@ export interface Tab<V extends string = string> {
 }
 
 /** Only the icons that people understand without words. */
-export type IconTab<V extends string = string> = Omit<Tab<V>, "count" | "countLabel" | "icon" | "picture"> & { icon: Exclude<StandaloneIcon, "clear"> };
+export type IconTab<V extends string = string> = Omit<Tab<V>, "count" | "countLabel" | "icon" | "logo"> & { icon: Exclude<StandaloneIcon, "clear"> };
 
 type Looks<V extends string> =
   | { iconOnly?: false; tabs: readonly Tab<V>[] }
@@ -170,7 +171,7 @@ export function Tabs<V extends string>({
                   <span className="press-part">
                     <span className="tabs-face">
                       {tab.icon && <Icon name={tab.icon} />}
-                      {!iconOnly && tab.picture && <img className="tabs-picture" src={tab.picture} alt="" />}
+                      {!iconOnly && tab.logo && <Logo logo={tab.logo} />}
                       {!iconOnly && <span>{tab.label}</span>}
                       {!iconOnly && tab.count !== undefined && (
                         <>

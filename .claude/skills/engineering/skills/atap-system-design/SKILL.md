@@ -39,9 +39,17 @@ A layer uses only the layers below it.
 
 Rated answers: covers, equipmentCover, tradingSince, annualTurnover, employees, previousClaims, coverStart. The order of covers does not matter.
 
+## Files in src/state/
+
+- `reducer.ts` decides what is allowed. `rules.ts` works out what follows from the state.
+- `session.ts` runs a press from start to end: it saves, asks the service and ignores a second press. It has no React, so tests can run the whole journey.
+- `provider.tsx` only connects the session to React.
+- The shape of saved data that the state and the service share is in `src/data/checks.ts`.
+
 ## Worked out, never stored
 
 - Price is current: the quote's rated answers equal the saved ones.
+- Price status: current, or what the request for a new price says. An old price without a request counts as failed.
 - Payment is open: the price is current, the acceptance matches the quote id and answersVersion, and there is no purchase.
 - Total: monthly price times 12.
 

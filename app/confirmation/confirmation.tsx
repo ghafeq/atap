@@ -1,50 +1,21 @@
 "use client";
 
-import { useEffect } from "react";
 import { Alert } from "@kit/alert/alert.tsx";
 import { Button } from "@kit/button/button.tsx";
 import { Card } from "@kit/card/card.tsx";
 import { IconText } from "@kit/icon/icon-text.tsx";
 import { StatusTag } from "@kit/status-tag/status-tag.tsx";
+import { FactList } from "@kit/fact-list/fact-list.tsx";
 import { Stack } from "@layout/stack.tsx";
 import { employeeCount, formatDate, pounds } from "@/lib/format.ts";
 import { CoverCard } from "@/patterns/cover-card.tsx";
-import { FactList } from "@kit/fact-list/fact-list.tsx";
 import { JourneyPage } from "@/patterns/journey-page.tsx";
 import { Paper } from "@/patterns/paper.tsx";
 import { StaffNote } from "@/patterns/staff-note.tsx";
 import { useAtap } from "@/state/provider.tsx";
 import { PolicyTimeline } from "./policy-timeline.tsx";
+import { useLightPrint } from "./use-light-print.ts";
 import "./confirmation.css";
-
-/** Prints in light colours. The pale text of the dark theme would be hard to read on white paper. */
-function useLightPrint() {
-  useEffect(() => {
-    const page = document.documentElement;
-    /** The theme from before printing. `null`: the page had none. `undefined`: nothing prints now. */
-    let before: string | null | undefined;
-
-    const useLight = () => {
-      // A second "beforeprint" must not save our own "light".
-      if (before === undefined) before = page.getAttribute("data-theme");
-      page.setAttribute("data-theme", "light");
-    };
-    const putBack = () => {
-      if (before === undefined) return;
-      if (before === null) page.removeAttribute("data-theme");
-      else page.setAttribute("data-theme", before);
-      before = undefined;
-    };
-
-    window.addEventListener("beforeprint", useLight);
-    window.addEventListener("afterprint", putBack);
-    return () => {
-      window.removeEventListener("beforeprint", useLight);
-      window.removeEventListener("afterprint", putBack);
-      putBack();
-    };
-  }, []);
-}
 
 export function Confirmation({ title }: { title: string }) {
   const { state, totalPrice } = useAtap();

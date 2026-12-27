@@ -8,7 +8,7 @@ No account is needed. Atap is a fictional brand and Willow Bakery is fictional d
 
 <table>
   <tr>
-    <td width="76%"><img src="docs/images/corrected-quote.jpg" alt="The Quote page on a large screen after the correction to 4 employees. The price is £82 a month, with Before: £65 beside it and the reason below. The quote document stands on the right."></td>
+    <td width="76%"><img src="docs/images/corrected-quote.jpg" alt="The Quote page on a large screen after the correction to 4 employees. The price is £82 a month, with Before: £65 a month and the reason below it. The quote document stands on the right."></td>
     <td width="24%"><img src="docs/images/confirmation-mobile.jpg" alt="The confirmation page on a phone. The demo policy DEMO-WB-001 is active, with its start date, monthly payments and end date."></td>
   </tr>
   <tr>
@@ -25,7 +25,7 @@ Open the [live demo](https://atap-psi.vercel.app) and press **Demo controls**. I
 
 1. Beside "Sample answers", press **Fill in**. Then press **Continue** on each of the three pages.
 2. Press **Get my quote**. The price is £65 a month for 2 employees.
-3. Press **Edit employees**, type 4 and save. The price changes to £82, with "Before: £65" and the reason.
+3. Press **Edit employees**, type 4 and save. The price changes to £82, with "Before: £65 a month" and the reason.
 4. Press **Accept £82 a month**.
 5. Type the test card below, then press **Pay £82**.
 
@@ -59,8 +59,8 @@ Each forced failure happens once. **Try again** then works.
 
 | Part | What happens |
 | --- | --- |
-| 1. Get the quote | Alex answers three short pages, checks the answers and gets £65 a month for 2 employees |
-| 2. Correct the quote | Alex changes the count to 4 and sees £82 with "Before: £65" and the reason |
+| 1. Get the quote | Alex answers three pages, checks the answers and gets £65 a month for 2 employees |
+| 2. Correct the quote | Alex changes the count to 4 and sees £82 with "Before: £65 a month" and the reason |
 | 3. Accept and pay | Alex accepts the new quote, pays with a test card and gets a policy and receipt |
 
 <details>
@@ -124,7 +124,7 @@ flowchart TD
 
 The interface uses a custom design system in `packages/`, with 14 foundations and 46 components. [ARCHITECTURE.md](ARCHITECTURE.md) explains its layers and rules, and [lists every foundation and component](ARCHITECTURE.md#7-foundations-and-components).
 
-The rules are also written as skills for AI coding agents in `.claude/skills/`, so an agent follows the same decisions in every step.
+The rules are also written as skills for AI coding agents in `.claude/skills/`, so an agent follows the same decisions in every step. One of them, `atap-quality-review`, scores every page on nine areas and asks for proof of each score.
 
 ## Run it
 
@@ -141,13 +141,19 @@ Open http://localhost:3000.
 npm run typecheck
 npm test
 npm run build
+npx playwright install chromium
+npm run test:browser
 ```
 
 ## Checks
 
-`npm test` runs 218 automatic tests. They cover the state and quote rules, validation, storage, the simulated service, the test card, the number and date formats, and the lists of activities and premises. Three of them check that the pages reuse the design system: no raw values, no hand-made buttons, links or fact lists. They do not cover how the pages behave.
+`npm test` runs 235 automatic tests. They cover the whole journey without a browser, from the first answer to the policy, and the state and quote rules, validation, storage, the simulated service, the test card, the number and date formats, and the lists of activities and premises. Three of them check that the pages reuse the design system: no raw values, no hand-made buttons, links or fact lists. Three more check the clean code rules, such as which folder may import from which.
 
-These checks were done on a production build, in one Chromium browser on a Mac, mostly with a script that pressed the buttons:
+`npm run test:browser` runs eight tests in Chromium, each at desktop and phone size, on a production build. Five follow people: the whole journey with a wrong count, a failed payment and a retry, saved answers after the tab was closed, both error pages, and an address that does not exist. The journey test also fails when the browser reports an error or the security rules block a file. Three check quality: no page jumps while it loads, loads more than 200KB of JavaScript or sticks out at 320px wide, every address has the security headers, and "Start again" deletes the answers.
+
+GitHub runs all of these, and the tests of the components, on every push: see `.github/workflows/checks.yml`.
+
+These checks were done by hand on a production build, in one Chromium browser on a Mac, mostly with a script that pressed the buttons:
 
 - Every step of "Try it", from the first question to the policy
 - Every row of "Recovery states"

@@ -31,7 +31,7 @@ The page needs `styles.css` from `packages/typography`, `/icons.svg`, and `token
 | Prop | Values (default first) |
 | --- | --- |
 | `label` | Words, required. Only read aloud. |
-| `tabs` | `value`, `label`, `content`, and if needed `icon`, `picture` (the address of a logo), `count`, `countLabel`, `disabled` |
+| `tabs` | `value`, `label`, `content`, and if needed `icon`, `logo` (a [Logo](../icon/logo.tsx)), `count`, `countLabel`, `disabled` |
 | `value` with `onValueChange`, or `defaultValue` | The first tab that is not off |
 | `orientation` | horizontal, vertical |
 | `iconOnly` | false, true. Every tab then needs an `icon` that people understand without words, and shows its name in a tooltip. |

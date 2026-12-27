@@ -17,7 +17,7 @@ export const emptyCard: CardDraft = { cardNumber: "", expiry: "", securityCode: 
 
 export type CardBrand = "visa" | "mastercard" | "amex";
 
-interface CardForm {
+export interface CardForm {
   /** Null while the first digits do not say it yet. */
   brand: CardBrand | null;
   name: string | null;
@@ -37,6 +37,12 @@ const cardForms: readonly { starts: RegExp; form: CardForm }[] = [
 /** The first digits of a card number say its brand. The brand says how the number is written and how long the code is. */
 export function cardFormOf(cardNumber: string): CardForm {
   return cardForms.find(({ starts }) => starts.test(cardNumber))?.form ?? unknownCard;
+}
+
+/** What a new card number changes. A code that is too long for the new brand gets shorter, so nothing hides in its field. */
+export function cardNumberChange({ securityCode }: CardDraft, cardNumber: string): Partial<CardDraft> {
+  const { codeLength } = cardFormOf(cardNumber);
+  return securityCode.length > codeLength ? { cardNumber, securityCode: securityCode.slice(0, codeLength) } : { cardNumber };
 }
 
 const digitsOf = (text: string) => text.replace(/\D/g, "");

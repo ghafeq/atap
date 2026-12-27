@@ -133,27 +133,16 @@ export interface Purchase {
 
 export type RequestKind = "quote" | "payment";
 
-interface Attempt {
+/** One press of "Get my quote" or "Pay", and the answers that it was for. */
+export interface Attempt {
   attemptId: string;
   answersVersion: number;
 }
 
-export interface WorkingRequest extends Attempt {
-  kind: RequestKind;
-  status: "working";
-}
-
-export interface FailedRequest extends Attempt {
-  kind: RequestKind;
-  status: "failed";
-}
-
-export interface NoDemoPriceRequest extends Attempt {
-  kind: "quote";
-  status: "no-demo-price";
-}
-
-export type AtapRequest = WorkingRequest | FailedRequest | NoDemoPriceRequest;
+export type AtapRequest = Attempt & (
+  | { kind: RequestKind; status: "working" | "failed" }
+  | { kind: "quote"; status: "no-demo-price" }
+);
 
 // State
 
@@ -177,85 +166,32 @@ export interface AtapState extends StoredState {
 
 // Actions
 
-export interface LoadedAction {
-  type: "loaded";
-  saved: StoredState | "empty" | "unreadable";
-}
-
-/** Another tab saved. This tab takes over what is in the storage now. */
-export interface OtherTabSavedAction {
-  type: "other-tab-saved";
-  saved: StoredState | "empty" | "unreadable";
-}
-
-export interface EditDraftAction {
-  type: "edit-draft";
-  /** The whole draft of each page that changed. */
-  drafts: Partial<PageDrafts>;
-}
-
-export interface SavePageAction {
-  type: "save-page";
-  page: PageId;
-}
-
-export interface CancelEditAction {
-  type: "cancel-edit";
-  page: PageId;
-}
-
-export interface AskForQuoteAction {
-  type: "ask-for-quote";
-  attemptId: string;
-}
-
-export interface QuoteArrivedAction extends Attempt {
-  type: "quote-arrived";
-  quote: Quote;
-}
-
-export interface QuoteFailedAction extends Attempt {
-  type: "quote-failed";
-}
-
-export interface NoDemoPriceAction extends Attempt {
-  type: "no-demo-price";
-}
-
-export interface AcceptAction {
-  type: "accept";
-}
-
-export interface PayAction {
-  type: "pay";
-  attemptId: string;
-}
-
-export interface PaymentSucceededAction extends Attempt {
-  type: "payment-succeeded";
-  purchase: Purchase;
-}
-
-export interface PaymentFailedAction extends Attempt {
-  type: "payment-failed";
-}
-
-export interface StartAgainAction {
-  type: "start-again";
-}
+/** What was in the storage. */
+export type SavedData = StoredState | "empty" | "unreadable";
 
 export type AtapAction =
-  | LoadedAction | OtherTabSavedAction | EditDraftAction | SavePageAction | CancelEditAction
-  | AskForQuoteAction | QuoteArrivedAction | QuoteFailedAction | NoDemoPriceAction
-  | AcceptAction | PayAction | PaymentSucceededAction | PaymentFailedAction
-  | StartAgainAction;
+  | { type: "loaded"; saved: SavedData }
+  /** Another tab saved. This tab takes over what is in the storage now. */
+  | { type: "other-tab-saved"; saved: SavedData }
+  /** The whole draft of each page that changed. */
+  | { type: "edit-draft"; drafts: Partial<PageDrafts> }
+  | { type: "save-page"; page: PageId }
+  | { type: "cancel-edit"; page: PageId }
+  | { type: "ask-for-quote"; attemptId: string }
+  | ({ type: "quote-arrived"; quote: Quote } & Attempt)
+  | ({ type: "quote-failed" } & Attempt)
+  | ({ type: "no-demo-price" } & Attempt)
+  | { type: "accept" }
+  | { type: "pay"; attemptId: string }
+  | ({ type: "payment-succeeded"; purchase: Purchase } & Attempt)
+  | ({ type: "payment-failed" } & Attempt)
+  | { type: "start-again" };
 
 // Service
 
 export type QuoteResult =
   | { status: "quoted"; quote: Quote }
-  | { status: "failed" }
-  | { status: "no-demo-price" };
+  | { status: "failed" | "no-demo-price" };
 
 export type PaymentResult =
   | { status: "paid"; purchase: Purchase }

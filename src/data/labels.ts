@@ -7,3 +7,7 @@ export const coverLabels: Record<CoverId, string> = {
 };
 
 export const claimsLabels: Record<PreviousClaims, string> = { none: "No", some: "Yes" };
+
+/** From the labels, because the type check makes sure that those are complete. In the order that every page uses. */
+export const coverIds = Object.keys(coverLabels) as readonly CoverId[];
+export const claimsIds = Object.keys(claimsLabels) as readonly PreviousClaims[];

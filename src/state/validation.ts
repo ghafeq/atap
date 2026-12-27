@@ -1,8 +1,9 @@
 import { isActivity } from "../data/activities.ts";
+import { coverIds } from "../data/labels.ts";
 import { today } from "../data/policy.ts";
 import { isPremises } from "../data/premises.ts";
 import { formatDate, parsePounds, poundsForField } from "../lib/format.ts";
-import type { CoverId, FieldError, PageAnswers, PageDrafts, PageId, StoredState, Validation } from "./types.ts";
+import type { FieldError, PageAnswers, PageDrafts, PageId, StoredState, Validation } from "./types.ts";
 
 export const emptyDrafts: PageDrafts = {
   activity: { activity: "" },
@@ -38,9 +39,6 @@ export function draftOf<P extends PageId>(state: StoredState, page: P): PageDraf
   const answers = state.answers[page];
   return answers ? draftFromAnswers(page, answers) : emptyDrafts[page];
 }
-
-/** Always this order, so choosing the same covers in another order is not a change. */
-const coverOrder: readonly CoverId[] = ["public-liability", "business-equipment"];
 
 /** Capitals and one space, or `null` when it is not a UK postcode. */
 function cleanPostcode(text: string): string | null {
@@ -107,7 +105,8 @@ const validators: { [P in PageId]: (draft: PageDrafts[P]) => Validation<P> } = {
   cover(draft) {
     const { coverStart } = draft;
     const errors: FieldError<"cover">[] = [];
-    const covers = coverOrder.filter((cover) => draft.covers.includes(cover));
+    // Always the same order, so choosing the same covers in another order is not a change.
+    const covers = coverIds.filter((cover) => draft.covers.includes(cover));
     const equipmentCover = covers.includes("business-equipment") ? parsePounds(draft.equipmentCover) : null;
     if (covers.length === 0) errors.push({ field: "covers", message: "Choose at least one type of cover" });
     // No cover for £0, so an amount of 0 is wrong too.

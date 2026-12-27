@@ -15,6 +15,8 @@ export const coverFacts = {
   equipmentExcess: 25000,
   /** With an example, because "spoilage" is a word of insurers. */
   exclusion: "Stock spoilage, such as food that goes bad",
+  /** Everything that is not covered, in a few words. It stands beside the price. */
+  exclusionsInShort: "stock spoilage and claims from your staff",
 };
 
 /** The first payment is due at checkout. There are no extra fees. */

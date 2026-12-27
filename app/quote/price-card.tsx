@@ -6,14 +6,14 @@ import { AlertSlot } from "@kit/alert/alert-slot.tsx";
 import { Button } from "@kit/button/button.tsx";
 import { Card } from "@kit/card/card.tsx";
 import { StatusTag } from "@kit/status-tag/status-tag.tsx";
+import { FactList } from "@kit/fact-list/fact-list.tsx";
 import { Row } from "@layout/row.tsx";
 import { Stack } from "@layout/stack.tsx";
-import { payments } from "@/data/policy.ts";
+import { coverFacts, payments } from "@/data/policy.ts";
 import { correctedEmployees, sampleAnswers } from "@/data/sample.ts";
 import { employeeCount, pounds } from "@/lib/format.ts";
-import { FactList } from "@kit/fact-list/fact-list.tsx";
 import { useAtap } from "@/state/provider.tsx";
-import { totalPrice as yearlyPrice } from "@/state/rules.ts";
+import { priceStatus, totalPrice as yearlyPrice } from "@/state/rules.ts";
 import type { PriceChange, Quote } from "@/state/types.ts";
 import { PriceWash } from "./price-wash.tsx";
 import { RollingValue } from "./rolling-value.tsx";
@@ -34,8 +34,8 @@ export interface PriceCardProps {
 
 /** The price of the quote, and whether it still belongs to the answers. */
 export function PriceCard({ ref, onEditEmployees, onTryAgain }: PriceCardProps) {
-  const { state, isPriceCurrent, totalPrice, priceChange } = useAtap();
-  const { answers, quote, previousQuote, request } = state;
+  const { state, totalPrice, priceChange } = useAtap();
+  const { answers, quote, previousQuote } = state;
   // Only a price that arrives while people look at this page moves. After a reload, everything stands still.
   const [seen, setSeen] = useState<{ quote: Quote | null; from: Quote | null }>({ quote, from: null });
   if (quote?.id !== seen.quote?.id) setSeen({ quote, from: seen.quote });
@@ -43,10 +43,9 @@ export function PriceCard({ ref, onEditEmployees, onTryAgain }: PriceCardProps) 
 
   if (!quote || totalPrice === null || !answers.details) return null;
 
-  // An old price without a request counts as failed, so "Try again" is always there.
-  const price = isPriceCurrent ? "current" : request?.kind === "quote" ? request.status : "failed";
+  const price = priceStatus(state);
   const isOffer = price === "current" || price === "working";
-  const change = isPriceCurrent ? priceChange : null;
+  const change = price === "current" ? priceChange : null;
   const quotedFor = quote.ratedAnswers.employees;
   const employees = answers.details.employees;
 
@@ -67,18 +66,25 @@ export function PriceCard({ ref, onEditEmployees, onTryAgain }: PriceCardProps) 
       >
         <Stack gap="medium">
           <Stack gap="xsmall">
-            <Row gap="small" align={change ? "baseline" : "center"}>
+            <Row gap="small">
               <p>
                 {price === "current"
                   ? <span className="font-value-large"><RollingValue key={quote.id} value={quote.monthlyPrice} from={from?.monthlyPrice ?? null} format={pounds} /></span>
                   : <s className="font-value-large font-previous">{pounds(quote.monthlyPrice)}</s>}
                 {" "}<span className="text-secondary">a month</span>
               </p>
-              {change && previousQuote && <p className="text-secondary">Before: {pounds(previousQuote.monthlyPrice)}</p>}
               {tag}
             </Row>
             {/* Always on the page, so a screen reader hears the reason when it arrives. It stays, because people need it to decide. */}
-            <Stack role="status">{change && <p className="font-body-small text-secondary">{changeSentence(change)}</p>}</Stack>
+            <div role="status" className="font-body-small text-secondary">
+              {change && previousQuote && (
+                <>
+                  {/* Below the new price and not beside it, or it looks like a part of it. */}
+                  <p>Before: {pounds(previousQuote.monthlyPrice)} a month</p>
+                  <p>{changeSentence(change)}</p>
+                </>
+              )}
+            </div>
             {price !== "current" && (
               <p className="text-secondary">
                 {employees === quotedFor
@@ -126,10 +132,12 @@ export function PriceCard({ ref, onEditEmployees, onTryAgain }: PriceCardProps) 
               },
             ]}
           />
-          {/* The document beside the panel says the same, so this line is only there without it. */}
-          <p className="journey-narrow font-body-small text-secondary">
-            {payments.count} monthly payments.{payments.extraFees === 0 && " No extra fees."}
-          </p>
+          {/* The document beside the panel says the same, so these lines are only there without it. */}
+          <div className="journey-narrow font-body-small text-secondary">
+            <p>{payments.count} monthly payments.{payments.extraFees === 0 && " No extra fees."}</p>
+            {/* The cover stands below the first screen, and Accept is always in sight. */}
+            <p>Not covered: {coverFacts.exclusionsInShort}.</p>
+          </div>
         </Stack>
       )}
     </div>

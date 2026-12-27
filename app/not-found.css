@@ -1,0 +1,65 @@
+/* The words stand in the middle. The rows take what is left above and below, from edge to edge of the panel. */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gap-xlarge);
+  min-width: 0;
+  min-height: 0;
+  /* Over the space that the panel and its container keep free. */
+  margin-block-start: calc(-1 * var(--space-inset-xlarge));
+  margin-left: calc(-1 * var(--layout-edge-left));
+  margin-right: calc(-1 * var(--layout-edge-right));
+}
+
+.not-found > .problem-words {
+  flex: none;
+  padding: 0 var(--layout-edge-right) 0 var(--layout-edge-left);
+}
+
+/* Larger than any text style, because it is more a picture than a text. */
+.not-found-number {
+  color: var(--color-text-tertiary);
+  font: var(--font-heading-xlarge);
+  font-size: calc(2 * var(--size-control-large));
+  line-height: 1.2;
+}
+
+.not-found-rows {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-gap-small);
+  min-height: 0;
+  overflow: clip;
+  mask-image: linear-gradient(to right, transparent, black 40%, black 60%, transparent);
+}
+
+/* Above the words, the row next to them is always whole. */
+.not-found-rows:first-child {
+  justify-content: flex-end;
+}
+
+.not-found-row {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  gap: var(--space-gap-small);
+}
+
+/* As bricks in a wall. */
+.not-found-row:nth-child(3n + 2) {
+  translate: calc(-1 * var(--size-control-large));
+}
+
+.not-found-row:nth-child(3n) {
+  translate: var(--size-control-large);
+}
+
+.not-found-business {
+  flex: none;
+  padding: var(--space-inset-medium) var(--space-inset-large);
+  border-radius: var(--radius-detail);
+  background: var(--color-surface-1);
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}

@@ -3,13 +3,12 @@
 import { useState } from "react";
 import { flushSync } from "react-dom";
 import type { AnswerFields } from "@/patterns/answer-fields.ts";
-import type { SummaryError } from "@/patterns/error-summary.tsx";
 import { focusField } from "@/patterns/focus-field.ts";
 import { useAtap } from "@/state/provider.tsx";
 import type { FieldError, PageDrafts, PageId } from "@/state/types.ts";
 
 interface AnswerForm<P extends PageId> extends AnswerFields<P> {
-  errors: readonly SummaryError[];
+  errors: readonly FieldError<P>[];
   /** True when the answers are saved. Otherwise the typing stays, and the first wrong field gets the focus. */
   save(): boolean;
 }
@@ -43,7 +42,7 @@ export function useAnswerForm<P extends PageId>(page: P): AnswerForm<P> {
         ? { status: "danger", statusLabel: error.message }
         : { status: undefined, statusLabel: undefined };
     },
-    errors: errors.map(({ field, message }) => ({ field: String(field), message })),
+    errors,
     save() {
       const result = actions.savePage(page);
       if (result === "blocked") return false;

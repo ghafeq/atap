@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 import { act, type ReactElement, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, test } from "vitest";
+import type { LogoArt } from "../icon/logo.tsx";
 import type { Status } from "../shared/status.ts";
 import { applyMask, unmask } from "./mask.ts";
 import { MaskedInput } from "./masked-input.tsx";
@@ -157,6 +158,25 @@ test("a masked field keeps the cursor, and reports only what people typed", () =
   type("31/12/2026");
   assert.deepEqual([seen[0], seen.at(-1)], [["123", false], ["31122026", true]]);
   assert.equal(input().inputMode, "numeric");
+});
+
+test("a logo opens at the start when it is known, and stays while its place closes", () => {
+  const visa = { href: "/logos.svg#visa", ratio: 1.4 };
+  const amex = { href: "/logos.svg#amex", ratio: 1.3 };
+  const field = (logo?: LogoArt | null) => show(<MaskedInput label="Card number" mask="0000 0000" logo={logo} />);
+  const shown = () => find<HTMLElement>(".logo-place use").getAttribute("href");
+  field();
+  assert.equal(page.querySelector(".logo-place"), null);
+  field(null);
+  assert.equal(find(".logo-place").firstChild, null);
+  field(visa);
+  assert.equal(find(".text-input-box").firstElementChild, find(".logo-place[data-open]"));
+  assert.equal(find(".logo").getAttribute("aria-hidden"), "true");
+  field(null);
+  assert.equal(page.querySelector(".logo-place[data-open]"), null);
+  assert.equal(shown(), visa.href);
+  field(amex);
+  assert.equal(shown(), amex.href);
 });
 
 test("a number moves by its step and stops at its limits", () => {

@@ -15,14 +15,14 @@ const coverOptions: ChoiceOption<CoverId>[] = [
   {
     value: "public-liability",
     label: coverLabels["public-liability"],
-    hint: "Pays if a customer or a member of the public is hurt, or their property is damaged, because of your business.",
+    hint: "Pays if your business injures a customer or damages their property.",
     detail: `Up to ${pounds(coverFacts.publicLiabilityLimit)}`,
     picture: "/covers/public-liability.webp",
   },
   {
     value: "business-equipment",
     label: coverLabels["business-equipment"],
-    hint: "Pays to repair or replace the equipment you use for work, such as machines, tools and tills.",
+    hint: "Pays to repair or replace your machines, tools and tills.",
     detail: `You pay the first ${pounds(coverFacts.equipmentExcess)} of each claim`,
     picture: "/covers/business-equipment.webp",
   },
@@ -36,7 +36,6 @@ export function CoverFields({ draft, edit, resultOf }: AnswerFields<"cover">) {
           id="covers"
           name="covers"
           label="Types of cover"
-          // hint="Choose at least one."
           variant="card"
           options={coverOptions}
           value={draft.covers}

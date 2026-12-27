@@ -1,5 +1,7 @@
 import "../shared/status.css";
 import type { MouseEvent, MouseEventHandler, ReactNode } from "react";
+import type { LogoArt } from "../icon/logo.tsx";
+import { LogoPlace } from "../shared/logo-place.tsx";
 import { Icon, type IconName } from "../icon/icon.tsx";
 import type { ButtonShape, ButtonSize, ButtonVariant } from "./button.types.ts";
 import "../shared/on.css";
@@ -43,13 +45,15 @@ interface ContentProps {
   children: ReactNode;
   size?: ButtonSize;
   leadingIcon?: IconName;
+  logo?: LogoArt | null;
   trailingIcon?: IconName;
 }
 
 /** The icons and the words of a button at rest. */
-export const Content = ({ children, size, leadingIcon, trailingIcon }: ContentProps) => (
+export const Content = ({ children, size, leadingIcon, logo, trailingIcon }: ContentProps) => (
   <>
     {leadingIcon && <ButtonIcon name={leadingIcon} size={size} />}
+    {logo !== undefined && <LogoPlace logo={logo} />}
     <span className="button-label">{children}</span>
     {trailingIcon && <ButtonIcon name={trailingIcon} size={size} />}
   </>

@@ -15,7 +15,7 @@ All values and names are in `packages/icon/tokens.md`.
 
 1. **Every icon comes from Lucide (ours).** It has one style, a free licence and no filled set that people could pick by mistake.
 2. **Never mix in another library (ours).** Lines and corners would not match.
-3. **Company logos are not icons (source: Lucide has none).** Keep them apart, because each company has its own rules for its logo.
+3. **Company logos are not icons (source: Lucide has none).** Keep them apart, because each company has its own rules for its logo. Draw them with [Logo](../../../packages/components/icon/logo.tsx), without a box around them (the owner, 2026-12-27).
 4. **One icon has one meaning (ours).** If two jobs share a drawing, people learn neither.
 5. **Keep the licence file with the icons (source: Lucide).** It is `packages/icon/LICENSE-lucide.txt`.
 

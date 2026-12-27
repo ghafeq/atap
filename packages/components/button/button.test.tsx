@@ -60,6 +60,15 @@ test("icons stand on their side of the words, and are hidden from screen readers
   assert.equal(page.querySelectorAll(".icon-mirror").length, 1);
 });
 
+test("a logo stands before the words, is hidden from screen readers, and has a place that opens", () => {
+  show(<Button logo={null}>Pay £65</Button>);
+  assert.equal(find(".logo-place").hasAttribute("data-open"), false);
+  show(<Button logo={{ href: "/logos.svg#visa", ratio: 1.4 }}>Pay £65</Button>);
+  assert.equal(find(".button-label").previousElementSibling, find(".logo-place[data-open]"));
+  assert.equal(find(".logo").getAttribute("aria-hidden"), "true");
+  assert.equal(find("button").textContent, "Pay £65");
+});
+
 test("a small button has small icons", () => {
   show(<Button size="small" leadingIcon="plus">Add</Button>);
   find("svg.icon-small");
@@ -179,7 +188,7 @@ test("the CSS has a rule for every option, and only uses tokens that exist", () 
   for (const variant of ["primary", "secondary", "tertiary", "ghost", "subtle", "shimmer", "danger"]) assert.ok(css.includes(`[data-variant="${variant}"] {`), variant);
   for (const variant of ["outline", "inherit"]) assert.ok(css.includes(`[data-variant="${variant}"],\n:where([data-buttons="${variant}"])`), variant);
   for (const size of ["small", "medium", "large"]) assert.ok(css.includes(`[data-size="${size}"] {`), size);
-  const tokens = ["color", "typography", "spacing", "sizing", "shape", "border", "motion"]
+  const tokens = ["color", "typography", "spacing", "sizing", "shape", "border", "icon", "motion"]
     .map((name) => read(`../../${name}/tokens.css`)).join("") + read("../shared/status.css");
   for (const [, name] of css.matchAll(/var\((--[a-z0-9-]+)/g)) {
     assert.ok(name && (name.startsWith("--button-") ? css : name.startsWith("--press-") ? pressCss : tokens).includes(`${name}:`), name);

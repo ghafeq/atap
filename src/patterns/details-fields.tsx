@@ -1,24 +1,19 @@
 "use client";
 
-import type { RefObject } from "react";
 import { RadioGroup } from "@kit/choice/radio-group.tsx";
-import { NumberInput } from "@kit/text-input/number-input.tsx";
 import { TextInput } from "@kit/text-input/text-input.tsx";
 import { claimsLabels } from "@/data/labels.ts";
 import type { PreviousClaims } from "@/state/types.ts";
 import { AmountInput } from "./amount-input.tsx";
 import type { AnswerFields } from "./answer-fields.ts";
+import { EmployeesField } from "./employees-field.tsx";
 
 const claimsOptions: { value: PreviousClaims; label: string }[] = [
   { value: "none", label: claimsLabels.none },
   { value: "some", label: claimsLabels.some },
 ];
 
-export interface DetailsFieldsProps extends AnswerFields<"details"> {
-  employeesRef?: RefObject<HTMLInputElement | null>;
-}
-
-export function DetailsFields({ draft, edit, resultOf, employeesRef }: DetailsFieldsProps) {
+export function DetailsFields({ draft, edit, resultOf }: AnswerFields<"details">) {
   return (
     <>
       {/* Not a NumberInput, because that writes a year as 2,023. */}
@@ -35,26 +30,7 @@ export function DetailsFields({ draft, edit, resultOf, employeesRef }: DetailsFi
         onChange={(event) => edit({ tradingSince: event.target.value })}
         {...resultOf("tradingSince")}
       />
-      <NumberInput
-        size="large"
-        ref={employeesRef}
-        id="employees"
-        name="employees"
-        label="Number of employees"
-        hint="Count everyone who works for you, including part-time staff."
-        min={1}
-        buttons="end"
-        // Without decimals, 2.5 becomes 3 and Alex never sees the error.
-        decimals={2}
-        locale="en-GB"
-        decreaseLabel="Remove one employee"
-        increaseLabel="Add one employee"
-        decreaseTip="Remove"
-        increaseTip="Add"
-        value={draft.employees}
-        onValueChange={(employees) => edit({ employees })}
-        {...resultOf("employees")}
-      />
+      <EmployeesField draft={draft} edit={edit} resultOf={resultOf} />
       <AmountInput
         size="large"
         id="annualTurnover"

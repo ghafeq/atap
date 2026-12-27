@@ -2,8 +2,8 @@ import { expect, test } from "vitest";
 import { sampleAnswers } from "../data/sample.ts";
 import { initialState } from "./reducer.ts";
 import {
-  canOpen, isPriceCurrent, needsNewQuote, nextStep, pageAfter, pageBefore, pagesWithChanges, priceChange, ratedAnswers,
-  totalPrice,
+  canOpen, isPriceCurrent, needsNewQuote, nextStep, pageAfter, pageBefore, pagesWithChanges, priceChange, priceStatus,
+  ratedAnswers, totalPrice,
 } from "./rules.ts";
 import type { AtapState, PageId, Path, Quote } from "./types.ts";
 import { draftFromAnswers } from "./validation.ts";
@@ -148,4 +148,14 @@ test("the price change has the difference, the direction and both counts", () =>
   expect(priceChange(quote65, quote82)).toEqual({ amount: 1700, direction: "down", employeesBefore: 4, employeesNow: 2 });
   expect(priceChange(quote65, null)).toBeNull();
   expect(priceChange(null, null)).toBeNull();
+});
+
+test.each<[string, AtapState, ReturnType<typeof priceStatus>]>([
+  ["a price that belongs to the answers", quoted, "current"],
+  ["an old price while a new one comes", { ...outOfDate, request: { kind: "quote", status: "working", attemptId: "a", answersVersion: 4 } }, "working"],
+  ["an old price without a demo price", { ...outOfDate, request: { kind: "quote", status: "no-demo-price", attemptId: "a", answersVersion: 4 } }, "no-demo-price"],
+  ["an old price without a request, so people can try again", outOfDate, "failed"],
+  ["a current price with a failed payment", { ...accepted, request: { kind: "payment", status: "failed", attemptId: "a", answersVersion: 4 } }, "current"],
+])("%s", (_, state, status) => {
+  expect(priceStatus(state)).toBe(status);
 });

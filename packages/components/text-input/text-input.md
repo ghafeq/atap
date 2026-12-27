@@ -78,7 +78,7 @@ They take the same props, except where the table says so.
 
 ### MaskedInput
 
-`picture` is the address of a small logo before the text, such as the brand of a card. It is decorative, so also say it in words.
+`logo` is a small [Logo](../icon/logo.tsx) before the text, such as the brand of a card. Give `null` while it is not known yet: its place is closed, and opens from the start when the logo comes (the owner, 2026-12-27). It moves as the sign of an error does at the end. It is decorative, so also say it in words.
 
 `mask`: `0` is a digit, `A` a letter, `*` either. The rest is put in for people. `value` and `onValueChange` have only what they typed. A form gets the text as shown.
 

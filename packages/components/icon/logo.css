@@ -1,0 +1,11 @@
+/*
+ * Logo: the logo of another company. The part around it sets `--logo-height`.
+ * On a coloured surface, that part also sets `--logo-ink` and `--logo-ink-soft`, so the logo has one colour that can be seen there.
+ * Needs the tokens of color and icon on the page.
+ */
+.logo {
+  flex: none;
+  width: calc(var(--logo-height, var(--size-icon-large)) * var(--logo-ratio));
+  height: var(--logo-height, var(--size-icon-large));
+  color: var(--logo-ink, var(--color-text-primary));
+}

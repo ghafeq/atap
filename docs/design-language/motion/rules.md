@@ -60,7 +60,7 @@ Look here first. A component sets only what differs, such as when it starts, or 
 | What happens | Use | Used by |
 | --- | --- | --- |
 | A control is pressed and let go | `press`, `press-row` with `press-part`: [Press](specs/press.md) | Every control that people press |
-| Room opens for something, and what stands beside it moves along | `fold`, `fold-item` in a list, `fold-side` beside words | Accordion, messages under a field, FileUpload, SelectableTag |
+| Room opens for something, and what stands beside it moves along | `fold`, `fold-item` in a list, `fold-side` beside words | Accordion, messages under a field, FileUpload, SelectableTag, the logo in a MaskedInput or a Button |
 | The arrow of something that opens turns | `turn` | Accordion, Select, MultiSelect, DatePicker, TagSelect |
 | A tick draws itself | `draw` | Checkbox, SelectableTag, Loader, ProgressSteps |
 | One small sign gives way to another | `swap` | Loader, Radio, the rules of a password, FileUpload |
@@ -243,7 +243,7 @@ From the pill in [Family Values](https://benji.org/family-values), which we meas
 | Colour of a status | Flows in with the words | `popup`, `enter` |
 
 1. **Use `Flow` and `FlowWords` from `packages/components/shared/`.** Do not build this again for each control.
-2. **`width` may move in four places only: here, in the knob of a ToggleSwitch, in a small sign with `fold-side`, and in a [toast](#alert-and-toast).** The first three are one small part, right after a press or a result. The knob stretches as it crosses: its front uses `move` with `enter`, its back `move` with `move`. Scaling it would bend its round ends. A bar, a panel or a list never moves this way.
+2. **`width` may move in four places only: here, in the knob of a ToggleSwitch, in a small sign or logo with `fold-side`, and in a [toast](#alert-and-toast).** The first three are one small part, right after a press or a result. The knob stretches as it crosses: its front uses `move` with `enter`, its back `move` with `move`. Scaling it would bend its round ends. A bar, a panel or a list never moves this way.
 3. **The words are never cut off at rest,** only while the width moves.
 4. **With reduced motion** the width changes at once, and the words fade.
 
