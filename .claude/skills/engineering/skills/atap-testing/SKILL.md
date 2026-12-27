@@ -42,9 +42,7 @@ Take the first row that fits. It is the fastest one.
 
 ## Checks on GitHub
 
-`.github/workflows/checks.yml` runs on every push: the type check, the app tests, the component tests and the browser tests. A push with a failed check is not finished.
-
-`packages/responsive` is not in it. Its test fails, because `tabs.css` uses a max-width query. Add it once that is fixed.
+`.github/workflows/checks.yml` runs on every push: the type check, the app tests, the component tests, the screen-size rules in packages/responsive and the browser tests. A push with a failed check is not finished.
 
 ## Not covered
 

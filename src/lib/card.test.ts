@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { type CardDraft, cardFormOf, cardNumberChange, emptyCard, validateCard } from "./card.ts";
+import { type CardDraft, cardFormOf, cardMask, cardNumberChange, emptyCard, validateCard } from "./card.ts";
 
 const card: CardDraft = { cardNumber: "4242424242424242", expiry: "1230", securityCode: "123", cardName: "Alex Morgan" };
 
@@ -67,6 +67,11 @@ test("American Express has 15 digits and a code of 4, but it still cannot pay he
   expect(cardFormOf("37").mask.replaceAll(" ", "")).toHaveLength(15);
   expect(validateCard({ ...card, cardNumber: "378282246310005", securityCode: "1234" })).toEqual([{ field: "cardNumber", message: numberError }]);
   expect(validateCard({ ...card, cardNumber: "378282246310005" })).toContainEqual({ field: "securityCode", message: "Enter the 4 digits of the security code" });
+});
+
+test("a pasted number with spaces gets the form of its own brand", () => {
+  expect(cardMask(" 4242 4242 4242 4242")).toBe("0000 0000 0000 0000");
+  expect(cardMask("3714-496353-98431")).toBe("0000 000000 00000");
 });
 
 test("a code that is too long for the new brand gets shorter, and any other code stays", () => {

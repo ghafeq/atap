@@ -34,18 +34,21 @@ const cardForms: readonly { starts: RegExp; form: CardForm }[] = [
   { starts: /^3[47]/, form: { brand: "amex", name: "American Express", mask: "0000 000000 00000", codeLength: 4 } },
 ];
 
+const digitsOf = (text: string) => text.replace(/\D/g, "");
+
 /** The first digits of a card number say its brand. The brand says how the number is written and how long the code is. */
 export function cardFormOf(cardNumber: string): CardForm {
   return cardForms.find(({ starts }) => starts.test(cardNumber))?.form ?? unknownCard;
 }
+
+/** For the `mask` of the field. It also takes a number with spaces, such as one that people paste. */
+export const cardMask = (text: string) => cardFormOf(digitsOf(text)).mask;
 
 /** What a new card number changes. A code that is too long for the new brand gets shorter, so nothing hides in its field. */
 export function cardNumberChange({ securityCode }: CardDraft, cardNumber: string): Partial<CardDraft> {
   const { codeLength } = cardFormOf(cardNumber);
   return securityCode.length > codeLength ? { cardNumber, securityCode: securityCode.slice(0, codeLength) } : { cardNumber };
 }
-
-const digitsOf = (text: string) => text.replace(/\D/g, "");
 
 function expiryProblem(expiry: string): string | null {
   const typed = /^(0[1-9]|1[0-2])(\d{2})$/.exec(expiry);

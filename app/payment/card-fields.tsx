@@ -6,7 +6,7 @@ import { TextInput } from "@kit/text-input/text-input.tsx";
 import { Grid } from "@layout/grid.tsx";
 import { Stack } from "@layout/stack.tsx";
 import { testCard } from "@/data/policy.ts";
-import { type CardDraft, cardFormOf, cardNumberChange } from "@/lib/card.ts";
+import { type CardDraft, cardFormOf, cardMask, cardNumberChange } from "@/lib/card.ts";
 import { ErrorSummary } from "@/patterns/error-summary.tsx";
 import { paymentLogos } from "./payment-logos.ts";
 import type { CardFormState } from "./use-card.ts";
@@ -16,7 +16,7 @@ export interface CardFieldsProps extends Pick<CardFormState, "card" | "errors" |
 }
 
 export function CardFields({ card, errors, edit, readOnly }: CardFieldsProps) {
-  const { brand, name: brandName, mask, codeLength } = cardFormOf(card.cardNumber);
+  const { brand, name: brandName, codeLength } = cardFormOf(card.cardNumber);
 
   /** What all four fields share. They have no `name`, so a form can never put them in the address. */
   const fieldProps = (field: keyof CardDraft) => {
@@ -39,7 +39,7 @@ export function CardFields({ card, errors, edit, readOnly }: CardFieldsProps) {
         <MaskedInput
           {...fieldProps("cardNumber")}
           label="Card number"
-          mask={mask}
+          mask={cardMask}
           // No logo until the first digits say the brand.
           logo={brand && paymentLogos[brand]}
           placeholder={`e.g. ${testCard.number}`}

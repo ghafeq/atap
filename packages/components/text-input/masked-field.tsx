@@ -14,11 +14,15 @@ interface Inside {
 }
 
 /** The part that MaskedInput and DateInput share. */
-export function MaskedField({ mask, value, defaultValue, onValueChange, onChange, placeholder, logo, ...rest }: MaskedInputProps & Inside) {
+export function MaskedField({ mask: maskOrRule, value, defaultValue, onValueChange, onChange, placeholder, logo, ...rest }: MaskedInputProps & Inside) {
   const [own, setOwn] = useState(defaultValue ?? "");
+  const maskOf = (content: string) => (typeof maskOrRule === "function" ? maskOrRule(content) : maskOrRule);
+  const mask = maskOf(value ?? own);
   const text = applyMask(unmask(value ?? own, mask), mask);
   const change = (event: ChangeEvent<HTMLInputElement>) => {
     const input = event.target;
+    // The mask of the new text. The one on the page may be shorter, and would cut off the end of what people paste.
+    const mask = maskOf(input.value);
     const typed = unmask(input.value, mask);
     const before = unmask(input.value.slice(0, input.selectionStart ?? input.value.length), mask);
     const next = applyMask(typed, mask);

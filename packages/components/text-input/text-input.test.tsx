@@ -160,6 +160,17 @@ test("a masked field keeps the cursor, and reports only what people typed", () =
   assert.equal(input().inputMode, "numeric");
 });
 
+test("a mask that depends on the text never cuts off what people paste", () => {
+  const seen: [string, boolean][] = [];
+  const mask = (text: string) => (text.startsWith("3") ? "0000 00" : "0000 0000");
+  show(<MaskedInput label="Card number" mask={mask} onValueChange={(...args) => seen.push(args)} />);
+  type("341234567");
+  assert.equal(input().value, "3412 34");
+  type("42424242");
+  assert.equal(input().value, "4242 4242");
+  assert.deepEqual(seen, [["341234", true], ["42424242", true]]);
+});
+
 test("a logo opens at the start when it is known, and stays while its place closes", () => {
   const visa = { href: "/logos.svg#visa", ratio: 1.4 };
   const amex = { href: "/logos.svg#amex", ratio: 1.3 };

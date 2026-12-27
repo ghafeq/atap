@@ -133,8 +133,8 @@ export function PriceCard({ ref, onEditEmployees, onTryAgain }: PriceCardProps) 
             ]}
           />
           {/* The document beside the panel says the same, so these lines are only there without it. */}
-          <div className="journey-narrow font-body-small text-secondary">
-            <p>{payments.count} monthly payments.{payments.extraFees === 0 && " No extra fees."}</p>
+          <div className="journey-narrow">
+            <p className="font-body-small text-secondary">{payments.count} monthly payments.{payments.extraFees === 0 && " No extra fees."}</p>
             {/* The cover stands below the first screen, and Accept is always in sight. */}
             <p>Not covered: {coverFacts.exclusionsInShort}.</p>
           </div>

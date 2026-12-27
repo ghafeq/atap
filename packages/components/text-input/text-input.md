@@ -84,8 +84,9 @@ They take the same props, except where the table says so.
 
 1. **Give a `placeholder` as long as the mask,** such as "DD/MM/YYYY". What is still open stays visible. An example must start with "e.g.", or it looks like a real value. It goes away when people type.
 2. **No fixed letters or digits in the mask.** "+1" belongs in `prefix`.
-3. **Only when every answer has this form (ours).** Phone numbers differ between countries.
-4. **It always reads from left to right.**
+3. **When the first signs decide the form, give a function.** It gets the text and gives the mask. A card number needs it: a mask that changes only on the next render would cut off a longer number that people paste.
+4. **Only when every answer has this form (ours).** Phone numbers differ between countries.
+5. **It always reads from left to right.**
 
 ### PasswordInput
 

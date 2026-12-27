@@ -147,9 +147,9 @@ npm run test:browser
 
 ## Checks
 
-`npm test` runs 235 automatic tests. They cover the whole journey without a browser, from the first answer to the policy, and the state and quote rules, validation, storage, the simulated service, the test card, the number and date formats, and the lists of activities and premises. Three of them check that the pages reuse the design system: no raw values, no hand-made buttons, links or fact lists. Three more check the clean code rules, such as which folder may import from which.
+`npm test` runs 236 automatic tests. They cover the whole journey without a browser, from the first answer to the policy, and the state and quote rules, validation, storage, the simulated service, the test card, the number and date formats, and the lists of activities and premises. Three of them check that the pages reuse the design system: no raw values, no hand-made buttons, links or fact lists. Three more check the clean code rules, such as which folder may import from which.
 
-`npm run test:browser` runs eight tests in Chromium, each at desktop and phone size, on a production build. Five follow people: the whole journey with a wrong count, a failed payment and a retry, saved answers after the tab was closed, both error pages, and an address that does not exist. The journey test also fails when the browser reports an error or the security rules block a file. Three check quality: no page jumps while it loads, loads more than 200KB of JavaScript or sticks out at 320px wide, every address has the security headers, and "Start again" deletes the answers.
+`npm run test:browser` runs nine tests in Chromium, each at desktop and phone size, on a production build. Five follow people: the whole journey with a wrong count, a failed payment and a retry, saved answers after the tab was closed, both error pages, and an address that does not exist. The journey test also fails when the browser reports an error or the security rules block a file. Four check quality: no page jumps while it loads, loads more than 200KB of JavaScript or sticks out at 320px wide, every address has the security headers, "Start again" deletes the answers, and the main button stands at the end of the footer.
 
 GitHub runs all of these, and the tests of the components, on every push: see `.github/workflows/checks.yml`.
 
