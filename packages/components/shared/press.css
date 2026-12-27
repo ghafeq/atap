@@ -6,7 +6,7 @@
  *
  * A control with a transition of its own adds `var(--press-motion)` to it, or the bounce is lost.
  */
-.press {
+:where(.press) {
   --press-size: var(--motion-scale-press);
   --press-motion: scale var(--motion-duration-bounce) var(--motion-ease-bounce);
 
@@ -31,7 +31,7 @@
 }
 
 /* The row keeps its size, so it needs no extra place. A wide part, such as a tag, sets `--press-size` on its row. A link in its words has its own press. */
-.press-part {
+:where(.press-part) {
   --press-motion: scale var(--motion-duration-bounce) var(--motion-ease-bounce);
 
   transition: var(--press-motion);

@@ -4,7 +4,7 @@
  * `--draw-left: 0` and `--draw-motion: var(--draw-here)`, and if needed `--draw-time` and `--draw-wait`.
  * Needs the tokens of motion on the page. A path with a transition of its own adds `var(--draw-motion)` to it.
  */
-.draw {
+:where(.draw) {
   --draw-time: var(--motion-duration-move);
   --draw-wait: 0s;
   --draw-here: stroke-dashoffset var(--draw-time) var(--motion-ease-enter) var(--draw-wait);

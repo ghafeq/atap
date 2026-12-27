@@ -3,7 +3,7 @@
  * It is as high as its size says, and higher when its words wrap.
  * Needs the tokens of color, spacing, sizing and shape on the page.
  */
-.tag-shape {
+:where(.tag-shape) {
   --tag-height: var(--size-tag);
   --tag-inset: var(--space-inset-small);
   /* A tag with an edge sets this, so it does not get higher. */

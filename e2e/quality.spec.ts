@@ -90,3 +90,14 @@ test("the main button of the footer stands at the end", async ({ page }) => {
   if (!button || !row) throw new Error("The footer is not on the page");
   expect(Math.abs(button.x + button.width - (row.x + row.width))).toBeLessThanOrEqual(1);
 });
+
+/** The same: a shared style once came later than the Loader and hid it. */
+test("a button that works shows its Loader", async ({ page }) => {
+  await fillSample(page);
+  for (const title of ["Where can we find you?", "What do you want to cover?", "Check your answers"]) {
+    await press(page, "Continue");
+    await heading(page, title);
+  }
+  await press(page, "Get my quote");
+  await expect(page.locator(".navigation-footer-action .loader-ring")).toHaveCSS("opacity", "1", { timeout: 1000 });
+});

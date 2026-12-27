@@ -3,7 +3,7 @@
  * Put the class `swap` on each sign. While it is there, the component sets `--swap: 1` and `--swap-motion: var(--swap-in)`.
  * Needs the tokens of motion on the page. Only for small signs, because of the size of `--motion-scale-pop`.
  */
-.swap {
+:where(.swap) {
   --swap: 0;
   --swap-in: opacity var(--motion-duration-feedback) var(--motion-ease-enter), scale var(--motion-duration-popup) var(--motion-ease-enter);
   --swap-out: opacity var(--motion-duration-feedback-exit) var(--motion-ease-exit), scale var(--motion-duration-popup) var(--motion-ease-exit);

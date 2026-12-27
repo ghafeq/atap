@@ -282,7 +282,6 @@
 .calendar-summary {
   margin: 0;
   padding-inline: var(--space-inset-small);
-  font-variant-numeric: tabular-nums;
 }
 
 .calendar-legend {

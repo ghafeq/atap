@@ -165,7 +165,7 @@ export function OtpInput({
           onBlur={(event) => { setFocused(false); onBlur?.(event); }}
           {...{ onKeyDown, onBeforeInput, onPaste, onClick }}
         />
-        <span className="otp-cells font-body-large" dir="ltr" aria-hidden="true">
+        <span className="otp-cells font-body-large font-numeric" dir="ltr" aria-hidden="true">
           {/* First, so the characters lie on top of the drops. */}
           <Gather {...{ length, wrong }} words={last.words} id={madeId} onFit={onFit} />
           {Array.from({ length }, (_, index) => (

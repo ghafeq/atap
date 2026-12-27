@@ -173,7 +173,6 @@
   margin-block-start: var(--space-gap-xsmall);
   margin-inline-start: auto;
   color: var(--color-text-secondary);
-  font-variant-numeric: tabular-nums;
   text-align: end;
   transition: color var(--motion-duration-feedback) var(--motion-ease-enter);
 }

@@ -3,7 +3,7 @@
  * Put the class `turn` on the arrow. It stands inside the button with `aria-expanded`, or beside the box around it.
  * Needs the tokens of motion on the page. An arrow with a transition of its own adds `var(--turn-motion)` to it.
  */
-.turn {
+:where(.turn) {
   --turn-motion: rotate var(--motion-duration-move) var(--motion-ease-enter);
 
   transition: var(--turn-motion);

@@ -4,7 +4,7 @@
  * in `--arrive-x` or `--arrive-y`, made from `--motion-distance-enter`. With reduced motion the tokens leave only the fade.
  * For a value that changes where it stands, use Roll. Needs the tokens of motion on the page.
  */
-.arrive {
+:where(.arrive) {
   --arrive-x: 0%;
   --arrive-y: 0%;
 }

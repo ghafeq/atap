@@ -43,6 +43,9 @@
 }
 
 /* The tick opens its own room, so the width flows: see ../shared/fold.css. It draws itself: see ../shared/draw.css. */
+.selectable-tag-face > .selectable-tag-tick {
+  width: 0;
+}
 
 /* On */
 

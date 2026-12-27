@@ -23,7 +23,7 @@ export function Count({ id, left, limit, words }: { id: string; left: number; li
   }, [matters, words]);
   return (
     <>
-      <p id={id} className="text-area-count font-body-small" data-over={left < 0 || undefined}>
+      <p id={id} className="text-area-count font-body-small font-numeric" data-over={left < 0 || undefined}>
         {left < 0 && <LoaderMark size="small" status="danger" />}
         {words}
       </p>

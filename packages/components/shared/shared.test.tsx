@@ -48,6 +48,18 @@ test("no component builds again what is shared", () => {
   }
 });
 
+test("a shared style gives way to the component, also when the build loads it later", () => {
+  // Each stands on the same element as a class of a component, which changes some of what it sets.
+  const MIXED = { arrive: ["arrive"], draw: ["draw"], fold: ["fold", "fold-item", "fold-side"], marker: ["marker"], press: ["press", "press-part"], swap: ["swap"], "tag-shape": ["tag-shape"], turn: ["turn"] };
+  for (const [sheet, names] of Object.entries(MIXED)) {
+    const css = read(`shared/${sheet}.css`);
+    for (const name of names) {
+      assert.ok(css.includes(`:where(.${name}) {`), `${sheet}.css: write :where(.${name})`);
+      assert.doesNotMatch(css.replace(/@media[^{]*\{[^]*?\n\}/g, ""), new RegExp(`(^|\\n)\\.${name} \\{`), `${sheet}.css: write :where(.${name})`);
+    }
+  }
+});
+
 test("only CutOut cuts lines out of a shape", () => {
   for (const file of readdirSync(root, { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".tsx") && !/node_modules|^examples|\.test\./.test(file))) {
     if (file !== "icon/cut-out.tsx") assert.doesNotMatch(read(file), /<mask/, `${file}: use icon/cut-out.tsx`);

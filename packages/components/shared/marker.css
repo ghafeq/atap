@@ -3,7 +3,7 @@
  * Put the class `marker` on it. `data-tone` is `solid` for now and `soft` for what is done or comes later.
  * For another colour, a component sets `--marker-fill` and `color`. Needs the tokens of color, sizing and shape on the page.
  */
-.marker {
+:where(.marker) {
   --marker-fill: transparent;
 
   position: relative;

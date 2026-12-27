@@ -7,7 +7,7 @@
  */
 @import "./fade.css";
 
-.fold {
+:where(.fold) {
   --fold-fade: var(--motion-duration-feedback);
 
   display: grid;
@@ -42,7 +42,7 @@
  * `fold-item`: something in a list that is added or taken away, so nobody can turn it back.
  * `data-state` is `arrives` or `leaves`. Take it out of the page after the animation `fold-close`.
  */
-.fold-item {
+:where(.fold-item) {
   display: grid;
   grid-template: 1fr / minmax(0, 1fr);
 }
@@ -79,7 +79,7 @@
  * `fold-side`, sideways: for one small sign beside words. While it is open, the component sets its `width`, its margin,
  * `opacity: 1` and `--fold-side-motion: var(--fold-side-open)`.
  */
-.fold-side {
+:where(.fold-side) {
   --fold-side-room: width var(--motion-duration-move) var(--motion-ease-enter), margin var(--motion-duration-move) var(--motion-ease-enter);
   --fold-side-open: var(--fold-side-room), opacity var(--motion-duration-feedback) var(--motion-ease-enter);
   --fold-side-motion: var(--fold-side-room), opacity var(--motion-duration-feedback-exit) var(--motion-ease-exit);

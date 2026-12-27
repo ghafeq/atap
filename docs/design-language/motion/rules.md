@@ -78,6 +78,7 @@ Look here first. A component sets only what differs, such as when it starts, or 
 3. **A movement that only one component has stays in that component,** such as the shake of OtpInput. When a second one needs it, move it to `shared/` first.
 4. **The same tokens do not make the same motion.** Dialog, Drawer and Tooltip share tokens with `popup`, but each comes from another place, for its own reason.
 5. **Three folds stay in TypeScript.** Flow and the toast must measure their words. The place of an alert also closes the gap of the page around it. CSS alone cannot do this.
+6. **A shared style gives way to the component.** Write its first rule as `:where(.swap)`. The build can load the files in another order than `next dev`, and with `.swap` the last file would win. That once hid the Loader in every button.
 
 ---
 

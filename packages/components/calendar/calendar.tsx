@@ -283,7 +283,7 @@ export function Calendar(props: CalendarProps) {
       </div>
       {range && (
         <>
-          <p className="calendar-summary font-body-small" aria-hidden="true"><bdi>{summary(between)}</bdi></p>
+          <p className="calendar-summary font-body-small font-numeric" aria-hidden="true"><bdi>{summary(between)}</bdi></p>
           {/* Only what is settled. Not every day under the pointer. */}
           <span role="status" className="visually-hidden">{summary(saved)}</span>
         </>
