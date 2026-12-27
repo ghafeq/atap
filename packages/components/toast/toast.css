@@ -13,18 +13,12 @@
 
   position: fixed;
   inset: auto 0 calc(var(--layout-edge-bottom) + var(--toaster-offset, 0px));
-  box-sizing: border-box;
   /* Read by toast.tsx: the space between toasts, and the edge that peeks out behind the front one. */
   gap: var(--space-inset-small) var(--space-inset-medium);
   width: min(var(--size-box-max), 100% - 2 * var(--space-page-margin));
   height: var(--toaster-height);
   margin: 0 auto;
-  padding: 0;
-  border: 0;
   overflow: visible;
-  background: none;
-  color: inherit;
-  list-style: none;
   container-type: inline-size;
   isolation: isolate;
   pointer-events: none;

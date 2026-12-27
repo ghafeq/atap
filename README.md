@@ -68,7 +68,7 @@ Each forced failure happens once. **Try again** then works.
 
 <img src="docs/images/atap-user-flow.png" alt="Atap user flow in three columns: Alex, System and Recovery states. It runs from the first question, through a £65 quote and its correction to £82, to payment and confirmation. The tables above describe the same flow.">
 
-The diagram shows Details as a fourth page. The app now asks for them on the Activity page.
+The diagram shows Details as a fourth page. The app now asks for them on the first page, "Your business".
 
 </details>
 
@@ -84,7 +84,7 @@ The diagram shows Details as a fourth page. The app now asks for them on the Act
 | Not covered | Stock spoilage |
 | Policy | DEMO-WB-001, 7 December 2026 to 6 December 2027 |
 
-There are no other prices. Any other cover or details answer shows "No demo price".
+There are no other prices. Any other answer about cover, size or claims shows "No demo price".
 
 ## How it is built
 
@@ -145,7 +145,7 @@ npm run build
 
 ## Checks
 
-`npm test` runs 209 automatic tests. They cover the state and quote rules, validation, storage, the simulated service, the test card, the number and date formats, and the lists of activities and premises. Three of them check that the pages reuse the design system: no raw values, no hand-made buttons, links or fact lists. They do not cover how the pages behave.
+`npm test` runs 218 automatic tests. They cover the state and quote rules, validation, storage, the simulated service, the test card, the number and date formats, and the lists of activities and premises. Three of them check that the pages reuse the design system: no raw values, no hand-made buttons, links or fact lists. They do not cover how the pages behave.
 
 These checks were done on a production build, in one Chromium browser on a Mac, mostly with a script that pressed the buttons:
 

@@ -9,8 +9,6 @@
   gap: var(--space-gap-xsmall);
   /* The rail stands on the same line as the title of the card. Only the grey of today reaches further. */
   margin: 0 calc(-1 * var(--timeline-inset));
-  padding: 0;
-  list-style: none;
 }
 
 .policy-timeline > li {
@@ -18,10 +16,6 @@
   padding: var(--timeline-inset);
   padding-inline-start: calc(var(--timeline-inset) + var(--timeline-mark) + var(--space-gap-medium));
   border-radius: var(--radius-container);
-}
-
-.policy-timeline p {
-  margin: 0;
 }
 
 /* Also above the rail while it fades in. */

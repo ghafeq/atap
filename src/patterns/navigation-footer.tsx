@@ -3,6 +3,7 @@
 import { Button } from "@kit/button/button.tsx";
 import "@kit/shared/glass.css";
 import { Container } from "@layout/container.tsx";
+import { Row } from "@layout/row.tsx";
 import "./navigation-footer.css";
 
 export type FooterAction = {
@@ -37,9 +38,9 @@ export interface NavigationFooterProps {
 export function NavigationFooter({ onBack, action }: NavigationFooterProps) {
   if (!onBack && !action) return null;
   return (
-    <footer className="navigation-footer glass">
+    <footer className="navigation-footer glass no-print">
       <Container width="reading" align="center">
-        <div className="navigation-footer-buttons">
+        <Row gap="medium">
           {onBack && (
             <Button size="large" className="navigation-footer-back" leadingIcon="back" onClick={onBack}>Back</Button>
           )}
@@ -59,7 +60,7 @@ export function NavigationFooter({ onBack, action }: NavigationFooterProps) {
               {action.label}
             </Button>
           )}
-        </div>
+        </Row>
       </Container>
     </footer>
   );

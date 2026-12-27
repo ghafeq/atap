@@ -246,8 +246,8 @@ Two more packages hold components:
 
 | Page | Components |
 | --- | --- |
-| Activity | Select, TextInput, NumberInput, RadioGroup |
-| Business | TextInput, Select, RadioGroup |
+| Your business | Select, TextInput, NumberInput, RadioGroup |
+| Location and contact | TextInput, RadioGroup |
 | Cover | CheckboxGroup, TextInput, DatePicker |
 | Check answers | Card, FactList, IconText |
 | Quote | Card, FactList, IconText, StatusTag, Link, Drawer |

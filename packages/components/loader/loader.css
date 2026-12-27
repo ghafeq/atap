@@ -77,10 +77,6 @@
   --swap-motion: var(--swap-out);
 }
 
-.loader-shape {
-  fill: currentColor;
-}
-
 .loader-result {
   --swap-motion: none;
 }

@@ -314,11 +314,8 @@ li > .card {
 /* A group: one block, and one line between two cards. */
 
 .card-group {
-  margin: 0;
-  padding: 0;
   border-radius: var(--radius-container);
   box-shadow: var(--shadow-card);
-  list-style: none;
 }
 
 .card-group > li > .card {

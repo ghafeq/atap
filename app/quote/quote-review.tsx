@@ -1,17 +1,18 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Alert } from "@kit/alert/alert.tsx";
 import { AlertSlot } from "@kit/alert/alert-slot.tsx";
 import { Button } from "@kit/button/button.tsx";
-import { Link } from "@kit/link/link.tsx";
 import { Stack } from "@layout/stack.tsx";
 import { pounds } from "@/lib/format.ts";
 import { AnswerSummary } from "@/patterns/answer-summary.tsx";
 import { CoverCard } from "@/patterns/cover-card.tsx";
+import { Section } from "@/patterns/section.tsx";
 import { JourneyPage } from "@/patterns/journey-page.tsx";
 import { QuotePaper } from "@/patterns/quote-paper.tsx";
+import { StaffNote } from "@/patterns/staff-note.tsx";
 import { useAtap } from "@/state/provider.tsx";
 import { pagesWithChanges } from "@/state/rules.ts";
 import type { PageId } from "@/state/types.ts";
@@ -33,7 +34,6 @@ export function QuoteReview({ title }: { title: string }) {
   const { state, isPriceCurrent, isPaymentWorking, totalPrice, actions } = useAtap();
   const { answers, quote } = state;
   const router = useRouter();
-  const id = useId();
 
   const priceCard = useRef<HTMLDivElement>(null);
   const [edit, setEdit] = useState<Edit | null>(null);
@@ -126,28 +126,20 @@ export function QuoteReview({ title }: { title: string }) {
 
           {/* The note stands close to the cover, because it says what the cover leaves out. */}
           <Stack gap="large">
-            <Stack as="section" aria-labelledby={`${id}-cover`} gap="medium" className="journey-narrow">
-              <h2 id={`${id}-cover`} className="font-heading-medium">Your cover</h2>
+            <Section title="Your cover" className="journey-narrow">
               {!isPriceCurrent && <p className="text-secondary">This is the cover in your old quote.</p>}
               <CoverCard ratedAnswers={quote.ratedAnswers} />
-            </Stack>
-            {/* Grey: it only informs. Colour is for what needs an action. */}
-            <Alert status="neutral" title="Claims from your staff">
-              <p>
-                This quote does not cover claims from your staff. That needs employers' liability insurance, which most UK employers must have by law.
-              </p>
-              <Link href="https://www.gov.uk/employers-liability-insurance" newTab standalone>Read more on GOV.UK</Link>
-            </Alert>
+            </Section>
+            <StaffNote about="quote" />
           </Stack>
 
-          <Stack as="section" aria-labelledby={`${id}-answers`} gap="medium">
-            <h2 id={`${id}-answers`} className="font-heading-medium">Your answers</h2>
+          <Section title="Your answers">
             <AnswerSummary
               answers={answers}
               headingLevel={3}
               onEdit={isPaymentWorking ? undefined : (page) => openEdit(page)}
             />
-          </Stack>
+          </Section>
 
           {!isPriceCurrent && <p className="text-secondary">You can continue when you have a new price.</p>}
         </Stack>

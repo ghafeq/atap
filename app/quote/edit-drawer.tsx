@@ -18,9 +18,9 @@ const priceCanChange = "Your price can change when you save.";
 
 const words: Record<PageId, { title: string; description?: string }> = {
   activity: { title: "Edit activity" },
-  business: { title: "Edit business" },
+  business: { title: "Edit location and contact" },
   cover: { title: "Edit cover", description: priceCanChange },
-  details: { title: "Edit details", description: priceCanChange },
+  details: { title: "Edit size and claims", description: priceCanChange },
 };
 
 type EmployeesRef = RefObject<HTMLInputElement | null>;

@@ -39,11 +39,18 @@ test("no component builds again what is shared", () => {
     // ProgressSteps hides its words only when there is little room, so there it cannot use the class.
     if (!file.startsWith("progress-steps")) assert.doesNotMatch(css, /width: 1px;/, `${file}: use shared/visually-hidden.css`);
     assert.doesNotMatch(css, /appearance: none/, `${file}: use shared/bare.css`);
+    assert.doesNotMatch(css, /list-style: none/, `${file}: use shared/bare.css`);
     assert.doesNotMatch(css, /SelectedItem/, `${file}: use shared/on.css`);
     assert.doesNotMatch(css, /height: 100dvh/, `${file}: use the class overlay-layer in shared/overlay.css`);
     assert.doesNotMatch(css, /space-page-margin\) \+ env\(/, `${file}: use the layout-edge tokens`);
     assert.doesNotMatch(css, /opacity: 0?\.\d/, `${file}: use an opacity token`);
     if (!file.startsWith("button")) assert.doesNotMatch(css, /--button-/, `${file}: these are private. Use a variant of Button`);
+  }
+});
+
+test("only CutOut cuts lines out of a shape", () => {
+  for (const file of readdirSync(root, { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".tsx") && !/node_modules|^examples|\.test\./.test(file))) {
+    if (file !== "icon/cut-out.tsx") assert.doesNotMatch(read(file), /<mask/, `${file}: use icon/cut-out.tsx`);
   }
 });
 

@@ -9,7 +9,7 @@ import { country } from "@/data/policy.ts";
 import { formatDate, pounds } from "@/lib/format.ts";
 import type { PageId, SavedAnswers } from "@/state/types.ts";
 import { type Fact, FactList } from "@kit/fact-list/fact-list.tsx";
-import "./answer-summary.css";
+import "@kit/shared/bare.css";
 
 interface Group {
   page: PageId;
@@ -29,8 +29,8 @@ function groupsOf({ activity, details, business, cover }: SavedAnswers): readonl
     },
     {
       page: "details",
-      title: "Details",
-      editLabel: "Edit details",
+      title: "Size and claims",
+      editLabel: "Edit size and claims",
       facts: details ? [
         { id: "tradingSince", label: "Year you started trading", value: String(details.tradingSince) },
         { id: "employees", label: "Number of employees", value: details.employees.toLocaleString("en-GB") },
@@ -40,8 +40,8 @@ function groupsOf({ activity, details, business, cover }: SavedAnswers): readonl
     },
     {
       page: "business",
-      title: "Business",
-      editLabel: "Edit business",
+      title: "Location and contact",
+      editLabel: "Edit location and contact",
       facts: business ? [
         { id: "businessName", label: "Business name", value: business.businessName },
         { id: "premises", label: "Type of premises", value: business.premises },
@@ -63,7 +63,7 @@ function groupsOf({ activity, details, business, cover }: SavedAnswers): readonl
           id: "covers",
           label: "Types of cover",
           value: (
-            <ul className="answer-list" role="list">
+            <ul className="bare" role="list">
               {cover.covers.map((id) => <li key={id}><IconText icon="check" status="success">{coverLabels[id]}</IconText></li>)}
             </ul>
           ),

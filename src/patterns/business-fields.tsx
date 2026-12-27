@@ -1,13 +1,13 @@
 "use client";
 
 import { RadioGroup } from "@kit/choice/radio-group.tsx";
-import { Select } from "@kit/select/select.tsx";
 import { TextInput } from "@kit/text-input/text-input.tsx";
 import { Grid } from "@layout/grid.tsx";
 import { Stack } from "@layout/stack.tsx";
 import { country } from "@/data/policy.ts";
 import { isPremises, premisesTypes } from "@/data/premises.ts";
 import type { AnswerFields } from "./answer-fields.ts";
+import { Section } from "./section.tsx";
 
 export interface BusinessFieldsProps extends AnswerFields<"business"> {
   /** The level of the headings. Use 3 below an `h2`, such as the title of a drawer. Default: 2. */
@@ -15,7 +15,6 @@ export interface BusinessFieldsProps extends AnswerFields<"business"> {
 }
 
 export function BusinessFields({ draft, edit, resultOf, headingLevel = 2 }: BusinessFieldsProps) {
-  const Heading = `h${headingLevel}` as const;
   return (
     // Wider than the space between the fields, so each group stands apart.
     <Stack gap="xlarge">
@@ -43,8 +42,7 @@ export function BusinessFields({ draft, edit, resultOf, headingLevel = 2 }: Busi
         />
       </Stack>
 
-      <Stack role="group" aria-labelledby="business-address" gap="medium">
-        <Heading id="business-address" className="font-heading-medium">Business address</Heading>
+      <Section role="group" title="Business address" headingLevel={headingLevel}>
         <Stack gap="large">
           <TextInput
             size="large"
@@ -82,21 +80,19 @@ export function BusinessFields({ draft, edit, resultOf, headingLevel = 2 }: Busi
               {...resultOf("postcode")}
             />
           </Grid>
-          {/* Nothing to choose: Atap only insures businesses in one country. So it is not an answer, and we do not save it. */}
-          <Select
+          {/* Always the same, so it is not an answer and we do not save it. A text field, because a Select looks like a choice. */}
+          <TextInput
             size="large"
             id="country"
             label="Country"
-            hint="We only cover businesses in the UK."
+            hint="We cover England, Scotland, Wales and Northern Ireland."
             readOnly
-            options={[{ value: country, label: country }]}
             value={country}
           />
         </Stack>
-      </Stack>
+      </Section>
 
-      <Stack role="group" aria-labelledby="contact" gap="medium">
-        <Heading id="contact" className="font-heading-medium">Contact</Heading>
+      <Section role="group" title="Contact" headingLevel={headingLevel}>
         <Stack gap="large">
           <TextInput
             size="large"
@@ -123,7 +119,7 @@ export function BusinessFields({ draft, edit, resultOf, headingLevel = 2 }: Busi
             {...resultOf("email")}
           />
         </Stack>
-      </Stack>
+      </Section>
     </Stack>
   );
 }

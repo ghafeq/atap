@@ -13,18 +13,11 @@
   border-block-start: var(--border-width-divider) solid var(--color-border-subtle);
 }
 
-/* The main button is always at the end, also without Back. */
-.navigation-footer-buttons {
-  display: flex;
-  align-items: center;
-  gap: var(--space-gap-medium);
-}
-
 .navigation-footer-back {
   flex: none;
 }
 
-/* On a phone it takes the room that is left. */
+/* On a phone it takes the room that is left. Above that it is always at the end, also without Back. */
 .navigation-footer-action {
   flex: 1;
 }
@@ -47,11 +40,5 @@
   /* The part with the focus never hides under the footer. */
   html:has(.navigation-footer) {
     scroll-padding-block-end: var(--navigation-footer-room);
-  }
-}
-
-@media print {
-  .navigation-footer {
-    display: none;
   }
 }

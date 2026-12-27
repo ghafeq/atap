@@ -28,7 +28,7 @@ export function PaymentVeil() {
   return (
     // The main button already says it to screen readers.
     <div
-      className="payment-veil"
+      className="payment-veil no-print"
       data-phase={phase}
       data-paid={isPaid || undefined}
       aria-hidden="true"

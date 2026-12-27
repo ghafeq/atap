@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PaymentForm } from "./payment-form.tsx";
 
-const title = "Payment";
+const title = "Pay your first month";
 
 export const metadata: Metadata = { title };
 

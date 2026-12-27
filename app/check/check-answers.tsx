@@ -58,7 +58,7 @@ export function CheckAnswers({ title }: { title: string }) {
             </Alert>
           ) : request === "no-demo-price" && (
             <Alert status="warning" title="We have no demo price for these answers">
-              Your answers are saved. This demo has prices only for the Willow Bakery example. Edit your cover or details and try again.
+              Your answers are saved. This demo has prices only for the Willow Bakery example. Edit your cover, or your size and claims, and try again.
             </Alert>
           )}
         </AlertSlot>

@@ -5,6 +5,7 @@ import { Icon } from "../icon/icon.tsx";
 import { Select } from "../select/select.tsx";
 import { LABELS, type PaginationLabels } from "./labels.ts";
 import { pagesFor, slots } from "./pages.ts";
+import "../shared/bare.css";
 import "../shared/visually-hidden.css";
 import "./pagination.css";
 
@@ -79,7 +80,7 @@ export function Pagination({ label, page: wanted, onPageChange, total, pageSize 
           <nav className="pagination-pages" aria-label={label}>
             <button {...step(page - 1)}><span className="button-content"><Content leadingIcon="previous-month">{words.previous}</Content></span></button>
             {variant === "numbers" && (
-              <ol className="pagination-numbers">
+              <ol role="list" className="bare pagination-numbers">
                 {slots(page, count).map((slot) => (
                   <li key={slot} aria-hidden={typeof slot === "string" || undefined}>
                     {typeof slot === "string" ? <span className="pagination-gap"><Icon name="more" /></span> : (

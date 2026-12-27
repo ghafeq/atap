@@ -30,10 +30,8 @@
 
 .steps-list {
   display: flex;
-  margin: 0;
   /* Room for the ring around the current step. */
   padding: var(--steps-ring-room) 0 0;
-  list-style: none;
 }
 
 .steps-item {

@@ -2,6 +2,7 @@
 
 import { type ReactNode, useId } from "react";
 import { type Fact, FactList } from "@kit/fact-list/fact-list.tsx";
+import { Row } from "@layout/row.tsx";
 import "./paper.css";
 
 export interface PaperProps {
@@ -29,13 +30,13 @@ export function Paper({ title, subtitle, tag, blocks, groups, total, note }: Pap
   const id = useId();
   return (
     <section className="paper font-body" aria-labelledby={id}>
-      <div className="paper-part paper-head">
+      <Row gap="medium" justify="between" className="paper-part">
         <div>
           <h2 id={id} className="font-body fw-medium">{title}</h2>
           <p className="text-secondary">{subtitle}</p>
         </div>
         {tag}
-      </div>
+      </Row>
       <div className="paper-part">
         <FactList layout="columns" facts={blocks} />
       </div>
@@ -44,10 +45,10 @@ export function Paper({ title, subtitle, tag, blocks, groups, total, note }: Pap
           <FactList layout="split" facts={index === groups.length - 1 ? [...facts, { ...total, strong: true }] : facts} />
         </div>
       ))}
-      <div className="paper-part paper-foot">
+      <Row gap="medium" justify="between" className="paper-part paper-foot">
         <img className="paper-logo" src="/icon.svg" alt="" />
         <p className="font-body-small text-secondary">{note}</p>
-      </div>
+      </Row>
     </section>
   );
 }

@@ -289,11 +289,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-gap-xsmall) var(--space-gap-medium);
-  margin: 0;
-  padding: 0;
   padding-inline-start: var(--space-inset-small);
   color: var(--color-text-secondary);
-  list-style: none;
 }
 
 .calendar-legend > li {

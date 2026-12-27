@@ -1,9 +1,10 @@
+/* People read it out or copy it, so it stays on one line. */
+.confirmation-reference {
+  white-space: nowrap;
+}
+
 /* The printed copy. The colours come from `useLightPrint`. */
 @media print {
-  .confirmation .confirmation-print {
-    display: none;
-  }
-
   /* One sheet: the policy and its receipt stand side by side. */
   .confirmation {
     grid-template-columns: repeat(2, minmax(0, 1fr));

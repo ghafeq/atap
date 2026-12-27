@@ -134,16 +134,10 @@
   color: var(--color-link);
 }
 
-/* On paper there is nothing to skip, and no step to go to. */
 @media print {
   /* Browsers do not break a flex box over sheets. They would leave the first one empty. */
   .journey-shell,
   .journey-workspace {
     display: block;
-  }
-
-  .skip-link,
-  .journey-steps {
-    display: none;
   }
 }

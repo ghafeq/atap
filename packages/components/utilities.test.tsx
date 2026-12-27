@@ -64,7 +64,7 @@ test("each mark has holes of its own, so two on a page never share one", () => {
   show(<><Loader label="A" status="success" statusLabel="A" /><Loader label="B" status="danger" statusLabel="B" /></>);
   const holes = [...page.querySelectorAll("mask")].map((mask) => `url(#${mask.id})`);
   assert.equal(new Set(holes).size, 2);
-  assert.deepEqual([...page.querySelectorAll(".loader-shape")].map((shape) => shape.getAttribute("mask")), holes);
+  assert.deepEqual([...page.querySelectorAll(".loader-result > g")].map((shape) => shape.getAttribute("mask")), holes);
 });
 
 test("placeholders are hidden from screen readers, and numbers become rem", () => {

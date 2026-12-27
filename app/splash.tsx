@@ -45,7 +45,7 @@ export function Splash() {
   if (phase === "gone") return null;
   return (
     <div
-      className="splash"
+      className="splash no-print"
       aria-hidden="true"
       data-leaves={phase === "leaves" || undefined}
       onTransitionEnd={() => setPhase("gone")}

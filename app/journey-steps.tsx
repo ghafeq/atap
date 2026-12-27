@@ -7,10 +7,10 @@ import type { Path } from "@/state/types.ts";
 
 /** Each step opens its first address. The other ones belong to it. */
 const steps: readonly { name: string; description: string; paths: readonly [Path, ...Path[]] }[] = [
-  { name: "Activity", description: "Add activity and size", paths: ["/"] },
-  { name: "Business", description: "Add name and address", paths: ["/business"] },
-  { name: "Cover", description: "Choose your cover", paths: ["/cover"] },
-  { name: "Quote", description: "Check and accept", paths: ["/quote", "/check"] },
+  { name: "Your business", description: "What you do and your size", paths: ["/"] },
+  { name: "Location and contact", description: "Your address and email", paths: ["/business"] },
+  { name: "Cover", description: "What you want to insure", paths: ["/cover"] },
+  { name: "Quote", description: "Check answers and price", paths: ["/quote", "/check"] },
   { name: "Payment", description: "Pay the first month", paths: ["/payment"] },
 ];
 

@@ -8,6 +8,7 @@ import { addDays, addMonths, asDate, daysBetween, firstOfMonth, stretch, todayHe
 import { DAYS, gridStart, Month } from "./month.tsx";
 import type { Pace } from "./region.ts";
 import { motionTime } from "../../motion/components/page-settings.ts";
+import "../shared/bare.css";
 import "../shared/arrive.css";
 import "../shared/press.css";
 import "../shared/visually-hidden.css";
@@ -288,7 +289,7 @@ export function Calendar(props: CalendarProps) {
         </>
       )}
       {legend.length > 0 && (
-        <ul className="calendar-legend font-body-small">
+        <ul role="list" className="bare calendar-legend font-body-small">
           {legend.map(({ kind, label }, index) => <li key={kind}><span className="calendar-dot" data-kind={index + 1} />{label}</li>)}
         </ul>
       )}

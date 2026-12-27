@@ -87,7 +87,7 @@ test("the clear button empties the field, tells the form, and gives the focus ba
   show(<Search />);
   assert.equal(find("button").getAttribute("aria-label"), "Clear the search");
   assert.equal(find("button").getAttribute("type"), "button");
-  assert.ok(page.querySelector("button circle[fill=currentColor]"));
+  assert.ok(page.querySelector("button g[fill=currentColor] > circle"));
   act(() => find("button").click());
   assert.deepEqual([seen, input().value, document.activeElement], [[""], "", input()]);
   show(<TextInput label="Search" clearLabel="Clear" defaultValue="Travel" />);

@@ -22,7 +22,7 @@ const coverOptions: ChoiceOption<CoverId>[] = [
   {
     value: "business-equipment",
     label: coverLabels["business-equipment"],
-    hint: "Pays to repair or replace the equipment you use for work.",
+    hint: "Pays to repair or replace the equipment you use for work, such as machines, tools and tills.",
     detail: `You pay the first ${pounds(coverFacts.equipmentExcess)} of each claim`,
     picture: "/covers/business-equipment.webp",
   },
@@ -53,7 +53,7 @@ export function CoverFields({ draft, edit, resultOf }: AnswerFields<"cover">) {
           id="equipmentCover"
           name="equipmentCover"
           label="Value of your equipment"
-          hint="What it costs to replace all of it."
+          hint="What it would cost to replace all of it. We pay up to this amount."
           value={draft.equipmentCover}
           onValueChange={(equipmentCover) => edit({ equipmentCover })}
           {...resultOf("equipmentCover")}

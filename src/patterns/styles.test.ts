@@ -41,6 +41,16 @@ test("no page builds again what is shared", () => {
     // The skip link has a place and a look of its own.
     if (!file.endsWith("journey-shell.tsx")) assert.doesNotMatch(code, /<a[\s>]/, `${file}: use Link`);
     assert.doesNotMatch(code, /<dl[\s>]/, `${file}: use FactList`);
+    assert.doesNotMatch(code, /<mask/, `${file}: use CutOut`);
+    if (!file.endsWith("section.tsx")) assert.doesNotMatch(code, /font-heading-medium/, `${file}: use Section`);
+    if (!file.endsWith("journey-page.tsx")) assert.doesNotMatch(code, /"journey-pa(ge|nel)"/, `${file}: use JourneyPage or JourneyPanel`);
   }
-  for (const file of filesOf(".css")) assert.doesNotMatch(read(file), /width: 1px;/, `${file}: use shared/visually-hidden.css`);
+  for (const file of filesOf(".css")) {
+    const css = read(file);
+    assert.doesNotMatch(css, /width: 1px;/, `${file}: use shared/visually-hidden.css`);
+    assert.doesNotMatch(css, /list-style: none/, `${file}: use shared/bare.css`);
+    // The tokens on the page are already worked out, so this would change nothing in a Container.
+    assert.doesNotMatch(css, /--space-page-margin:/, `${file}: set the layout-edge tokens`);
+    if (file !== "app/globals.css") assert.doesNotMatch(css, /@media print \{\s*[^{]+\{\s*display: none;/, `${file}: use the class no-print`);
+  }
 });

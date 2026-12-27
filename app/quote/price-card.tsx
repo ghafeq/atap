@@ -114,7 +114,7 @@ export function PriceCard({ ref, onEditEmployees, onTryAgain }: PriceCardProps) 
               },
               {
                 id: "dueNow",
-                label: "Due when you buy",
+                label: "Due today",
                 value: <RollingValue key={quote.id} value={quote.monthlyPrice} from={from?.monthlyPrice ?? null} format={pounds} />,
                 strong: true,
               },

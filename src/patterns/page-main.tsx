@@ -16,7 +16,8 @@ export interface PageMainProps {
 export function PageMain({ title, description, children }: PageMainProps) {
   return (
     <Stack as="main" id="content" tabIndex={-1} gap="large" className="page-main">
-      <div className="page-main-title">
+      {/* No gap: the line height of the title is space enough. */}
+      <div>
         <h1 className="font-heading-large" tabIndex={-1}>{title}</h1>
         <p className="text-secondary">{description}</p>
       </div>

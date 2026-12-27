@@ -12,6 +12,7 @@ import { CoverCard } from "@/patterns/cover-card.tsx";
 import { FactList } from "@kit/fact-list/fact-list.tsx";
 import { JourneyPage } from "@/patterns/journey-page.tsx";
 import { Paper } from "@/patterns/paper.tsx";
+import { StaffNote } from "@/patterns/staff-note.tsx";
 import { useAtap } from "@/state/provider.tsx";
 import { PolicyTimeline } from "./policy-timeline.tsx";
 import "./confirmation.css";
@@ -91,11 +92,11 @@ export function Confirmation({ title }: { title: string }) {
           title="Policy reference"
           headingLevel={2}
           action={<StatusTag size="large" status="success">Active</StatusTag>}
-          footer={<Button size="large" leadingIcon="download" className="confirmation-print" onClick={() => window.print()}>Print or save a copy</Button>}
+          footer={<Button size="large" leadingIcon="download" className="no-print" onClick={() => window.print()}>Print or save a copy</Button>}
         >
           <Stack gap="xsmall">
             <p className="font-value-large">{reference}</p>
-            <p className="text-secondary">Keep your policy reference {reference}. You need it to make a claim.</p>
+            <p className="text-secondary">Keep your policy reference <span className="confirmation-reference">{reference}</span>. You need it to make a claim.</p>
           </Stack>
         </Card>
 
@@ -114,6 +115,9 @@ export function Confirmation({ title }: { title: string }) {
         <Card as="section" compact title="Your receipt" headingLevel={2} className="journey-narrow confirmation-half">
           <FactList facts={[amountPaid, ...payment]} />
         </Card>
+
+        {/* Again after buying, because now is the time to arrange it. Not on the printed copy, which is one sheet. */}
+        <div className="no-print"><StaffNote about="policy" /></div>
 
         {/* Grey: it only informs. */}
         <Alert status="neutral" title="This is a demo">

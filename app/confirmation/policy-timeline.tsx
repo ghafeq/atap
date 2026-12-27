@@ -1,10 +1,12 @@
-import { type ReactNode, useId } from "react";
+import type { ReactNode } from "react";
+import { CutOut } from "@kit/icon/cut-out.tsx";
 import "../../packages/icon/styles.css";
+import "@kit/shared/bare.css";
 import "@kit/shared/fade.css";
 import "@kit/shared/marker.css";
 import "./policy-timeline.css";
 
-/** Lucide drawings, filled, with their inner line cut out as in LoaderMark. */
+/** Lucide drawings, filled, with their inner line cut out. */
 const drawings = {
   covered: {
     shape: <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />,
@@ -21,16 +23,11 @@ const drawings = {
 } satisfies Record<string, { shape: ReactNode; hole: ReactNode }>;
 
 function Mark({ name, now }: { name: keyof typeof drawings; now?: boolean }) {
-  const id = useId();
   const { shape, hole } = drawings[name];
   return (
     <span className="marker policy-timeline-mark" data-tone={now ? "solid" : "soft"} aria-hidden="true">
-      <svg className="icon icon-small icon-filled" viewBox="0 0 24 24">
-        <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <g fill="none" stroke="black">{hole}</g>
-        </mask>
-        <g mask={`url(#${id})`}>{shape}</g>
+      <svg className="icon icon-small" viewBox="0 0 24 24">
+        <CutOut shape={shape} hole={hole} />
       </svg>
     </span>
   );
@@ -48,7 +45,7 @@ export interface Moment {
 /** The policy from its first to its last day, on one rail. Rules: docs/design-language/layout/page-layouts.md */
 export function PolicyTimeline({ moments }: { moments: readonly Moment[] }) {
   return (
-    <ol className="policy-timeline">
+    <ol role="list" className="bare policy-timeline">
       {moments.map(({ id, title, detail, now }) => (
         <li key={id} aria-current={now ? "date" : undefined}>
           <Mark name={id} now={now} />

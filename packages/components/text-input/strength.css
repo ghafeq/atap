@@ -50,8 +50,7 @@
   translate: 0 0;
 }
 
-.strength-words,
-.strength-rules {
+.strength-words {
   margin: 0;
   padding: 0;
 }
@@ -59,7 +58,6 @@
 .strength-rules {
   display: grid;
   gap: var(--space-gap-xsmall);
-  list-style: none;
   color: var(--color-text-secondary);
 }
 

@@ -22,7 +22,7 @@ export function JourneyShell({ action, steps, children }: JourneyShellProps) {
   return (
     <div className="journey-shell">
       <a
-        className="skip-link visually-hidden-until-focus font-link"
+        className="skip-link no-print visually-hidden-until-focus font-link"
         href="#content"
         onClick={(event) => {
           // A new "#content" address would break the browser Back button, because the router does not know it.
@@ -36,7 +36,7 @@ export function JourneyShell({ action, steps, children }: JourneyShellProps) {
         {/* It is also the browser tab icon. */}
         <img className="journey-logo" src="/icon.svg" alt="Atap" />
         <div className="journey-action">{action}</div>
-        <div className="journey-steps">{steps}</div>
+        <div className="journey-steps no-print">{steps}</div>
       </header>
       <div className="journey-workspace">{children}</div>
     </div>

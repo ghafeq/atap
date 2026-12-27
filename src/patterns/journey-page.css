@@ -27,7 +27,9 @@
 
 @media screen and (min-width: 48rem) {
   .journey-panel {
-    --space-page-margin: var(--space-inset-xlarge);
+    /* The layout tokens are set on the page, so a part with other margins sets the edges again. */
+    --layout-edge-left: calc(var(--space-inset-xlarge) + env(safe-area-inset-left, 0px));
+    --layout-edge-right: calc(var(--space-inset-xlarge) + env(safe-area-inset-right, 0px));
 
     /* It fills the container, so it has the same corners, just inside the edge. */
     --journey-corner: calc(var(--radius-workspace) - var(--border-width-default));

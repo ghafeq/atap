@@ -1,6 +1,7 @@
 import "../shared/status.css";
-import { type ReactNode, useId } from "react";
+import type { ReactNode } from "react";
 import "../../icon/styles.css";
+import { CutOut } from "../icon/cut-out.tsx";
 import type { Status } from "../shared/status.ts";
 import "../shared/draw.css";
 import "../shared/swap.css";
@@ -38,11 +39,9 @@ interface LoaderMarkProps {
 /**
  * The turning circle alone, in the colour of the text around it. For use inside other components,
  * such as Button. It takes its size and its line from the icon classes, so it always matches the icons.
- * The inner lines are holes, so the colour behind shows through and the mark works on every colour.
  * The ring is an `svg` of its own, because the browser turns a whole one smoothly, also when the page is busy.
  */
 export function LoaderMark({ size = "medium", status }: LoaderMarkProps) {
-  const id = useId();
   const { shape, hole } = DRAWINGS[status ?? "success"];
   return (
     <span className={`icon${size === "medium" ? "" : ` icon-${size}`} loader-mark status-colors`} data-status={status} aria-hidden="true">
@@ -51,11 +50,7 @@ export function LoaderMark({ size = "medium", status }: LoaderMarkProps) {
         <circle className="loader-arc" cx="12" cy="12" r="10" pathLength="100" />
       </svg>
       <svg className="loader-result swap" viewBox="0 0 24 24">
-        <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <g stroke="black">{hole}</g>
-        </mask>
-        <g className="loader-shape" mask={`url(#${id})`}>{shape}</g>
+        <CutOut shape={shape} hole={hole} />
       </svg>
     </span>
   );

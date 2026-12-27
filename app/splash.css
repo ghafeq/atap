@@ -115,9 +115,3 @@
 .splash:not([data-leaves]) ~ * ::after {
   animation-play-state: paused;
 }
-
-@media print {
-  .splash {
-    display: none;
-  }
-}

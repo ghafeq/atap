@@ -1,8 +1,3 @@
 .page-main {
   padding-block-end: var(--space-section);
 }
-
-/* The line height of the title is space enough. */
-.page-main-title > * {
-  margin-block: 0;
-}

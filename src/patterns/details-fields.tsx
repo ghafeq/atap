@@ -41,7 +41,7 @@ export function DetailsFields({ draft, edit, resultOf, employeesRef }: DetailsFi
         id="employees"
         name="employees"
         label="Number of employees"
-        hint="Count everyone who works for you, also part-time."
+        hint="Count everyone who works for you, including part-time staff."
         min={1}
         buttons="end"
         // Without decimals, 2.5 becomes 3 and Alex never sees the error.

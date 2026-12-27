@@ -28,14 +28,31 @@ export function JourneyPage({ paper, paperKind, onBack, action, ...main }: Journ
   }, [paperKind]);
 
   return (
+    <JourneyPanel
+      footer={<NavigationFooter onBack={onBack} action={action} />}
+      beside={paper && <div className="journey-paper arrive" data-arrives={arrives || undefined}>{paper}</div>}
+    >
+      <PageMain {...main} />
+    </JourneyPanel>
+  );
+}
+
+export interface JourneyPanelProps {
+  children: ReactNode;
+  footer?: ReactNode;
+  /** What stands beside the panel. */
+  beside?: ReactNode;
+}
+
+/** The white panel alone. A page uses JourneyPage. */
+export function JourneyPanel({ children, footer, beside }: JourneyPanelProps) {
+  return (
     <div className="journey-page">
       <div className="journey-panel">
-        <Container width="reading" align="center">
-          <PageMain {...main} />
-        </Container>
-        <NavigationFooter onBack={onBack} action={action} />
+        <Container width="reading" align="center">{children}</Container>
+        {footer}
       </div>
-      {paper && <div className="journey-paper arrive" data-arrives={arrives || undefined}>{paper}</div>}
+      {beside}
     </div>
   );
 }

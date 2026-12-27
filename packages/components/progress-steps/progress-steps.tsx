@@ -67,7 +67,7 @@ export function ProgressSteps({
 
   return (
     <nav {...rest} className={`steps font-body${className ? ` ${className}` : ""}`} data-layout={layout} data-way={way} data-many={steps.length > 4 || undefined} data-folds={folds || undefined}>
-      <ol className="steps-list">
+      <ol role="list" className="bare steps-list">
         {steps.map((step, index) => {
           const state = step.status ?? (index < current ? "done" : index === current ? "current" : "next");
           const opens = onSelect && index < current && !step.disabled && !folds;

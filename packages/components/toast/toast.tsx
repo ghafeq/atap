@@ -1,5 +1,6 @@
 "use client";
 
+import "../shared/bare.css";
 import "../shared/overlay.css";
 import "../shared/status.css";
 import { type CSSProperties, type FocusEvent, type KeyboardEvent, type PointerEvent, type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -156,8 +157,9 @@ export function Toaster({ label = "Notifications", closeLabel = "Close" }: Toast
       <div role="alert" className="visually-hidden">{urgent && <span key={urgent.key}>{urgent.text}</span>}</div>
       <ol
         ref={list}
+        role="list"
         popover="manual"
-        className="toaster"
+        className="bare toaster"
         data-open={open || undefined}
         style={{ "--toaster-height": `${total}px` } as CSSProperties}
         onPointerEnter={(event) => event.pointerType === "mouse" && setOver(true)}

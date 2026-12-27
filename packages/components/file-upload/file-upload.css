@@ -142,11 +142,7 @@
 
 .file-upload-list {
   container: file-upload / inline-size;
-  box-sizing: border-box;
   width: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 /* Its space opens and closes, so what is below slides and does not jump: see `fold-item` in ../shared/fold.css. */

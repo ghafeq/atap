@@ -56,6 +56,7 @@ All values and names are in `packages/icon/tokens.md`.
    - **How work ended is the other case (source: [Family Values](https://benji.org/family-values)).** Success, warning and danger are filled in Button, IconButton, Loader and Toast, with their inner lines cut out. `LoaderMark` draws them. In a StatusTag and a TagSelect they are always filled, also when nobody saw the work, such as "Paid" in a list (the owner, 2026-12-25). Anywhere else, a status that did not follow work, such as in an Alert, keeps its line icon.
    - **The sign that empties a field is always filled (the owner, 2026-12-25).** IconButton draws it as `clear`: a filled circle with the cross cut out.
    - **The icons on the timeline of the policy are filled (the owner, 2026-12-27).** They are the shield, the calendar and the flag of Lucide, with the inner line cut out. `PolicyTimeline` draws them.
+   - **`CutOut` cuts the inner lines out (the owner, 2026-12-27).** It is in `packages/components/icon/cut-out.tsx`. Never write the mask again.
 3. **Never fill the cart (ours).** What is in it is a number, not on or off, and its drawing has open lines. Show the number.
 4. **Every other ghost button that stays on gets a fill and an edge (ours):** `color-selection` and `color-border-selected`. Its icon turns from teal to `color-text-primary`, and the pale fill alone is too weak.
 5. **A button that stays on has `aria-pressed` (ours).** Keep its name the same: "Favourite, pressed". If the words change instead, from "Save" to "Saved", leave `aria-pressed` out, or the state is said twice.

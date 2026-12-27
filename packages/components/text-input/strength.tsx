@@ -1,9 +1,11 @@
 "use client";
 
 import { type CSSProperties, useId } from "react";
+import { CutOut } from "../icon/cut-out.tsx";
 import { FlowWords } from "../shared/flow.tsx";
 import { Announce } from "./announce.tsx";
 import "../../icon/styles.css";
+import "../shared/bare.css";
 import "../shared/swap.css";
 import "./strength.css";
 
@@ -27,17 +29,12 @@ const ENGLISH: StrengthLabels = {
   empty: "Enter a password", weak: "Weak password", medium: "Medium password", strong: "Strong password", met: "done", notMet: "not done yet",
 };
 
-/** An empty circle that fills when the rule is met. The tick is a hole, as in the Loader. */
+/** An empty circle that fills when the rule is met. */
 function RuleMark({ met }: { met: boolean }) {
-  const id = useId();
   return (
     <svg className="icon strength-mark" data-met={met || undefined} viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="12" r="10" />
-      <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-        <rect width="24" height="24" fill="white" stroke="none" />
-        <path d="M8 12l2.5 2.5L16 9" stroke="black" />
-      </mask>
-      <circle className="strength-fill swap" cx="12" cy="12" r="10" fill="currentColor" mask={`url(#${id})`} />
+      <CutOut className="strength-fill swap" shape={<circle cx="12" cy="12" r="10" />} hole={<path d="M8 12l2.5 2.5L16 9" />} />
     </svg>
   );
 }
@@ -54,7 +51,7 @@ export function Strength({ id, value, rules, labels = ENGLISH }: { id: string; v
         {rules.map((rule, i) => <span key={rule.label} data-on={i < count || undefined} style={{ "--strength-part": i } as CSSProperties} />)}
       </div>
       <p className="strength-words fw-medium"><FlowWords words={labels[level]} /></p>
-      <ul id={id} className="strength-rules">
+      <ul id={id} role="list" className="bare strength-rules">
         {rules.map((rule, i) => (
           <li key={rule.label} data-met={results[i] || undefined}>
             <RuleMark met={results[i] === true} />

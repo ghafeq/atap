@@ -136,9 +136,3 @@
     translate: var(--glow-way) -15%;
   }
 }
-
-@media print {
-  .payment-veil {
-    display: none;
-  }
-}

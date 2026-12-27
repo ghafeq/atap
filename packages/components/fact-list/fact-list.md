@@ -25,7 +25,7 @@ The page needs `styles.css` from `packages/typography`, and `tokens.css` from `c
 ## Rules
 
 1. **One list for one thing (ours).** It has no title of its own. A heading or a [Card](../card/card.md) gives it one.
-2. **At most one strong fact (ours),** such as the amount to pay.
+2. **At most one strong fact (ours),** such as the amount to pay. Only a short row of numbers may be strong as a whole, as below the price on Your quote.
 3. **With little room, the name stands above its fact.** It follows the room it gets, not the screen.
 
 ## Look

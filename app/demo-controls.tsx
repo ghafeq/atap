@@ -12,7 +12,6 @@ import { employeeCount } from "@/lib/format.ts";
 import { FactList } from "@kit/fact-list/fact-list.tsx";
 import { useAtap } from "@/state/provider.tsx";
 import type { RequestKind } from "@/state/types.ts";
-import "./demo-controls.css";
 
 const { businessName } = sampleAnswers.business;
 const { employees } = sampleAnswers.details;
@@ -51,7 +50,8 @@ export function DemoControls() {
     pressed[kind] ? ({ status: "success", statusLabel: `The next ${kind} will fail` } as const) : {};
 
   return (
-    <div className="demo-controls">
+    // The printed copy is for Alex, not for reviewers. This also hides the open drawer.
+    <div className="no-print">
       <Button
         size="large"
         variant="shimmer"

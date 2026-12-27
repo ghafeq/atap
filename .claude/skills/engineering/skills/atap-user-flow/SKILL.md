@@ -44,8 +44,8 @@ Alex Morgan owns Willow Bakery and buys insurance for the business as a visitor.
 
 | Page | Address | Part |
 | --- | --- | --- |
-| Activity and details | / | 1 |
-| Business | /business | 1 |
+| Your business | / | 1 |
+| Location and contact | /business | 1 |
 | Cover | /cover | 1 |
 | Check answers | /check | 1 |
 | Quote | /quote | 2 and 3 |
@@ -62,18 +62,18 @@ Alex Morgan owns Willow Bakery and buys insurance for the business as a visitor.
 6. Loading and errors stay on the page where they start.
 7. After purchase, every address opens /confirmation until Alex starts again.
 8. Do not warn about 2 employees. It is a valid count.
-9. The staff claims note only informs. It never changes the price, blocks payment or sells cover.
+9. The staff claims note only informs. It never changes the price, blocks payment or sells cover. It stands on /quote and again on /confirmation, where it says "This policy" (2026-12-27).
 10. No demo price is our addition. All other recovery states come from the assignment.
 11. On /quote, Alex sees when he has changes that are not saved. He can continue editing or discard them. A draft that says the same as the saved answers is not a change. This never blocks Accept.
 12. Back and the main button of a page stand in the navigation footer of its panel. /quote has no Back. Its main button accepts the quote, and there is no separate Accept page. Back on /payment goes to /quote, and /confirmation has no footer.
-13. Five steps show the whole journey: Activity, Business, Cover, Quote and Payment. Activity also asks for the details, because both describe the business: the year, the employees, the turnover and earlier claims (the owner, 2026-12-27). The start of the cover stands on Cover, because it is about the policy. On /check and /quote they are still two groups, each with its own Edit. /check belongs to Quote. Alex can press a step he has passed. Once he has a quote, the question steps on /check, /quote and /payment only show that they are done, because answers then change in the drawer.
+13. Five steps show the whole journey: Your business, Location and contact, Cover, Quote and Payment. Your business asks for the activity and the details, because both describe the business: the year, the employees, the turnover and earlier claims (the owner, 2026-12-27). The start of the cover stands on Cover, because it is about the policy. On /check and /quote they are still two groups, "Activity" and "Size and claims", each with its own Edit. /check belongs to Quote. Alex can press a step he has passed. Once he has a quote, the question steps on /check, /quote and /payment only show that they are done, because answers then change in the drawer.
 14. On a large screen, the quote stands as a document beside /quote and /payment, and the receipt beside /confirmation. On smaller screens the page itself says the same.
 
 ## Copy that must stay exact
 
 - "£17 more than before, for 4 employees instead of 2. Same cover."
 - "This quote does not cover claims from your staff. That needs employers' liability insurance, which most UK employers must have by law."
-- "Not covered: Stock spoilage"
+- "Not covered: Stock spoilage, such as food that goes bad"
 - "Demo: use only the test card 4242 4242 4242 4242."
 - "Policy for a business with 4 employees." Never "covered for 4 employees": claims from staff are not covered.
 - "Keep your policy reference DEMO-WB-001. You need it to make a claim."

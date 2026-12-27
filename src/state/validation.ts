@@ -48,6 +48,15 @@ function cleanPostcode(text: string): string | null {
   return parts ? `${parts[1]} ${parts[2]}` : null;
 }
 
+/** Jersey, Guernsey and the Isle of Man write postcodes like the UK, but they are not part of it. */
+const outsideUk = /^(JE|GY|IM)\d/;
+
+function postcodeProblem(postcode: string | null): string | null {
+  if (!postcode) return "Enter a UK postcode, such as BS1 4QA";
+  if (outsideUk.test(postcode)) return "We only cover businesses in the UK. This postcode is outside it";
+  return null;
+}
+
 function isRealDate(text: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
   const date = new Date(`${text}T00:00:00Z`);
@@ -72,6 +81,7 @@ const validators: { [P in PageId]: (draft: PageDrafts[P]) => Validation<P> } = {
   business(draft) {
     const errors: FieldError<"business">[] = [];
     const postcode = cleanPostcode(draft.postcode);
+    const postcodeMessage = postcodeProblem(postcode);
     const answers = {
       businessName: draft.businessName.trim(),
       premises: draft.premises.trim(),
@@ -86,7 +96,7 @@ const validators: { [P in PageId]: (draft: PageDrafts[P]) => Validation<P> } = {
     if (!isPremises(answers.premises)) errors.push({ field: "premises", message: "Choose your type of premises" });
     if (!answers.addressLine) errors.push({ field: "addressLine", message: "Enter your street address" });
     if (!answers.town) errors.push({ field: "town", message: "Enter your town or city" });
-    if (!postcode) errors.push({ field: "postcode", message: "Enter a UK postcode, such as BS1 4QA" });
+    if (postcodeMessage) errors.push({ field: "postcode", message: postcodeMessage });
     if (!answers.contactName) errors.push({ field: "contactName", message: "Enter a contact name" });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(answers.email)) {
       errors.push({ field: "email", message: "Enter an email with an @, such as name@example.com" });

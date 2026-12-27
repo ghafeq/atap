@@ -15,7 +15,7 @@ export function ActivityFields({ draft, edit, resultOf }: AnswerFields<"activity
       size="large"
       id="activity"
       name="activity"
-      label="Business activity"
+      label="What does your business do?"
       //hint="For example, retail bakery"
       options={options}
       searchLabel="Search, e.g. bakery"

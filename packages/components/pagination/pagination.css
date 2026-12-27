@@ -70,9 +70,6 @@
 
 .pagination-numbers {
   gap: var(--space-gap-xsmall);
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 /* As wide as high, so the numbers do not move while people go on. */

@@ -13,7 +13,8 @@ export const coverFacts = {
   publicLiabilityLimit: 100000000,
   /** For each equipment claim. */
   equipmentExcess: 25000,
-  exclusion: "Stock spoilage",
+  /** With an example, because "spoilage" is a word of insurers. */
+  exclusion: "Stock spoilage, such as food that goes bad",
 };
 
 /** The first payment is due at checkout. There are no extra fees. */

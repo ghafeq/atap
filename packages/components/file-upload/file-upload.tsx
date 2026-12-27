@@ -1,5 +1,6 @@
 "use client";
 
+import "../shared/bare.css";
 import "../shared/field-words.css";
 import { type DragEvent, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "../icon/icon.tsx";
@@ -132,7 +133,7 @@ export function FileUpload({
       </label>
       <Message id={`${id}-message`} {...message} />
       {rows.length > 0 && (
-        <ul className="file-upload-list" role="list" aria-label={labels.list}>
+        <ul className="bare file-upload-list" role="list" aria-label={labels.list}>
           {rows.map((row) => (
             <FileRow
               key={row.file.id}

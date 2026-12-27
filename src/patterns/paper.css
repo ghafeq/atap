@@ -7,10 +7,6 @@
   box-shadow: var(--shadow-card);
 }
 
-.paper :is(h2, p) {
-  margin: 0;
-}
-
 .paper dd {
   overflow-wrap: anywhere;
   /* A date never breaks after "December" when it can break after "to". */
@@ -24,15 +20,6 @@
 
 .paper-part + .paper-part {
   border-block-start: var(--border-width-divider) solid var(--color-border-subtle);
-}
-
-.paper-head,
-.paper-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-gap-medium);
 }
 
 /* Quiet, like a mark printed on the paper. */

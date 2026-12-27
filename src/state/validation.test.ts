@@ -31,6 +31,9 @@ test.each<[keyof BusinessDraft, string, string]>([
   ["postcode", "", "Enter a UK postcode, such as BS1 4QA"],
   ["postcode", "12345", "Enter a UK postcode, such as BS1 4QA"],
   ["postcode", "BS1", "Enter a UK postcode, such as BS1 4QA"],
+  ["postcode", "JE2 3AB", "We only cover businesses in the UK. This postcode is outside it"],
+  ["postcode", "gy11aa", "We only cover businesses in the UK. This postcode is outside it"],
+  ["postcode", "IM1 1AA", "We only cover businesses in the UK. This postcode is outside it"],
   ["contactName", " ", "Enter a contact name"],
   ["email", "", "Enter an email with an @, such as name@example.com"],
   ["email", "alex.example.com", "Enter an email with an @, such as name@example.com"],
@@ -89,6 +92,10 @@ test("spaces go, and the postcode gets capitals and one space", () => {
   const before = { ...typed };
   expect(validatePage("business", typed)).toEqual({ ok: true, answers: sampleAnswers.business });
   expect(typed).toEqual(before);
+});
+
+test.each(["BS1 4QA", "EH1 1YZ", "CF10 1EP", "BT1 5GS", "G1 1XQ", "IP1 1AA"])("a postcode in the UK passes: %s", (postcode) => {
+  expect(validatePage("business", { ...business, postcode }).ok).toBe(true);
 });
 
 test("15000 and 15,000 are the same amount", () => {

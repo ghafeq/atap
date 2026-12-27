@@ -129,8 +129,8 @@ The two prices apply only when the other rated answers equal this table. Never i
 
 | Page | Components |
 | --- | --- |
-| Activity | Select with search, TextInput, NumberInput, RadioGroup, Button, ProgressSteps |
-| Business | TextInput, RadioGroup |
+| Your business | Select with search, TextInput, NumberInput, RadioGroup, Button, ProgressSteps |
+| Location and contact | TextInput, RadioGroup |
 | Cover | CheckboxGroup, TextInput with a £ prefix, DatePicker |
 | Check answers | AnswerSummary, Button, Alert |
 | Quote | Card, StatusTag, Drawer, NumberInput, Alert, Button |

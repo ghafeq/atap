@@ -24,6 +24,18 @@ h1:focus {
   outline: none;
 }
 
+/* Headings and paragraphs have no space of their own. Stack, or the part they stand in, gives it. */
+:where(h1, h2, h3, p) {
+  margin: 0;
+}
+
+/* Not on paper: what people press, and what only moves. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
 /* Browsers break a normal page better over sheets of paper. */
 @media print {
   body {
