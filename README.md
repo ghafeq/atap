@@ -1,23 +1,25 @@
 # Atap
 
-Atap is an interactive prototype for buying small business insurance online. It covers the **full journey**: Alex, the owner of Willow Bakery, goes from the first question to an active demo policy.
+Atap is an interactive prototype for buying small business insurance online.
+
+Alex runs Willow Bakery and gets a quote for £65 a month. Then Alex notices a mistake: the bakery has 4 employees, not 2. The corrected price is £82. Atap is about that moment. It shows what changed, why, and that the cover is still the same, and then takes Alex through payment to an active demo policy.
 
 **[Open the live demo](https://atap-psi.vercel.app)** · [Read the reflection](REFLECTION.md)
 
-No account is needed. Atap is a fictional brand and Willow Bakery is fictional data. There is no backend, no real payment and no real insurance.
+No account is needed. Atap and Willow Bakery are fictional. There is no backend, no real payment and no real insurance.
 
 <table>
   <tr>
-    <td width="76%"><img src="docs/images/corrected-quote.jpg" alt="The Quote page on a large screen after the correction to 4 employees. The price is £82 a month, with Before: £65 a month and the reason below it. The quote document stands on the right."></td>
+    <td width="76%"><img src="docs/images/reflection/old-price.gif" alt="Recording: Alex saves 4 employees. The price changes from £65 to £82 a month, with the old price and the reason below it. The quote document on the right changes too."></td>
     <td width="24%"><img src="docs/images/confirmation-mobile.jpg" alt="The confirmation page on a phone. The demo policy DEMO-WB-001 is active, with its start date, monthly payments and end date."></td>
   </tr>
   <tr>
-    <td>The corrected quote: £82, with the old price and the reason</td>
+    <td>The correction: £65 becomes £82, with the reason</td>
     <td>The policy, on a phone</td>
   </tr>
 </table>
 
-**Contents:** [Try it](#try-it) · [Recovery states](#recovery-states) · [User flow](#user-flow) · [How it is built](#how-it-is-built) · [Run it](#run-it) · [Checks](#checks)
+**Contents:** [Try it](#try-it) · [Tech stack](#tech-stack) · [User flow](#user-flow) · [Recovery states](#recovery-states) · [How it is built](#how-it-is-built) · [Run it](#run-it) · [Tests](#tests)
 
 ## Try it
 
@@ -40,6 +42,40 @@ No other card number is accepted. PayPal and Apple Pay are simulated: they pay w
 
 **To reset:** press **Demo controls**, then **Start again**. It deletes everything that the demo saved in your browser.
 
+## Tech stack
+
+| Part | Tools |
+| --- | --- |
+| App | Next.js 16 (App Router), React 19, TypeScript 7 |
+| Styling | Plain CSS with our own design tokens, no UI library |
+| State | One React reducer, saved in the browser, no state library |
+| Tests | Vitest, and Playwright for the browser |
+| Checks and hosting | GitHub Actions and Vercel |
+| Pictures | Blender, drawn by a script in `art/` |
+
+It was built with Claude Code. The design decisions were made by a person, and Claude wrote most of the code. The [reflection](REFLECTION.md#how-i-worked) says how.
+
+## User flow
+
+```mermaid
+flowchart LR
+  subgraph one["1. Get the quote"]
+    direction TB
+    q1["Your business"] --> q2["Location and contact"] --> q3["Cover"] --> check["Check answers"] --> first["Quote: £65 for 2 employees"]
+  end
+  subgraph two["2. Correct the quote"]
+    direction TB
+    edit["Edit employees: 2 to 4"] --> second["Quote: £82, with Before: £65 a month"]
+  end
+  subgraph three["3. Accept and pay"]
+    direction TB
+    accept["Accept £82 a month"] --> pay["Pay with the test card"] --> policy["Policy DEMO-WB-001"]
+  end
+  one --> two --> three
+```
+
+Alex can also accept £65 without a correction. An edit after accepting means that Alex accepts again.
+
 ## Recovery states
 
 | State | How to see it | What Alex keeps |
@@ -55,24 +91,8 @@ No other card number is accepted. PayPal and Apple Pay are simulated: they pay w
 
 Each forced failure happens once. **Try again** then works.
 
-## User flow
-
-| Part | What happens |
-| --- | --- |
-| 1. Get the quote | Alex answers three pages, checks the answers and gets £65 a month for 2 employees |
-| 2. Correct the quote | Alex changes the count to 4 and sees £82 with "Before: £65 a month" and the reason |
-| 3. Accept and pay | Alex accepts the new quote, pays with a test card and gets a policy and receipt |
-
 <details>
-<summary>See the full flow as a diagram</summary>
-
-<img src="docs/images/atap-user-flow.png" alt="Atap user flow in three columns: Alex, System and Recovery states. It runs from the first question, through a £65 quote and its correction to £82, to payment and confirmation. The tables above describe the same flow.">
-
-The diagram shows Details as a fourth page. The app now asks for them on the first page, "Your business".
-
-</details>
-
-### Dummy data
+<summary>See all the dummy data: business, prices, cover and dates</summary>
 
 | Item | Value |
 | --- | --- |
@@ -86,9 +106,11 @@ The diagram shows Details as a fourth page. The app now asks for them on the fir
 
 There are no other prices. Any other answer about cover, size or claims shows "No demo price".
 
+</details>
+
 ## How it is built
 
-Atap uses Next.js, React and TypeScript, with no UI library and no state library. Each layer uses only the layers below it.
+Each layer uses only the layers below it, and a test checks that.
 
 ```mermaid
 flowchart TD
@@ -120,11 +142,21 @@ flowchart TD
 - Open tabs share one state, so an old tab cannot buy an old quote.
 - Changes that are not saved are shown on the Quote page.
 
+### Folders
+
+| Folder | What is in it |
+| --- | --- |
+| `app/` | The pages, one folder for each step |
+| `src/` | State, quote rules, simulated service, dummy data and shared page parts |
+| `packages/` | The design system: tokens and components |
+| `docs/` | The rules of the design system, and the images on this page |
+| `e2e/` | Browser tests |
+| `art/` | The script that draws the 3D pictures |
+| `.claude/skills/` | The same rules as short instructions for Claude Code |
+
 ### Design system
 
-The interface uses a custom design system in `packages/`, with 14 foundations and 46 components. [ARCHITECTURE.md](ARCHITECTURE.md) explains its layers and rules, and [lists every foundation and component](ARCHITECTURE.md#7-foundations-and-components).
-
-The rules are also written as skills for AI coding agents in `.claude/skills/`, so an agent follows the same decisions in every step. One of them, `atap-quality-review`, scores every page on nine areas and asks for proof of each score.
+Atap has its own design system, with 14 foundations and 46 components. It has a light and a dark theme. [ARCHITECTURE.md](ARCHITECTURE.md) explains its layers and rules, and [lists every foundation and component](ARCHITECTURE.md#7-foundations-and-components).
 
 ## Run it
 
@@ -137,28 +169,23 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Tests
+
+| What | How many | Command |
+| --- | --- | --- |
+| Types | | `npm run typecheck` |
+| Quote rules, state, storage, validation and the whole journey without a browser | 236 | `npm test` |
+| Design system components | 268 | `npm test --prefix packages/components` |
+| The journey, error pages, page size and security headers in Chromium, at desktop and phone size | 10, each run twice | `npm run test:browser` |
+
+The components and the browser tests each need one install first:
+
 ```
-npm run typecheck
-npm test
-npm run build
+npm ci --prefix packages/components
 npx playwright install chromium
-npm run test:browser
 ```
 
-## Checks
-
-`npm test` runs 236 automatic tests. They cover the whole journey without a browser, from the first answer to the policy, and the state and quote rules, validation, storage, the simulated service, the test card, the number and date formats, and the lists of activities and premises. Three of them check that the pages reuse the design system: no raw values, no hand-made buttons, links or fact lists. Three more check the clean code rules, such as which folder may import from which.
-
-`npm run test:browser` runs nine tests in Chromium, each at desktop and phone size, on a production build. Five follow people: the whole journey with a wrong count, a failed payment and a retry, saved answers after the tab was closed, both error pages, and an address that does not exist. The journey test also fails when the browser reports an error or the security rules block a file. Four check quality: no page jumps while it loads, loads more than 200KB of JavaScript or sticks out at 320px wide, every address has the security headers, "Start again" deletes the answers, and the main button stands at the end of the footer.
-
-GitHub runs all of these, and the tests of the components, on every push: see `.github/workflows/checks.yml`.
-
-These checks were done by hand on a production build, in one Chromium browser on a Mac, mostly with a script that pressed the buttons:
-
-- Every step of "Try it", from the first question to the policy
-- Every row of "Recovery states"
-- A different card number is refused, and card details are not in the browser storage
-- The preview image and the page information for shared links
+GitHub runs all of them on every push: see [checks.yml](.github/workflows/checks.yml).
 
 The whole journey was also tried by hand on one real phone. Other phones, other desktop browsers and screen readers have not been tested yet.
 
