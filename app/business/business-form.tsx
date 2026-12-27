@@ -13,10 +13,6 @@ export function BusinessForm({ title }: { title: string }) {
       description="We use these details for your quote and your policy."
     >
       <BusinessFields {...fields} />
-      {/* Here, because this page asks for a name, an address and an email. */}
-      <p className="text-secondary">
-        Your answers are saved only in this browser. To delete them, open Demo controls and press Start again.
-      </p>
     </QuestionPage>
   );
 }

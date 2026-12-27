@@ -77,6 +77,7 @@ test("Start again deletes the answers from the browser", async ({ page }) => {
   const saved = () => page.evaluate(() => JSON.stringify({ ...localStorage }));
   expect(await saved()).toContain("alex@willowbakery.example");
   await press(page, "Demo controls");
+  await expect(page.getByText("saved only in this browser")).toBeVisible();
   await press(page, "Start again and delete everything");
   await heading(page, "Tell us about your business");
   expect(await saved()).not.toMatch(/willow|alex|bristol/i);

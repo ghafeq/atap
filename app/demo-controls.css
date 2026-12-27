@@ -1,0 +1,11 @@
+/* Sentences, so the bullets stay. Facts with a name and a value use FactList. */
+.demo-tips {
+  display: grid;
+  gap: var(--space-gap-small);
+  margin: 0;
+  padding-inline-start: var(--space-inset-large);
+}
+
+.demo-tips > li::marker {
+  color: var(--color-text-secondary);
+}

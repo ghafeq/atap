@@ -17,7 +17,7 @@ Atap has no server of its own and no accounts. What can still go wrong: card det
 
 1. Never put an answer in an address, a page title, a log or an error message.
 2. Ask only for what the quote or the policy needs. Say why when it is not clear.
-3. Tell people where their answers are, and how to delete them, on the page that asks for them.
+3. Tell people where their answers are, and how to delete them, in Demo controls, beside "Start again". It is on every page. The question pages do not say it, because a real product has no Demo controls (the owner, 2026-12-27). A real product says it on the page that asks, with a link to its privacy notice.
 4. A new key in storage must also go when people press "Start again".
 5. Only the test card can pay. Never use a real card, not even to test.
 

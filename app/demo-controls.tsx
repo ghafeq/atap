@@ -12,16 +12,17 @@ import { correctedEmployees, sampleAnswers } from "@/data/sample.ts";
 import { employeeCount } from "@/lib/format.ts";
 import { useAtap } from "@/state/provider.tsx";
 import type { RequestKind } from "@/state/types.ts";
+import "./demo-controls.css";
 
 const { businessName } = sampleAnswers.business;
 const { employees } = sampleAnswers.details;
 
-/** What to do, and what then happens. */
+/** What to do, and what then happens. In the order of the journey. */
 const thingsToTry = [
-  { id: "correct", label: `Change ${employees} employees to ${correctedEmployees} on Your quote`, value: "The price goes up" },
-  { id: "no-price", label: "Save 3 employees", value: "There is no demo price" },
-  { id: "error", label: "Type -1 or 2.5 employees", value: "You see an error" },
-  { id: "return", label: "Close the tab and open the site again", value: "Your answers are still there" },
+  { id: "error", action: "Type -1 or 2.5 employees.", result: "You see an error." },
+  { id: "no-price", action: "Save 3 employees.", result: "There is no demo price." },
+  { id: "correct", action: `Change ${employees} employees to ${correctedEmployees} on Your quote.`, result: "The price goes up." },
+  { id: "return", action: "Close the tab and open the site again.", result: "Your answers are still there." },
 ];
 
 const testCardFacts = [
@@ -94,6 +95,13 @@ export function DemoControls() {
 
           {!state.purchase && (
             <>
+              <Card as="section" compact title="Things to try">
+                <ul className="demo-tips font-body">
+                  {thingsToTry.map(({ id, action, result }) => (
+                    <li key={id}><span className="fw-medium">{action}</span> <span className="text-secondary">{result}</span></li>
+                  ))}
+                </ul>
+              </Card>
               <Card as="section" compact title="Failures" description={'Each one works once. After that, "Try again" works.'}>
                 {/* `loading={false}` puts the place for the announcement on the page before the press. */}
                 <Row>
@@ -108,17 +116,14 @@ export function DemoControls() {
               <Card as="section" compact title="Test card">
                 <FactList facts={testCardFacts} />
               </Card>
-              <Card as="section" compact title="Things to try">
-                <FactList facts={thingsToTry} />
-              </Card>
             </>
           )}
 
           <Card
             as="section"
             compact
-            title="Start again"
-            description="Deletes the answers, the quote and the policy in this browser."
+            title="Your saved answers"
+            description="Your answers, quote and policy are saved only in this browser. Start again deletes them all."
             action={
               <Button
                 size="medium"
