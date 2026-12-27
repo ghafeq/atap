@@ -10,7 +10,7 @@ No account is needed. Atap and Willow Bakery are fictional. There is no backend,
 
 <table>
   <tr>
-    <td width="76%"><img src="docs/images/reflection/old-price.gif" alt="Recording: Alex saves 4 employees. The price changes from £65 to £82 a month, with the old price and the reason below it. The quote document on the right changes too."></td>
+    <td width="76%"><img src="docs/images/reflection/old-price.gif" alt="Recording: Alex opens Edit employees, types 4 and saves. The price changes from £65 to £82 a month, with the old price and the reason below it. The quote document on the right changes too."></td>
     <td width="24%"><img src="docs/images/confirmation-mobile.jpg" alt="The confirmation page on a phone. The demo policy DEMO-WB-001 is active, with its start date, monthly payments and end date."></td>
   </tr>
   <tr>

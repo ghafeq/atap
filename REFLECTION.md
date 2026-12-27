@@ -14,23 +14,23 @@ I didn't interview or test with any business owners. All of this comes from the 
 
 There are three pages of questions and then a page to check the answers. I started with four. Turnover and past claims came last, after cover, and by then Alex would think the questions about the business were finished. I moved them to the first page. That page is longer now, but everything on it is about the business. The check page adds a click, and I kept it because a wrong answer is easier to fix before there's a price attached to it.
 
-<img src="docs/images/reflection/question-pages.gif" width="640" alt="Recording: the three pages of questions, then the page to check the answers.">
+<img src="docs/images/reflection/question-pages.gif" width="800" alt="Recording: the three pages of questions, then the page to check the answers.">
 
 To correct the quote, Alex opens a drawer. The other option was to send them back to the question page. But then they'd leave the price they were trying to fix and have to find their way back. With the drawer, Cancel puts them exactly where they were.
 
-<img src="docs/images/reflection/edit-drawer.gif" width="640" alt="Recording: Alex opens the drawer, types 4 employees and presses Cancel. The quote still says 2 employees and £65.">
+<img src="docs/images/reflection/edit-drawer.gif" width="800" alt="Recording: Alex opens the drawer, types 4 employees and presses Cancel. The quote still says 2 employees and £65.">
 
 The old price took a few tries. I first put £65 beside £82, and it looked like part of the new price. Then I moved it below in small grey text, which was too easy to miss for something Alex needs to decide. Now it's below in normal size, followed by one line with the difference and the reason. That line stays on the page. A message that fades after a few seconds could be gone before Alex has finished reading.
 
-<img src="docs/images/reflection/old-price.gif" width="640" alt="Recording: Alex saves 4 employees. The price changes from £65 to £82, with the old price and the reason below it.">
+<img src="docs/images/reflection/old-price.gif" width="800" alt="Recording: Alex opens Edit employees, types 4 and saves. The price changes from £65 to £82, with the old price and the reason below it.">
 
 I also built a separate page for accepting the quote, then deleted it. It repeated what the quote page had just said. Alex now accepts on the quote page, where the price and the cover are. If they edit an answer after that, they have to accept again, because the quote they agreed to no longer matches the business.
 
-<img src="docs/images/reflection/accept-on-quote.gif" width="640" alt="Recording: Alex presses Accept £82 a month on the quote page and goes straight to payment.">
+<img src="docs/images/reflection/accept-on-quote.gif" width="800" alt="Recording: Alex presses Accept £82 a month on the quote page and goes straight to payment.">
 
-Stock spoilage isn't covered, and a bakery could easily assume it is. I say so while Alex is choosing cover, and again above the Accept button on a phone. Finding out after paying would be much worse.
+Stock spoilage isn't covered, and a bakery could easily assume it is. I say so while Alex is choosing cover, and again on the quote, before they accept. Finding out after paying would be much worse.
 
-<img src="docs/images/reflection/not-covered.gif" width="280" alt="Recording on a phone: stock spoilage is named as not covered on the Cover page, and again above the Accept button on the quote.">
+<img src="docs/images/reflection/not-covered.gif" width="800" alt="Recording: stock spoilage is named as not covered on the Cover page, and again in the quote document beside the price.">
 
 ## Trade-offs
 
