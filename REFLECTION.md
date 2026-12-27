@@ -24,9 +24,21 @@ I mention stock spoilage while Alex is choosing cover, since a bakery could easi
 
 I built this with Claude Code. I made the design decisions and reviewed the pages one at a time. Claude wrote most of the code and helped draft this reflection.
 
-I didn't want to explain the same decisions in every prompt, so I built the project around skills. A skill is a short file of rules that Claude reads before it starts a task. There are 14 for the design system, covering things like colour, spacing and motion. Another seven are about Atap itself, such as the order of the screens and what may be saved in the browser. If I change my mind about a rule, I change it there, and the next piece of work follows it.
+I didn't want to explain the same decisions in every prompt, so I built the project around skills. A skill is a short file of rules that Claude reads before it starts a task. If I change my mind about a rule, I change it there, and the next piece of work follows it.
 
-One of the skills scores every page and has to show proof for each score. It marked the quote page down because the line about what isn't covered was only 12px on a phone. Claude had added that line earlier and we'd both missed the size. It's 16px now.
+The 14 design system skills decide how things look and behave. Colour, typography, spacing, sizing, shape, borders, elevation and icons keep a new page looking like the ones before it. Layout and responsive decide what moves where on a phone. Interaction covers focus, errors and what Cancel does. Accessibility sets minimums, such as 44px for buttons on a touch screen. Motion is why the rows of businesses on the 404 page stand still: anything that moves for longer than five seconds needs a pause button. Theming gives the dark mode.
+
+The seven engineering skills decide how Atap works:
+
+- User flow has the order of the screens, what happens when something fails, and the sentences that must stay word for word.
+- System design keeps the price rules in one place and makes sure two presses on Pay still give one policy.
+- Clean code says where code goes, and when to leave it alone.
+- Performance limits each page to 200KB of JavaScript and doesn't let it jump while it loads.
+- Security keeps card details out of the browser's storage and stops other sites from showing Atap inside their own page.
+- Testing asks me to see a test fail before I trust it.
+- Quality review scores every page and has to show proof for each score.
+
+The quality review marked the quote page down because the line about what isn't covered was only 12px on a phone. Claude had added that line earlier and we'd both missed the size. It's 16px now.
 
 Skills are still only instructions, and Claude can miss one. The rules I care about most also have automatic tests, which run on GitHub each time I push.
 

@@ -160,7 +160,7 @@ These checks were done by hand on a production build, in one Chromium browser on
 - A different card number is refused, and card details are not in the browser storage
 - The preview image and the page information for shared links
 
-No phones, other browsers or screen readers have been tested yet.
+The whole journey was also tried by hand on one real phone. Other phones, other desktop browsers and screen readers have not been tested yet.
 
 ## Licences
 

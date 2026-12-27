@@ -76,7 +76,7 @@ export function PriceCard({ ref, onEditEmployees, onTryAgain }: PriceCardProps) 
               {tag}
             </Row>
             {/* Always on the page, so a screen reader hears the reason when it arrives. It stays, because people need it to decide. */}
-            <div role="status" className="font-body-small text-secondary">
+            <div role="status" className="text-secondary">
               {change && previousQuote && (
                 <>
                   {/* Below the new price and not beside it, or it looks like a part of it. */}
