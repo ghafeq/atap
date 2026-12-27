@@ -19,11 +19,15 @@
   scale: var(--press-size);
 }
 
-/* While it is small, this keeps the place it had. Without it, a press at the edge would miss when it is let go. */
+/*
+ * While it is small, this keeps the place it had. Without it, a press at the edge would miss when it is let go.
+ * It grows by just what the press takes away. Any more would pass the edge of a phone: the page gets wider, and a
+ * footer that stays at the bottom jumps down.
+ */
 .press:active:not(:disabled, [aria-disabled="true"])::after {
   content: "";
   position: absolute;
-  inset: -15%;
+  inset: calc((1 - 1 / var(--press-size)) * 50%);
 }
 
 /* The row keeps its size, so it needs no extra place. A wide part, such as a tag, sets `--press-size` on its row. A link in its words has its own press. */

@@ -41,4 +41,9 @@
   html:has(.navigation-footer) {
     scroll-padding-block-end: var(--navigation-footer-room);
   }
+
+  /* Its own buttons are always in view, so the focus on them must not scroll the page. */
+  .navigation-footer button {
+    scroll-margin-block-end: calc(-1 * var(--navigation-footer-room));
+  }
 }
